@@ -1063,7 +1063,7 @@ var ROADMAP = [
    ============================================================ */
 var W = 760, H = 720;
 var DESK_W = 170;
-var ROWS = [122, 266, 410, 554];
+var ROWS = [118, 272, 426, 580];
 var TABLE = { x: 380, y: 320, rx: 132, ry: 78 };
 
 function deskPos(i) {
@@ -1118,8 +1118,8 @@ function roomSVG() {
     var cy = (TABLE.y + 96 * Math.sin(a)).toFixed(1);
     var deg = ((a * 180 / Math.PI) + 90).toFixed(1);
     chairs += '<g transform="rotate(' + deg + ' ' + cx + ' ' + cy + ')">'
-      + '<rect x="' + (cx - 13) + '" y="' + (cy - 5) + '" width="26" height="12" rx="5" fill="#EDF2F8" stroke="#D6DFE8" stroke-width="1.1"/>'
-      + '<path d="M' + (Number(cx) - 13) + ',' + (Number(cy) - 4) + ' q13,-8 26,0" fill="#E4EBF4" stroke="#D6DFE8" stroke-width="1.1"/>'
+      + '<rect x="' + (cx - 15) + '" y="' + (cy - 6) + '" width="30" height="13" rx="5.5" fill="#EDF2F8" stroke="#D3DDE8" stroke-width="1.1"/>'
+      + '<path d="M' + (Number(cx) - 15) + ',' + (Number(cy) - 5) + ' q15,-9 30,0" fill="#E2EAF3" stroke="#D3DDE8" stroke-width="1.1"/>'
       + '</g>';
   }
 
