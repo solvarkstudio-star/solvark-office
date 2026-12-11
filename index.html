@@ -1449,6 +1449,8 @@ function meetLoop() {
   });
   if (meetStep >= EMP.length * 2) {
     EMP.forEach(function (e) {
+      var el = crittersEl[e.no];
+      if (el) el.classList.remove('speaking');
       if (statusOf(e.no) === 'active' && BUBBLE[e.no]) say(e.no, BUBBLE[e.no], 0);
       else hideSay(e.no);
     });
