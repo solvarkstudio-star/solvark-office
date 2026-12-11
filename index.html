@@ -232,7 +232,9 @@
   .critter.active .hand-l { animation: typeHand .42s ease-in-out infinite; }
   .critter.active .hand-r { animation: typeHand .42s ease-in-out .21s infinite; }
   .critter:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 8px; }
-  .critter:hover .hd, .critter:hover .bd { filter: brightness(1.04); }
+  .critter.speaking svg { filter: drop-shadow(0 0 5px var(--ac)); }
+  .critter.speaking { z-index: 4; }
+  .critter:hover .csvg { filter: brightness(1.03); }
 
   /* speech bubbles */
   .bub {
@@ -1419,9 +1421,32 @@ function walkTo(no, pos, dur) {
    ============================================================ */
 var meeting = false;
 var straying = {};
+var meetTimer = null;
+var meetStep = 0;
+
+function meetLoop() {
+  if (!meeting) return;
+  EMP.forEach(function (e) {
+    var el = crittersEl[e.no];
+    if (el) el.classList.remove('speaking');
+  });
+  if (meetStep >= EMP.length * 2) {
+    EMP.forEach(function (e) {
+      if (statusOf(e.no) === 'active' && BUBBLE[e.no]) say(e.no, BUBBLE[e.no], 0);
+      else hideSay(e.no);
+    });
+    return;
+  }
+  var e = EMP[meetStep % EMP.length];
+  say(e.no, MEET_LINES[e.no], 1500);
+  if (crittersEl[e.no]) crittersEl[e.no].classList.add('speaking');
+  meetStep++;
+  meetTimer = setTimeout(meetLoop, 1660);
+}
 
 function setMeeting(on) {
   meeting = on;
+  window.clearTimeout(meetTimer);
   var stage = document.getElementById('stage');
   stage.classList.toggle('meeting', on);
   document.getElementById('meetBtn').hidden = on;
@@ -1431,29 +1456,16 @@ function setMeeting(on) {
 
   EMP.forEach(function (e, i) {
     clearTimeout(straying[e.no]);
-    if (on) {
-      hideSay(e.no);
-      walkTo(e.no, seatPos(i), 1000 + i * 60);
-    } else {
-      walkTo(e.no, homePos(i), 900 + i * 40);
-    }
+    straying[e.no] = null;
+    hideSay(e.no);
+    if (crittersEl[e.no]) crittersEl[e.no].classList.remove('speaking');
+    if (on) walkTo(e.no, seatPos(i), 1000 + i * 60);
+    else walkTo(e.no, homePos(i), 900 + i * 40);
   });
 
   if (on) {
-    EMP.forEach(function (e, i) {
-      setTimeout(function () {
-        if (!meeting) return;
-        say(e.no, MEET_LINES[e.no], 3200);
-      }, 700 + i * 300);
-    });
-    clearTimeout(setMeeting._t);
-    setMeeting._t = setTimeout(function () {
-      if (!meeting) return;
-      EMP.forEach(function (e) {
-        if (statusOf(e.no) === 'active' && BUBBLE[e.no]) say(e.no, BUBBLE[e.no], 0);
-        else hideSay(e.no);
-      });
-    }, 700 + 8 * 300 + 3400);
+    meetStep = 0;
+    meetTimer = setTimeout(meetLoop, 1250);
   } else {
     setTimeout(function () {
       if (meeting) return;
