@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="솔브아크 AI 오피스 — 클로드 프로젝트 8개 방으로 바로 들어가는 직원 명부.">
+<meta name="theme-color" content="#ffffff">
+<title>솔브아크 AI 오피스</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ff5a45'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #ffffff;
+    --paper-2: #f6f7f9;
+    --ink: #111318;
+    --ink-2: #41474f;
+    --muted: #797f89;
+    --rule: #e5e7eb;
+    --rule-strong: #111318;
+    --coral: #ff5a45;
+    --coral-soft: #fff0ed;
+    --ok: #12894a;
+    --c-copy: #ff5a45;
+    --c-plan: #2f62d4;
+    --c-care: #12a150;
+    --c-deck: #4b3fd6;
+    --c-grant: #59616e;
+    --c-edu: #8a3fd1;
+    --c-craft: #0d7c8c;
+    --c-script: #d6336c;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  html { background: var(--paper); }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body.locked { overflow: hidden; }
+  .mono {
+    font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .num { font-family: 'Barlow Condensed', 'JetBrains Mono', ui-monospace, sans-serif; font-variant-numeric: tabular-nums; }
+  a { color: inherit; }
+  button { font-family: inherit; }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 18px calc(44px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: max(11px, env(safe-area-inset-top)) 0 10px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-mark { width: 18px; height: 18px; background: var(--coral); flex: 0 0 auto; }
+  .brand-txt {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-txt span { color: var(--muted); }
+  .today {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .icon-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--rule-strong);
+    padding: 5px 8px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  .icon-link:active { background: var(--paper-2); }
+  @media (max-width: 470px) {
+    .today { display: none; }
+    .brand-txt { letter-spacing: 0.1em; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 34px 0 0; border-bottom: 1px solid var(--rule-strong); }
+  .eyebrow {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 16px 0 0;
+    font-size: clamp(30px, 8.4vw, 56px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  h1 em { font-style: normal; color: var(--coral); }
+  .lede {
+    margin: 15px 0 0;
+    max-width: 48ch;
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1.68;
+  }
+  .lede b { color: var(--ink); font-weight: 700; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 26px 0 0;
+    border-top: 1px solid var(--rule);
+  }
+  .stat { padding: 13px 10px 16px; border-left: 1px solid var(--rule); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat b { display: block; font-size: 27px; font-weight: 600; line-height: 1; letter-spacing: 0.01em; }
+  .stat span {
+    display: block;
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  /* ---------- chief ---------- */
+  .chief {
+    margin-top: 22px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px;
+  }
+  .chief-av { flex: 0 0 auto; line-height: 0; }
+  .chief-body { min-width: 0; flex: 1; }
+  .chief-name {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: var(--coral);
+    text-transform: uppercase;
+  }
+  .chief-line { margin: 6px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--paper); }
+  .chief-line b { color: var(--paper); font-weight: 700; }
+  .chief-act {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 6px 9px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .chief-act:active { background: rgba(255, 255, 255, 0.12); }
+
+  /* ---------- section ---------- */
+  .sec { padding: 36px 0 0; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--rule-strong);
+    margin-bottom: 16px;
+  }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sec-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--coral);
+    font-weight: 700;
+    position: relative;
+    top: -1px;
+  }
+  .sec-note {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* ---------- staff cards ---------- */
+  .staff { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  @media (min-width: 620px) { .staff { grid-template-columns: 1fr 1fr; gap: 10px; } }
+  @media (min-width: 940px) { .staff { grid-template-columns: repeat(3, 1fr); } }
+
+  .card {
+    appearance: none;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--rule);
+    padding: 13px 13px 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
+    min-width: 0;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+  .card:hover { border-color: var(--rule-strong); border-left-color: var(--accent, var(--coral)); }
+  .card:active { background: var(--paper-2); }
+  .card:focus-visible, .rrow:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+  .av {
+    flex: 0 0 auto;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+  }
+  .cb { min-width: 0; flex: 1; }
+  .crow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .idm {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+  .idm i { font-style: normal; color: var(--accent, var(--coral)); font-weight: 700; }
+  .arr { font-size: 13px; color: var(--muted); line-height: 1; }
+  .nm { margin-top: 5px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .sub { margin-top: 2px; font-size: 12.5px; color: var(--ink-2); line-height: 1.4; }
+  .when {
+    margin-top: 7px;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .when b { color: var(--accent, var(--coral)); font-weight: 700; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .tag {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .tag.book { border-color: var(--accent, var(--coral)); color: var(--accent, var(--coral)); }
+
+  .allbtn {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid var(--rule-strong);
+    padding: 13px;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .allbtn em {
+    font-style: normal;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--coral);
+    flex: 0 0 auto;
+  }
+  .allbtn:active { background: var(--paper-2); }
+
+  /* ---------- memo ---------- */
+  .memo-box { border: 1px solid var(--rule); background: var(--paper); }
+  .memo-box textarea {
+    display: block;
+    width: 100%;
+    min-height: 132px;
+    resize: vertical;
+    border: 0;
+    padding: 13px;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+  }
+  .memo-box textarea::placeholder { color: var(--muted); }
+  .memo-box:focus-within { border-color: var(--rule-strong); }
+  .memo-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--rule);
+    padding: 7px 12px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .memo-foot .saved { color: var(--ok); }
+
+  .todo { margin-top: 10px; border: 1px solid var(--rule); }
+  .todo-add { display: flex; gap: 0; border-bottom: 1px solid var(--rule); }
+  .todo-add input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    padding: 11px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+  }
+  .todo-add input::placeholder { color: var(--muted); font-size: 13px; }
+  .todo-add button {
+    flex: 0 0 auto;
+    border: 0;
+    border-left: 1px solid var(--rule);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .todo-add button:active { background: var(--coral); }
+  .todo-list { margin: 0; padding: 0; list-style: none; }
+  .todo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .todo-item:last-child { border-bottom: 0; }
+  .tick {
+    appearance: none;
+    flex: 0 0 auto;
+    width: 19px;
+    height: 19px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    cursor: pointer;
+    margin: 2px 0 0;
+    padding: 0;
+    position: relative;
+  }
+  .tick[aria-checked="true"] { background: var(--coral); border-color: var(--coral); }
+  .tick[aria-checked="true"]::after {
+    content: "";
+    position: absolute;
+    left: 5px; top: 1px;
+    width: 5px; height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(42deg);
+  }
+  .todo-txt { flex: 1; min-width: 0; font-size: 14px; line-height: 1.5; word-break: break-word; cursor: pointer; }
+  .todo-item.done .todo-txt { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
+  .del {
+    appearance: none;
+    flex: 0 0 auto;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1;
+    padding: 3px 4px;
+    cursor: pointer;
+  }
+  .del:hover { color: var(--coral); }
+  .todo-empty { padding: 14px 12px; font-size: 13px; color: var(--muted); }
+  .todo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--rule);
+    padding: 8px 12px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .todo-bar button {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+    padding: 2px 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .todo-bar button:hover { color: var(--coral); }
+
+  .privacy-note {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .privacy-note b { color: var(--ink-2); font-weight: 700; }
+  .pdot { flex: 0 0 auto; width: 8px; height: 8px; margin-top: 5px; background: var(--coral); }
+
+  /* ---------- footer ---------- */
+  .foot {
+    margin-top: 34px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-strong);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .foot a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  .lockbtn {
+    appearance: none;
+    border: 1px solid var(--rule);
+    background: none;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+  .lockbtn:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* ---------- sheet ---------- */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(8, 9, 12, 0.55);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .backdrop.open { display: flex; }
+  @media (min-width: 700px) { .backdrop { align-items: center; padding: 16px; } }
+  .sheet {
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--paper);
+    border-top: 2px solid var(--rule-strong);
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 700px) { .sheet { border: 1px solid var(--rule-strong); } }
+  .sheet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .sheet-id {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+  .sheet-name { margin-top: 4px; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+  .sheet-sub { margin-top: 3px; font-size: 12.5px; color: var(--ink-2); }
+  .close {
+    appearance: none;
+    font: inherit;
+    background: none;
+    border: 1px solid var(--rule-strong);
+    color: var(--ink);
+    padding: 5px 9px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .blk { padding: 14px 0 0; }
+  .blk-h {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .duties { margin: 0; padding: 0; list-style: none; }
+  .duties li { position: relative; padding: 0 0 6px 16px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+  .duties li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 8px;
+    width: 5px; height: 5px;
+    background: var(--accent, var(--coral));
+  }
+  .booklist { display: flex; flex-wrap: wrap; gap: 6px; }
+  .bookitem {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    border: 1px solid var(--rule);
+    padding: 5px 8px;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    max-width: 100%;
+  }
+  .bookitem b { font-weight: 700; color: var(--ink); }
+  .none-txt { font-size: 12.5px; color: var(--muted); }
+  .sheet-acts { display: grid; gap: 8px; margin-top: 16px; }
+  .act {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    border: 1px solid var(--rule-strong);
+    color: var(--ink);
+  }
+  .act.primary { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .act:active { opacity: 0.85; }
+
+  /* ---------- lock ---------- */
+  #lock {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--ink);
+    color: #f2f3f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+    transition: opacity 0.28s ease;
+  }
+  #lock.hide { opacity: 0; pointer-events: none; }
+  .lockwrap { width: 100%; max-width: 320px; text-align: center; }
+  .lockmark {
+    width: 22px; height: 22px;
+    background: var(--coral);
+    margin: 0 auto 14px;
+  }
+  .lockbrand {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    color: #f2f3f5;
+  }
+  .lockbrand span { color: #797f89; }
+  .locktitle {
+    margin: 10px 0 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .lockhint {
+    margin: 7px 0 0;
+    font-size: 12.5px;
+    color: #8b929c;
+    line-height: 1.5;
+  }
+  .dots { display: flex; gap: 12px; justify-content: center; margin: 20px 0 4px; height: 14px; }
+  .dot {
+    width: 12px; height: 12px;
+    border: 1.5px solid #555c66;
+    border-radius: 50%;
+    transition: background 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+  }
+  .dot.on { background: var(--coral); border-color: var(--coral); transform: scale(1.12); }
+  .lockerr {
+    height: 18px;
+    margin: 6px 0 6px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    color: var(--coral);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .lockerr.show { opacity: 1; }
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .key {
+    appearance: none;
+    border: 1px solid #2a2f37;
+    background: transparent;
+    color: #f2f3f5;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 19px;
+    font-weight: 500;
+    height: 56px;
+    cursor: pointer;
+    transition: background 0.1s ease, border-color 0.1s ease;
+  }
+  .key:hover { border-color: #555c66; }
+  .key:active { background: var(--coral); border-color: var(--coral); }
+  .key.fn { font-size: 12px; letter-spacing: 0.06em; color: #8b929c; }
+  .key.blank { visibility: hidden; }
+  .lockfoot {
+    margin-top: 18px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    color: #555c66;
+    line-height: 1.7;
+  }
+  .shake { animation: shake 0.34s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(2px); }
+  }
+</style>
+</head>
+<body class="locked">
+
+<div id="lock">
+  <div class="lockwrap" id="lockWrap">
+    <div class="lockmark"></div>
+    <div class="lockbrand">SOLVARK <span>/ AI OFFICE</span></div>
+    <h2 class="locktitle">입장 비밀번호</h2>
+    <p class="lockhint">4자리를 누르면 열립니다.<br>이 기기에서는 30일 동안 다시 묻지 않아요.</p>
+    <div class="dots" id="dots" aria-hidden="true">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="lockerr" id="lockErr">비밀번호가 달라요</div>
+    <div class="pad" id="pad">
+      <button type="button" class="key" data-k="1">1</button>
+      <button type="button" class="key" data-k="2">2</button>
+      <button type="button" class="key" data-k="3">3</button>
+      <button type="button" class="key" data-k="4">4</button>
+      <button type="button" class="key" data-k="5">5</button>
+      <button type="button" class="key" data-k="6">6</button>
+      <button type="button" class="key" data-k="7">7</button>
+      <button type="button" class="key" data-k="8">8</button>
+      <button type="button" class="key" data-k="9">9</button>
+      <button type="button" class="key blank" tabindex="-1">&nbsp;</button>
+      <button type="button" class="key" data-k="0">0</button>
+      <button type="button" class="key fn" id="delKey">지우기</button>
+    </div>
+    <div class="lockfoot">번호를 잊으면 와플에게 물어봐 주세요.</div>
+  </div>
+</div>
+
+<div class="page">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-txt">SOLVARK <span>/ AI OFFICE</span></div>
+    </div>
+    <div class="today mono" id="today"></div>
+    <a class="icon-link" href="https://claude.ai/projects" target="_blank" rel="noopener">claude.ai/projects &#8599;</a>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow" id="eyebrow">Staff directory</div>
+    <h1>AI 직원 <em>8명</em>,<br>출근했습니다.</h1>
+    <p class="lede">
+      클로드 프로젝트 <b>8개 방</b>에 지침을 세팅하고 참고서를 올려 뒀습니다.
+      방마다 맡은 일이 다르고, 카드를 누르면 <b>그 방으로 바로</b> 들어갑니다.
+    </p>
+    <div class="stats">
+      <div class="stat"><b class="num">8</b><span>AI 직원</span></div>
+      <div class="stat"><b class="num">6권</b><span>탑재 참고서</span></div>
+      <div class="stat"><b class="num">20,773</b><span>지침 글자</span></div>
+    </div>
+  </section>
+
+  <section class="chief">
+    <div class="chief-av" id="chiefAv"></div>
+    <div class="chief-body">
+      <div class="chief-name">Chief of staff — 와플</div>
+      <p class="chief-line">
+        일은 <b>직원 카드를 눌러 방을 여는 것</b>부터 시작해요.
+        오늘 할 일은 아래 메모장에 적어 두면 이 브라우저에만 저장됩니다.
+      </p>
+      <a class="chief-act" href="#memo">오늘 메모 쓰러 가기 &#8594;</a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sec-title"><span class="sec-num">01</span> 직원 8명</div>
+      <div class="sec-note">카드를 누르면 프로필</div>
+    </div>
+    <div class="staff" id="staff"></div>
+    <a class="allbtn" href="https://claude.ai/projects" target="_blank" rel="noopener">
+      <span>claude.ai/projects에서 8개 방 전체 보기</span>
+      <em>&#8599;</em>
+    </a>
+  </section>
+
+  <section class="sec" id="memo">
+    <div class="sec-head">
+      <div class="sec-title"><span class="sec-num">02</span> 오늘의 작업 메모</div>
+      <div class="sec-note">이 브라우저에만 저장</div>
+    </div>
+
+    <div class="memo-box">
+      <textarea id="memoText" rows="5" placeholder="오늘 할 일, 직원에게 시킬 것, 잊으면 안 되는 것…&#10;여기 적으면 이 컴퓨터·이 폰에만 남습니다. 서버로 안 보내요."></textarea>
+      <div class="memo-foot">
+        <span id="memoState">자동 저장</span>
+        <span id="memoCount">0자</span>
+      </div>
+    </div>
+
+    <div class="todo">
+      <div class="todo-add">
+        <input id="todoInput" type="text" maxlength="140" placeholder="체크리스트 — 할 일 적고 Enter">
+        <button type="button" id="todoAdd">추가</button>
+      </div>
+      <ul class="todo-list" id="todoList"></ul>
+      <div class="todo-empty" id="todoEmpty">아직 비어 있어요. 오늘 꼭 할 3개만 적어 두세요.</div>
+      <div class="todo-bar">
+        <span id="todoStat">0 / 0 완료</span>
+        <button type="button" id="todoClear">완료한 항목 지우기</button>
+      </div>
+    </div>
+
+    <div class="privacy-note">
+      <span class="pdot"></span>
+      <span><b>서버로 보내지 않습니다.</b> 메모와 체크리스트는 이 브라우저의 저장 공간에만 남고, 다른 기기·다른 사람에게는 보이지 않아요. 브라우저 기록을 지우면 함께 지워집니다.</span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div>SOLVARK AI OFFICE · 직원 명부<br>바뀌면 여기서 다시 고칩니다</div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button type="button" class="lockbtn" id="lockBtn">잠그기</button>
+      <a href="https://claude.ai/projects" target="_blank" rel="noopener">claude.ai/projects &#8599;</a>
+    </div>
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+    <div class="sheet-head">
+      <div style="min-width:0">
+        <div class="sheet-id mono" id="sheetId"></div>
+        <div class="sheet-name" id="sheetName"></div>
+        <div class="sheet-sub" id="sheetSub"></div>
+      </div>
+      <button type="button" class="close" id="closeBtn">닫기</button>
+    </div>
+
+    <div class="blk">
+      <div class="blk-h">이럴 때 부르세요</div>
+      <div style="font-size:13.5px; line-height:1.6; color:var(--ink-2)" id="sheetWhen"></div>
+    </div>
+
+    <div class="blk">
+      <div class="blk-h">맡은 일</div>
+      <ul class="duties" id="sheetDuties"></ul>
+    </div>
+
+    <div class="blk">
+      <div class="blk-h">탑재 참고서</div>
+      <div id="sheetBooks"></div>
+    </div>
+
+    <div class="blk">
+      <div class="blk-h">프로젝트 지침</div>
+      <div style="font-size:12.5px; color:var(--ink-2)" id="sheetChars"></div>
+    </div>
+
+    <div class="sheet-acts">
+      <a class="act primary" id="sheetRoom" href="https://claude.ai/projects" target="_blank" rel="noopener">클로드 방 열기 &#8599;</a>
+      <a class="act" href="https://claude.ai/projects" target="_blank" rel="noopener">프로젝트 전체 보기 &#8599;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= data ================= */
+var EMPLOYEES = [
+  {
+    id: 'p01', code: 'COPY', no: '01',
+    name: '카피라이터', sub: '상세페이지 · 릴스',
+    color: 'var(--c-copy)', kind: 'cat',
+    when: '상세페이지, 릴스 대본, 마지막 CTA 문구가 필요할 때',
+    duties: [
+      '타깃을 1명으로 좁히고 편견전환 퍼널 6단계로 본문을 씀',
+      '릴스 첫 1.5초 후킹 5패턴과 단일 CTA',
+      '없는 후기·수치·최상급은 거절하고 근거로 대체'
+    ],
+    books: ['팔리는 문장 스와이프 100', '미끼 오퍼 사전 100', '슈퍼리치 영업의 기술', '프리리치', '사업왕 심길후 웹툰', '영업의 정석'],
+    chars: 5139,
+    url: 'https://claude.ai/code/project/chan_017ZvDtfgYoD6d7PjtT1HRPX'
+  },
+  {
+    id: 'p02', code: 'PLAN', no: '02',
+    name: '사업기획', sub: '공모전 · 지원사업',
+    color: 'var(--c-plan)', kind: 'fox',
+    when: '사업계획서를 쓰거나 채점받고 싶을 때',
+    duties: [
+      'PSST 100점 채점표로 초안을 냉정하게 채점',
+      '1페이지 요약과 3·5·10분 발표 스크립트',
+      '예상 압박질문 5개와 3문장 답변'
+    ],
+    books: [],
+    chars: 4003,
+    url: 'https://claude.ai/code/project/chan_01EbAC2V9HBVHs88QWBX2Pts'
+  },
+  {
+    id: 'p03', code: 'CARE', no: '03',
+    name: '고객응대', sub: '채팅 · 댓글 · DM',
+    color: 'var(--c-care)', kind: 'bunny',
+    when: '문의나 주문·배송 답장을 빨리 써야 할 때',
+    duties: [
+      '사장님 말투로 첫 줄에 답부터 쓰는 답장',
+      '가격·배송·일정·재고를 3줄로 정리',
+      '환불·보상은 정책 안에서 선택지 2~3개만'
+    ],
+    books: [],
+    chars: 1081,
+    url: 'https://claude.ai/code/project/chan_01LJUbavnF13DYLcLax957nc'
+  },
+  {
+    id: 'p04', code: 'DECK', no: '04',
+    name: '사업PPT · 발표', sub: '장표 · 모의 압박면접',
+    color: 'var(--c-deck)', kind: 'bot',
+    when: '발표 자료를 짜거나 예상질문으로 맞아 볼 때',
+    duties: [
+      '1장 1메시지로 장표를 짜고 대본을 붙임',
+      '심사위원 모의 압박면접 5라운드 채점',
+      '첫 30초에 들어갈 한 문장 정의'
+    ],
+    books: [],
+    chars: 2470,
+    url: 'https://claude.ai/code/project/chan_01XqQV3xSL2AFesJkRXFWtLY'
+  },
+  {
+    id: 'p05', code: 'GRANT', no: '05',
+    name: '공고 · 정산', sub: '공고 분석 · 비목',
+    color: 'var(--c-grant)', kind: 'bot',
+    when: '공고 조건을 뜯어보거나 예산 비목을 짤 때',
+    duties: [
+      '공고를 3분 표로 정리하고 판정 한 줄',
+      '비목·증빙·정산 시뮬레이션',
+      '세무는 확인할 것까지, 신고 대행은 안 함'
+    ],
+    books: [],
+    chars: 2312,
+    url: 'https://claude.ai/code/project/chan_01TshFT1G9WxEKN9Pshe8f1c'
+  },
+  {
+    id: 'p06', code: 'EDU', no: '06',
+    name: '에듀테크', sub: '학습 설계 · 커리큘럼',
+    color: 'var(--c-edu)', kind: 'cat',
+    when: '자격증 학습 앱이나 교육 과정을 기획할 때',
+    duties: [
+      '진단 → 학습 → 인출 → 간격 반복 루프 설계',
+      '무료 맛보기 → 구독 → 합격 패키지 가격 구조',
+      '2주 검증 실험과 성공 판단 기준'
+    ],
+    books: [],
+    chars: 1794,
+    url: 'https://claude.ai/code/project/chan_012uskQSZWuAYECZT6KcbFqn'
+  },
+  {
+    id: 'p07', code: 'CRAFT', no: '07',
+    name: '공예 체험 상품', sub: '체험 기획 · 도록',
+    color: 'var(--c-craft)', kind: 'fox',
+    when: '체험 클래스나 작가 소개, 상품 구성을 짤 때',
+    duties: [
+      '체험 상품 표와 마진 계산 과정 남기기',
+      '도록·작가 소개는 익명 표기 원칙',
+      '체험과 굿즈를 묶은 패키지 기획'
+    ],
+    books: [],
+    chars: 1965,
+    url: 'https://claude.ai/code/project/chan_01G2WYzAQKNVwNyaaQN1cpLk'
+  },
+  {
+    id: 'p08', code: 'SCRIPT', no: '08',
+    name: '매일대본', sub: '숏폼 · 미팅 스크립트',
+    color: 'var(--c-script)', kind: 'bunny',
+    when: '매일 올릴 숏폼 대본이나 미팅 대본이 필요할 때',
+    duties: [
+      '후킹 1.5초 → 본론 3컷 → 저장 유도 표',
+      '미팅 오프닝·제안·거절 방어·다음 약속',
+      '미팅 전 체크리스트까지 같이'
+    ],
+    books: ['팔리는 문장 스와이프 100', '영업의 정석'],
+    chars: 2009,
+    url: 'https://claude.ai/code/project/chan_01G1dDEsnXa2BTBp4nVSLpX1'
+  }
+];
+
+/* ================= storage ================= */
+var LS = {
+  unlock: 'so_unlock_until',
+  memo: 'so_memo_v1',
+  todo: 'so_todo_v1'
+};
+var UNLOCK_DAYS = 30;
+
+function getLS(key, fallback) {
+  try {
+    var v = localStorage.getItem(key);
+    return v === null ? fallback : v;
+  } catch (e) { return fallback; }
+}
+function setLS(key, value) {
+  try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+}
+function delLS(key) {
+  try { localStorage.removeItem(key); } catch (e) {}
+}
+
+/* ================= lock ================= */
+/* FNV-1a of "solvark|" + pin. No digits stored in the source. */
+function pinHash(s) {
+  var h = 0x811c9dc5;
+  for (var i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h >>> 0;
+}
+var PIN_HASH = 2943240922;
+
+var lockEl = document.getElementById('lock');
+var dots = document.querySelectorAll('#dots .dot');
+var lockErr = document.getElementById('lockErr');
+var lockWrap = document.getElementById('lockWrap');
+var entry = '';
+
+function paintDots() {
+  for (var i = 0; i < dots.length; i++) {
+    dots[i].classList.toggle('on', i < entry.length);
+  }
+}
+function showErr(msg) {
+  lockErr.textContent = msg;
+  lockErr.classList.add('show');
+  lockWrap.classList.remove('shake');
+  void lockWrap.offsetWidth;
+  lockWrap.classList.add('shake');
+  entry = '';
+  paintDots();
+  window.setTimeout(function () { lockErr.classList.remove('show'); }, 1600);
+}
+function unlock() {
+  setLS(LS.unlock, String(Date.now() + UNLOCK_DAYS * 86400000));
+  lockEl.classList.add('hide');
+  document.body.classList.remove('locked');
+  window.setTimeout(function () { lockEl.style.display = 'none'; }, 320);
+}
+function lockNow() {
+  delLS(LS.unlock);
+  entry = '';
+  paintDots();
+  lockEl.style.display = 'flex';
+  lockEl.classList.remove('hide');
+  document.body.classList.add('locked');
+}
+function press(k) {
+  if (entry.length >= 4) return;
+  entry += k;
+  paintDots();
+  if (entry.length === 4) {
+    if (pinHash('solvark|' + entry) === PIN_HASH) {
+      window.setTimeout(unlock, 130);
+    } else {
+      window.setTimeout(function () { showErr('비밀번호가 달라요'); }, 130);
+    }
+  }
+}
+
+document.getElementById('pad').addEventListener('click', function (e) {
+  var btn = e.target.closest('.key');
+  if (!btn) return;
+  var k = btn.getAttribute('data-k');
+  if (k) press(k);
+});
+document.getElementById('delKey').addEventListener('click', function () {
+  entry = entry.slice(0, -1);
+  paintDots();
+});
+document.addEventListener('keydown', function (e) {
+  if (lockEl.style.display === 'none') return;
+  if (/^[0-9]$/.test(e.key)) press(e.key);
+  else if (e.key === 'Backspace') { entry = entry.slice(0, -1); paintDots(); }
+});
+
+(function bootLock() {
+  var until = Number(getLS(LS.unlock, '0'));
+  if (until && Date.now() < until) {
+    lockEl.style.display = 'none';
+    document.body.classList.remove('locked');
+  } else {
+    lockEl.style.display = 'flex';
+    document.body.classList.add('locked');
+  }
+})();
+
+document.getElementById('lockBtn').addEventListener('click', lockNow);
+
+/* ================= avatars ================= */
+function pixelAvatar(kind, color, size) {
+  size = size || 50;
+  var ears = kind === 'cat'
+    ? '<rect x="3" y="1" width="2" height="3" fill="' + color + '"/><rect x="11" y="1" width="2" height="3" fill="' + color + '"/>'
+    : kind === 'bunny'
+    ? '<rect x="4" y="0" width="2" height="4" fill="' + color + '"/><rect x="10" y="0" width="2" height="4" fill="' + color + '"/>'
+    : kind === 'fox'
+    ? '<rect x="2" y="1" width="3" height="3" fill="' + color + '"/><rect x="11" y="1" width="3" height="3" fill="' + color + '"/>'
+    : '<rect x="6" y="0" width="4" height="1" fill="' + color + '"/><rect x="7" y="1" width="2" height="2" fill="' + color + '"/>';
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">'
+    + ears
+    + '<rect x="3" y="3" width="10" height="7" fill="#ffffff"/>'
+    + '<rect x="3" y="3" width="10" height="2" fill="' + color + '"/>'
+    + '<rect x="5" y="6" width="1" height="2" fill="#111318"/>'
+    + '<rect x="10" y="6" width="1" height="2" fill="#111318"/>'
+    + '<rect x="4" y="8" width="1" height="1" fill="#ffb3a8"/>'
+    + '<rect x="11" y="8" width="1" height="1" fill="#ffb3a8"/>'
+    + '<rect x="4" y="10" width="8" height="5" fill="' + color + '"/>'
+    + '<rect x="2" y="11" width="2" height="3" fill="#ffffff"/>'
+    + '<rect x="12" y="11" width="2" height="3" fill="#ffffff"/>'
+    + '<rect x="6" y="11" width="4" height="1" fill="#ffffff"/>'
+    + '</svg>';
+}
+
+function waffleAvatar(size) {
+  size = size || 44;
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">'
+    + '<rect x="4" y="1" width="8" height="14" fill="#ff5a45"/>'
+    + '<rect x="1" y="4" width="14" height="8" fill="#ff5a45"/>'
+    + '<rect x="2" y="2" width="3" height="3" fill="#ff5a45"/>'
+    + '<rect x="11" y="2" width="3" height="3" fill="#ff5a45"/>'
+    + '<rect x="2" y="11" width="3" height="3" fill="#ff5a45"/>'
+    + '<rect x="11" y="11" width="3" height="3" fill="#ff5a45"/>'
+    + '<rect x="5" y="5" width="2" height="3" fill="#ffffff"/>'
+    + '<rect x="9" y="5" width="2" height="3" fill="#ffffff"/>'
+    + '<rect x="6" y="9" width="4" height="1" fill="#ffffff"/>'
+    + '</svg>';
+}
+
+/* ================= staff ================= */
+function renderStaff() {
+  var box = document.getElementById('staff');
+  var html = '';
+  EMPLOYEES.forEach(function (emp) {
+    var bookTag = emp.books.length
+      ? '<span class="tag book">참고서 ' + emp.books.length + '권</span>'
+      : '<span class="tag">지침만</span>';
+    html += '<button type="button" class="card" data-id="' + emp.id + '" style="--accent:' + emp.color + '" aria-label="' + emp.name + ' 프로필 열기">'
+      + '<span class="av">' + pixelAvatar(emp.kind, emp.color, 44) + '</span>'
+      + '<span class="cb">'
+      +   '<span class="crow"><span class="idm"><i>' + emp.no + '</i> · ' + emp.code + '</span><span class="arr">&#8599;</span></span>'
+      +   '<span class="nm">' + emp.name + '</span>'
+      +   '<span class="sub">' + emp.sub + '</span>'
+      +   '<span class="when"><b>&#9656;</b> ' + emp.when + '</span>'
+      +   '<span class="tags">' + bookTag + '<span class="tag">지침 ' + emp.chars.toLocaleString('en-US') + '자</span></span>'
+      + '</span>'
+      + '</button>';
+  });
+  box.innerHTML = html;
+  Array.prototype.forEach.call(box.querySelectorAll('.card'), function (card) {
+    card.addEventListener('click', function () {
+      var emp = EMPLOYEES.filter(function (x) { return x.id === card.getAttribute('data-id'); })[0];
+      if (emp) openSheet(emp);
+    });
+  });
+}
+
+/* ================= memo ================= */
+var memoEl = document.getElementById('memoText');
+var memoState = document.getElementById('memoState');
+var memoCount = document.getElementById('memoCount');
+var memoMsg = '자동 저장';
+
+function paintMemoMeta() {
+  memoCount.textContent = String(memoEl.value.length).toLocaleString('en-US') + '자';
+}
+memoEl.value = getLS(LS.memo, '');
+paintMemoMeta();
+
+var memoTimer = null;
+memoEl.addEventListener('input', function () {
+  paintMemoMeta();
+  memoState.textContent = '저장 중…';
+  memoState.classList.remove('saved');
+  window.clearTimeout(memoTimer);
+  memoTimer = window.setTimeout(function () {
+    var ok = setLS(LS.memo, memoEl.value);
+    var t = new Date();
+    var hh = ('0' + t.getHours()).slice(-2);
+    var mm = ('0' + t.getMinutes()).slice(-2);
+    memoState.textContent = ok ? ('저장됨 ' + hh + ':' + mm) : '이 브라우저에는 저장이 안 돼요';
+    if (ok) memoState.classList.add('saved');
+  }, 420);
+});
+
+/* ================= checklist ================= */
+var todoList = document.getElementById('todoList');
+var todoEmpty = document.getElementById('todoEmpty');
+var todoStat = document.getElementById('todoStat');
+var todoInput = document.getElementById('todoInput');
+
+function loadTodo() {
+  try {
+    var raw = JSON.parse(getLS(LS.todo, '[]'));
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(function (x) { return x && typeof x.text === 'string'; }).map(function (x, i) {
+      return { id: String(x.id || ('t' + Date.now() + i)), text: x.text, done: !!x.done };
+    });
+  } catch (e) { return []; }
+}
+var todos = loadTodo();
+
+function saveTodo() { setLS(LS.todo, JSON.stringify(todos)); }
+
+function renderTodo() {
+  var html = '';
+  todos.forEach(function (t) {
+    html += '<li class="todo-item' + (t.done ? ' done' : '') + '" data-id="' + t.id + '">'
+      + '<button type="button" class="tick" role="checkbox" aria-checked="' + (t.done ? 'true' : 'false') + '" aria-label="완료 표시"></button>'
+      + '<span class="todo-txt">' + escapeHtml(t.text) + '</span>'
+      + '<button type="button" class="del" aria-label="삭제">&times;</button>'
+      + '</li>';
+  });
+  todoList.innerHTML = html;
+  todoEmpty.style.display = todos.length ? 'none' : 'block';
+  var done = todos.filter(function (t) { return t.done; }).length;
+  todoStat.textContent = done + ' / ' + todos.length + ' 완료';
+  saveTodo();
+}
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function addTodo() {
+  var v = todoInput.value.trim();
+  if (!v) return;
+  todos.push({ id: 't' + Date.now() + Math.random().toString(36).slice(2, 6), text: v, done: false });
+  todoInput.value = '';
+  renderTodo();
+  todoInput.focus();
+}
+
+todoList.addEventListener('click', function (e) {
+  var item = e.target.closest('.todo-item');
+  if (!item) return;
+  var id = item.getAttribute('data-id');
+  var t = todos.filter(function (x) { return x.id === id; })[0];
+  if (!t) return;
+  if (e.target.closest('.del')) {
+    todos = todos.filter(function (x) { return x.id !== id; });
+    renderTodo();
+  } else if (e.target.closest('.tick') || e.target.closest('.todo-txt')) {
+    t.done = !t.done;
+    renderTodo();
+  }
+});
+document.getElementById('todoAdd').addEventListener('click', addTodo);
+todoInput.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') { e.preventDefault(); addTodo(); }
+});
+document.getElementById('todoClear').addEventListener('click', function () {
+  var kept = todos.filter(function (t) { return !t.done; });
+  if (kept.length === todos.length) {
+    todoStat.textContent = '지울 완료 항목이 없어요';
+    window.setTimeout(renderTodo, 1400);
+    return;
+  }
+  todos = kept;
+  renderTodo();
+});
+
+/* ================= sheet ================= */
+var lastFocus = null;
+function openSheet(emp) {
+  lastFocus = document.activeElement;
+  document.getElementById('sheetId').textContent = 'ID ' + emp.no + ' · ' + emp.code;
+  document.getElementById('sheetName').textContent = emp.name;
+  document.getElementById('sheetSub').textContent = emp.sub;
+  document.getElementById('sheetWhen').textContent = emp.when;
+
+  var ul = document.getElementById('sheetDuties');
+  var dhtml = '';
+  emp.duties.forEach(function (d) { dhtml += '<li>' + d + '</li>'; });
+  ul.innerHTML = dhtml;
+
+  var books = document.getElementById('sheetBooks');
+  if (emp.books.length) {
+    books.className = 'booklist';
+    books.innerHTML = emp.books.map(function (b) { return '<span class="bookitem"><b>' + b + '</b></span>'; }).join('');
+  } else {
+    books.className = '';
+    books.innerHTML = '<div class="none-txt">지침에 실린 원칙만으로 답합니다. 참고서는 01·08 방에만 올라가 있어요.</div>';
+  }
+
+  document.getElementById('sheetChars').textContent =
+    '지침 ' + emp.chars.toLocaleString('en-US') + '자 / 16,000자 · 모델 Opus 5.5';
+
+  document.getElementById('sheetRoom').href = emp.url;
+  var sheet = document.querySelector('.sheet');
+  sheet.style.setProperty('--accent', emp.color);
+  document.getElementById('backdrop').classList.add('open');
+  document.getElementById('closeBtn').focus();
+}
+function closeSheet() {
+  document.getElementById('backdrop').classList.remove('open');
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+document.getElementById('closeBtn').addEventListener('click', closeSheet);
+document.getElementById('backdrop').addEventListener('click', function (e) {
+  if (e.target === e.currentTarget) closeSheet();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeSheet();
+});
+
+/* ================= boot ================= */
+function setToday() {
+  var now = new Date();
+  var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+  var wd = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][now.getDay()];
+  var txt = now.getFullYear() + '.' + pad(now.getMonth() + 1) + '.' + pad(now.getDate()) + ' ' + wd;
+  document.getElementById('today').textContent = txt;
+  document.getElementById('eyebrow').textContent = 'Staff directory — ' + txt;
+}
+document.getElementById('chiefAv').innerHTML = waffleAvatar(38);
+
+setToday();
+renderStaff();
+renderTodo();
+</script>
+</body>
+</html>
