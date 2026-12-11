@@ -340,6 +340,19 @@
   }
   .plink:hover i { color: var(--coral); }
 
+  .quick {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+  }
+  .quick a {
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 1px solid var(--rule); border-radius: 999px;
+    padding: 6px 11px; text-decoration: none;
+    font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+    background: var(--paper);
+  }
+  .quick a:active { background: var(--paper-3); }
+  .quick a::after { content: '\2197'; font-size: 10px; color: var(--muted); }
+
   /* ---------------- road ---------------- */
   .glabel {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -780,6 +793,11 @@
       <a class="plink" href="#" data-copy="AI 오피스에서 02 사업기획에게 2027 모두의 창업 3차 사업계획서 초안 채점해 달라고 해 줘."><span>02 사업기획 — 3차 사업계획서 채점</span><i>PLAN &#8594;</i></a>
       <a class="plink" href="#" data-copy="AI 오피스에서 07 크래노프리에게 1월 자개 체험 상품 구성이랑 마진 잡아 달라고 해 줘."><span>07 크래노프리 — 자개 체험 상품 구성</span><i>CRAFT &#8594;</i></a>
       <a class="plink" href="#" data-copy="AI 오피스에서 08 매일대본에게 내일 올릴 사주 팩폭 쇼츠 대본 3편 뽑아 달라고 해 줘."><span>08 매일대본 — 사주 쇼츠 대본 3편</span><i>SCRIPT &#8594;</i></a>
+    </div>
+    <div class="quick">
+      <a href="https://claude.ai/projects">클로드 프로젝트 8방</a>
+      <a href="https://kmong.com/my-gigs">크몽 내 상품</a>
+      <a href="https://rayple.ai/my/shorts">RAYPLE 내 출품</a>
     </div>
   </section>
 
