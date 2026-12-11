@@ -491,18 +491,6 @@
   .act:active { opacity: .85; }
   .act[hidden] { display: none; }
 
-  /* toast */
-  .toast {
-    position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
-    transform: translate(-50%, 12px);
-    background: var(--ink); color: #fff;
-    font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
-    padding: 9px 14px; border-radius: 999px;
-    opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
-    z-index: 80; box-shadow: 0 12px 28px -12px rgba(15,23,42,.5);
-  }
-  .toast.on { opacity: 1; transform: translate(-50%, 0); }
-
   /* ---------------- keyframes ---------------- */
   @keyframes breathe {
     0%, 100% { transform: translateY(0) scaleY(1); }
@@ -667,6 +655,19 @@
     font-size: 11.5px; line-height: 1.55; color: var(--muted);
   }
   .pdot { flex: 0 0 auto; width: 7px; height: 7px; margin-top: 6px; background: var(--coral); border-radius: 2px; }
+
+  /* toast (copy feedback, web only) */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    background: var(--ink); color: #fff;
+    font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
+    padding: 9px 14px; border-radius: 999px;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+    z-index: 80; box-shadow: 0 12px 28px -12px rgba(15,23,42,.5);
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .plink, .act[data-copy] { cursor: pointer; }
 </style>
 </head>
 <body class="locked">
@@ -882,10 +883,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
-
 <script>
-var WEB_MODE = true;
 
 /* ============================================================
    staff data
@@ -1708,50 +1706,6 @@ document.getElementById('sheetToggle').addEventListener('click', function () {
 });
 
 /* ============================================================
-   web mode helpers (copy instead of prompt link)
-   ============================================================ */
-function toast(msg) {
-  var t = document.getElementById('toast');
-  if (!t) return;
-  t.textContent = msg;
-  t.classList.add('on');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(function () { t.classList.remove('on'); }, 1900);
-}
-
-function copyText(text) {
-  var done = function () { toast('지시 문장을 복사했어요'); };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
-  } else {
-    fallbackCopy(text, done);
-  }
-}
-function fallbackCopy(text, done) {
-  try {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    done();
-  } catch (e) {}
-}
-
-if (WEB_MODE) {
-  document.addEventListener('click', function (ev) {
-    var a = ev.target.closest('[data-copy]');
-    if (!a) return;
-    ev.preventDefault();
-    copyText(a.getAttribute('data-copy'));
-  });
-}
-
-/* ============================================================
    boot
    ============================================================ */
 function setToday() {
@@ -1767,6 +1721,7 @@ buildStage();
 refreshTexts();
 renderRoad();
 </script>
+<div class="toast" id="toast"></div>
 
 <script>
 (function () {
@@ -1960,6 +1915,47 @@ renderRoad();
   });
 
   renderTodo();
+})();
+</script>
+
+<script>
+(function () {
+  var t = document.getElementById('toast');
+  var timer = null;
+  function toast(msg) {
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () { t.classList.remove('on'); }, 1900);
+  }
+  function fallback(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast('지시 문장을 복사했어요');
+    } catch (e) { toast('복사가 안 돼요. 길게 눌러 선택해 주세요'); }
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-copy]');
+    if (!a) return;
+    ev.preventDefault();
+    var text = a.getAttribute('data-copy');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('지시 문장을 복사했어요');
+      }, function () { fallback(text); });
+    } else {
+      fallback(text);
+    }
+  });
 })();
 </script>
 </body>
