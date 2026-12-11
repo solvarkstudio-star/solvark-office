@@ -601,6 +601,71 @@
     60% { transform: translateX(-4px); }
     80% { transform: translateX(2px); }
   }
+
+  /* ---------- memo + checklist (web only, keeps so_memo_v1 / so_todo_v1) ---------- */
+  .memo-box { border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); overflow: hidden; }
+  .memo-box textarea {
+    display: block; width: 100%; min-height: 112px; resize: vertical; border: 0;
+    padding: 12px 13px; font: inherit; font-size: 13.5px; line-height: 1.65;
+    color: var(--ink); background: transparent; outline: none;
+  }
+  .memo-box textarea::placeholder { color: var(--muted); }
+  .memo-box:focus-within { border-color: var(--rule-2); }
+  .memo-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-top: 1px solid var(--rule); padding: 7px 12px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9px; letter-spacing: .05em; color: var(--muted);
+  }
+  .memo-foot .saved { color: var(--ok); }
+  .todo { margin-top: 9px; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+  .todo-add { display: flex; border-bottom: 1px solid var(--rule); }
+  .todo-add input {
+    flex: 1; min-width: 0; border: 0; padding: 10px 12px;
+    font: inherit; font-size: 13.5px; color: var(--ink); background: transparent; outline: none;
+  }
+  .todo-add input::placeholder { color: var(--muted); font-size: 12.5px; }
+  .todo-add button {
+    flex: 0 0 auto; border: 0; border-left: 1px solid var(--rule);
+    background: var(--ink); color: #fff; padding: 0 15px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .todo-add button:active { background: var(--coral); }
+  .todo-list { margin: 0; padding: 0; list-style: none; }
+  .todo-item { display: flex; align-items: flex-start; gap: 9px; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+  .todo-item:last-child { border-bottom: 0; }
+  .tick {
+    appearance: none; flex: 0 0 auto; width: 18px; height: 18px;
+    border: 1.5px solid var(--rule-2); border-radius: 5px; background: var(--paper);
+    cursor: pointer; margin: 2px 0 0; padding: 0; position: relative;
+  }
+  .tick[aria-checked="true"] { background: var(--coral); border-color: var(--coral); }
+  .tick[aria-checked="true"]::after {
+    content: ""; position: absolute; left: 5px; top: 1px; width: 4px; height: 9px;
+    border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(42deg);
+  }
+  .todo-txt { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.5; word-break: break-word; cursor: pointer; }
+  .todo-item.done .todo-txt { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
+  .del { appearance: none; flex: 0 0 auto; border: 0; background: none; color: var(--muted); font-size: 15px; line-height: 1; padding: 3px 4px; cursor: pointer; }
+  .del:hover { color: var(--coral); }
+  .todo-empty { padding: 13px 12px; font-size: 12.5px; color: var(--muted); }
+  .todo-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-top: 1px solid var(--rule); padding: 8px 12px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9px; letter-spacing: .05em; color: var(--muted);
+  }
+  .todo-bar button {
+    appearance: none; border: 0; background: none; color: var(--muted);
+    font-family: inherit; font-size: 9px; letter-spacing: .05em; padding: 2px 0;
+    cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+  }
+  .todo-bar button:hover { color: var(--coral); }
+  .privacy-note {
+    margin-top: 10px; display: flex; gap: 8px; align-items: flex-start;
+    font-size: 11.5px; line-height: 1.55; color: var(--muted);
+  }
+  .pdot { flex: 0 0 auto; width: 7px; height: 7px; margin-top: 6px; background: var(--coral); border-radius: 2px; }
 </style>
 </head>
 <body class="locked">
@@ -721,6 +786,30 @@
       <div class="sec-note">눌러서 완료 체크</div>
     </div>
     <div id="road"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sec-title"><span class="sec-num">06</span>오늘 메모</div>
+      <div class="sec-note">이 브라우저에만 저장</div>
+    </div>
+    <div class="memo-box">
+      <textarea id="memoText" rows="4" placeholder="오늘 할 일, 직원에게 시킬 것, 잊으면 안 되는 것…&#10;여기 적으면 이 브라우저에만 남습니다."></textarea>
+      <div class="memo-foot"><span id="memoState">자동 저장</span><span id="memoCount">0자</span></div>
+    </div>
+    <div class="todo">
+      <div class="todo-add">
+        <input id="todoInput" type="text" maxlength="140" placeholder="체크리스트 — 할 일 적고 Enter">
+        <button type="button" id="todoAdd">추가</button>
+      </div>
+      <ul class="todo-list" id="todoList"></ul>
+      <div class="todo-empty" id="todoEmpty">아직 비어 있어요. 오늘 꼭 할 3개만 적어 두세요.</div>
+      <div class="todo-bar">
+        <span id="todoStat">0 / 0 완료</span>
+        <button type="button" id="todoClear">완료한 항목 지우기</button>
+      </div>
+    </div>
+    <div class="privacy-note"><span class="pdot"></span><span>메모와 체크리스트는 이 브라우저의 저장 공간에만 남습니다. 서버로 보내지 않고 다른 기기와도 섞이지 않아요.</span></div>
   </section>
 
   <footer class="foot">
@@ -1738,6 +1827,111 @@ renderRoad();
 
   var lb = document.getElementById('lockBtn');
   if (lb) lb.addEventListener('click', lockNow);
+})();
+</script>
+
+<script>
+(function () {
+  var KEY_MEMO = 'so_memo_v1';
+  var KEY_TODO = 'so_todo_v1';
+  function getLS(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function setLS(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+
+  var memoEl = document.getElementById('memoText');
+  var memoState = document.getElementById('memoState');
+  var memoCount = document.getElementById('memoCount');
+  if (!memoEl) return;
+
+  function paintMemoMeta() { memoCount.textContent = String(memoEl.value.length).toLocaleString('en-US') + '자'; }
+  memoEl.value = getLS(KEY_MEMO, '');
+  paintMemoMeta();
+
+  var memoTimer = null;
+  memoEl.addEventListener('input', function () {
+    paintMemoMeta();
+    memoState.textContent = '저장 중…';
+    memoState.classList.remove('saved');
+    window.clearTimeout(memoTimer);
+    memoTimer = window.setTimeout(function () {
+      var ok = setLS(KEY_MEMO, memoEl.value);
+      var t = new Date();
+      var hh = ('0' + t.getHours()).slice(-2);
+      var mm = ('0' + t.getMinutes()).slice(-2);
+      memoState.textContent = ok ? ('저장됨 ' + hh + ':' + mm) : '이 브라우저에는 저장이 안 돼요';
+      if (ok) memoState.classList.add('saved');
+    }, 420);
+  });
+
+  var todoList = document.getElementById('todoList');
+  var todoEmpty = document.getElementById('todoEmpty');
+  var todoStat = document.getElementById('todoStat');
+  var todoInput = document.getElementById('todoInput');
+
+  function loadTodo() {
+    try {
+      var raw = JSON.parse(getLS(KEY_TODO, '[]'));
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(function (x) { return x && typeof x.text === 'string'; }).map(function (x, i) {
+        return { id: String(x.id || ('t' + Date.now() + i)), text: x.text, done: !!x.done };
+      });
+    } catch (e) { return []; }
+  }
+  var todos = loadTodo();
+  function saveTodo() { setLS(KEY_TODO, JSON.stringify(todos)); }
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function renderTodo() {
+    var html = '';
+    todos.forEach(function (t) {
+      html += '<li class="todo-item' + (t.done ? ' done' : '') + '" data-id="' + t.id + '">'
+        + '<button type="button" class="tick" role="checkbox" aria-checked="' + (t.done ? 'true' : 'false') + '" aria-label="완료 표시"></button>'
+        + '<span class="todo-txt">' + escapeHtml(t.text) + '</span>'
+        + '<button type="button" class="del" aria-label="삭제">&times;</button>'
+        + '</li>';
+    });
+    todoList.innerHTML = html;
+    todoEmpty.style.display = todos.length ? 'none' : 'block';
+    var done = todos.filter(function (t) { return t.done; }).length;
+    todoStat.textContent = done + ' / ' + todos.length + ' 완료';
+    saveTodo();
+  }
+  function addTodo() {
+    var v = todoInput.value.trim();
+    if (!v) return;
+    todos.push({ id: 't' + Date.now() + Math.random().toString(36).slice(2, 6), text: v, done: false });
+    todoInput.value = '';
+    renderTodo();
+    todoInput.focus();
+  }
+  todoList.addEventListener('click', function (e) {
+    var item = e.target.closest('.todo-item');
+    if (!item) return;
+    var id = item.getAttribute('data-id');
+    var t = todos.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    if (e.target.closest('.del')) {
+      todos = todos.filter(function (x) { return x.id !== id; });
+      renderTodo();
+    } else if (e.target.closest('.tick') || e.target.closest('.todo-txt')) {
+      t.done = !t.done;
+      renderTodo();
+    }
+  });
+  document.getElementById('todoAdd').addEventListener('click', addTodo);
+  todoInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addTodo(); } });
+  document.getElementById('todoClear').addEventListener('click', function () {
+    var kept = todos.filter(function (t) { return !t.done; });
+    if (kept.length === todos.length) {
+      todoStat.textContent = '지울 완료 항목이 없어요';
+      window.setTimeout(renderTodo, 1400);
+      return;
+    }
+    todos = kept;
+    renderTodo();
+  });
+
+  renderTodo();
 })();
 </script>
 </body>
