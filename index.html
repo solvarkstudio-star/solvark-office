@@ -162,7 +162,7 @@
   .layer-room { z-index: 1; }
   .layer-desks { z-index: 10; }
   .layer-critters { z-index: 20; }
-  .layer-tags { z-index: 30; }
+  .layer-tags { z-index: 30; transition: opacity .3s ease; }
   .tbl-wrap { position: absolute; inset: 0; pointer-events: none; }
   .tbl-wrap svg { width: 100%; height: 100%; display: block; }
   .layer-room svg, .layer-desks svg { width: 100%; height: 100%; }
@@ -1785,6 +1785,7 @@ function setMeeting(on) {
   document.getElementById('meetBtn').hidden = on;
   document.getElementById('backBtn').hidden = !on;
   document.getElementById('footState').textContent = on ? '회의 중 · 가운데 테이블' : '가운데 테이블은 비어 있어요';
+  document.getElementById('layerTags').style.opacity = on ? '0' : '1';
   setSS('office_meeting', on ? '1' : '0');
 
   EMP.forEach(function (e, i) {
