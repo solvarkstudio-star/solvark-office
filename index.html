@@ -602,13 +602,13 @@
     display: block; width: max(12px, calc(19px * var(--s, .85))); height: auto;
     margin-bottom: -2px; filter: drop-shadow(0 1px 0 rgba(15,23,42,.22));
   }
-  .ceo-tagwrap { position: relative; display: inline-flex; }
+  .ceo-tagwrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .ceo-pill {
     display: inline-flex; align-items: center; gap: 3px;
     background: rgba(255,255,255,.98); color: var(--ink);
     border: 1.6px solid var(--ink); border-radius: 999px;
     padding: 2px 7px 2px 5px; white-space: nowrap;
-    font-size: max(9px, calc(11.5px * var(--s, .85))); line-height: 1.25;
+    font-size: max(9.5px, calc(12.5px * var(--s, .85))); line-height: 1.25;
     box-shadow: 0 3px 10px -4px rgba(15,23,42,.5);
     transition: border-color .16s ease, box-shadow .16s ease;
   }
@@ -620,7 +620,6 @@
     box-shadow: 0 0 0 3px rgba(255,90,95,.18), 0 3px 10px -4px rgba(15,23,42,.5);
   }
   .ceo-bell {
-    position: absolute; right: max(-15px, calc(-11px * var(--s, .85))); bottom: max(-10px, calc(-7px * var(--s, .85)));
     display: inline-flex; align-items: center; gap: 2px;
     background: var(--coral); color: #fff;
     border: 1.4px solid #fff; border-radius: 999px;
@@ -678,7 +677,7 @@
   }
   .rbub.on { opacity: 1; pointer-events: auto; }
   .rbub::after {
-    content: ''; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px;
+    content: ''; position: absolute; left: var(--tail, 50%); bottom: -6px; width: 10px; height: 10px;
     background: #fff; border-right: 1.8px solid var(--ac, var(--coral));
     border-bottom: 1.8px solid var(--ac, var(--coral));
     transform: translateX(-50%) rotate(45deg);
@@ -2436,7 +2435,23 @@ function showRepBubble(r) {
   bubEl.style.left = CEO_SEAT.stopX + '%';
   bubEl.style.top = CEO_SEAT.stopY + '%';
   bubEl.style.setProperty('--lift', (walkerEl.offsetHeight + 6) + 'px');
+  bubEl.style.setProperty('--tail', '50%');
   bubEl.classList.add('on');
+  placeBubble();
+}
+
+/* 좁은 화면에서도 말풍선이 무대 밖으로 잘리지 않게 가운데를 옮긴다 */
+function placeBubble() {
+  var st = document.getElementById('stage');
+  if (!st || !bubEl) return;
+  var w = st.clientWidth;
+  var bw = bubEl.offsetWidth;
+  if (!w || !bw) return;
+  var cx = w * CEO_SEAT.stopX / 100;
+  var left = Math.min(Math.max(cx, bw / 2 + 4), Math.max(w - bw / 2 - 4, bw / 2 + 4));
+  bubEl.style.left = (left / w * 100).toFixed(2) + '%';
+  var tail = ((cx - (left - bw / 2)) / bw) * 100;
+  bubEl.style.setProperty('--tail', Math.max(12, Math.min(88, tail)).toFixed(1) + '%');
 }
 function hideRepBubble() {
   if (!bubEl) return;
@@ -2554,7 +2569,10 @@ function wireRepOffice() {
   setStageScale();
   window.addEventListener('resize', function () {
     setStageScale();
-    if (bubEl.classList.contains('on')) bubEl.style.setProperty('--lift', (walkerEl.offsetHeight + 6) + 'px');
+    if (bubEl.classList.contains('on')) {
+      bubEl.style.setProperty('--lift', (walkerEl.offsetHeight + 6) + 'px');
+      placeBubble();
+    }
   });
 
   var seat = document.getElementById('ceoSeat');
