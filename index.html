@@ -709,6 +709,8 @@
   /* 결재함 (report inbox) */
   .rep-top { background: linear-gradient(180deg, #FFF7E8, var(--paper) 92%); }
   .rep-top::before { background: #F5B301; }
+  #repBack { visibility: hidden; transition: opacity .2s ease, visibility 0s linear .22s; }
+  #repBack.open { visibility: visible; transition: opacity .2s ease; }
   .replist { display: flex; flex-direction: column; }
   .reprow { display: flex; gap: 8px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--rule); }
   .reprow:first-child { border-top: 1px solid var(--rule); }
