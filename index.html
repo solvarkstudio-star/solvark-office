@@ -153,6 +153,7 @@
   .btn[hidden] { display: none; }
 
   .stage {
+    --s: 0.85;
     position: relative;
     width: 100%;
     aspect-ratio: 1402 / 1122;
@@ -586,7 +587,180 @@
   }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
+  /* ---------------- 사장님 자리 (CEO desk) · 걸어오는 보고 ---------------- */
+  .layer-ceo { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+
+  .ceo-seat {
+    position: absolute; left: var(--cx, 9%); top: var(--cy, 66.8%);
+    transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    border: 0; padding: 0; margin: 0; background: none; font: inherit;
+    pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .ceo-seat:focus-visible { outline: none; }
+  .ceo-crown {
+    display: block; width: max(12px, calc(19px * var(--s, .85))); height: auto;
+    margin-bottom: -2px; filter: drop-shadow(0 1px 0 rgba(15,23,42,.22));
+  }
+  .ceo-tagwrap { position: relative; display: inline-flex; }
+  .ceo-pill {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: rgba(255,255,255,.98); color: var(--ink);
+    border: 1.6px solid var(--ink); border-radius: 999px;
+    padding: 2px 7px 2px 5px; white-space: nowrap;
+    font-size: max(9px, calc(11.5px * var(--s, .85))); line-height: 1.25;
+    box-shadow: 0 3px 10px -4px rgba(15,23,42,.5);
+    transition: border-color .16s ease, box-shadow .16s ease;
+  }
+  .ceo-pill b { font-weight: 800; letter-spacing: -.02em; }
+  .ceo-pill em { font-style: normal; font-weight: 800; color: var(--coral); }
+  .ceo-emoji { font-size: 1.02em; line-height: 1; }
+  .ceo-seat:hover .ceo-pill, .ceo-seat:focus-visible .ceo-pill {
+    border-color: var(--coral);
+    box-shadow: 0 0 0 3px rgba(255,90,95,.18), 0 3px 10px -4px rgba(15,23,42,.5);
+  }
+  .ceo-bell {
+    position: absolute; right: max(-15px, calc(-11px * var(--s, .85))); bottom: max(-10px, calc(-7px * var(--s, .85)));
+    display: inline-flex; align-items: center; gap: 2px;
+    background: var(--coral); color: #fff;
+    border: 1.4px solid #fff; border-radius: 999px;
+    padding: 1px 5px; white-space: nowrap;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: max(8px, calc(9.5px * var(--s, .85))); font-weight: 700;
+    box-shadow: 0 2px 7px -2px rgba(255,90,95,.75);
+    animation: bellPulse 2.4s ease-in-out infinite;
+  }
+  .ceo-bell.zero { background: var(--ok); animation: none; box-shadow: 0 2px 7px -2px rgba(18,137,74,.6); }
+
+  .topright .repbtn {
+    border-color: var(--coral); color: var(--coral); background: var(--coral-soft);
+    display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+  }
+  .topright .repbtn b {
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9px; line-height: 1.35;
+    background: var(--coral); color: #fff; border-radius: 999px; padding: 0 5px;
+  }
+  .topright .repbtn.zero b { background: var(--ok); }
+
+  .walker {
+    position: absolute; left: 0; top: 0;
+    transform: translate(-50%, -100%);
+    width: max(24px, calc(46px * var(--s, .85)));
+    opacity: 0; pointer-events: none;
+    transition: left var(--dur, 1500ms) linear, top var(--dur, 1500ms) linear, opacity .22s ease;
+    will-change: left, top;
+  }
+  .walker.show { opacity: 1; }
+  .walk-flip { transform-origin: 50% 70%; }
+  .walker.flip .walk-flip { transform: scaleX(-1); }
+  .walker .csvg { display: block; width: 100%; height: auto; }
+  .walker.moving .walk-body { animation: walkStep .3s steps(2, jump-none) infinite; }
+  .walker .walk-no {
+    position: absolute; left: 79%; top: 8%; transform: translate(-50%, -50%);
+    display: inline-grid; place-items: center;
+    min-width: max(13px, calc(18px * var(--s, .85))); padding: 1px 3px;
+    background: var(--ac, var(--coral)); color: #fff;
+    border: 1.2px solid #fff; border-radius: 6px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: max(7px, calc(8.5px * var(--s, .85))); font-weight: 700; line-height: 1.2;
+    box-shadow: 0 2px 6px -2px rgba(15,23,42,.55);
+  }
+
+  .rbub {
+    position: absolute; left: 0; top: 0; z-index: 2;
+    transform: translate(-50%, calc(-100% - var(--lift, 60px)));
+    width: min(76%, max(160px, calc(228px * var(--s, .85))));
+    background: #fff; color: var(--ink);
+    border: 1.8px solid var(--ac, var(--coral));
+    border-radius: 12px; padding: 8px 10px 9px;
+    box-shadow: 0 18px 38px -20px rgba(15,23,42,.6);
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .rbub.on { opacity: 1; pointer-events: auto; }
+  .rbub::after {
+    content: ''; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px;
+    background: #fff; border-right: 1.8px solid var(--ac, var(--coral));
+    border-bottom: 1.8px solid var(--ac, var(--coral));
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .rbub-who {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: max(8px, calc(9px * var(--s, .85))); font-weight: 700;
+    letter-spacing: .04em; color: var(--ac, var(--coral));
+  }
+  .rbub-text {
+    margin-top: 3px;
+    font-size: max(10.5px, calc(12.5px * var(--s, .85)));
+    font-weight: 700; line-height: 1.45; letter-spacing: -.01em;
+  }
+  .rbub-acts { display: flex; gap: 5px; margin-top: 7px; }
+  .rbub-acts[hidden] { display: none; }
+  .rbub-acts button {
+    flex: 1 1 0; min-width: 0; appearance: none;
+    border: 1px solid var(--rule-2); background: #fff; color: var(--ink);
+    border-radius: 8px; padding: 6px 4px; cursor: pointer; white-space: nowrap;
+    font-family: inherit; font-size: max(9px, calc(11px * var(--s, .85)));
+    font-weight: 700; letter-spacing: -.01em;
+  }
+  .rbub-acts button.primary { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .rbub-acts button:active { opacity: .85; }
+  .rbub-hint { margin-top: 6px; font-size: max(9px, calc(10.5px * var(--s, .85))); color: var(--muted); }
+  .rbub-hint[hidden] { display: none; }
+
+  /* 결재함 (report inbox) */
+  .rep-top { background: linear-gradient(180deg, #FFF7E8, var(--paper) 92%); }
+  .rep-top::before { background: #F5B301; }
+  .replist { display: flex; flex-direction: column; }
+  .reprow { display: flex; gap: 8px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .reprow:first-child { border-top: 1px solid var(--rule); }
+  .repno {
+    flex: 0 0 auto; width: 22px; padding-top: 1px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px; font-weight: 700; color: var(--ac, var(--coral));
+  }
+  .repbody { flex: 1 1 auto; min-width: 0; }
+  .repname { font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; }
+  .repname em {
+    font-style: normal; font-weight: 700; font-size: 9px; color: var(--muted);
+    border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; margin-left: 5px; vertical-align: 1px;
+  }
+  .reptxt { margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--ink-2); word-break: break-word; }
+  .reprow.done .reptxt { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ok); text-decoration-thickness: 1.5px; }
+  .reprow.done .repno { color: var(--ok); }
+  .repacts { flex: 0 0 auto; display: flex; gap: 4px; padding-top: 1px; }
+  .repacts button {
+    appearance: none; border: 1px solid var(--rule-2); background: var(--paper); color: var(--ink);
+    border-radius: 7px; padding: 5px 7px; cursor: pointer; white-space: nowrap;
+    font-family: inherit; font-size: 10.5px; font-weight: 700;
+  }
+  .repacts button.ok { border-color: var(--ok); color: var(--ok); }
+  .repacts button[disabled] { border-color: var(--rule); color: var(--muted); cursor: default; }
+  .repadd { display: flex; flex-wrap: wrap; gap: 6px; }
+  .repadd select, .repadd input {
+    border: 1px solid var(--rule-2); border-radius: 9px; padding: 9px 10px;
+    font: inherit; font-size: 12.5px; color: var(--ink); background: var(--paper); outline: none;
+  }
+  .repadd select { max-width: 46%; }
+  .repadd input { flex: 1 1 130px; min-width: 0; }
+  .repadd input::placeholder { color: var(--muted); font-size: 12px; }
+  .repadd button {
+    flex: 0 0 auto; border: 0; border-radius: 9px; padding: 0 14px;
+    background: var(--ink); color: #fff; font-family: inherit;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .repadd button:active { background: var(--coral); }
+  .repfoot { margin-top: 9px; font-size: 11px; line-height: 1.55; color: var(--muted); }
+
   /* ---------------- keyframes ---------------- */
+  @keyframes walkStep {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes bellPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.09); }
+  }
   @keyframes breathe {
     0%, 100% { transform: translateY(0) scaleY(1); }
     50% { transform: translateY(-1.4px) scaleY(1.012); }
@@ -817,6 +991,7 @@
     <div class="topright">
       <div class="live"><i></i><span id="liveTxt">2 근무</span></div>
       <div class="today mono" id="today"></div>
+      <button type="button" class="icon-link repbtn" id="repBtn" aria-label="사장님께 보고 받기 — 직원이 걸어옵니다"><span aria-hidden="true">📢</span><span class="lbl">보고 받기</span><b id="repCount">5</b></button>
       <button type="button" class="icon-link lockbtn" id="lockBtn">잠그기</button>
       <a class="icon-link" href="https://claude.ai/projects"><span class="lbl">claude.ai/projects</span><span aria-hidden="true">&#8599;</span></a>
     </div>
@@ -849,10 +1024,37 @@
       <div class="layer-hit" id="layerHit"></div>
       <div class="layer-bub" id="layerBub"></div>
       <div class="layer-tags" id="layerTags"></div>
+      <div class="layer-ceo" id="layerCeo">
+        <button type="button" class="ceo-seat" id="ceoSeat" style="--cx:9.0%;--cy:66.8%"
+          aria-label="사장님 자리 — 보고 결재함 열기">
+          <svg class="ceo-crown" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
+            <rect x="2" y="11.4" width="18" height="3.2" rx=".7" fill="#E0A100"/>
+            <path d="M2.4 11.2 1.2 3.2l5.1 3.9L11 1.1l4.7 6 5.1-3.9-1.2 8z" fill="#FFC93C"/>
+            <rect x="9.6" y="6.6" width="2.6" height="2.6" fill="#FF5A5F"/>
+          </svg>
+          <span class="ceo-tagwrap">
+            <span class="ceo-pill"><span class="ceo-emoji" aria-hidden="true">👔</span><b>사장님</b><em>갱</em></span>
+            <span class="ceo-bell" id="ceoBell"><span aria-hidden="true">🔔</span><b id="ceoBellN">5</b><span>건</span></span>
+          </span>
+        </button>
+        <div class="walker" id="walker" aria-hidden="true">
+          <div class="walk-flip"><div class="walk-body" id="walkBody"></div></div>
+          <span class="walk-no" id="walkNo">05</span>
+        </div>
+        <div class="rbub" id="repBub" role="status" aria-live="polite">
+          <div class="rbub-who" id="rbubWho"></div>
+          <div class="rbub-text" id="rbubText"></div>
+          <div class="rbub-acts" id="rbubActs">
+            <button type="button" class="primary" id="repOkBtn">확인 완료</button>
+            <button type="button" id="repOpenBtn">담당 직원 열기</button>
+          </div>
+          <div class="rbub-hint" id="rbubHint" hidden></div>
+        </div>
+      </div>
     </div>
 
     <div class="stage-foot">
-      <span>직원을 누르면 프로필 · 상태 바꾸기</span>
+      <span>직원을 누르면 프로필 · 👔 사장님 자리를 누르면 결재함</span>
       <span id="footState">2 근무 · 7 대기</span>
     </div>
   </section>
@@ -1031,6 +1233,38 @@
       <a class="act" data-for="07" href="#" data-copy="AI 오피스에서 07 크래노프리에게 1월 자개 체험 상품 구성이랑 마진 잡아 달라고 해 줘." hidden>지시 문장 복사</a>
       <a class="act" data-for="08" href="#" data-copy="AI 오피스에서 08 매일대본에게 내일 올릴 사주 팩폭 쇼츠 대본 3편 뽑아 달라고 해 줘." hidden>지시 문장 복사</a>
       <a class="act" data-for="09" href="#" data-copy="AI 오피스에서 09 럭스제이에게 오늘 단골방 새 주문·댓글 답장 써 달라고 해 줘." hidden>지시 문장 복사</a>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="repBack">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="repTitle">
+    <div class="sheet-top rep-top">
+      <div class="sheet-meta">
+        <div class="sheet-id" style="color:#B07A00">CEO DESK · 보고 결재함</div>
+        <div class="sheet-name" id="repTitle">👔 사장님, 올라온 보고</div>
+        <div class="sheet-sub" id="repSub">미확인 5건</div>
+      </div>
+      <button type="button" class="close" id="repClose">닫기</button>
+    </div>
+    <div class="sheet-body">
+      <div class="blk" style="padding-top:0">
+        <div class="blk-h">미확인 보고 · 일정</div>
+        <div class="replist" id="repList"></div>
+      </div>
+      <div class="blk">
+        <div class="blk-h">새 보고·일정 직접 추가</div>
+        <div class="repadd">
+          <select id="repWho" aria-label="보고할 직원"></select>
+          <input id="repText" type="text" maxlength="90" placeholder="예: 12/16(화) 14시 크몽 심사 결과 확인">
+          <button type="button" id="repAddBtn">추가</button>
+        </div>
+        <div class="repfoot">추가하면 그 직원이 바로 걸어옵니다. 확인한 보고는 이 브라우저에 남습니다.</div>
+      </div>
+    </div>
+    <div class="sheet-acts">
+      <button type="button" class="act primary" id="repGo">🚶 걸어오게 하기</button>
+      <button type="button" class="act" id="repReset">처음 5건으로 되돌리기</button>
     </div>
   </div>
 </div>
@@ -1985,6 +2219,398 @@ function drawerCopy() {
 })();
 
 /* ============================================================
+   사장님 자리 · 걸어와서 보고하기 (CEO desk + walk-up reports)
+   ============================================================ */
+var CEO_SEAT = { x: 9.0, y: 66.8, stopX: 18.6, stopY: 78.2 };
+var REP_OK_KEY = 'office_rep_ok_';
+var REP_ADD_KEY = 'office_rep_add_';
+var REP_IDX_KEY = 'office_rep_idx_v1';
+var REP_AUTO_KEY = 'office_rep_auto_v1';
+
+/* 실제로 확인된 것만 — 일정은 날짜·시간 그대로 */
+var REPORTS = [
+  {
+    id: 'rp05', no: '05', kind: '일정',
+    text: '12/14(월) 10:00~16:00 부영7단지 장기전세 PC 1순위 접수',
+    say: '사장님! 12/14(월) 10시에 부영7단지 1순위 접수가 시작돼요. PC로만 돼요!'
+  },
+  {
+    id: 'rp06', no: '06', kind: '일정',
+    text: '12/14(월) 라인원격 기말고사 / 12/15(화) 10:00 학점은행제 전공변경·인정 신청',
+    say: '사장님! 12/14는 라인원격 기말고사 시작이고, 12/15 10시에 전공변경·학점인정 신청이에요!'
+  },
+  {
+    id: 'rp01', no: '01', kind: '보고',
+    text: '릴스·쇼츠 3편 & 매니챗 DM 시나리오 지침 세팅 완료',
+    say: '사장님! 릴스·쇼츠 3편이랑 매니챗 DM 시나리오 지침 세팅 다 끝냈어요!'
+  },
+  {
+    id: 'rp04', no: '04', kind: '보고',
+    text: '모두의 창업 3차 초안 v1 64점 감점 포인트 정리 완료',
+    say: '사장님! 모두의 창업 3차 초안 64점이에요. 감점 포인트 다 정리해 뒀어요!'
+  },
+  {
+    id: 'rp08', no: '08', kind: '보고',
+    text: '초단타 팩폭 쇼츠 대본 3편 작성 완료',
+    say: '사장님! 초단타 팩폭 쇼츠 대본 3편 다 썼어요. 확인해 주세요!'
+  }
+];
+
+function repEsc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function repAddedIds() {
+  try {
+    var a = JSON.parse(getLS(REP_IDX_KEY, '[]'));
+    return Array.isArray(a) ? a : [];
+  } catch (e) { return []; }
+}
+function repAll() {
+  var out = REPORTS.slice();
+  repAddedIds().forEach(function (id) {
+    var raw = getLS(REP_ADD_KEY + id, '');
+    if (!raw) return;
+    try {
+      var o = JSON.parse(raw);
+      if (o && o.no && o.text) {
+        out.push({ id: id, no: o.no, kind: '메모', text: o.text, say: o.text, added: true });
+      }
+    } catch (e) {}
+  });
+  return out;
+}
+function repDone(id) { return getLS(REP_OK_KEY + id, 'false') === 'true'; }
+function repPending() {
+  return repAll().filter(function (r) { return !repDone(r.id); });
+}
+function repById(id) {
+  var a = repAll();
+  for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i];
+  return null;
+}
+
+function paintRepBadges() {
+  var n = repPending().length;
+  var bn = document.getElementById('ceoBellN');
+  var bell = document.getElementById('ceoBell');
+  var cb = document.getElementById('repCount');
+  var rb = document.getElementById('repBtn');
+  var sub = document.getElementById('repSub');
+  if (bn) bn.textContent = String(n);
+  if (bell) bell.classList.toggle('zero', n === 0);
+  if (cb) cb.textContent = String(n);
+  if (rb) rb.classList.toggle('zero', n === 0);
+  if (sub) sub.textContent = n ? ('미확인 ' + n + '건 · 확인하면 줄어듭니다') : '확인할 보고가 없어요 — 새로 추가해도 됩니다';
+}
+
+function renderRepPanel() {
+  var box = document.getElementById('repList');
+  if (!box) return;
+  var html = '';
+  repAll().forEach(function (r) {
+    var e = emp(r.no);
+    var done = repDone(r.id);
+    html += '<div class="reprow' + (done ? ' done' : '') + '" style="--ac:' + (e ? e.ac : '#475569') + '">'
+      + '<span class="repno">' + r.no + '</span>'
+      + '<div class="repbody">'
+      +   '<div class="repname">' + (e ? e.name : '직원 ' + r.no) + '<em>' + repEsc(r.kind) + '</em></div>'
+      +   '<div class="reptxt">' + repEsc(r.text) + '</div>'
+      + '</div>'
+      + '<div class="repacts">'
+      +   (done
+            ? '<button type="button" disabled>확인</button>'
+            : '<button type="button" data-call="' + r.id + '">부르기</button>'
+              + '<button type="button" class="ok" data-ok="' + r.id + '">✓</button>')
+      + '</div></div>';
+  });
+  box.innerHTML = html;
+  paintRepBadges();
+}
+
+function openRepPanel() {
+  renderRepPanel();
+  var b = document.getElementById('repBack');
+  if (b) b.classList.add('open');
+  var c = document.getElementById('repClose');
+  if (c) c.focus();
+}
+function closeRepPanel() {
+  var b = document.getElementById('repBack');
+  if (b) b.classList.remove('open');
+}
+
+function addReport() {
+  var sel = document.getElementById('repWho');
+  var inp = document.getElementById('repText');
+  if (!sel || !inp) return;
+  var txt = String(inp.value || '').replace(/\s+/g, ' ').trim();
+  if (!txt) { callToast('추가할 보고·일정을 먼저 적어 주세요'); inp.focus(); return; }
+  var no = sel.value;
+  var id = 'ru' + Date.now().toString(36);
+  var idx = repAddedIds();
+  idx.push(id);
+  setLS(REP_ADD_KEY + id, JSON.stringify({ no: no, text: txt }));
+  setLS(REP_IDX_KEY, JSON.stringify(idx));
+  inp.value = '';
+  renderRepPanel();
+  closeRepPanel();
+  var e = emp(no);
+  callToast((e ? e.name : no) + ' 보고 1건 추가 — 걸어옵니다');
+  window.setTimeout(function () { startReportFlow(id); }, 320);
+}
+
+function resetReports() {
+  repAll().forEach(function (r) {
+    setLS(REP_OK_KEY + r.id, 'false');
+    if (r.added) {
+      try { localStorage.removeItem(REP_ADD_KEY + r.id); } catch (e) {}
+    }
+  });
+  setLS(REP_IDX_KEY, '[]');
+  renderRepPanel();
+  callToast('처음 5건으로 되돌렸어요');
+}
+
+/* ---------- 걷기 ---------- */
+var walkerEl = null, walkBodyEl = null, bubEl = null;
+var repCurrent = null, repQueue = [], repTimers = [], repBusy = false;
+
+function repClearTimers() {
+  for (var i = 0; i < repTimers.length; i++) window.clearTimeout(repTimers[i]);
+  repTimers = [];
+}
+function repLater(fn, ms) {
+  repTimers.push(window.setTimeout(fn, ms));
+}
+function setStageScale() {
+  var st = document.getElementById('stage');
+  if (!st) return;
+  var w = st.getBoundingClientRect().width || st.clientWidth || 0;
+  if (!w) return;
+  st.style.setProperty('--s', Math.max(0.22, Math.min(1.4, w / IMG_W)).toFixed(3));
+}
+
+function walkerSet(r) {
+  var e = emp(r.no) || { ac: '#475569', kind: 'bot', name: '' };
+  var sp = SPOT[r.no] || SPOT['01'];
+  walkerEl.style.setProperty('--ac', e.ac);
+  walkBodyEl.innerHTML = critterSVG(e.kind || 'bot');
+  document.getElementById('walkNo').textContent = r.no;
+  walkerEl.classList.remove('flip', 'moving');
+  walkerEl.style.setProperty('--dur', '0ms');
+  walkerEl.style.left = ((sp.x + sp.w / 2) / IMG_W * 100).toFixed(3) + '%';
+  walkerEl.style.top = ((sp.y + sp.h) / IMG_H * 100).toFixed(3) + '%';
+  void walkerEl.offsetWidth;
+  walkerEl.classList.add('show');
+}
+
+function walkTo(xPct, yPct, cb) {
+  var st = document.getElementById('stage');
+  var rect = st ? st.getBoundingClientRect() : { width: 1200, height: 960 };
+  var fromX = parseFloat(walkerEl.style.left) || 0;
+  var fromY = parseFloat(walkerEl.style.top) || 0;
+  var dx = (xPct - fromX) / 100 * rect.width;
+  var dy = (yPct - fromY) / 100 * rect.height;
+  var dist = Math.sqrt(dx * dx + dy * dy);
+  var dur = Math.round(Math.min(2800, Math.max(850, dist * 3.2)));
+  walkerEl.classList.toggle('flip', xPct < fromX - 0.2);
+  walkerEl.style.setProperty('--dur', dur + 'ms');
+  void walkerEl.offsetWidth;
+  walkerEl.classList.add('moving');
+  walkerEl.style.left = xPct.toFixed(3) + '%';
+  walkerEl.style.top = yPct.toFixed(3) + '%';
+  repLater(function () {
+    walkerEl.classList.remove('moving');
+    if (cb) cb();
+  }, dur + 80);
+}
+function showRepBubble(r) {
+  var e = emp(r.no) || { name: '', ac: '#FF5A5F' };
+  bubEl.style.setProperty('--ac', e.ac || '#FF5A5F');
+  document.getElementById('rbubWho').textContent = r.no + ' ' + e.name + ' · ' + r.kind;
+  document.getElementById('rbubText').textContent = r.say || r.text;
+  document.getElementById('rbubActs').hidden = false;
+  var hint = document.getElementById('rbubHint');
+  hint.hidden = true;
+  hint.textContent = '';
+  bubEl.style.left = CEO_SEAT.stopX + '%';
+  bubEl.style.top = CEO_SEAT.stopY + '%';
+  bubEl.style.setProperty('--lift', (walkerEl.offsetHeight + 6) + 'px');
+  bubEl.classList.add('on');
+}
+function hideRepBubble() {
+  if (!bubEl) return;
+  bubEl.classList.remove('on');
+  var acts = document.getElementById('rbubActs');
+  if (acts) acts.hidden = false;
+  var hint = document.getElementById('rbubHint');
+  if (hint) { hint.hidden = true; hint.textContent = ''; }
+}
+
+function startReportFlow(onlyId) {
+  if (repBusy) { callToast('한 명씩 보고 중이에요'); return; }
+  var pend = repPending();
+  if (onlyId) {
+    var one = repById(onlyId);
+    if (!one) return;
+    if (repDone(one.id)) { callToast('이미 확인한 보고예요'); return; }
+    repQueue = [onlyId];
+  } else {
+    if (!pend.length) { callToast('확인할 보고가 없어요 — 사장님 자리에서 새 보고를 추가할 수 있어요'); return; }
+    repQueue = pend.map(function (x) { return x.id; });
+  }
+  repClearTimers();
+  closeRepPanel();
+  nextReport();
+}
+
+function nextReport() {
+  var id = repQueue.shift();
+  if (!id) { repBusy = false; repCurrent = null; return; }
+  var r = repById(id);
+  if (!r || repDone(r.id)) { nextReport(); return; }
+  repBusy = true;
+  repCurrent = r;
+  hideRepBubble();
+  walkerSet(r);
+  walkTo(CEO_SEAT.stopX, CEO_SEAT.stopY, function () { showRepBubble(r); });
+}
+
+function walkerHome(r) {
+  if (!r) return;
+  var sp = SPOT[r.no] || SPOT['01'];
+  walkTo((sp.x + sp.w / 2) / IMG_W * 100, (sp.y + sp.h) / IMG_H * 100, function () {
+    repLater(function () {
+      walkerEl.classList.remove('show');
+      walkerEl.classList.remove('flip');
+      if (repQueue.length) {
+        repLater(nextReport, 340);
+      } else {
+        repBusy = false;
+        repCurrent = null;
+        var left = repPending().length;
+        callToast(left ? ('보고 끝 — 남은 ' + left + '건은 📢로 다시 부르면 와요') : '보고 다 받았어요. 수고했어요!');
+      }
+    }, 140);
+  });
+}
+
+function confirmReport() {
+  var r = repCurrent;
+  if (!r) return;
+  setLS(REP_OK_KEY + r.id, 'true');
+  repCurrent = null;
+  document.getElementById('rbubActs').hidden = true;
+  document.getElementById('rbubText').textContent = '확인했습니다. 자리로 돌아가서 마저 할게요!';
+  var hint = document.getElementById('rbubHint');
+  hint.textContent = '확인 완료 · ' + r.no + ' ' + (emp(r.no) ? emp(r.no).name : '') + ' 자리로 복귀';
+  hint.hidden = false;
+  paintRepBadges();
+  renderRepPanel();
+  repLater(function () {
+    hideRepBubble();
+    repCurrent = null;
+    walkerHome(r);
+  }, 1150);
+}
+
+function markReportDone(id) {
+  var r = repById(id);
+  if (!r || repDone(r.id)) return;
+  if (repCurrent && repCurrent.id === id) { confirmReport(); return; }
+  setLS(REP_OK_KEY + r.id, 'true');
+  renderRepPanel();
+  callToast('확인 완료 — ' + r.no + ' ' + (emp(r.no) ? emp(r.no).name : ''));
+}
+
+function scheduleAutoReport() {
+  if (!repPending().length) return;
+  if (getSS(REP_AUTO_KEY, '') === '1') return;
+  var tries = 0;
+  var iv = window.setInterval(function () {
+    tries++;
+    var st = document.getElementById('stage');
+    if (st) {
+      var locked = document.body.classList.contains('locked');
+      var r = st.getBoundingClientRect();
+      var seen = !locked && r.width > 140 && r.top < window.innerHeight * 0.82 && r.bottom > 40;
+      if (seen) {
+        window.clearInterval(iv);
+        setSS(REP_AUTO_KEY, '1');
+        window.setTimeout(function () { startReportFlow(); }, 620);
+        return;
+      }
+    }
+    if (tries > 240) window.clearInterval(iv);
+  }, 450);
+}
+
+function wireRepOffice() {
+  walkerEl = document.getElementById('walker');
+  walkBodyEl = document.getElementById('walkBody');
+  bubEl = document.getElementById('repBub');
+  if (!walkerEl || !walkBodyEl || !bubEl) return;
+
+  setStageScale();
+  window.addEventListener('resize', function () {
+    setStageScale();
+    if (bubEl.classList.contains('on')) bubEl.style.setProperty('--lift', (walkerEl.offsetHeight + 6) + 'px');
+  });
+
+  var seat = document.getElementById('ceoSeat');
+  if (seat) seat.addEventListener('click', openRepPanel);
+
+  var btn = document.getElementById('repBtn');
+  if (btn) btn.addEventListener('click', function () { startReportFlow(); });
+
+  var ok = document.getElementById('repOkBtn');
+  if (ok) ok.addEventListener('click', confirmReport);
+  var op = document.getElementById('repOpenBtn');
+  if (op) op.addEventListener('click', function () { if (repCurrent) openSheet(repCurrent.no); });
+
+  var who = document.getElementById('repWho');
+  if (who) {
+    var opts = '';
+    EMP.forEach(function (e) {
+      opts += '<option value="' + e.no + '">' + e.no + ' ' + e.name + '</option>';
+    });
+    who.innerHTML = opts;
+    who.value = '05';
+  }
+  var addBtn = document.getElementById('repAddBtn');
+  if (addBtn) addBtn.addEventListener('click', addReport);
+  var inp = document.getElementById('repText');
+  if (inp) inp.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); addReport(); }
+  });
+  var go = document.getElementById('repGo');
+  if (go) go.addEventListener('click', function () { startReportFlow(); });
+  var rs = document.getElementById('repReset');
+  if (rs) rs.addEventListener('click', resetReports);
+  var cl = document.getElementById('repClose');
+  if (cl) cl.addEventListener('click', closeRepPanel);
+  var back = document.getElementById('repBack');
+  if (back) back.addEventListener('click', function (ev) {
+    if (ev.target === ev.currentTarget) closeRepPanel();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    var b = document.getElementById('repBack');
+    if (b && b.classList.contains('open')) closeRepPanel();
+  });
+  var list = document.getElementById('repList');
+  if (list) list.addEventListener('click', function (ev) {
+    var call = ev.target.closest('[data-call]');
+    if (call) { startReportFlow(call.getAttribute('data-call')); return; }
+    var okb = ev.target.closest('[data-ok]');
+    if (okb) markReportDone(okb.getAttribute('data-ok'));
+  });
+
+  paintRepBadges();
+  scheduleAutoReport();
+}
+
+/* ============================================================
    boot
    ============================================================ */
 function setToday() {
@@ -1999,6 +2625,7 @@ setToday();
 buildStage();
 refreshTexts();
 renderRoad();
+wireRepOffice();
 </script>
 <div class="toast" id="toast"></div>
 
