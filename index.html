@@ -645,7 +645,7 @@
   .walker {
     position: absolute; left: 0; top: 0;
     transform: translate(-50%, -100%);
-    width: max(24px, calc(46px * var(--s, .85)));
+    width: max(26px, calc(54px * var(--s, .85)));
     opacity: 0; pointer-events: none;
     transition: left var(--dur, 1500ms) linear, top var(--dur, 1500ms) linear, opacity .22s ease;
     will-change: left, top;
@@ -669,7 +669,7 @@
   .rbub {
     position: absolute; left: 0; top: 0; z-index: 2;
     transform: translate(-50%, calc(-100% - var(--lift, 60px)));
-    width: min(76%, max(160px, calc(228px * var(--s, .85))));
+    width: min(76%, max(160px, calc(210px * var(--s, .85))));
     background: #fff; color: var(--ink);
     border: 1.8px solid var(--ac, var(--coral));
     border-radius: 12px; padding: 8px 10px 9px;
@@ -1025,7 +1025,7 @@
       <div class="layer-bub" id="layerBub"></div>
       <div class="layer-tags" id="layerTags"></div>
       <div class="layer-ceo" id="layerCeo">
-        <button type="button" class="ceo-seat" id="ceoSeat" style="--cx:9.0%;--cy:66.8%"
+        <button type="button" class="ceo-seat" id="ceoSeat" style="--cx:8.6%;--cy:65.6%"
           aria-label="사장님 자리 — 보고 결재함 열기">
           <svg class="ceo-crown" viewBox="0 0 22 15" aria-hidden="true" focusable="false">
             <rect x="2" y="11.4" width="18" height="3.2" rx=".7" fill="#E0A100"/>
@@ -2221,7 +2221,7 @@ function drawerCopy() {
 /* ============================================================
    사장님 자리 · 걸어와서 보고하기 (CEO desk + walk-up reports)
    ============================================================ */
-var CEO_SEAT = { x: 9.0, y: 66.8, stopX: 18.6, stopY: 78.2 };
+var CEO_SEAT = { x: 8.6, y: 65.6, stopX: 20.4, stopY: 78.6 };
 var REP_OK_KEY = 'office_rep_ok_';
 var REP_ADD_KEY = 'office_rep_add_';
 var REP_IDX_KEY = 'office_rep_idx_v1';
