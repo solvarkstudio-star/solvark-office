@@ -887,7 +887,7 @@
 
   <section class="sec" id="callsec">
     <div class="sec-head">
-      <div class="sec-title"><span class="sec-num">03</span>직원에게 바로 시키기</div>
+      <div class="sec-title"><span class="sec-num">03</span>직원에게 말로·글로 시키기</div>
       <div class="sec-note" id="callNote">번호·이름으로 찾아요</div>
     </div>
     <div class="callbox">
@@ -2207,6 +2207,7 @@ function drawerCopy() {
     }
   });
   refreshCall();
+  setHint();
   if (!SR) {
     var mb = document.getElementById('micBtn');
     if (mb) { mb.classList.add('nosr'); mb.title = '이 브라우저는 음성인식을 지원하지 않아요'; }
