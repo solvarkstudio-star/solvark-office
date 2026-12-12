@@ -1353,8 +1353,8 @@ function plantSVG(gx, gy, z, k) {
 }
 
 function stoolSVG(gx, gy, z0, pad) {
-  var s = box3(gx - 0.02, gy - 0.02, 0.06, 0.06, z0 + 22, z0, '#9AA4B2', '#7C8798', '#6B7686');
-  s += box3(gx - 0.2, gy - 0.2, 0.4, 0.4, z0 + 26, z0 + 18, pad || '#7FD3C0', '#5FBCA8', '#4FA791');
+  var s = box3(gx - 0.16, gy - 0.16, 0.32, 0.32, z0 + 20, z0, '#C3CBD6', '#A6B0BD', '#96A1AF');
+  s += box3(gx - 0.22, gy - 0.22, 0.44, 0.44, z0 + 27, z0 + 20, pad || '#7FD3C0', '#5FBCA8', '#4FA791');
   return s;
 }
 
@@ -1446,11 +1446,6 @@ function roomSVG() {
     if (d.wall === 'l') s += box3(hx + 0.14, hy - 0.2, 0.1, 0.4, 50, 26, '#6C7B8F', '#4B596A', '#3C4857');
     else s += box3(hx - 0.2, hy + 0.14, 0.4, 0.1, 50, 26, '#6C7B8F', '#4B596A', '#3C4857');
   });
-  // 회의 자리 스툴
-  for (var k = 0; k < 8; k++) {
-    var a = (-90 + k * 45) * Math.PI / 180;
-    s += stoolSVG(TBL.c + 2.32 * Math.cos(a), TBL.c + 2.32 * Math.sin(a), 0, '#C9D3DF');
-  }
   // 커피 코너
   s += box3(7.3, 6.2, 1.2, 0.82, 34, 0, '#FFFFFF', '#EEF1F5', '#DFE5EC');
   s += box3(7.42, 6.32, 0.4, 0.3, 58, 34, '#E9EEF4', '#D3DBE5', '#C3CCD8');
