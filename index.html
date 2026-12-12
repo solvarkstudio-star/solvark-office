@@ -1012,6 +1012,7 @@
           <button type="button" class="micbtn" id="dMic" aria-label="말로 입력"><span class="mic-ic" aria-hidden="true">🎙️</span><span>말로</span></button>
           <button type="button" class="btn" id="dCopy">문장 복사</button>
         </div>
+        <div class="mtext" id="dPrev" style="display:none"></div>
       </div>
 
       <div class="blk">
@@ -1854,6 +1855,7 @@ function fillSheet(e) {
     di.value = getLS(DRAW_KEY + e.no, '');
     di.placeholder = e.name + '에게 시킬 일을 적으세요';
   }
+  paintDrawer();
 
   var acts = document.querySelectorAll('.act[data-for]');
   for (var i = 0; i < acts.length; i++) {
@@ -2002,7 +2004,7 @@ function copySentence(e, raw, quiet) {
   copyText(text).then(function (ok) {
     if (quiet && !ok) return;
     callToast(ok ? (e.no + ' ' + e.name + ' · 지시 문장을 복사했어요 — 방 열고 Ctrl+V')
-                 : '복사가 안 됐어요 — 문장을 길게 눌러 복사해 주세요');
+                 : '이 화면은 복사가 안 돼요 — 위 문장을 길게 눌러 복사하거나 PC에서 열어 주세요');
   });
 }
 
@@ -2120,6 +2122,7 @@ function micStart(target) {
     inp.value = (base ? base + ' ' : '') + said;
     if (target === 'drawer') {
       if (openNo) setLS(DRAW_KEY + openNo, inp.value);
+      paintDrawer();
       if (fin && openNo) copySentence(emp(openNo), inp.value);
     } else {
       setLS(CMD_KEY, inp.value);
@@ -2162,10 +2165,21 @@ function micStop() {
   if (lb) lb.textContent = '말로 입력';
 }
 
+function paintDrawer() {
+  var e = emp(openNo || '');
+  var inp = document.getElementById('dInput');
+  var prev = document.getElementById('dPrev');
+  if (!e || !inp || !prev) return;
+  var has = !!inp.value.trim();
+  prev.textContent = has ? composeText(e, inp.value) : '';
+  prev.style.display = has ? 'block' : 'none';
+}
+
 function drawerCopy() {
   var e = emp(openNo || '');
   var inp = document.getElementById('dInput');
   if (!e || !inp) return;
+  paintDrawer();
   if (!inp.value.trim()) {
     inp.focus();
     callToast('시킬 일을 먼저 적거나 🎙️로 말해 주세요');
@@ -2222,6 +2236,7 @@ function drawerCopy() {
   var di = document.getElementById('dInput');
   if (di) di.addEventListener('input', function () {
     if (openNo) setLS(DRAW_KEY + openNo, di.value);
+    paintDrawer();
   });
   var dMic = document.getElementById('dMic');
   if (dMic) dMic.addEventListener('click', function () { micStart('drawer'); });
