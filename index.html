@@ -177,9 +177,9 @@
   }
   .tagpin b {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 9.5px; font-weight: 700; color: var(--ac); letter-spacing: .02em;
+    font-size: 9px; font-weight: 700; color: var(--ac); letter-spacing: .02em;
   }
-  .tagpin span { font-size: 10.5px; font-weight: 700; color: var(--ink-2); letter-spacing: -0.02em; }
+  .tagpin span { font-size: 10px; font-weight: 700; color: var(--ink-2); letter-spacing: -0.02em; }
   @media (max-width: 560px) {
     .tagpin { padding: 0 3px; gap: 2px; }
     .tagpin b { font-size: 8px; }
@@ -1314,8 +1314,8 @@ function pY(y, x1, x2, z1, z2, fill, cls) {
 
 function homePos(i) {
   var d = DESKS[i];
-  var gx = d.wall === 'l' ? d.x + DESK_D + 0.42 : d.x + DESK_L / 2;
-  var gy = d.wall === 'l' ? d.y + DESK_L / 2 : d.y + DESK_D + 0.42;
+  var gx = d.wall === 'l' ? d.x + DESK_D + 0.12 : d.x + DESK_L / 2;
+  var gy = d.wall === 'l' ? d.y + DESK_L / 2 : d.y + DESK_D + 0.12;
   return { x: sx(gx, gy), y: sy(gx, gy) };
 }
 function seatPos(i) {
@@ -1352,8 +1352,10 @@ function plantSVG(gx, gy, z, k) {
     + '</g>';
 }
 
-function stoolSVG(gx, gy, z0, top) {
-  return box3(gx - 0.26, gy - 0.26, 0.52, 0.52, z0 + 24, z0, top || PAL.chairTop, PAL.chairY, PAL.chairX);
+function stoolSVG(gx, gy, z0, pad) {
+  var s = box3(gx - 0.02, gy - 0.02, 0.06, 0.06, z0 + 22, z0, '#9AA4B2', '#7C8798', '#6B7686');
+  s += box3(gx - 0.2, gy - 0.2, 0.4, 0.4, z0 + 26, z0 + 18, pad || '#7FD3C0', '#5FBCA8', '#4FA791');
+  return s;
 }
 
 function roomSVG() {
@@ -1395,65 +1397,65 @@ function roomSVG() {
 
   // 왼쪽 벽 창문 2개
   [[1.1, 2.9], [4.35, 6.15]].forEach(function (w) {
-    s += pX(0.5, w[0], w[1], 104, 212, '#D9EAF7');
-    s += pX(0.7, w[0], w[1], 208, 212, '#FCFDFF');
-    s += pX(0.7, w[0], w[1], 104, 108, '#FCFDFF');
-    s += pX(0.7, w[0], w[0] + 0.07, 104, 212, '#FCFDFF');
-    s += pX(0.7, w[1] - 0.07, w[1], 104, 212, '#FCFDFF');
+    s += pX(0.010, w[0], w[1], 104, 212, '#D9EAF7');
+    s += pX(0.016, w[0], w[1], 208, 212, '#FCFDFF');
+    s += pX(0.016, w[0], w[1], 104, 108, '#FCFDFF');
+    s += pX(0.016, w[0], w[0] + 0.07, 104, 212, '#FCFDFF');
+    s += pX(0.016, w[1] - 0.07, w[1], 104, 212, '#FCFDFF');
     var mid = (w[0] + w[1]) / 2;
-    s += pX(0.7, mid - 0.035, mid + 0.035, 104, 212, '#FCFDFF');
-    s += pX(0.7, w[0], w[1], 156, 159, '#FCFDFF');
-    s += pX(0.9, w[0] - 0.08, w[1] + 0.08, 96, 104, '#EDE7DC');
-    s += pX(1.1, w[0] + 0.14, w[0] + 0.5, 168, 204, '#EAF4FC');
+    s += pX(0.016, mid - 0.035, mid + 0.035, 104, 212, '#FCFDFF');
+    s += pX(0.016, w[0], w[1], 156, 159, '#FCFDFF');
+    s += pX(0.020, w[0] - 0.08, w[1] + 0.08, 94, 102, '#EDE7DC');
   });
   // 오른쪽 벽 창문 2개
   [[1.2, 3.0], [5.1, 6.9]].forEach(function (w) {
-    s += pY(0.5, w[0], w[1], 104, 212, '#D9EAF7');
-    s += pY(0.7, w[0], w[1], 208, 212, '#FCFDFF');
-    s += pY(0.7, w[0], w[1], 104, 108, '#FCFDFF');
-    s += pY(0.7, w[0], w[0] + 0.07, 104, 212, '#FCFDFF');
-    s += pY(0.7, w[1] - 0.07, w[1], 104, 212, '#FCFDFF');
+    s += pY(0.010, w[0], w[1], 104, 212, '#D9EAF7');
+    s += pY(0.016, w[0], w[1], 208, 212, '#FCFDFF');
+    s += pY(0.016, w[0], w[1], 104, 108, '#FCFDFF');
+    s += pY(0.016, w[0], w[0] + 0.07, 104, 212, '#FCFDFF');
+    s += pY(0.016, w[1] - 0.07, w[1], 104, 212, '#FCFDFF');
     var mid2 = (w[0] + w[1]) / 2;
-    s += pY(0.7, mid2 - 0.035, mid2 + 0.035, 104, 212, '#FCFDFF');
-    s += pY(0.7, w[0], w[1], 156, 159, '#FCFDFF');
-    s += pY(0.9, w[0] - 0.08, w[1] + 0.08, 96, 104, '#EDE7DC');
+    s += pY(0.016, mid2 - 0.035, mid2 + 0.035, 104, 212, '#FCFDFF');
+    s += pY(0.016, w[0], w[1], 156, 159, '#FCFDFF');
+    s += pY(0.020, w[0] - 0.08, w[1] + 0.08, 94, 102, '#EDE7DC');
   });
 
   // 벽 액자 (코랄·민트)
-  s += pX(0.5, 6.75, 7.7, 126, 198, '#FF6B62');
-  s += pX(0.8, 6.95, 7.5, 140, 186, '#FFFFFF');
-  s += pX(1.0, 7.05, 7.4, 150, 176, '#FFD8D4');
-  s += pY(0.5, 3.5, 4.45, 130, 200, '#4FBFA8');
-  s += pY(0.8, 3.7, 4.25, 144, 188, '#FFFFFF');
-  s += pY(1.0, 3.8, 4.15, 154, 178, '#D3EEE7');
+  s += pX(0.012, 6.75, 7.7, 126, 198, '#FF6B62');
+  s += pX(0.018, 6.95, 7.5, 140, 186, '#FFFFFF');
+  s += pX(0.024, 7.05, 7.4, 150, 176, '#FFD8D4');
+  s += pY(0.012, 3.5, 4.45, 130, 200, '#4FBFA8');
+  s += pY(0.018, 3.7, 4.25, 144, 188, '#FFFFFF');
+  s += pY(0.024, 3.8, 4.15, 154, 178, '#D3EEE7');
 
   // 오른쪽 벽 선반 + 화분
-  s += pY(0.9, 1.05, 2.15, 146, 154, '#E2D8C8');
-  s += plantSVG(1.3, 0.04, 154, 0.45) + plantSVG(1.65, 0.04, 154, 0.55) + plantSVG(1.98, 0.04, 154, 0.4);
+  s += pY(0.030, 1.05, 2.15, 146, 154, '#E2D8C8');
+  s += plantSVG(1.3, 0.16, 154, 0.45) + plantSVG(1.65, 0.16, 154, 0.55) + plantSVG(1.98, 0.16, 154, 0.4);
 
   // 오른쪽 벽 문
-  s += pY(0.6, 7.45, 8.35, 0, 106, '#EFE8DC');
-  s += pY(0.9, 7.55, 8.25, 8, 98, '#E4DACB');
-  s += pY(1.1, 7.95, 8.05, 46, 54, PAL.gold);
+  s += pY(0.012, 7.45, 8.35, 0, 106, '#EFE8DC');
+  s += pY(0.018, 7.55, 8.25, 8, 98, '#E4DACB');
+  s += pY(0.024, 7.95, 8.05, 46, 54, PAL.gold);
 
   // ---- 바닥 소품 ----
   // 책상 의자
   DESKS.forEach(function (d) {
-    var hx = d.wall === 'l' ? d.x + DESK_D + 0.95 : d.x + DESK_L / 2;
-    var hy = d.wall === 'l' ? d.y + DESK_L / 2 : d.y + DESK_D + 0.95;
-    s += stoolSVG(hx, hy, 0);
-    if (d.wall === 'l') s += box3(hx + 0.16, hy - 0.26, 0.12, 0.52, 52, 24, '#6C7B8F', '#4B596A', '#3C4857');
-    else s += box3(hx - 0.26, hy + 0.16, 0.52, 0.12, 52, 24, '#6C7B8F', '#4B596A', '#3C4857');
+    var hx = d.wall === 'l' ? d.x + DESK_D + 0.62 : d.x + DESK_L / 2;
+    var hy = d.wall === 'l' ? d.y + DESK_L / 2 : d.y + DESK_D + 0.62;
+    s += stoolSVG(hx, hy, 0, PAL.chairTop);
+    if (d.wall === 'l') s += box3(hx + 0.14, hy - 0.2, 0.1, 0.4, 50, 26, '#6C7B8F', '#4B596A', '#3C4857');
+    else s += box3(hx - 0.2, hy + 0.14, 0.4, 0.1, 50, 26, '#6C7B8F', '#4B596A', '#3C4857');
   });
   // 회의 자리 스툴
   for (var k = 0; k < 8; k++) {
     var a = (-90 + k * 45) * Math.PI / 180;
-    s += stoolSVG(TBL.c + 2.35 * Math.cos(a), TBL.c + 2.35 * Math.sin(a), 0);
+    s += stoolSVG(TBL.c + 2.32 * Math.cos(a), TBL.c + 2.32 * Math.sin(a), 0, '#C9D3DF');
   }
   // 커피 코너
   s += box3(7.3, 6.2, 1.2, 0.82, 34, 0, '#FFFFFF', '#EEF1F5', '#DFE5EC');
-  s += box3(7.42, 6.32, 0.42, 0.34, 66, 34, '#22303F', '#1B2733', '#151F29');
-  s += box3(7.5, 6.4, 0.16, 0.1, 60, 56, '#FF6B62', '#E85C54', '#D14F48');
+  s += box3(7.42, 6.32, 0.4, 0.3, 58, 34, '#E9EEF4', '#D3DBE5', '#C3CCD8');
+  s += box3(7.46, 6.36, 0.3, 0.22, 54, 46, '#334155', '#2A3646', '#222C39');
+  s += box3(7.53, 6.42, 0.12, 0.08, 50, 44, '#FF6B62', '#E85C54', '#D14F48');
   s += box3(8.0, 6.35, 0.16, 0.16, 45, 34, '#FFFFFF', '#E9EEF4', '#DCE3EB');
   s += box3(8.2, 6.6, 0.16, 0.16, 45, 34, '#FFFFFF', '#E9EEF4', '#DCE3EB');
   // 소파
@@ -1567,10 +1569,10 @@ function critterSVG(kind) {
       + '<rect class="hair" x="22" y="14" width="36" height="12"/>'
       + '<rect class="hair" x="18" y="22" width="6" height="14"/>'
       + '<rect class="hair" x="56" y="22" width="6" height="14"/>'
-      + '<rect class="mz" x="28" y="32" width="24" height="14"/>'
-      + '<g class="eyes"><rect class="eye" x="30" y="26" width="6" height="6"/><rect class="eye" x="44" y="26" width="6" height="6"/></g>'
-      + '<rect class="chk" x="22" y="38" width="6" height="5" opacity=".45"/>'
-      + '<rect class="chk" x="52" y="38" width="6" height="5" opacity=".45"/>'
+      + '<rect class="mz" x="30" y="33" width="20" height="12"/>'
+      + '<g class="eyes"><rect class="eye" x="29" y="26" width="6" height="6"/><rect class="eye" x="45" y="26" width="6" height="6"/></g>'
+      + '<rect class="chk" x="23" y="38" width="6" height="4" opacity=".5"/>'
+      + '<rect class="chk" x="51" y="38" width="6" height="4" opacity=".5"/>'
       + '<rect class="mouthr" x="38" y="40" width="4" height="3"/>';
 
   return '<svg class="csvg" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
@@ -1671,9 +1673,9 @@ function buildStage() {
 
   var tags = '';
   EMP.forEach(function (e, i) {
-    var c0 = deskCenter(i);
-    var cx = c0.x;
-    var cy = c0.y - 92;
+    var h0 = homePos(i);
+    var cx = h0.x;
+    var cy = h0.y + 21;
     tags += '<div class="tagpin" data-no="' + e.no + '" style="left:' + pctX(cx) + ';top:' + pctY(cy) + ';--ac:' + e.ac + '">'
       + '<b>' + e.no + '</b><span>' + e.name + '</span></div>';
   });
