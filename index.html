@@ -505,6 +505,125 @@
   .act:active { opacity: .85; }
   .act[hidden] { display: none; }
 
+  /* ---------------- 말로 직원 부르기 (voice call) ---------------- */
+  .callbox {
+    border: 1px solid var(--rule); border-radius: 14px; background: var(--paper);
+    box-shadow: 0 1px 0 rgba(15,23,42,.03);
+  }
+  .callbody { padding: 11px; }
+  .micbtn {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 38px; padding: 0 13px;
+    border: 1px solid var(--coral); background: var(--coral); color: #fff;
+    border-radius: 10px; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em;
+    cursor: pointer; white-space: nowrap;
+  }
+  .micbtn .mic-ic { font-size: 14px; line-height: 1; }
+  .micbtn:hover { opacity: .94; }
+  .micbtn.listening { background: var(--ink); border-color: var(--ink); }
+  .micbtn.listening .mic-ic { animation: micPulse 1.15s ease-in-out infinite; }
+  .micbtn.nosr { background: var(--paper-3); border-color: var(--rule-2); color: var(--ink-2); }
+  @keyframes micPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .4; transform: scale(.86); }
+  }
+  #cmdInput, .dsay {
+    display: block; width: 100%;
+    border: 1px solid var(--rule-2); border-radius: 11px; padding: 11px 12px;
+    font-family: inherit; font-size: 14px; line-height: 1.6; color: var(--ink); background: var(--paper);
+    outline: none; -webkit-appearance: none; appearance: none; resize: vertical;
+  }
+  #cmdInput { min-height: 94px; }
+  .dsay { min-height: 60px; font-size: 13px; border-radius: 9px; padding: 9px 11px; }
+  #cmdInput::placeholder, .dsay::placeholder { color: var(--muted); font-size: 13px; }
+  .dsay::placeholder { font-size: 12.5px; }
+  #cmdInput:focus, .dsay:focus { border-color: var(--ink); }
+  .callrow { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+  .callrow .btn {
+    flex: 0 0 auto; height: 38px;
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+  }
+  .callrow .btn.primary { flex: 1 1 200px; }
+  .btn.dim, .btn[aria-disabled="true"] { opacity: .42; cursor: not-allowed; }
+  .callhint { padding: 0 12px 10px; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+  .callhint b { color: var(--ink-2); font-weight: 700; }
+  .callhint.warn, .callhint.warn b { color: var(--coral); }
+
+  .match {
+    display: none; margin-top: 10px;
+    border: 1px solid var(--rule); border-radius: 11px;
+    background: var(--paper-2); padding: 11px;
+  }
+  .match.on { display: block; }
+  .mhead { display: flex; align-items: center; gap: 10px; }
+  .mav { flex: 0 0 auto; width: 36px; }
+  .mav svg { display: block; width: 100%; height: auto; }
+  .mmeta { min-width: 0; flex: 1; }
+  .mno {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 8.5px; letter-spacing: .12em; font-weight: 700; color: var(--ac, var(--coral));
+  }
+  .mname { margin-top: 2px; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
+  .mname em { font-style: normal; font-weight: 500; color: var(--muted); font-size: 10.5px; margin-left: 5px; }
+  .mtext {
+    margin-top: 9px; padding: 8px 10px;
+    background: var(--paper); border: 1px dashed var(--rule-2); border-radius: 9px;
+    font-size: 12.5px; line-height: 1.55; color: var(--ink); white-space: pre-wrap; word-break: break-word;
+  }
+  .macts { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+  .macts .btn {
+    flex: 1 1 150px; display: inline-flex; align-items: center; justify-content: center;
+    text-align: center; text-decoration: none;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 0 0; }
+  .chip {
+    display: inline-flex; align-items: baseline; gap: 4px;
+    border: 1px solid var(--rule); background: var(--paper); color: var(--ink-2);
+    border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .chip b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5px; font-weight: 700; color: var(--muted); }
+  .chip:hover { border-color: var(--rule-2); }
+  .chip.on { border-color: var(--coral); color: var(--coral); background: var(--coral-soft); }
+  .chip.on b { color: var(--coral); }
+
+  .critter.picked { z-index: 5; }
+  .critter.picked svg { filter: drop-shadow(0 0 7px var(--ac)); }
+  .critter.picked::before {
+    content: ''; position: absolute; left: 50%; top: 44%;
+    width: 128%; padding-top: 128%; transform: translate(-50%, -50%);
+    border: 1.8px dashed var(--ac); border-radius: 50%; opacity: .5;
+    animation: pickRing 9s linear infinite; pointer-events: none;
+  }
+  @keyframes pickRing { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  .tagpin.picked { border-color: var(--ac); }
+  .srow.picked { background: var(--coral-soft); }
+  .srow.picked .sname { color: var(--coral); }
+
+  /* drawer: quick call */
+  .drow { display: flex; gap: 7px; }
+  .drow input {
+    flex: 1 1 auto; min-width: 0; border: 1px solid var(--rule-2); border-radius: 9px;
+    padding: 9px 11px; font: inherit; font-size: 12.5px; color: var(--ink); background: var(--paper); outline: none;
+  }
+  .drow input::placeholder { color: var(--muted); }
+  .drow input:focus { border-color: var(--ink); }
+  .drow .micbtn { height: auto; padding: 0 12px; font-size: 15px; }
+  .dacts { display: flex; gap: 7px; margin-top: 7px; }
+  .dacts .btn { flex: 1 1 auto; height: 38px; display: inline-flex; align-items: center; justify-content: center; }
+  .dacts .micbtn { gap: 5px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px); background: var(--ink); color: #fff;
+    font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
+    padding: 9px 14px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease; z-index: 80;
+    box-shadow: 0 12px 28px -12px rgba(15,23,42,.5);
+    max-width: calc(100vw - 32px); text-align: center;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
   /* ---------------- keyframes ---------------- */
   @keyframes breathe {
     0%, 100% { transform: translateY(0) scaleY(1); }
@@ -735,7 +854,7 @@
     <h1>AI 직원 8명이<br><em>일하는 사무실</em></h1>
     <p class="lede">
       클로드 프로젝트 8개 방을 한 층에 옮겼어요. <b>책상을 누르면 그 직원</b>이 무슨 일을 맡고 있는지 열리고,
-      회의를 부르면 <b>가운데 테이블로 모입니다</b>. 실명·연락처·계좌는 넣지 않았어요.
+      회의를 부르면 <b>가운데 테이블로 모입니다</b>. 이제 <b>말로 불러도 됩니다</b> — “크래노프리” 하고 부르면 그 직원이 나와요. 실명·연락처·계좌는 넣지 않았어요.
     </p>
     <div class="stats">
       <div class="stat"><b class="num" id="stWorking">2<small>/8</small></b><span>근무 중</span></div>
@@ -766,9 +885,38 @@
     </div>
   </section>
 
+  <section class="sec" id="callsec">
+    <div class="sec-head">
+      <div class="sec-title"><span class="sec-num">03</span>직원에게 바로 시키기</div>
+      <div class="sec-note" id="callNote">번호·이름으로 찾아요</div>
+    </div>
+    <div class="callbox">
+      <div class="callbody">
+        <textarea id="cmdInput" rows="3" autocomplete="off" spellcheck="false" placeholder="여기에 시킬 말을 적으세요 (예: 카피라이터, 크몽 제목 3개 더 써줘)"></textarea>
+        <div class="chips" id="callChips"></div>
+        <div class="callrow">
+          <button type="button" class="micbtn" id="micBtn" aria-pressed="false"><span class="mic-ic" aria-hidden="true">🎙️</span><span id="micLabel">말로 입력</span></button>
+          <button type="button" class="btn" id="mCopy">문장 복사</button>
+          <a class="btn primary dim" id="mOpen" href="#" target="_blank" rel="noopener" aria-disabled="true">직원을 고르면 방 열기</a>
+        </div>
+        <div class="match" id="matchCard">
+          <div class="mhead">
+            <div class="mav" id="mAv"></div>
+            <div class="mmeta">
+              <div class="mno" id="mNo"></div>
+              <div class="mname" id="mName"></div>
+            </div>
+          </div>
+          <div class="mtext" id="mText"></div>
+        </div>
+        <div class="callhint" id="callHint"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="sec-head">
-      <div class="sec-title"><span class="sec-num">03</span>근무 상황</div>
+      <div class="sec-title"><span class="sec-num">04</span>근무 상황</div>
       <div class="sec-note" id="panelNote">누르면 프로필</div>
     </div>
     <div class="panelgrid">
@@ -785,7 +933,7 @@
 
   <section class="sec">
     <div class="sec-head">
-      <div class="sec-title"><span class="sec-num">04</span>바로 지시하기</div>
+      <div class="sec-title"><span class="sec-num">05</span>바로 지시하기</div>
       <div class="sec-note">와플에게 전달</div>
     </div>
     <div class="plinks">
@@ -803,7 +951,7 @@
 
   <section class="sec">
     <div class="sec-head">
-      <div class="sec-title"><span class="sec-num">05</span>일정</div>
+      <div class="sec-title"><span class="sec-num">06</span>일정</div>
       <div class="sec-note">눌러서 완료 체크</div>
     </div>
     <div id="road"></div>
@@ -811,7 +959,7 @@
 
   <section class="sec">
     <div class="sec-head">
-      <div class="sec-title"><span class="sec-num">06</span>오늘 메모</div>
+      <div class="sec-title"><span class="sec-num">07</span>오늘 메모</div>
       <div class="sec-note">이 브라우저에만 저장</div>
     </div>
     <div class="memo-box">
@@ -855,6 +1003,15 @@
       <div class="staterow" id="sheetState">
         <div class="sl"><i></i><span id="sheetStateTxt">대기 중</span></div>
         <button type="button" class="btn" id="sheetToggle">근무로 바꾸기</button>
+      </div>
+
+      <div class="blk" style="padding-top:12px">
+        <div class="blk-h">바로 시키기</div>
+        <textarea class="dsay" id="dInput" rows="2" autocomplete="off" spellcheck="false" placeholder="시킬 일을 적으세요"></textarea>
+        <div class="dacts">
+          <button type="button" class="micbtn" id="dMic" aria-label="말로 입력"><span class="mic-ic" aria-hidden="true">🎙️</span><span>말로</span></button>
+          <button type="button" class="btn" id="dCopy">문장 복사</button>
+        </div>
       </div>
 
       <div class="blk">
@@ -1358,7 +1515,7 @@ function buildStage() {
     var d = deskPos(i);
     var cx = d.x + DESK_W / 2;
     var cy = d.y + 46;
-    tags += '<div class="tagpin" style="left:' + pctX(cx) + ';top:' + pctY(cy) + ';--ac:' + e.ac + '">'
+    tags += '<div class="tagpin" data-no="' + e.no + '" style="left:' + pctX(cx) + ';top:' + pctY(cy) + ';--ac:' + e.ac + '">'
       + '<b>' + e.no + '</b><span>' + e.name + '</span></div>';
   });
   document.getElementById('layerTags').innerHTML = tags;
@@ -1564,6 +1721,7 @@ function refreshTexts() {
       + '</div>';
   });
   document.getElementById('log').innerHTML = log;
+  applyPick();
 }
 
 document.getElementById('roster').addEventListener('click', function (ev) {
@@ -1691,6 +1849,12 @@ function fillSheet(e) {
 
   document.getElementById('sheetRoom').href = e.url;
 
+  var di = document.getElementById('dInput');
+  if (di) {
+    di.value = getLS(DRAW_KEY + e.no, '');
+    di.placeholder = e.name + '에게 시킬 일을 적으세요';
+  }
+
   var acts = document.querySelectorAll('.act[data-for]');
   for (var i = 0; i < acts.length; i++) {
     acts[i].hidden = acts[i].getAttribute('data-for') !== e.no;
@@ -1725,6 +1889,351 @@ document.getElementById('sheetToggle').addEventListener('click', function () {
   if (next === 'active') { if (BUBBLE[openNo] && !meeting) say(openNo, BUBBLE[openNo], 0); }
   else hideSay(openNo);
 });
+
+/* ============================================================
+   부르기: 번호·역할 매칭 → 지시 문장 → 복사 → 클로드 방 열기
+   ============================================================ */
+var KW = {
+  '01': ['카피', '카피라이터', '상세페이지', '상세 페이지', '상세', '릴스', '문장', '후킹', 'cta', '카드뉴스', '인스타 글', '인스타그램'],
+  '02': ['사업기획', '사업 기획', '기획', '사업계획', '사업 계획', '계획서', '공모전', '지원사업', '지원 사업', '창업', '채점', 'psst'],
+  '03': ['단골', '단골방', '고객', '응대', '문의', '답장', '댓글', '디엠', 'dm', '배송', '환불', '주문'],
+  '04': ['심사위원', '심사', '면접', '발표', '장표', 'ppt', '피피티', '압박', '예상질문', '예상 질문'],
+  '05': ['공고', '세무', '정산', '비목', '지원금', '세금', '부가세', '종합소득세', '홈택스'],
+  '06': ['에듀테크', '커리큘럼', '학습', '자격증', '강의', '리콜패스', '교육'],
+  '07': ['크래노프리', '공예', '자개', '체험', '상품 구성', '마진', '작가', '원데이'],
+  '08': ['대본', '쇼츠', '숏폼', '미팅', '스크립트', '영상 대본']
+};
+var NUM_KO = { '일': 1, '삼': 3, '사': 4, '오': 5, '육': 6, '칠': 7, '팔': 8 };
+var CMD_KEY = 'office_cmd_v1';
+var DRAW_KEY = 'office_draft_';
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+var rec = null, listening = false;
+var pickedNo = null;
+var cmdT = null;
+var callToastEl = null, callToastT = null;
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+function findNo(text) {
+  var t = String(text || '').toLowerCase().replace(/[(){}\[\],.!?~\u00B7\u2026"'\u201C\u201D\u2018\u2019]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) return null;
+  var m = t.match(/(?:^|\s)(\d{1,2})\s*번/);
+  if (m) { var a = parseInt(m[1], 10); if (a >= 1 && a <= 8) return pad2(a); }
+  m = t.match(/(?:^|\s)(일|삼|사|오|육|칠|팔)\s*번/);
+  if (m) return pad2(NUM_KO[m[1]]);
+  m = t.match(/(?:^|\s)0?([1-8])(?=\s|$)/);
+  if (m) return pad2(parseInt(m[1], 10));
+  return null;
+}
+
+function scoreKeywords(e, t) {
+  var score = 0;
+  var words = [e.name].concat(KW[e.no] || []);
+  for (var i = 0; i < words.length; i++) {
+    var k = String(words[i]).toLowerCase();
+    if (k.length < 2) continue;
+    if (t.indexOf(k) >= 0) score += k.length >= 3 ? 2 : 1;
+  }
+  return score;
+}
+
+function findEmp(text) {
+  var no = findNo(text);
+  if (no) return no;
+  var t = String(text || '').toLowerCase();
+  if (!t.replace(/\s+/g, '')) return null;
+  var best = null, bestScore = 0;
+  EMP.forEach(function (e) {
+    var s = scoreKeywords(e, t);
+    if (s > bestScore) { bestScore = s; best = e.no; }
+  });
+  return best;
+}
+
+function composeText(e, raw) {
+  var body = String(raw || '').replace(/\s+/g, ' ').trim();
+  return '[' + e.no + ' ' + e.name + ']' + (body ? ' ' + body : '');
+}
+
+function callToast(msg) {
+  if (!callToastEl) {
+    callToastEl = document.getElementById('toast');
+    if (!callToastEl) {
+      callToastEl = document.createElement('div');
+      callToastEl.className = 'toast';
+      callToastEl.id = 'toast';
+      document.body.appendChild(callToastEl);
+    }
+  }
+  callToastEl.textContent = msg;
+  callToastEl.classList.add('on');
+  window.clearTimeout(callToastT);
+  callToastT = window.setTimeout(function () { callToastEl.classList.remove('on'); }, 2100);
+}
+
+function legacyCopy(text) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch (e) { return false; }
+}
+
+function copyText(text) {
+  return new Promise(function (resolve) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(legacyCopy(text)); });
+    } else {
+      resolve(legacyCopy(text));
+    }
+  });
+}
+
+function copySentence(e, raw, quiet) {
+  if (!e) return;
+  var text = composeText(e, raw);
+  copyText(text).then(function (ok) {
+    if (quiet && !ok) return;
+    callToast(ok ? (e.no + ' ' + e.name + ' · 지시 문장을 복사했어요 — 방 열고 Ctrl+V')
+                 : '복사가 안 됐어요 — 문장을 길게 눌러 복사해 주세요');
+  });
+}
+
+function setHint(html, warn) {
+  var el = document.getElementById('callHint');
+  if (!el) return;
+  el.innerHTML = html || HINT_DEFAULT;
+  el.classList.toggle('warn', !!warn);
+}
+
+var HINT_DEFAULT = '직원 칩을 누르거나, 번호(<b>3번</b>)·이름(<b>크래노프리</b>)을 적으면 그 직원이 잡혀요. 다 적으면 <b>문장 복사</b> → <b>방 열기</b> → Ctrl+V.';
+
+function applyPick() {
+  EMP.forEach(function (e) {
+    var c = document.getElementById('cr-' + e.no);
+    if (c) c.classList.toggle('picked', e.no === pickedNo);
+    var tp = document.querySelector('.tagpin[data-no="' + e.no + '"]');
+    if (tp) tp.classList.toggle('picked', e.no === pickedNo);
+    var ob = document.querySelector('.sopen[data-no="' + e.no + '"]');
+    if (ob && ob.parentNode) ob.parentNode.classList.toggle('picked', e.no === pickedNo);
+  });
+  var chips = document.querySelectorAll('#callChips .chip');
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].classList.toggle('on', chips[i].getAttribute('data-no') === pickedNo);
+  }
+}
+
+function paintMatch(no, raw) {
+  var card = document.getElementById('matchCard');
+  var open = document.getElementById('mOpen');
+  if (!card || !open) return;
+  var e = no ? emp(no) : null;
+  if (!e) {
+    pickedNo = null;
+    card.classList.remove('on');
+    open.href = '#';
+    open.textContent = '직원을 고르면 방 열기';
+    open.classList.add('dim');
+    open.setAttribute('aria-disabled', 'true');
+    applyPick();
+    return;
+  }
+  pickedNo = e.no;
+  card.classList.add('on');
+  card.style.setProperty('--ac', e.ac);
+  document.getElementById('mAv').innerHTML = critterSVG(e.kind);
+  document.getElementById('mNo').textContent = 'ID ' + e.no + ' · ' + e.code;
+  document.getElementById('mName').innerHTML = e.name + '<em>' + e.sub + '</em>';
+  document.getElementById('mText').textContent = composeText(e, raw);
+  open.href = e.url;
+  open.innerHTML = e.no + ' ' + e.name + ' 클로드 방 열기 &#8599;';
+  open.classList.remove('dim');
+  open.setAttribute('aria-disabled', 'false');
+  applyPick();
+}
+
+function refreshCall() {
+  var input = document.getElementById('cmdInput');
+  if (!input) return;
+  var no = findEmp(input.value) || pickedNo;
+  paintMatch(no, input.value);
+}
+
+function buildChips() {
+  var box = document.getElementById('callChips');
+  if (!box) return;
+  var html = '';
+  EMP.forEach(function (e) {
+    html += '<button type="button" class="chip" data-no="' + e.no + '"><b>' + e.no + '</b>' + e.name + '</button>';
+  });
+  box.innerHTML = html;
+  box.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.chip');
+    if (!b) return;
+    var no = b.getAttribute('data-no');
+    paintMatch(no, document.getElementById('cmdInput').value);
+    callToast(no + ' ' + emp(no).name + ' — 할 일을 적고 [문장 복사]');
+  });
+}
+
+function micBtnEl(target) {
+  return document.getElementById(target === 'drawer' ? 'dMic' : 'micBtn');
+}
+
+function micStart(target) {
+  var btn = micBtnEl(target);
+  if (listening) { micStop(); return; }
+  if (!SR) {
+    setHint('이 브라우저는 음성인식이 안 돼요. 위 칸에 글로 적으면 똑같이 찾아 줍니다.', true);
+    return;
+  }
+  var inp = document.getElementById(target === 'drawer' ? 'dInput' : 'cmdInput');
+  if (!inp) return;
+  try { rec = new SR(); } catch (err) {
+    setHint('마이크를 켜지 못했어요. 글로 적으면 똑같이 찾습니다.', true);
+    return;
+  }
+  var base = inp.value.trim();
+  rec.lang = 'ko-KR';
+  rec.interimResults = true;
+  rec.continuous = false;
+  rec.maxAlternatives = 1;
+  listening = true;
+  if (btn) { btn.classList.add('listening'); btn.setAttribute('aria-pressed', 'true'); }
+  var lb = document.getElementById('micLabel');
+  if (lb && target !== 'drawer') lb.textContent = '듣는 중…';
+  setHint('듣고 있어요. “7번 크래노프리, 자개 체험 상품 구성 잡아줘”처럼 말해 보세요.', false);
+
+  rec.onresult = function (ev) {
+    var said = '', fin = false;
+    for (var i = 0; i < ev.results.length; i++) {
+      said += ev.results[i][0].transcript;
+      if (ev.results[i].isFinal) fin = true;
+    }
+    inp.value = (base ? base + ' ' : '') + said;
+    if (target === 'drawer') {
+      if (openNo) setLS(DRAW_KEY + openNo, inp.value);
+      if (fin && openNo) copySentence(emp(openNo), inp.value);
+    } else {
+      setLS(CMD_KEY, inp.value);
+      var no = findEmp(inp.value);
+      paintMatch(no || pickedNo, inp.value);
+      if (fin && (no || pickedNo)) copySentence(emp(no || pickedNo), inp.value);
+    }
+  };
+  rec.onerror = function (ev) {
+    var code = ev && ev.error;
+    if (code === 'not-allowed' || code === 'service-not-allowed') {
+      setHint('마이크 권한이 막혀 있어요. 주소창 왼쪽 자물쇠 → 마이크 허용 → 다시 눌러 주세요. 글로 적어도 똑같이 찾습니다.', true);
+    } else if (code === 'no-speech') {
+      setHint('잘 안 들렸어요. 한 번 더 말하거나 글로 적어 주세요.', true);
+    } else if (code === 'audio-capture') {
+      setHint('마이크를 찾지 못했어요. 글로 적으면 똑같이 찾습니다.', true);
+    } else if (code !== 'aborted') {
+      setHint('음성인식이 안 됐어요. 글로 적으면 똑같이 찾습니다.', true);
+    }
+  };
+  rec.onend = function () {
+    listening = false;
+    var b = micBtnEl(target);
+    if (b) { b.classList.remove('listening'); b.setAttribute('aria-pressed', 'false'); }
+    if (lb) lb.textContent = '말로 입력';
+  };
+  try { rec.start(); } catch (err) {
+    listening = false;
+    if (btn) btn.classList.remove('listening');
+    setHint('마이크를 켜지 못했어요. 글로 적으면 똑같이 찾습니다.', true);
+  }
+}
+
+function micStop() {
+  if (rec) { try { rec.stop(); } catch (e) {} }
+  listening = false;
+  var b = document.getElementById('micBtn');
+  if (b) { b.classList.remove('listening'); b.setAttribute('aria-pressed', 'false'); }
+  var lb = document.getElementById('micLabel');
+  if (lb) lb.textContent = '말로 입력';
+}
+
+function drawerCopy() {
+  var e = emp(openNo || '');
+  var inp = document.getElementById('dInput');
+  if (!e || !inp) return;
+  if (!inp.value.trim()) {
+    inp.focus();
+    callToast('시킬 일을 먼저 적거나 🎙️로 말해 주세요');
+    return;
+  }
+  copySentence(e, inp.value);
+}
+
+(function wireCall() {
+  buildChips();
+  var input = document.getElementById('cmdInput');
+  if (!input) return;
+  input.value = getLS(CMD_KEY, '');
+  input.addEventListener('input', function () {
+    setLS(CMD_KEY, input.value);
+    window.clearTimeout(cmdT);
+    cmdT = window.setTimeout(refreshCall, 160);
+  });
+  input.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) {
+      ev.preventDefault();
+      refreshCall();
+      if (pickedNo) copySentence(emp(pickedNo), input.value);
+      else callToast('먼저 직원을 고르거나 번호·이름을 적어 주세요');
+    }
+  });
+  refreshCall();
+  if (!SR) {
+    var mb = document.getElementById('micBtn');
+    if (mb) { mb.classList.add('nosr'); mb.title = '이 브라우저는 음성인식을 지원하지 않아요'; }
+  }
+  var mb2 = document.getElementById('micBtn');
+  if (mb2) mb2.addEventListener('click', function () { micStart('main'); });
+
+  var mCopy = document.getElementById('mCopy');
+  if (mCopy) mCopy.addEventListener('click', function () {
+    refreshCall();
+    if (!pickedNo) { callToast('먼저 직원을 고르거나 번호·이름을 적어 주세요'); input.focus(); return; }
+    if (!input.value.trim()) { callToast('시킬 일을 먼저 적거나 🎙️로 말해 주세요'); input.focus(); return; }
+    copySentence(emp(pickedNo), input.value);
+  });
+
+  var mOpen = document.getElementById('mOpen');
+  if (mOpen) mOpen.addEventListener('click', function (ev) {
+    if (!pickedNo) {
+      ev.preventDefault();
+      callToast('먼저 직원을 고르거나 번호·이름을 적어 주세요');
+      input.focus();
+      return;
+    }
+    copyText(composeText(emp(pickedNo), input.value));
+  });
+
+  var di = document.getElementById('dInput');
+  if (di) di.addEventListener('input', function () {
+    if (openNo) setLS(DRAW_KEY + openNo, di.value);
+  });
+  var dMic = document.getElementById('dMic');
+  if (dMic) dMic.addEventListener('click', function () { micStart('drawer'); });
+  var dCopy = document.getElementById('dCopy');
+  if (dCopy) dCopy.addEventListener('click', drawerCopy);
+
+  var sroom = document.getElementById('sheetRoom');
+  if (sroom) sroom.addEventListener('click', function () {
+    var d2 = document.getElementById('dInput');
+    if (openNo && d2 && d2.value.trim()) copyText(composeText(emp(openNo), d2.value));
+  });
+})();
 
 /* ============================================================
    boot
