@@ -1268,18 +1268,18 @@ var CX = 500, CY = 276;          // 그리드 (0,0)의 화면 좌표
 var TW = 50, TH = 25;            // 타일 한 칸의 화면 스텝
 var N = 9;                       // 바닥 9 × 9칸
 var WALL_H = 236;                // 벽 높이(px)
-var DESK_D = 1.12, DESK_L = 1.78, DESK_H = 46;
+var DESK_D = 1.12, DESK_L = 1.70, DESK_H = 46;
 var TBL = { c: 4.5, r: 1.15, h: 40 };   // 회의 테이블 중심·반폭·높이
 
 var DESKS = [
-  { x: 0.30, y: 0.62, wall: 'l' },
-  { x: 0.30, y: 2.78, wall: 'l' },
-  { x: 0.30, y: 4.94, wall: 'l' },
-  { x: 0.30, y: 7.10, wall: 'l' },
-  { x: 0.62, y: 0.30, wall: 'r' },
-  { x: 2.78, y: 0.30, wall: 'r' },
-  { x: 4.94, y: 0.30, wall: 'r' },
-  { x: 7.10, y: 0.30, wall: 'r' }
+  { x: 0.30, y: 1.35, wall: 'l' },
+  { x: 0.30, y: 3.25, wall: 'l' },
+  { x: 0.30, y: 5.15, wall: 'l' },
+  { x: 0.30, y: 7.05, wall: 'l' },
+  { x: 1.35, y: 0.30, wall: 'r' },
+  { x: 3.25, y: 0.30, wall: 'r' },
+  { x: 5.15, y: 0.30, wall: 'r' },
+  { x: 7.05, y: 0.30, wall: 'r' }
 ];
 
 var PAL = {
@@ -1510,10 +1510,10 @@ function deskSVG(i, active) {
     s += pX(x + w + 0.04, y + dd * 0.42, y + dd * 0.58, 31, 33, '#C9B99F');
     mx = x + 0.30; my = y + 0.40;
     s += box3(mx, my, 0.16, dd - 0.8, DESK_H + 64, DESK_H + 16, PAL.screenTop, PAL.screenSide, PAL.screenIn);
-    s += pX(mx + 0.17, my + 0.1, my + dd - 0.9, DESK_H + 58, DESK_H + 22, '#22303F');
-    s += pX(mx + 0.18, my + 0.16, my + dd - 0.96, DESK_H + 52, DESK_H + 49, '#CFE6FA', 'tl tl1');
-    s += pX(mx + 0.18, my + 0.16, my + dd - 1.0, DESK_H + 43, DESK_H + 40, '#8FB9DA', 'tl tl2');
-    s += pX(mx + 0.18, my + 0.16, my + dd - 1.2, DESK_H + 34, DESK_H + 31, '#8FB9DA', 'tl tl3');
+    s += pX(mx + 0.17, my + 0.1, my + dd - 0.9, DESK_H + 58, DESK_H + 22, '#1B2A38');
+    s += pX(mx + 0.19, my + 0.16, my + dd - 0.96, DESK_H + 53, DESK_H + 48, '#E4F1FB', 'tl tl1');
+    s += pX(mx + 0.19, my + 0.16, my + dd - 1.02, DESK_H + 43, DESK_H + 38, '#9CCBEE', 'tl tl2');
+    s += pX(mx + 0.19, my + 0.16, my + dd - 1.24, DESK_H + 33, DESK_H + 28, '#9CCBEE', 'tl tl3');
     s += box3(mx - 0.06, my + 0.12, 0.4, dd - 0.92, DESK_H + 6, DESK_H, '#EFF3F8', '#DCE3EB', '#C9D3DF');
   } else {
     s += pY(y + dd + 0.02, x + 0.2, x + w - 0.2, 8, 20, '#F7F2EA');
@@ -1522,10 +1522,10 @@ function deskSVG(i, active) {
     s += pY(y + dd + 0.04, x + w * 0.42, x + w * 0.58, 31, 33, '#C9B99F');
     mx = x + 0.40; my = y + 0.30;
     s += box3(mx, my, w - 0.8, 0.16, DESK_H + 64, DESK_H + 16, PAL.screenTop, PAL.screenSide, PAL.screenSide);
-    s += pY(my + 0.17, mx + 0.1, mx + w - 0.9, DESK_H + 58, DESK_H + 22, '#22303F');
-    s += pY(my + 0.18, mx + 0.16, mx + w - 0.96, DESK_H + 52, DESK_H + 49, '#CFE6FA', 'tl tl1');
-    s += pY(my + 0.18, mx + 0.16, mx + w - 1.0, DESK_H + 43, DESK_H + 40, '#8FB9DA', 'tl tl2');
-    s += pY(my + 0.18, mx + 0.16, mx + w - 1.2, DESK_H + 34, DESK_H + 31, '#8FB9DA', 'tl tl3');
+    s += pY(my + 0.17, mx + 0.1, mx + w - 0.9, DESK_H + 58, DESK_H + 22, '#1B2A38');
+    s += pY(my + 0.19, mx + 0.16, mx + w - 0.96, DESK_H + 53, DESK_H + 48, '#E4F1FB', 'tl tl1');
+    s += pY(my + 0.19, mx + 0.16, mx + w - 1.02, DESK_H + 43, DESK_H + 38, '#9CCBEE', 'tl tl2');
+    s += pY(my + 0.19, mx + 0.16, mx + w - 1.24, DESK_H + 33, DESK_H + 28, '#9CCBEE', 'tl tl3');
     s += box3(mx + 0.12, my - 0.06, w - 0.92, 0.4, DESK_H + 6, DESK_H, '#EFF3F8', '#DCE3EB', '#C9D3DF');
   }
 
