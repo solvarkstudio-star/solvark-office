@@ -859,7 +859,7 @@
     <div class="stats">
       <div class="stat"><b class="num" id="stWorking">2<small>/8</small></b><span>근무 중</span></div>
       <div class="stat"><b class="num">6<small>권</small></b><span>탑재 자료</span></div>
-      <div class="stat"><b class="num">20,773</b><span>지침 글자</span></div>
+      <div class="stat"><b class="num" id="stChars">25,176</b><span>지침 글자</span></div>
     </div>
   </section>
 
@@ -1694,8 +1694,11 @@ setInterval(idleLoop, 8200);
    ============================================================ */
 function refreshTexts() {
   var work = 0;
-  EMP.forEach(function (e) { if (statusOf(e.no) === 'active') work++; });
+  var chars = 0;
+  EMP.forEach(function (e) { if (statusOf(e.no) === 'active') work++; chars += e.chars; });
   document.getElementById('stWorking').innerHTML = work + '<small>/8</small>';
+  var sc = document.getElementById('stChars');
+  if (sc) sc.textContent = chars.toLocaleString('en-US');
   document.getElementById('liveTxt').textContent = work + ' 근무';
   document.getElementById('panelNote').textContent = meeting ? '회의 중' : '누르면 프로필';
 
