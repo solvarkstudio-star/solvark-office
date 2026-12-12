@@ -2412,14 +2412,13 @@ function walkerSet(r) {
 }
 
 function walkTo(xPct, yPct, cb) {
-  var st = document.getElementById('stage');
-  var rect = st ? st.getBoundingClientRect() : { width: 1200, height: 960 };
   var fromX = parseFloat(walkerEl.style.left) || 0;
   var fromY = parseFloat(walkerEl.style.top) || 0;
-  var dx = (xPct - fromX) / 100 * rect.width;
-  var dy = (yPct - fromY) / 100 * rect.height;
+  var dx = xPct - fromX;
+  var dy = yPct - fromY;
+  /* 화면 크기와 상관없이 같은 속도로 걷게 — 무대 대비 거리로 시간을 잡는다 */
   var dist = Math.sqrt(dx * dx + dy * dy);
-  var dur = Math.round(Math.min(2800, Math.max(850, dist * 3.2)));
+  var dur = Math.round(Math.min(2800, Math.max(950, 700 + dist * 26)));
   walkerEl.classList.toggle('flip', xPct < fromX - 0.2);
   walkerEl.style.setProperty('--dur', dur + 'ms');
   void walkerEl.offsetWidth;
