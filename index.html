@@ -892,7 +892,7 @@
     </div>
     <div class="callbox">
       <div class="callbody">
-        <textarea id="cmdInput" rows="3" autocomplete="off" spellcheck="false" placeholder="여기에 시킬 말을 적으세요 (예: 카피라이터, 크몽 제목 3개 더 써줘)"></textarea>
+        <textarea id="cmdInput" rows="3" autocomplete="off" spellcheck="false" placeholder="여기에 시킬 말을 적으세요 (예: 마케팅총괄, 이번 주 릴스 3편이랑 DM 자동화 짜줘)"></textarea>
         <div class="chips" id="callChips"></div>
         <div class="callrow">
           <button type="button" class="micbtn" id="micBtn" aria-pressed="false"><span class="mic-ic" aria-hidden="true">🎙️</span><span id="micLabel">말로 입력</span></button>
@@ -937,7 +937,7 @@
       <div class="sec-note">와플에게 전달</div>
     </div>
     <div class="plinks">
-      <a class="plink" href="#" data-copy="AI 오피스에서 01 카피라이터에게 자개·사주 원데이 6단계 상세페이지 카피 다듬어 달라고 해 줘."><span>01 카피라이터 — 6단계 상세페이지 카피</span><i>COPY &#8594;</i></a>
+      <a class="plink" href="#" data-copy="AI 오피스에서 01 마케팅총괄에게 이번 주 인스타 릴스·유튜브 쇼츠 대본 3편이랑 매니챗 댓글 키워드 DM 시나리오 짜 달라고 해 줘."><span>01 마케팅총괄 — 릴스·쇼츠 3편 + DM 자동화</span><i>MKT &#8594;</i></a>
       <a class="plink" href="#" data-copy="AI 오피스에서 02 사업기획에게 2027 모두의 창업 3차 사업계획서 초안 채점해 달라고 해 줘."><span>02 사업기획 — 3차 사업계획서 채점</span><i>PLAN &#8594;</i></a>
       <a class="plink" href="#" data-copy="AI 오피스에서 07 크래노프리에게 1월 자개 체험 상품 구성이랑 마진 잡아 달라고 해 줘."><span>07 크래노프리 — 자개 체험 상품 구성</span><i>CRAFT &#8594;</i></a>
       <a class="plink" href="#" data-copy="AI 오피스에서 08 매일대본에게 내일 올릴 사주 팩폭 쇼츠 대본 3편 뽑아 달라고 해 줘."><span>08 매일대본 — 사주 쇼츠 대본 3편</span><i>SCRIPT &#8594;</i></a>
@@ -1048,7 +1048,7 @@
 
     <div class="sheet-acts">
       <a class="act primary" id="sheetRoom" href="https://claude.ai/projects" target="_blank" rel="noopener">클로드 방 열기 &#8599;</a>
-      <a class="act" data-for="01" href="#" data-copy="AI 오피스에서 01 카피라이터에게 자개·사주 원데이 6단계 상세페이지 카피 다듬어 달라고 해 줘." hidden>지시 문장 복사</a>
+      <a class="act" data-for="01" href="#" data-copy="AI 오피스에서 01 마케팅총괄에게 이번 주 인스타 릴스·유튜브 쇼츠 대본 3편이랑 매니챗 댓글 키워드 DM 시나리오 짜 달라고 해 줘." hidden>지시 문장 복사</a>
       <a class="act" data-for="02" href="#" data-copy="AI 오피스에서 02 사업기획에게 2027 모두의 창업 3차 사업계획서 초안 채점해 달라고 해 줘." hidden>지시 문장 복사</a>
       <a class="act" data-for="03" href="#" data-copy="AI 오피스에서 03 단골방응대에게 오늘 들어온 문의 답장 써 달라고 해 줘." hidden>지시 문장 복사</a>
       <a class="act" data-for="04" href="#" data-copy="AI 오피스에서 04 심사위원압박에게 발표 장표랑 예상 압박질문 뽑아 달라고 해 줘." hidden>지시 문장 복사</a>
@@ -1067,19 +1067,19 @@
    ============================================================ */
 var EMP = [
   {
-    no: '01', code: 'COPY', name: '카피라이터', sub: '상세페이지 · 릴스 문장',
+    no: '01', code: 'MKT', name: '마케팅총괄', sub: '숏츠·릴스·인스타 퍼널',
     ac: '#FF5A5F', kind: 'cat',
-    doing: '자개·사주 원데이 6단계 상세페이지 카피 마무리 중',
-    idle: '다음 카피 브리프 기다리는 중',
-    deliver: ['자개·사주 원데이 6단계 카피 v1', '릴스 후킹 5패턴 시안'],
-    when: '상세페이지, 릴스 대본, CTA 문구가 필요할 때',
+    doing: '주 4회 릴스·쇼츠 퍼널이랑 매니챗 DM 시나리오 짜는 중',
+    idle: '이번 주 콘텐츠 브리프 기다리는 중',
+    deliver: ['쇼츠·릴스 대본 + 캡션 세트', '매니챗 댓글→DM 시나리오', '주간 성과표 1장'],
+    when: '쇼츠·릴스·인스타 콘텐츠, 매니챗 DM 자동화, 유입→결제 퍼널, 성과 분석이 필요할 때',
     duties: [
-      '타깃을 1명으로 좁히고 편견전환퍼널 6단계로 본문을 씀',
-      '릴스 첫 1.5초 후킹 5패턴과 단일 CTA',
-      '없는 후기·수치·최상급은 거절하고 근거로 대체'
+      '채널별 규격으로 쇼츠·릴스·피드 대본과 캡션을 씀',
+      '1개 소재를 3채널로 재활용하고 퍼널 5단계 표를 붙임',
+      '매니챗 키워드→DM 3단과 주간 성과표로 다음 테스트를 정함'
     ],
     books: [['팔리는 문장 스와이프 100', '3.0MB'], ['미끼 오퍼 사전 100', '2.9MB'], ['영업의 정석', '24.2MB']],
-    bookCount: 6, chars: 5139,
+    bookCount: 6, chars: 9542,
     url: 'https://claude.ai/code/project/chan_017ZvDtfgYoD6d7PjtT1HRPX'
   },
   {
@@ -1191,12 +1191,12 @@ var EMP = [
 ];
 
 var BUBBLE = {
-  '01': '6단계 상세페이지 완료!',
+  '01': '릴스·쇼츠 3편이랑 DM 시나리오 완료!',
   '08': '팩폭 쇼츠 대본 3편 완료!'
 };
 
 var MEET_LINES = {
-  '01': '카피 6단계 다 뽑았어요.',
+  '01': '이번 주 콘텐츠랑 DM 시나리오 나왔어요.',
   '02': '계획서 채점부터 볼게요.',
   '03': '문의 3건 답장 대기예요.',
   '04': '예상질문 5개 준비됐어요.',
@@ -1896,7 +1896,7 @@ document.getElementById('sheetToggle').addEventListener('click', function () {
    부르기: 번호·역할 매칭 → 지시 문장 → 복사 → 클로드 방 열기
    ============================================================ */
 var KW = {
-  '01': ['카피', '카피라이터', '상세페이지', '상세 페이지', '상세', '릴스', '문장', '후킹', 'cta', '카드뉴스', '인스타 글', '인스타그램'],
+  '01': ['카피', '카피라이터', '상세페이지', '상세 페이지', '상세', '릴스', '문장', '후킹', 'cta', '카드뉴스', '인스타 글', '인스타그램', '마케팅', '마케터', '유튜브', '쇼츠', '숏츠', '인스타', '퍼널', '자동화', '매니챗', 'manychat', '유입', '전환', '성과'],
   '02': ['사업기획', '사업 기획', '기획', '사업계획', '사업 계획', '계획서', '공모전', '지원사업', '지원 사업', '창업', '채점', 'psst'],
   '03': ['단골', '단골방', '고객', '응대', '문의', '답장', '댓글', '디엠', 'dm', '배송', '환불', '주문'],
   '04': ['심사위원', '심사', '면접', '발표', '장표', 'ppt', '피피티', '압박', '예상질문', '예상 질문'],
