@@ -673,9 +673,10 @@
     border: 1.8px solid var(--ac, var(--coral));
     border-radius: 12px; padding: 8px 10px 9px;
     box-shadow: 0 18px 38px -20px rgba(15,23,42,.6);
-    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .2s ease, visibility 0s linear .22s;
   }
-  .rbub.on { opacity: 1; pointer-events: auto; }
+  .rbub.on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .2s ease; }
   .rbub::after {
     content: ''; position: absolute; left: var(--tail, 50%); bottom: -6px; width: 10px; height: 10px;
     background: #fff; border-right: 1.8px solid var(--ac, var(--coral));
