@@ -48,10 +48,11 @@
   ::selection { background: var(--coral-soft); }
 
   .page {
-    max-width: 1040px;
+    max-width: 1240px;
     margin: 0 auto;
-    padding: 0 16px calc(46px + env(safe-area-inset-bottom));
+    padding: 0 20px calc(46px + env(safe-area-inset-bottom));
   }
+  @media (max-width: 560px) { .page { padding-left: 16px; padding-right: 16px; } }
 
   /* ---------------- top bar ---------------- */
   .topbar {
@@ -122,7 +123,7 @@
   }
 
   /* ---------------- stage ---------------- */
-  .stagewrap { padding: 26px 0 0; max-width: 820px; margin: 0 auto; }
+  .stagewrap { padding: 30px 0 0; max-width: 1120px; margin: 0 auto; }
   .stagebar {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding-bottom: 10px;
@@ -148,9 +149,9 @@
   .stage {
     position: relative;
     width: 100%;
-    aspect-ratio: 760 / 720;
-    border-radius: 16px;
-    background: var(--floor);
+    aspect-ratio: 1000 / 820;
+    border-radius: 18px;
+    background: #E9EEF4;
     border: 1px solid var(--rule);
     box-shadow: 0 1px 0 rgba(15,23,42,.03), 0 12px 28px -18px rgba(15,23,42,.22);
     overflow: visible;
@@ -158,6 +159,12 @@
   }
   .stage svg { display: block; }
   .layer-room, .layer-desks, .layer-critters, .layer-tags { position: absolute; inset: 0; }
+  .layer-room { z-index: 1; }
+  .layer-desks { z-index: 10; }
+  .layer-critters { z-index: 20; }
+  .layer-tags { z-index: 30; }
+  .tbl-wrap { position: absolute; inset: 0; pointer-events: none; }
+  .tbl-wrap svg { width: 100%; height: 100%; display: block; }
   .layer-room svg, .layer-desks svg { width: 100%; height: 100%; }
   .layer-desks, .layer-critters, .layer-tags { pointer-events: none; }
 
@@ -170,13 +177,13 @@
   }
   .tagpin b {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 8px; font-weight: 700; color: var(--ac); letter-spacing: .02em;
+    font-size: 9.5px; font-weight: 700; color: var(--ac); letter-spacing: .02em;
   }
-  .tagpin span { font-size: 8.5px; font-weight: 700; color: var(--ink-2); letter-spacing: -0.02em; }
-  @media (max-width: 430px) {
+  .tagpin span { font-size: 10.5px; font-weight: 700; color: var(--ink-2); letter-spacing: -0.02em; }
+  @media (max-width: 560px) {
     .tagpin { padding: 0 3px; gap: 2px; }
-    .tagpin b { font-size: 7.5px; }
-    .tagpin span { font-size: 8px; }
+    .tagpin b { font-size: 8px; }
+    .tagpin span { font-size: 8.5px; }
   }
 
   /* desk + furniture styling */
@@ -244,8 +251,8 @@
     transform-origin: 50% 100%;
     background: #fff; color: var(--ink);
     border: 1.6px solid var(--ac); border-radius: 11px;
-    padding: 5px 8px; font-size: 10.5px; line-height: 1.36; font-weight: 600;
-    letter-spacing: -0.01em; max-width: 148px; width: max-content;
+    padding: 6px 9px; font-size: 12px; line-height: 1.36; font-weight: 600;
+    letter-spacing: -0.01em; max-width: 178px; width: max-content;
     box-shadow: 0 8px 18px -10px rgba(15,23,42,.4);
     opacity: 0; pointer-events: none; transition: opacity .22s ease, transform .22s ease;
   }
@@ -266,7 +273,7 @@
   .stage-foot {
     margin-top: 9px; display: flex; justify-content: space-between; gap: 10px;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 9px; letter-spacing: .04em; color: var(--muted); line-height: 1.6;
+    font-size: 10px; letter-spacing: .04em; color: var(--muted); line-height: 1.6;
   }
   .stage-foot span:last-child { text-align: right; }
   @media (max-width: 560px) { .stage-foot { font-size: 8.5px; } }
@@ -665,6 +672,25 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; }
+  }
+
+  /* ---------------- 2.5D 도트 디오라마 스킨 ---------------- */
+  .stage { box-shadow: 0 1px 0 rgba(15,23,42,.04), 0 26px 60px -34px rgba(15,23,42,.42); }
+  .desk .tl { fill: #CFE6FA; }
+  .csvg .skin, .csvg .hand, .csvg .neck, .csvg .head { fill: #F7DAC4; }
+  .csvg .hair, .csvg .shirt, .csvg .sleeve { fill: var(--ac); }
+  .csvg .pants { fill: #48586E; }
+  .csvg .shoe { fill: #26313F; }
+  .csvg .bothead { fill: #22303F; }
+  .csvg .botscreen { fill: #9EE3D6; }
+  .csvg .botmouth { fill: #334155; }
+  .csvg .ant { fill: #22303F; stroke: none; }
+  .csvg .mouthr { fill: #22303F; }
+  .csvg .bulb { fill: var(--coral); }
+  .csvg .sh { fill: #0F172A; opacity: .10; }
+  @media (min-width: 900px) {
+    .st-title { font-size: 16px; }
+    .stagebar { padding-bottom: 12px; }
   }
 
   /* ---------- PIN lock (web only) ---------- */
@@ -1235,204 +1261,334 @@ var ROADMAP = [
 ];
 
 /* ============================================================
-   geometry
+   geometry — 2.5D 아이소메트릭 도트 디오라마
    ============================================================ */
-var W = 760, H = 720;
-var DESK_W = 170;
-var ROWS = [130, 288, 446, 604];
-var TABLE = { x: 380, y: 320, rx: 132, ry: 78 };
+var W = 1000, H = 820;
+var CX = 500, CY = 276;          // 그리드 (0,0)의 화면 좌표
+var TW = 50, TH = 25;            // 타일 한 칸의 화면 스텝
+var N = 9;                       // 바닥 9 × 9칸
+var WALL_H = 236;                // 벽 높이(px)
+var DESK_D = 1.12, DESK_L = 1.78, DESK_H = 46;
+var TBL = { c: 4.5, r: 1.15, h: 40 };   // 회의 테이블 중심·반폭·높이
 
-function deskPos(i) {
-  var row = i % 4;
-  var right = i >= 4;
-  return { x: right ? 552 : 38, y: ROWS[row], right: right };
+var DESKS = [
+  { x: 0.30, y: 0.62, wall: 'l' },
+  { x: 0.30, y: 2.78, wall: 'l' },
+  { x: 0.30, y: 4.94, wall: 'l' },
+  { x: 0.30, y: 7.10, wall: 'l' },
+  { x: 0.62, y: 0.30, wall: 'r' },
+  { x: 2.78, y: 0.30, wall: 'r' },
+  { x: 4.94, y: 0.30, wall: 'r' },
+  { x: 7.10, y: 0.30, wall: 'r' }
+];
+
+var PAL = {
+  floorA: '#EEF1F5', floorB: '#E7ECF2', floorLine: '#D8DFE8',
+  wallL: '#F4F0E9', wallR: '#ECE7DE',
+  woodTop: '#F2E8D9', woodY: '#E3D5C1', woodX: '#D3C3AB',
+  screenTop: '#2C3A4B', screenSide: '#22303F', screenIn: '#33445A',
+  leaf1: '#3E9E72', leaf2: '#5BBB8D', leaf3: '#84D0AA',
+  chairTop: '#5E6C80', chairY: '#42505F', chairX: '#35424F',
+  gold: '#F4C55A'
+};
+
+function sx(gx, gy) { return CX + (gx - gy) * TW; }
+function sy(gx, gy, h) { return CY + (gx + gy) * TH - (h || 0); }
+function f1(v) { return v.toFixed(1); }
+function pt(gx, gy, h) { return f1(sx(gx, gy)) + ',' + f1(sy(gx, gy, h)); }
+function pg(pts, fill, cls) {
+  return '<polygon' + (cls ? ' class="' + cls + '"' : '') + ' points="' + pts.join(' ') + '" fill="' + fill + '"/>';
 }
+function box3(x, y, w, d, z1, z0, cTop, cY, cX) {
+  z0 = z0 || 0;
+  return pg([pt(x, y, z1), pt(x + w, y, z1), pt(x + w, y + d, z1), pt(x, y + d, z1)], cTop)
+    + pg([pt(x, y + d, z0), pt(x + w, y + d, z0), pt(x + w, y + d, z1), pt(x, y + d, z1)], cY)
+    + pg([pt(x + w, y, z0), pt(x + w, y + d, z0), pt(x + w, y + d, z1), pt(x + w, y, z1)], cX);
+}
+function pX(x, y1, y2, z1, z2, fill, cls) {
+  return pg([pt(x, y1, z1), pt(x, y2, z1), pt(x, y2, z2), pt(x, y1, z2)], fill, cls);
+}
+function pY(y, x1, x2, z1, z2, fill, cls) {
+  return pg([pt(x1, y, z1), pt(x2, y, z1), pt(x2, y, z2), pt(x1, y, z2)], fill, cls);
+}
+
 function homePos(i) {
-  var d = deskPos(i);
-  return { x: d.right ? d.x + DESK_W - 130 : d.x + 130, y: d.y + 14 };
+  var d = DESKS[i];
+  var gx = d.wall === 'l' ? d.x + DESK_D + 0.42 : d.x + DESK_L / 2;
+  var gy = d.wall === 'l' ? d.y + DESK_L / 2 : d.y + DESK_D + 0.42;
+  return { x: sx(gx, gy), y: sy(gx, gy) };
 }
 function seatPos(i) {
   var a = (-90 + i * 45) * Math.PI / 180;
-  return { x: TABLE.x + 158 * Math.cos(a), y: TABLE.y + 104 * Math.sin(a) + 6 };
+  var gx = TBL.c + 2.35 * Math.cos(a);
+  var gy = TBL.c + 2.35 * Math.sin(a);
+  return { x: sx(gx, gy), y: sy(gx, gy) };
 }
-var COFFEE = { x: 344, y: 606 };
+function deskCenter(i) {
+  var d = DESKS[i];
+  var w = d.wall === 'l' ? DESK_D : DESK_L;
+  var dd = d.wall === 'l' ? DESK_L : DESK_D;
+  return { x: sx(d.x + w / 2, d.y + dd / 2), y: sy(d.x + w / 2, d.y + dd / 2) };
+}
+function coffeePos() { return { x: sx(7.05, 8.05), y: sy(7.05, 8.05) }; }
+var COFFEE = coffeePos();
 
 function pctX(x) { return (x / W * 100).toFixed(3) + '%'; }
 function pctY(y) { return (y / H * 100).toFixed(3) + '%'; }
 
 /* ============================================================
-   room drawing
+   room drawing — 도트 디오라마
    ============================================================ */
-function roomSVG() {
-  var grid = '';
-  for (var gx = 40; gx < W; gx += 40) grid += '<line x1="' + gx + '" y1="48" x2="' + gx + '" y2="702" stroke="#EEF2F8" stroke-width="1"/>';
-  for (var gy = 88; gy < H; gy += 40) grid += '<line x1="18" y1="' + gy + '" x2="742" y2="' + gy + '" stroke="#EEF2F8" stroke-width="1"/>';
+function plantSVG(gx, gy, z, k) {
+  k = k || 1;
+  var x = sx(gx, gy), y = sy(gx, gy, z || 0);
+  var w = 18 * k, h = 22 * k;
+  return '<g transform="translate(' + f1(x) + ',' + f1(y) + ')">'
+    + '<rect x="' + f1(-w / 2) + '" y="' + f1(-h * 0.42) + '" width="' + f1(w) + '" height="' + f1(h * 0.42) + '" fill="#E4E9F0"/>'
+    + '<rect x="' + f1(-w / 2) + '" y="' + f1(-h * 0.42) + '" width="' + f1(w) + '" height="2" fill="#F3F6FA"/>'
+    + '<rect x="' + f1(-w * 0.75) + '" y="' + f1(-h * 0.95) + '" width="' + f1(w * 1.5) + '" height="' + f1(h * 0.42) + '" fill="' + PAL.leaf1 + '"/>'
+    + '<rect x="' + f1(-w * 0.5) + '" y="' + f1(-h * 1.28) + '" width="' + f1(w * 1.0) + '" height="' + f1(h * 0.42) + '" fill="' + PAL.leaf2 + '"/>'
+    + '<rect x="' + f1(-w * 0.25) + '" y="' + f1(-h * 1.56) + '" width="' + f1(w * 0.5) + '" height="' + f1(h * 0.36) + '" fill="' + PAL.leaf3 + '"/>'
+    + '</g>';
+}
 
-  var wins = '';
-  [64, 194, 324, 454, 584].forEach(function (x) {
-    wins += '<rect x="' + x + '" y="24" width="102" height="20" rx="2" fill="#EFF6FD" stroke="#CCDDEE" stroke-width="1.1"/>'
-      + '<line x1="' + (x + 51) + '" y1="24" x2="' + (x + 51) + '" y2="44" stroke="#CCDDEE" stroke-width="1.1"/>';
+function stoolSVG(gx, gy, z0, top) {
+  return box3(gx - 0.26, gy - 0.26, 0.52, 0.52, z0 + 24, z0, top || PAL.chairTop, PAL.chairY, PAL.chairX);
+}
+
+function roomSVG() {
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#E9EEF4"/>';
+
+  // ---- 받침대 ----
+  s += pg([pt(0, 0, -16), pt(N, 0, -16), pt(N, N, -16), pt(0, N, -16)], '#CCD3DD');
+  s += pg([pt(N, 0, 0), pt(N, N, 0), pt(N, N, -16), pt(N, 0, -16)], '#ADB7C5');
+  s += pg([pt(0, N, 0), pt(N, N, 0), pt(N, N, -16), pt(0, N, -16)], '#BAC3D0');
+
+  // ---- 바닥 타일 ----
+  s += pg([pt(0, 0, 0), pt(N, 0, 0), pt(N, N, 0), pt(0, N, 0)], PAL.floorA);
+  var gx, gy;
+  for (gx = 0; gx < N; gx++) {
+    for (gy = 0; gy < N; gy++) {
+      if ((gx + gy) % 2 === 0) continue;
+      s += pg([pt(gx, gy, 0), pt(gx + 1, gy, 0), pt(gx + 1, gy + 1, 0), pt(gx, gy + 1, 0)], PAL.floorB);
+    }
+  }
+  for (gy = 0; gy <= N; gy++) {
+    s += '<line x1="' + f1(sx(gy, 0)) + '" y1="' + f1(sy(gy, 0)) + '" x2="' + f1(sx(gy, N)) + '" y2="' + f1(sy(gy, N)) + '" stroke="' + PAL.floorLine + '" stroke-width="1"/>';
+    s += '<line x1="' + f1(sx(0, gy)) + '" y1="' + f1(sy(0, gy)) + '" x2="' + f1(sx(N, gy)) + '" y2="' + f1(sy(N, gy)) + '" stroke="' + PAL.floorLine + '" stroke-width="1"/>';
+  }
+
+  // ---- 회의 카펫 ----
+  var rcx = sx(TBL.c, TBL.c), rcy = sy(TBL.c, TBL.c);
+  s += '<ellipse cx="' + f1(rcx) + '" cy="' + f1(rcy) + '" rx="' + f1(2.95 * TW * 1.414) + '" ry="' + f1(2.95 * TH * 1.414) + '" fill="#F6D7D2"/>';
+  s += '<ellipse cx="' + f1(rcx) + '" cy="' + f1(rcy) + '" rx="' + f1(2.55 * TW * 1.414) + '" ry="' + f1(2.55 * TH * 1.414) + '" fill="#FBE7E3"/>';
+  s += '<ellipse class="ring" cx="' + f1(rcx) + '" cy="' + f1(rcy) + '" rx="' + f1(2.68 * TW * 1.414) + '" ry="' + f1(2.68 * TH * 1.414) + '"/>';
+
+  // ---- 벽 ----
+  s += pg([pt(0, 0, WALL_H), pt(0, N, WALL_H), pt(0, N, 0), pt(0, 0, 0)], PAL.wallL);
+  s += pg([pt(0, 0, WALL_H), pt(N, 0, WALL_H), pt(N, 0, 0), pt(0, 0, 0)], PAL.wallR);
+  s += pg([pt(0, 0, 10), pt(0, N, 10), pt(0, N, 0), pt(0, 0, 0)], '#E5DED1');
+  s += pg([pt(0, 0, 10), pt(N, 0, 10), pt(N, 0, 0), pt(0, 0, 0)], '#DDD5C6');
+  s += pg([pt(0, 0, WALL_H), pt(0, N, WALL_H), pt(0, N, WALL_H - 9), pt(0, 0, WALL_H - 9)], '#E8E1D5');
+  s += pg([pt(0, 0, WALL_H), pt(N, 0, WALL_H), pt(N, 0, WALL_H - 9), pt(0, 0, WALL_H - 9)], '#E0D8CA');
+
+  // 왼쪽 벽 창문 2개
+  [[1.1, 2.9], [4.35, 6.15]].forEach(function (w) {
+    s += pX(0.5, w[0], w[1], 104, 212, '#D9EAF7');
+    s += pX(0.7, w[0], w[1], 208, 212, '#FCFDFF');
+    s += pX(0.7, w[0], w[1], 104, 108, '#FCFDFF');
+    s += pX(0.7, w[0], w[0] + 0.07, 104, 212, '#FCFDFF');
+    s += pX(0.7, w[1] - 0.07, w[1], 104, 212, '#FCFDFF');
+    var mid = (w[0] + w[1]) / 2;
+    s += pX(0.7, mid - 0.035, mid + 0.035, 104, 212, '#FCFDFF');
+    s += pX(0.7, w[0], w[1], 156, 159, '#FCFDFF');
+    s += pX(0.9, w[0] - 0.08, w[1] + 0.08, 96, 104, '#EDE7DC');
+    s += pX(1.1, w[0] + 0.14, w[0] + 0.5, 168, 204, '#EAF4FC');
+  });
+  // 오른쪽 벽 창문 2개
+  [[1.2, 3.0], [5.1, 6.9]].forEach(function (w) {
+    s += pY(0.5, w[0], w[1], 104, 212, '#D9EAF7');
+    s += pY(0.7, w[0], w[1], 208, 212, '#FCFDFF');
+    s += pY(0.7, w[0], w[1], 104, 108, '#FCFDFF');
+    s += pY(0.7, w[0], w[0] + 0.07, 104, 212, '#FCFDFF');
+    s += pY(0.7, w[1] - 0.07, w[1], 104, 212, '#FCFDFF');
+    var mid2 = (w[0] + w[1]) / 2;
+    s += pY(0.7, mid2 - 0.035, mid2 + 0.035, 104, 212, '#FCFDFF');
+    s += pY(0.7, w[0], w[1], 156, 159, '#FCFDFF');
+    s += pY(0.9, w[0] - 0.08, w[1] + 0.08, 96, 104, '#EDE7DC');
   });
 
-  // chairs behind each desk sit under the critters
-  var deskChairs = '', deskShadows = '';
-  for (var d = 0; d < 8; d++) {
-    var h = homePos(d);
-    var dd = deskPos(d);
-    deskShadows += '<ellipse cx="' + (dd.x + DESK_W / 2) + '" cy="' + (dd.y + 65) + '" rx="93" ry="8" fill="#0F172A" opacity=".05"/>';
-    deskChairs += '<g>'
-      + '<rect x="' + (h.x - 48) + '" y="' + (h.y - 58) + '" width="96" height="56" rx="19" fill="#EDF2F8" stroke="#D8E1EB" stroke-width="1.3"/>'
-      + '<rect x="' + (h.x - 39) + '" y="' + (h.y - 49) + '" width="78" height="38" rx="13" fill="#F8FBFE"/>'
-      + '<ellipse cx="' + h.x + '" cy="' + (h.y - 4) + '" rx="38" ry="9" fill="#E4EBF4"/>'
-      + '</g>';
-  }
+  // 벽 액자 (코랄·민트)
+  s += pX(0.5, 6.75, 7.7, 126, 198, '#FF6B62');
+  s += pX(0.8, 6.95, 7.5, 140, 186, '#FFFFFF');
+  s += pX(1.0, 7.05, 7.4, 150, 176, '#FFD8D4');
+  s += pY(0.5, 3.5, 4.45, 130, 200, '#4FBFA8');
+  s += pY(0.8, 3.7, 4.25, 144, 188, '#FFFFFF');
+  s += pY(1.0, 3.8, 4.15, 154, 178, '#D3EEE7');
 
-  var chairs = '';
-  for (var i = 0; i < 8; i++) {
-    var a = (-90 + i * 45) * Math.PI / 180;
-    var cx = (TABLE.x + 152 * Math.cos(a)).toFixed(1);
-    var cy = (TABLE.y + 96 * Math.sin(a)).toFixed(1);
-    var deg = ((a * 180 / Math.PI) + 90).toFixed(1);
-    chairs += '<g transform="rotate(' + deg + ' ' + cx + ' ' + cy + ')">'
-      + '<rect x="' + (cx - 15) + '" y="' + (cy - 6) + '" width="30" height="13" rx="5.5" fill="#E9EFF7" stroke="#C6D2E0" stroke-width="1.2"/>'
-      + '<path d="M' + (Number(cx) - 15) + ',' + (Number(cy) - 5) + ' q15,-9 30,0" fill="#DDE6F1" stroke="#C6D2E0" stroke-width="1.2"/>'
-      + '</g>';
-  }
+  // 오른쪽 벽 선반 + 화분
+  s += pY(0.9, 1.05, 2.15, 146, 154, '#E2D8C8');
+  s += plantSVG(1.3, 0.04, 154, 0.45) + plantSVG(1.65, 0.04, 154, 0.55) + plantSVG(1.98, 0.04, 154, 0.4);
 
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-    + '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="16" fill="#F8FAFC"/>'
-    + grid
-    + '<rect x="18" y="18" width="724" height="684" rx="10" fill="#FDFEFF" fill-opacity="0" stroke="#1E293B" stroke-width="2.4"/>'
-    + '<rect x="18" y="18" width="724" height="30" fill="#FFFFFF"/>'
-    + wins
-    + '<line x1="18" y1="48" x2="742" y2="48" stroke="#1E293B" stroke-width="2.4"/>'
-    + '<line x1="20" y1="50" x2="740" y2="50" stroke="#E7EDF4" stroke-width="1"/>'
-    + deskShadows
-    + deskChairs
-    // rug
-    + '<ellipse cx="' + TABLE.x + '" cy="' + TABLE.y + '" rx="200" ry="132" fill="#EEF3F9"/>'
-    + '<ellipse class="ring" cx="' + TABLE.x + '" cy="' + TABLE.y + '" rx="190" ry="124"/>'
-    + chairs
-    // table
-    + '<ellipse cx="' + TABLE.x + '" cy="' + (TABLE.y + 9) + '" rx="' + TABLE.rx + '" ry="' + TABLE.ry + '" fill="#E4EBF4"/>'
-    + '<ellipse cx="' + TABLE.x + '" cy="' + TABLE.y + '" rx="' + TABLE.rx + '" ry="' + TABLE.ry + '" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>'
-    + '<ellipse cx="' + TABLE.x + '" cy="' + TABLE.y + '" rx="' + (TABLE.rx - 12) + '" ry="' + (TABLE.ry - 9) + '" fill="#FCFDFF" stroke="#E7EDF4" stroke-width="1"/>'
-    + '<rect x="' + (TABLE.x - 21) + '" y="' + (TABLE.y - 8) + '" width="42" height="16" rx="5" fill="#FFF1F2" stroke="#FFC9CB" stroke-width="1.1"/>'
-    + '<circle cx="' + (TABLE.x - 7) + '" cy="' + TABLE.y + '" r="3.2" fill="#FF5A5F"/>'
-    + '<circle cx="' + (TABLE.x + 8) + '" cy="' + TABLE.y + '" r="3.2" fill="#1E293B"/>'
-    + '<text x="' + TABLE.x + '" y="' + (TABLE.y + 112) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="3.2" fill="#94A3B8">MEETING</text>'
-    // coffee corner
-    + '<g>'
-    +   '<rect x="248" y="630" width="196" height="64" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>'
-    +   '<rect x="248" y="642" width="196" height="2" fill="#E7EDF4"/>'
-    +   '<rect x="262" y="582" width="54" height="48" rx="5" fill="#1E293B"/>'
-    +   '<rect x="268" y="588" width="20" height="9" rx="2" fill="#FF5A5F"/>'
-    +   '<rect x="268" y="602" width="42" height="4" rx="2" fill="#475569"/>'
-    +   '<rect x="268" y="611" width="42" height="4" rx="2" fill="#475569"/>'
-    +   '<circle cx="336" cy="626" r="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>'
-    +   '<circle cx="352" cy="626" r="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>'
-    +   '<rect x="396" y="620" width="22" height="7" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>'
-    +   '<rect x="403" y="613" width="8" height="7" rx="2" fill="#FF5A5F" opacity=".75"/>'
-    +   '<text x="252" y="684" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="2.4" fill="#94A3B8">COFFEE</text>'
-    + '</g>'
-    // plants
-    + plantSVG(34, 84) + plantSVG(726, 84) + plantSVG(228, 682) + plantSVG(470, 686) + plantSVG(392, 148)
-    // door
-    + '<g>'
-    +   '<rect x="598" y="692" width="94" height="14" fill="#F8FAFC"/>'
-    +   '<line x1="598" y1="690" x2="598" y2="702" stroke="#1E293B" stroke-width="2.4"/>'
-    +   '<line x1="692" y1="690" x2="692" y2="702" stroke="#1E293B" stroke-width="2.4"/>'
-    +   '<path d="M602 698 q54 -30 86 -1" fill="none" stroke="#CFD9E4" stroke-width="1.1" stroke-dasharray="3 3"/>'
-    + '</g>'
-    + '</svg>';
+  // 오른쪽 벽 문
+  s += pY(0.6, 7.45, 8.35, 0, 106, '#EFE8DC');
+  s += pY(0.9, 7.55, 8.25, 8, 98, '#E4DACB');
+  s += pY(1.1, 7.95, 8.05, 46, 54, PAL.gold);
+
+  // ---- 바닥 소품 ----
+  // 책상 의자
+  DESKS.forEach(function (d) {
+    var hx = d.wall === 'l' ? d.x + DESK_D + 0.95 : d.x + DESK_L / 2;
+    var hy = d.wall === 'l' ? d.y + DESK_L / 2 : d.y + DESK_D + 0.95;
+    s += stoolSVG(hx, hy, 0);
+    if (d.wall === 'l') s += box3(hx + 0.16, hy - 0.26, 0.12, 0.52, 52, 24, '#6C7B8F', '#4B596A', '#3C4857');
+    else s += box3(hx - 0.26, hy + 0.16, 0.52, 0.12, 52, 24, '#6C7B8F', '#4B596A', '#3C4857');
+  });
+  // 회의 자리 스툴
+  for (var k = 0; k < 8; k++) {
+    var a = (-90 + k * 45) * Math.PI / 180;
+    s += stoolSVG(TBL.c + 2.35 * Math.cos(a), TBL.c + 2.35 * Math.sin(a), 0);
+  }
+  // 커피 코너
+  s += box3(7.3, 6.2, 1.2, 0.82, 34, 0, '#FFFFFF', '#EEF1F5', '#DFE5EC');
+  s += box3(7.42, 6.32, 0.42, 0.34, 66, 34, '#22303F', '#1B2733', '#151F29');
+  s += box3(7.5, 6.4, 0.16, 0.1, 60, 56, '#FF6B62', '#E85C54', '#D14F48');
+  s += box3(8.0, 6.35, 0.16, 0.16, 45, 34, '#FFFFFF', '#E9EEF4', '#DCE3EB');
+  s += box3(8.2, 6.6, 0.16, 0.16, 45, 34, '#FFFFFF', '#E9EEF4', '#DCE3EB');
+  // 소파
+  s += box3(2.15, 7.55, 1.95, 0.78, 26, 0, '#8C97A8', '#6B7686', '#5A6473');
+  s += box3(2.15, 7.55, 1.95, 0.18, 54, 0, '#9AA5B6', '#79839A', '#65707F');
+  s += box3(2.32, 7.8, 0.62, 0.5, 36, 26, '#FF8A80', '#F4736A', '#E9635A');
+  s += box3(3.12, 7.8, 0.62, 0.5, 36, 26, '#7FD3C0', '#5FBCA8', '#4FA791');
+  // 화분들
+  s += plantSVG(0.55, 0.55, 0, 1.5) + plantSVG(8.5, 0.55, 0, 1.1);
+  s += plantSVG(0.55, 8.45, 0, 1.1) + plantSVG(8.55, 8.0, 0, 1.35);
+  s += plantSVG(4.2, 8.5, 0, 0.9) + plantSVG(5.6, 8.55, 0, 0.75);
+  // 탁자 위 미팅 라벨
+  s += '<text x="' + f1(sx(TBL.c, TBL.c)) + '" y="' + f1(sy(TBL.c, TBL.c) + 96) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="3.4" fill="#B0877F">MEETING</text>';
+  s += '</svg>';
+  return s;
 }
 
-function plantSVG(x, y) {
-  return '<g transform="translate(' + x + ',' + y + ')">'
-    + '<ellipse cx="0" cy="2" rx="12" ry="3" fill="#0F172A" opacity=".05"/>'
-    + '<path d="M-10,-14 L10,-14 L8,2 L-8,2 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>'
-    + '<ellipse cx="0" cy="-26" rx="7" ry="11" fill="#34A46F"/>'
-    + '<ellipse cx="-8" cy="-20" rx="6" ry="8" fill="#58BE8B"/>'
-    + '<ellipse cx="8" cy="-20" rx="6" ry="8" fill="#58BE8B"/>'
-    + '<ellipse cx="0" cy="-33" rx="4" ry="7" fill="#6FD3A0"/>'
-    + '</g>';
+/* 회의 테이블 — 캐릭터 레이어 안에 z-index로 끼워 넣는다 */
+function tableSVG() {
+  var c = TBL.c, r = TBL.r, h = TBL.h;
+  var s = '';
+  [[-0.82, -0.82], [0.82, -0.82], [-0.82, 0.82], [0.82, 0.82]].forEach(function (p) {
+    s += box3(c + p[0] - 0.09, c + p[1] - 0.09, 0.18, 0.18, h - 12, 0, '#DCCEBC', '#CBBBA6', '#BAA891');
+  });
+  s += box3(c - r, c - r, 2 * r, 2 * r, h, h - 12, PAL.woodTop, PAL.woodY, PAL.woodX);
+  s += pg([pt(c - r + 0.08, c - r + 0.08, h), pt(c + r - 0.08, c - r + 0.08, h), pt(c + r - 0.08, c + r - 0.08, h), pt(c - r + 0.08, c + r - 0.08, h)], '#F8F0E4');
+  s += plantSVG(c, c, h, 0.8);
+  s += box3(c - 0.62, c + 0.26, 0.15, 0.15, h + 10, h, '#FFFFFF', '#E9EEF4', '#DCE3EB');
+  s += box3(c + 0.44, c - 0.5, 0.15, 0.15, h + 10, h, '#FFE0DC', '#F5C6C1', '#E9B2AC');
+  s += box3(c + 0.48, c + 0.42, 0.15, 0.15, h + 10, h, '#FFFFFF', '#E9EEF4', '#DCE3EB');
+  s += box3(c - 0.55, c - 0.55, 0.22, 0.18, h + 8, h, '#D3EEE7', '#B7DCD2', '#9CC9BE');
+  return s;
 }
 
-/* desk art: local coords, back edge of the surface at (0,0), width DESK_W */
 function deskSVG(i, active) {
-  var d = deskPos(i);
-  var tf = d.right
-    ? 'translate(' + (d.x + DESK_W) + ',' + d.y + ') scale(-1,1)'
-    : 'translate(' + d.x + ',' + d.y + ')';
-  return '<g class="desk' + (active ? ' active' : '') + '" style="--ac:' + EMP[i].ac + '" transform="' + tf + '">'
-    + '<path class="top" d="M12,0 L158,0 L170,26 L0,26 Z"/>'
-    + '<rect class="front" x="0" y="26" width="170" height="36"/>'
-    + '<line class="seam" x1="5" y1="45" x2="165" y2="45"/>'
-    + '<line class="seam" x1="3" y1="59" x2="167" y2="59"/>'
-    + '<rect class="handle" x="64" y="33" width="42" height="3.4" rx="1.7"/>'
-    + '<ellipse class="glow" cx="58" cy="-28" rx="50" ry="32"/>'
-    + '<rect class="mon" x="22" y="-50" width="68" height="46" rx="5"/>'
-    + '<rect class="monin" x="26" y="-46" width="60" height="38" rx="3"/>'
-    + '<rect class="tl tl1" x="31" y="-40" width="28" height="3" rx="1.5"/>'
-    + '<rect class="tl tl2" x="31" y="-33" width="40" height="3" rx="1.5"/>'
-    + '<rect class="tl tl3" x="31" y="-26" width="20" height="3" rx="1.5"/>'
-    + '<circle class="dotidle" cx="56" cy="-28" r="2.6"/>'
-    + '<rect class="stand" x="52" y="-10" width="8" height="6"/>'
-    + '<rect class="stand" x="44" y="-5" width="24" height="4" rx="2"/>'
-    + '<path class="kb" d="M97,5 L151,5 L155,19 L93,19 Z"/>'
-    + '<rect class="mug" x="149" y="6" width="13" height="11" rx="2.5"/>'
-    + '<path class="paper" d="M8,12 L30,12 L32,22 L6,22 Z"/>'
-    + '<g transform="translate(10,2)">'
-    +   '<path d="M-6,-9 L6,-9 L5,1 L-5,1 Z" fill="#E2E8F0"/>'
-    +   '<ellipse cx="0" cy="-14" rx="4.4" ry="6.4" fill="#34A46F"/>'
-    +   '<ellipse cx="-5" cy="-10" rx="3.4" ry="4.4" fill="#58BE8B"/>'
-    +   '<ellipse cx="5" cy="-10" rx="3.4" ry="4.4" fill="#58BE8B"/>'
-    + '</g>'
-    + '</g>';
+  var d = DESKS[i];
+  var w = d.wall === 'l' ? DESK_D : DESK_L;
+  var dd = d.wall === 'l' ? DESK_L : DESK_D;
+  var x = d.x, y = d.y;
+  var s = '<g class="desk' + (active ? ' active' : '') + '" style="--ac:' + EMP[i].ac + '">';
+  var ccx = x + w / 2, ccy = y + dd / 2;
+
+  s += '<ellipse class="glow" cx="' + f1(sx(ccx, ccy)) + '" cy="' + f1(sy(ccx, ccy, DESK_H)) + '" rx="60" ry="26"/>';
+  s += box3(x, y, w, dd, DESK_H, 0, PAL.woodTop, PAL.woodY, PAL.woodX);
+  s += pg([pt(x + 0.08, y + 0.08, DESK_H), pt(x + w - 0.08, y + 0.08, DESK_H), pt(x + w - 0.08, y + dd - 0.08, DESK_H), pt(x + 0.08, y + dd - 0.08, DESK_H)], '#F8F0E4');
+
+  var mx, my;
+  if (d.wall === 'l') {
+    s += pX(x + w + 0.02, y + 0.2, y + dd - 0.2, 8, 20, '#F7F2EA');
+    s += pX(x + w + 0.02, y + 0.2, y + dd - 0.2, 24, 36, '#F7F2EA');
+    s += pX(x + w + 0.04, y + dd * 0.42, y + dd * 0.58, 15, 17, '#C9B99F');
+    s += pX(x + w + 0.04, y + dd * 0.42, y + dd * 0.58, 31, 33, '#C9B99F');
+    mx = x + 0.30; my = y + 0.40;
+    s += box3(mx, my, 0.16, dd - 0.8, DESK_H + 64, DESK_H + 16, PAL.screenTop, PAL.screenSide, PAL.screenIn);
+    s += pX(mx + 0.17, my + 0.1, my + dd - 0.9, DESK_H + 58, DESK_H + 22, '#22303F');
+    s += pX(mx + 0.18, my + 0.16, my + dd - 0.96, DESK_H + 52, DESK_H + 49, '#CFE6FA', 'tl tl1');
+    s += pX(mx + 0.18, my + 0.16, my + dd - 1.0, DESK_H + 43, DESK_H + 40, '#8FB9DA', 'tl tl2');
+    s += pX(mx + 0.18, my + 0.16, my + dd - 1.2, DESK_H + 34, DESK_H + 31, '#8FB9DA', 'tl tl3');
+    s += box3(mx - 0.06, my + 0.12, 0.4, dd - 0.92, DESK_H + 6, DESK_H, '#EFF3F8', '#DCE3EB', '#C9D3DF');
+  } else {
+    s += pY(y + dd + 0.02, x + 0.2, x + w - 0.2, 8, 20, '#F7F2EA');
+    s += pY(y + dd + 0.02, x + 0.2, x + w - 0.2, 24, 36, '#F7F2EA');
+    s += pY(y + dd + 0.04, x + w * 0.42, x + w * 0.58, 15, 17, '#C9B99F');
+    s += pY(y + dd + 0.04, x + w * 0.42, x + w * 0.58, 31, 33, '#C9B99F');
+    mx = x + 0.40; my = y + 0.30;
+    s += box3(mx, my, w - 0.8, 0.16, DESK_H + 64, DESK_H + 16, PAL.screenTop, PAL.screenSide, PAL.screenSide);
+    s += pY(my + 0.17, mx + 0.1, mx + w - 0.9, DESK_H + 58, DESK_H + 22, '#22303F');
+    s += pY(my + 0.18, mx + 0.16, mx + w - 0.96, DESK_H + 52, DESK_H + 49, '#CFE6FA', 'tl tl1');
+    s += pY(my + 0.18, mx + 0.16, mx + w - 1.0, DESK_H + 43, DESK_H + 40, '#8FB9DA', 'tl tl2');
+    s += pY(my + 0.18, mx + 0.16, mx + w - 1.2, DESK_H + 34, DESK_H + 31, '#8FB9DA', 'tl tl3');
+    s += box3(mx + 0.12, my - 0.06, w - 0.92, 0.4, DESK_H + 6, DESK_H, '#EFF3F8', '#DCE3EB', '#C9D3DF');
+  }
+
+  s += box3(x + 0.62, y + 0.14, 0.16, 0.16, DESK_H + 11, DESK_H, '#FFFFFF', '#E9EEF4', '#DCE3EB');
+  s += box3(x + 0.68, y + 0.06, 0.1, 0.08, DESK_H + 16, DESK_H + 11, '#7FD3C0', '#5FBCA8', '#4FA791');
+  s += plantSVG(x + 0.85, y + dd - 0.18, DESK_H, 0.5);
+  s += '<circle class="dotidle" cx="' + f1(sx(d.wall === 'l' ? mx + 0.2 : mx + 0.5, d.wall === 'l' ? my + dd / 2 : my + 0.2)) + '" cy="' + f1(sy(d.wall === 'l' ? mx + 0.2 : mx + 0.5, d.wall === 'l' ? my + dd / 2 : my + 0.2, DESK_H + 40)) + '" r="2.6"/>';
+  s += '</g>';
+  return s;
 }
 
-/* critter art: viewBox 0 0 80 100, feet at (40, 98) */
+/* 캐릭터 — 20 × 25 도트 스프라이트, 발끝 (40, 98) */
 function critterSVG(kind) {
-  var ears = '';
+  var ears;
   if (kind === 'cat') {
-    ears = '<path class="ear" d="M17 24 L12 3 L35 15 Z"/><path class="ear" d="M63 24 L68 3 L45 15 Z"/>'
-      + '<path class="earin" d="M20 22 L17.5 10 L30 16 Z" opacity=".55"/><path class="earin" d="M60 22 L62.5 10 L50 16 Z" opacity=".55"/>';
+    ears = '<rect class="ear" x="20" y="12" width="12" height="8"/>'
+      + '<rect class="ear" x="24" y="8" width="8" height="6"/>'
+      + '<rect class="ear" x="48" y="12" width="12" height="8"/>'
+      + '<rect class="ear" x="48" y="8" width="8" height="6"/>';
   } else if (kind === 'bunny') {
-    ears = '<rect class="ear" x="22" y="-6" width="10" height="26" rx="5" transform="rotate(-7 27 7)"/>'
-      + '<rect class="ear" x="48" y="-6" width="10" height="26" rx="5" transform="rotate(7 53 7)"/>'
-      + '<rect class="earin" x="25" y="-3" width="4" height="18" rx="2" transform="rotate(-7 27 6)" opacity=".6"/>'
-      + '<rect class="earin" x="51" y="-3" width="4" height="18" rx="2" transform="rotate(7 53 6)" opacity=".6"/>';
+    ears = '<rect class="ear" x="26" y="0" width="8" height="24"/>'
+      + '<rect class="ear" x="46" y="0" width="8" height="24"/>'
+      + '<rect class="earin" x="28" y="4" width="4" height="15" opacity=".7"/>'
+      + '<rect class="earin" x="48" y="4" width="4" height="15" opacity=".7"/>';
   } else if (kind === 'fox') {
-    ears = '<path class="ear" d="M15 30 L7 2 L37 16 Z"/><path class="ear" d="M65 30 L73 2 L43 16 Z"/>'
-      + '<path class="earin" d="M19 26 L14 10 L31 18 Z" opacity=".5"/><path class="earin" d="M61 26 L66 10 L49 18 Z" opacity=".5"/>';
+    ears = '<rect class="ear" x="18" y="16" width="14" height="8"/>'
+      + '<rect class="ear" x="22" y="8" width="10" height="10"/>'
+      + '<rect class="ear" x="48" y="16" width="14" height="8"/>'
+      + '<rect class="ear" x="48" y="8" width="10" height="10"/>';
   } else {
-    ears = '<rect class="ear" x="10" y="26" width="7" height="14" rx="3"/>'
-      + '<rect class="ear" x="63" y="26" width="7" height="14" rx="3"/>'
-      + '<line class="antenna" x1="40" y1="14" x2="40" y2="4"/>';
+    ears = '<rect class="ant" x="38" y="2" width="4" height="16"/>'
+      + '<rect class="bulb" x="35" y="0" width="10" height="8"/>';
   }
 
   var head = kind === 'bot'
-    ? '<rect class="hd" x="14" y="13" width="52" height="43" rx="11"/>'
-    : '<rect class="hd" x="12" y="14" width="56" height="44" rx="19"/>';
+    ? '<rect class="bothead" x="22" y="16" width="36" height="34"/>'
+      + '<rect class="botscreen" x="26" y="22" width="28" height="21"/>'
+      + '<g class="eyes"><rect class="eye" x="30" y="28" width="6" height="6"/><rect class="eye" x="44" y="28" width="6" height="6"/></g>'
+      + '<rect class="botmouth" x="34" y="38" width="12" height="3"/>'
+    : '<rect class="head" x="22" y="18" width="36" height="32"/>'
+      + '<rect class="hair" x="22" y="14" width="36" height="12"/>'
+      + '<rect class="hair" x="18" y="22" width="6" height="14"/>'
+      + '<rect class="hair" x="56" y="22" width="6" height="14"/>'
+      + '<rect class="mz" x="28" y="32" width="24" height="14"/>'
+      + '<g class="eyes"><rect class="eye" x="30" y="26" width="6" height="6"/><rect class="eye" x="44" y="26" width="6" height="6"/></g>'
+      + '<rect class="chk" x="22" y="38" width="6" height="5" opacity=".45"/>'
+      + '<rect class="chk" x="52" y="38" width="6" height="5" opacity=".45"/>'
+      + '<rect class="mouthr" x="38" y="40" width="4" height="3"/>';
 
   return '<svg class="csvg" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-    + '<ellipse class="sh" cx="40" cy="97" rx="21" ry="4.5" opacity=".09"/>'
+    + '<ellipse class="sh" cx="40" cy="97" rx="20" ry="4"/>'
     + '<g class="body-g">'
-    + ears
-    + (kind === 'bot' ? '<circle class="bulb" cx="40" cy="3" r="3.4"/>' : '')
+    + '<rect class="pants" x="26" y="78" width="10" height="14"/>'
+    + '<rect class="pants" x="44" y="78" width="10" height="14"/>'
+    + '<rect class="shoe" x="22" y="92" width="16" height="6"/>'
+    + '<rect class="shoe" x="42" y="92" width="16" height="6"/>'
+    + '<rect class="shirt" x="22" y="54" width="36" height="26"/>'
+    + '<rect class="shirt" x="26" y="50" width="28" height="6"/>'
+    + '<rect class="sleeve" x="16" y="56" width="8" height="16"/>'
+    + '<rect class="sleeve" x="56" y="56" width="8" height="16"/>'
+    + '<rect class="hand hand-l" x="16" y="71" width="8" height="9"/>'
+    + '<rect class="hand hand-r" x="56" y="71" width="8" height="9"/>'
+    + '<rect class="neck" x="36" y="46" width="8" height="8"/>'
     + head
-    + '<ellipse class="mz" cx="40" cy="39" rx="17" ry="13"/>'
-    + '<g class="eyes">'
-    +   '<ellipse class="eye" cx="33" cy="35.5" rx="3.1" ry="3.6"/>'
-    +   '<ellipse class="eye" cx="47" cy="35.5" rx="3.1" ry="3.6"/>'
-    + '</g>'
-    + '<circle class="chk" cx="24" cy="43" r="3.4" opacity=".32"/>'
-    + '<circle class="chk" cx="56" cy="43" r="3.4" opacity=".32"/>'
-    + '<path class="mouth" d="M36 44 q4 3.6 8 0" stroke-width="1.9" stroke-linecap="round"/>'
-    + '<rect class="bd" x="18" y="53" width="44" height="38" rx="15"/>'
-    + '<ellipse class="mz" cx="40" cy="74" rx="11" ry="9" opacity=".35"/>'
-    + '<rect class="hand hand-l" x="8" y="62" width="12" height="12" rx="5.5"/>'
-    + '<rect class="hand hand-r" x="60" y="62" width="12" height="12" rx="5.5"/>'
+    + ears
     + '</g>'
     + '</svg>';
 }
@@ -1500,7 +1656,7 @@ function buildStage() {
     desks += deskSVG(i, statusOf(e.no) === 'active');
     var h = homePos(i);
     crit += '<button type="button" class="critter" id="cr-' + e.no + '" data-no="' + e.no + '"'
-      + ' style="left:' + pctX(h.x) + ';top:' + pctY(h.y) + ';--ac:' + e.ac + '"'
+      + ' style="left:' + pctX(h.x) + ';top:' + pctY(h.y) + ';z-index:' + Math.round(h.y) + ';--ac:' + e.ac + '"'
       + ' aria-label="' + e.no + ' ' + e.name + ' 프로필 열기">'
       + '<span class="bub" id="bub-' + e.no + '"></span>'
       + critterSVG(e.kind)
@@ -1508,14 +1664,16 @@ function buildStage() {
     moving[e.no] = { home: h, seat: seatPos(i) };
   });
 
-  document.getElementById('layerDesks').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + desks + '</svg>';
-  document.getElementById('layerCritters').innerHTML = crit;
+  document.getElementById('layerDesks').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">' + desks + '</svg>';
+  var tableZ = Math.round(sy(TBL.c + TBL.r, TBL.c + TBL.r));
+  document.getElementById('layerCritters').innerHTML = crit
+    + '<div class="tbl-wrap" style="z-index:' + tableZ + '"><svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">' + tableSVG() + '</svg></div>';
 
   var tags = '';
   EMP.forEach(function (e, i) {
-    var d = deskPos(i);
-    var cx = d.x + DESK_W / 2;
-    var cy = d.y + 46;
+    var c0 = deskCenter(i);
+    var cx = c0.x;
+    var cy = c0.y - 92;
     tags += '<div class="tagpin" data-no="' + e.no + '" style="left:' + pctX(cx) + ';top:' + pctY(cy) + ';--ac:' + e.ac + '">'
       + '<b>' + e.no + '</b><span>' + e.name + '</span></div>';
   });
@@ -1576,6 +1734,7 @@ function place(no, pos) {
   if (!el) return;
   el.style.left = pctX(pos.x);
   el.style.top = pctY(pos.y);
+  el.style.zIndex = String(Math.round(pos.y));
 }
 
 function walkTo(no, pos, dur) {
