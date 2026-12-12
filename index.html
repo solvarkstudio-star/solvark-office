@@ -2354,7 +2354,12 @@ function addReport() {
   renderRepPanel();
   closeRepPanel();
   var e = emp(no);
-  callToast((e ? e.name : no) + ' 보고 1건 추가 — 걸어옵니다');
+  var who = e ? e.name : no;
+  if (repBusy) {
+    callToast(who + ' 보고 추가 — 지금 보고 끝나면 결재함에서 부르면 와요');
+    return;
+  }
+  callToast(who + ' 보고 1건 추가 — 걸어옵니다');
   window.setTimeout(function () { startReportFlow(id); }, 320);
 }
 
