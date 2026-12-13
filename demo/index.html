@@ -1925,20 +1925,43 @@
     var x = c.getContext('2d');
     var accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#141E30';
     x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, 1000, 600);
-    x.fillStyle = accent; x.fillRect(0, 0, 1000, 14);
-    x.fillStyle = accent; x.fillRect(60, 60, 74, 26);
-    x.fillStyle = '#FFFFFF'; x.font = '700 15px sans-serif'; x.fillText('체험', 82, 79);
+    x.fillStyle = accent; x.fillRect(0, 0, 1000, 12);
+
+    x.fillStyle = accent; x.fillRect(60, 54, 72, 26);
+    x.fillStyle = '#FFFFFF'; x.font = '700 14px sans-serif'; x.fillText('체험', 82, 72);
+
     x.fillStyle = '#101828'; x.font = '800 54px sans-serif';
-    var name = signName(); x.fillText(name.length > 16 ? name.slice(0, 16) + '…' : name, 60, 165);
-    x.fillStyle = '#475467'; x.font = '600 24px sans-serif'; x.fillText(signTrade(), 62, 210);
-    x.fillStyle = '#101828'; x.font = '700 30px sans-serif';
-    x.fillText('“' + signSlogan() + '”', 62, 300);
-    x.strokeStyle = '#E4E7EC'; x.beginPath(); x.moveTo(60, 350); x.lineTo(940, 350); x.stroke();
-    x.fillStyle = '#475467'; x.font = '600 20px sans-serif';
-    x.fillText('직원 5명 · 이번 주 결과물 ' + state.inbox.length + '건 · 체험 7일', 62, 392);
-    x.fillStyle = '#98A2B3'; x.font = '600 17px sans-serif';
-    x.fillText('SOLVARK OFFICE · 카드 등록 없음 · 자동 결제 없음', 62, 540);
-    x.fillStyle = accent; x.fillRect(60, 440, 880, 2);
+    var nm = signName(); if (nm.length > 15) nm = nm.slice(0, 15) + '…';
+    x.fillText(nm, 60, 168);
+    x.fillStyle = '#475467'; x.font = '600 23px sans-serif';
+    x.fillText(signTrade(), 62, 210);
+
+    x.strokeStyle = '#E4E7EC'; x.lineWidth = 1;
+    x.beginPath(); x.moveTo(60, 250); x.lineTo(940, 250); x.stroke();
+
+    x.fillStyle = '#101828'; x.font = '700 29px sans-serif';
+    var sl = signSlogan(); if (sl.length > 30) sl = sl.slice(0, 30) + '…';
+    x.fillText('“' + sl + '”', 62, 312);
+
+    var chips = ['01 릴스·카피', '03 응대', '05 공고·세무', '11 디자인', '12 98점 심사'];
+    var cx = 62;
+    x.font = '600 17px sans-serif';
+    chips.forEach(function (t) {
+      var w = x.measureText(t).width + 26;
+      x.strokeStyle = '#E4E7EC'; x.fillStyle = '#FBFCFD';
+      x.beginPath();
+      if (x.roundRect) { x.roundRect(cx, 348, w, 36, 18); } else { x.rect(cx, 348, w, 36); }
+      x.fill(); x.stroke();
+      x.fillStyle = '#475467'; x.fillText(t, cx + 13, 372);
+      cx += w + 8;
+    });
+
+    x.fillStyle = '#475467'; x.font = '600 19px sans-serif';
+    x.fillText('직원 5명 · 이번 주 결과물 ' + state.inbox.length + '건 · 체험 7일', 62, 448);
+
+    x.fillStyle = accent; x.fillRect(60, 486, 880, 2);
+    x.fillStyle = '#98A2B3'; x.font = '600 16px sans-serif';
+    x.fillText('SOLVARK OFFICE · 가입 없이 30초 · 카드 등록 없음 · 자동 결제 없음', 62, 534);
     try {
       var a = document.createElement('a');
       a.download = 'solvark-sign.png';
