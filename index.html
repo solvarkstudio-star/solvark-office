@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="솔브아크 AI 오피스 — 9명 AI 직원이 일하는 2D 사무실.">
+<meta name="description" content="솔브아크 AI 오피스 — 14명 AI 직원이 5개 팀 파티션에서 일하는 사무실.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23FF5A5F'/%3E%3C/svg%3E">
 
@@ -160,7 +160,7 @@
     --s: 0.85;
     position: relative;
     width: 100%;
-    aspect-ratio: 1402 / 1122;
+    aspect-ratio: 1586 / 992;
     border-radius: 18px;
     background: #E7EBF0;
     border: 1px solid var(--rule);
@@ -601,7 +601,7 @@
     border: 0; padding: 0; margin: 0; background: none; font: inherit;
     pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
-  .ceo-spr { display: block; width: max(26px, calc(68px * var(--s, .85))); }
+  .ceo-spr { display: block; width: max(28px, calc(76px * var(--s, .85))); }
   .ceo-spr .csvg { display: block; width: 100%; height: auto; filter: drop-shadow(0 1.5px 1px rgba(15,23,42,.32)); }
   .ceo-seat:focus-visible { outline: none; }
   .ceo-crown {
@@ -650,7 +650,7 @@
   .walker {
     position: absolute; left: 0; top: 0;
     transform: translate(-50%, -100%);
-    width: max(24px, calc(64px * var(--s, .85)));
+    width: max(26px, calc(72px * var(--s, .85)));
     opacity: 0; pointer-events: none;
     transition: left var(--dur, 1500ms) linear, top var(--dur, 1500ms) linear, opacity .22s ease;
     will-change: left, top;
@@ -714,7 +714,7 @@
   .rbub-hint[hidden] { display: none; }
 
   /* 결재함 (report inbox) */
-  .rep-top { background: linear-gradient(180deg, #FFF7E8, var(--paper) 92%); }
+  .rep-top { background: linear-gradient(180deg, #FFF1F2, var(--paper) 92%); }
   .rep-top::before { background: #F5B301; }
   #repBack { visibility: hidden; transition: opacity .2s ease, visibility 0s linear .22s; }
   #repBack.open { visibility: visible; transition: opacity .2s ease; }
@@ -799,7 +799,7 @@
   .layer-spr { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
   .spr {
     position: absolute; transform: translate(-50%, -100%);
-    width: max(24px, calc(64px * var(--s, .85)));
+    width: max(26px, calc(72px * var(--s, .85)));
     pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
     transition: left var(--dur, 0ms) linear, top var(--dur, 0ms) linear, opacity .22s ease;
     will-change: left, top;
@@ -817,8 +817,49 @@
   .spr .arm { transform-origin: 50% 63%; }
   .spr.typing:not(.moving) .arm-r { animation: typeArm 3.2s ease-in-out infinite; }
   .spr.typing:not(.moving) .arm-l { animation: typeArm 3.2s ease-in-out infinite .55s; }
+  @keyframes sprNod {
+    0%, 58%, 100% { transform: rotate(0deg); }
+    66% { transform: rotate(3.2deg); }
+    74% { transform: rotate(-1.8deg); }
+    82% { transform: rotate(1.8deg); }
+  }
+  @keyframes sprSway {
+    0%, 100% { transform: translateX(-.4px); }
+    50% { transform: translateX(.4px); }
+  }
+  .spr .spr-head { transform-box: view-box; transform-origin: 24px 37px; }
+  .spr:not(.moving) .spr-head {
+    animation: sprNod 6.8s ease-in-out infinite;
+    animation-delay: var(--nd, 0s);
+  }
+  .spr .ch-body { transform-box: view-box; transform-origin: 24px 68px; }
+  .spr:not(.moving) .ch-body {
+    animation: sprSway 4.6s ease-in-out infinite;
+    animation-delay: var(--sd, 0s);
+  }
+  .spr.waiting .spr-pin { display: none; }
+
+  .bub.q {
+    max-width: 112px; font-size: 10px; padding: 4px 6px; line-height: 1.3;
+    border-width: 1.4px; box-shadow: 0 8px 18px -12px rgba(15,23,42,.6);
+  }
+  .pin {
+    position: absolute; left: var(--x); top: var(--y);
+    transform: translate(-50%, 6px);
+    display: inline-flex; align-items: center; gap: 3px;
+    background: rgba(255,255,255,.97); border: 1px solid var(--rule-2);
+    border-left: 2px solid var(--tc, var(--rule-2)); border-radius: 999px;
+    padding: 1px 5px 1px 4px; white-space: nowrap;
+    font-size: max(7px, calc(9px * var(--s, .85))); font-weight: 800; letter-spacing: -.01em;
+    color: var(--ink); box-shadow: 0 2px 6px -3px rgba(15,23,42,.45);
+    pointer-events: auto; cursor: pointer;
+  }
+  .pin i { width: 4px; height: 4px; border-radius: 50%; background: var(--rule-2); flex: 0 0 auto; }
+  .pin.work i { background: var(--ok); box-shadow: 0 0 0 2px rgba(18,137,74,.15); }
+  .pin b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .95em; color: var(--ac, var(--coral)); }
+  .pin.picked { border-color: var(--ac); box-shadow: 0 0 0 2.5px var(--ac); }
   .spr-pin {
-    position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 74%);
+    position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 74%); z-index: 12;
     display: inline-flex; align-items: center; gap: 3px;
     background: rgba(255,255,255,.97); border: 1px solid var(--rule-2);
     border-left: 2px solid var(--tc, var(--rule-2)); border-radius: 999px;
@@ -838,26 +879,28 @@
 
   /* 👔 대표실 */
   .ceo-room {
-    position: absolute; left: 4.4%; top: 57.4%; width: 17.0%; height: 20.4%;
+    position: absolute; left: 2.6%; top: 56.0%; width: 27.0%; height: 32.5%;
     border-radius: 12px; pointer-events: none;
-    background: radial-gradient(120% 120% at 50% 100%, rgba(255,208,140,.16), rgba(255,247,232,0) 72%);
-    border: 1.3px dashed rgba(180,83,9,.34);
+    background: radial-gradient(120% 120% at 50% 100%, rgba(20,30,48,.08), rgba(248,249,252,0) 72%);
+    border: 1.3px dashed rgba(20,30,48,.28);
   }
   .ceo-room-lb {
     position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
     display: inline-flex; align-items: center; gap: 3px;
-    background: #FFF7E8; border: 1.4px solid rgba(180,83,9,.55); border-radius: 999px;
+    background: #FFFFFF; border: 1.4px solid rgba(20,30,48,.45); border-radius: 999px;
     padding: 1px 7px 1px 5px; white-space: nowrap;
-    font-size: max(8px, calc(9.5px * var(--s, .85))); font-weight: 800; letter-spacing: -.01em; color: #8A4B08;
-    box-shadow: 0 2px 6px -3px rgba(180,83,9,.55);
+    font-size: max(8px, calc(9.5px * var(--s, .85))); font-weight: 800; letter-spacing: -.01em; color: #141E30;
+    box-shadow: 0 2px 6px -3px rgba(20,30,48,.45);
   }
   .ceo-door {
     position: absolute; right: -1px; bottom: 14%; width: 3px; height: 24%;
-    background: rgba(180,83,9,.35); border-radius: 2px;
+    background: rgba(20,30,48,.28); border-radius: 2px;
   }
   @media (max-width: 640px) {
     .spr-pin span { display: none; }
     .spr-pin { padding: 1px 4px 1px 3px; gap: 2px; }
+    .pin span { display: none; }
+    .pin { padding: 1px 4px 1px 3px; gap: 2px; }
     .zone { font-size: 8.5px; padding: 1px 4px 1px 3px; gap: 2px; border-left-width: 2px; }
     .zone .zname { display: none; }
     .bub { display: none; }
@@ -919,12 +962,12 @@
     position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, 3px);
     display: inline-flex; align-items: center; gap: 3px;
     background: rgba(255,255,255,.97); color: var(--ink);
-    border: 1.4px solid #B45309; border-radius: 999px; padding: 1px 6px 1px 5px;
+    border: 1.4px solid #E11D48; border-radius: 999px; padding: 1px 6px 1px 5px;
     white-space: nowrap; font-size: max(9px, calc(11px * var(--s, .85))); font-weight: 800; letter-spacing: -.01em;
     box-shadow: 0 2px 7px -3px rgba(15,23,42,.5);
     transition: border-color .16s ease, box-shadow .16s ease;
   }
-  .mbx-pill b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; color: #B45309; }
+  .mbx-pill b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; color: #E11D48; }
   .mailbox:hover .mbx-pill, .mailbox:focus-visible .mbx-pill {
     border-color: var(--coral); box-shadow: 0 0 0 3px rgba(255,90,95,.18), 0 2px 7px -3px rgba(15,23,42,.5);
   }
@@ -932,8 +975,8 @@
   #postBack { visibility: hidden; transition: opacity .2s ease, visibility 0s linear .22s; }
   #postBack.open { visibility: visible; transition: opacity .2s ease; }
   #postBack .sheet { max-width: 560px; }
-  .post-top { background: linear-gradient(180deg, #FFF7E8, var(--paper) 92%); }
-  .post-top::before { background: #B45309; }
+  .post-top { background: linear-gradient(180deg, #FFF1F2, var(--paper) 92%); }
+  .post-top::before { background: #E11D48; }
   .postfilters { display: flex; flex-wrap: wrap; gap: 5px; padding-bottom: 8px; }
   .postfilters .teamtab { padding: 4px 9px 4px 8px; font-size: 10.5px; }
   .postlist { border-top: 1px solid var(--rule); }
@@ -1206,15 +1249,15 @@
   </header>
 
   <section class="hero">
-    <div class="eyebrow">Pixel diorama — 5 teams · 13 staff</div>
-    <h1>13명이 <em>5개 팀</em>으로<br>일하는 사무실</h1>
+    <div class="eyebrow">Pixel diorama — 5 teams · 14 staff</div>
+    <h1>14명이 <em>5개 팀</em>으로<br>일하는 사무실</h1>
     <p class="lede">
-      클로드 프로젝트 13개 방을 이 사무실 한 장에 옮겼어요. <b>팀 구역을 누르면</b> 그 팀만 남고, <b>직원을 누르면</b> 프로필이 열립니다. <b>📮 우체통</b>에는 최근 결과물이 모여 있어요. 실명·연락처·계좌는 넣지 않았어요.
+      클로드 프로젝트 14개 방을 팀별 파티션 다섯 구역으로 나눠 한 장에 옮겼어요. <b>팀 구역을 누르면</b> 그 팀만 남고, <b>직원을 누르면</b> 프로필이 열립니다. <b>📮 우체통</b>에는 최근 결과물이 모여 있어요. 실명·연락처·계좌는 넣지 않았어요.
     </p>
     <div class="stats">
-      <div class="stat"><b class="num" id="stWorking">2<small>/13</small></b><span>근무 중</span></div>
+      <div class="stat"><b class="num" id="stWorking">2<small>/14</small></b><span>근무 중</span></div>
       <div class="stat"><b class="num">5<small>팀</small></b><span>팀 구역</span></div>
-      <div class="stat"><b class="num">6<small>권</small></b><span>탑재 자료</span></div>
+      <div class="stat"><b class="num" id="stBooks">13<small>종</small></b><span>탑재 자료</span></div>
       <div class="stat"><b class="num" id="stChars">41,427</b><span>지침 글자</span></div>
     </div>
   </section>
@@ -1229,7 +1272,7 @@
     </div>
 
     <div class="stage" id="stage">
-      <img class="office-bg" id="officeBg" src="assets/office-bg.webp" width="1402" height="1122" decoding="async" fetchpriority="high" alt="도트 디오라마 사무실 — 책상 네 자리와 가운데 회의 테이블에 직원 열세 명이 모여 일하고 있어요">
+      <img class="office-bg" id="officeBg" src="assets/office-bg.webp" width="1586" height="992" decoding="async" fetchpriority="high" alt="2.5D 등각 사무실 — 5개 팀이 유리·우드 파티션과 구역 카펫으로 나뉘어 있고, 왼쪽 아래 유리 대표실과 오른쪽 아래 빨간 우체통">
       <div class="layer-hit" id="layerHit"></div>
       <div class="zonespot" id="zoneSpot" aria-hidden="true"></div>
       <div class="layer-spr" id="layerSpr"></div>
@@ -1240,7 +1283,7 @@
           <span class="ceo-room-lb"><span aria-hidden="true">👔</span><span class="rl-txt">대표실</span></span>
           <span class="ceo-door"></span>
         </div>
-        <button type="button" class="ceo-seat" id="ceoSeat" style="--cx:10.7%;--cy:74.6%"
+        <button type="button" class="ceo-seat" id="ceoSeat" style="--cx:18.4%;--cy:71.2%"
           aria-label="사장님 자리 — 보고 결재함 열기">
           <span class="ceo-spr" id="ceoSpr" aria-hidden="true"></span>
           <span class="ceo-tagwrap">
@@ -1248,7 +1291,7 @@
             <span class="ceo-bell" id="ceoBell"><span aria-hidden="true">🔔</span><b id="ceoBellN">5</b><span>건</span></span>
           </span>
         </button>
-        <button type="button" class="mailbox" id="mailbox" style="--mx:82.4%;--my:86.1%"
+        <button type="button" class="mailbox" id="mailbox" style="--mx:93.1%;--my:83.6%"
           aria-label="📮 우체통 — 결과물 보관함 열기">
           <span class="mbx-hit" aria-hidden="true"></span>
           <span class="mbx-pill"><span aria-hidden="true">📮</span>우체통 <b id="mbxCount">11</b></span>
@@ -1282,7 +1325,7 @@
 
     <div class="stage-foot">
       <span>직원을 누르면 프로필 · 👔 대표실을 누르면 결재함 · 📮 우체통은 결과물</span>
-      <span id="footState">2 근무 · 11 대기</span>
+      <span id="footState">2 근무 · 12 대기</span>
     </div>
   </section>
 
@@ -1322,7 +1365,7 @@
     </div>
     <div class="panelgrid">
       <div>
-        <div class="blk-h" style="margin-bottom:6px">직원 13명</div>
+        <div class="blk-h" style="margin-bottom:6px">직원 14명</div>
         <div id="roster"></div>
       </div>
       <div>
@@ -1348,9 +1391,10 @@
       <a class="plink" href="#" data-copy="AI 오피스에서 09 럭스제이에게 오늘 단골방 새 주문·댓글 답장 써 달라고 해 줘."><span>09 럭스제이 — 단골방 주문·댓글 답장</span><i>LUX &#8594;</i></a>
       <a class="plink" href="#" data-copy="AI 오피스에서 10 시원이·육아교육에게 겨울방학 생활표랑 1월 영재원·대회 일정을 한 표로 정리해 달라고 해 줘."><span>10 시원이·육아교육 — 겨울방학 + 1월 일정</span><i>HOME &#8594;</i></a>
       <a class="plink" href="#" data-copy="AI 오피스에서 13 아이마음선생님에게 아이가 방에 들어가 문을 닫았을 때 저녁에 할 말 3안 만들어 달라고 해 줘."><span>13 아이마음선생님 — 문 닫은 아이에게 할 말</span><i>HEART &#8594;</i></a>
+      <a class="plink" href="#" data-copy="AI 오피스에서 14 고객의소리에게 이번 주 손님 문의·불만·기능 요청을 모아 P0, 반복 질문 TOP 5, 기능 요청 TOP 3로 정리해 달라고 해 줘."><span>14 고객의소리 — 이번 주 VOC 보고</span><i>VOC &#8594;</i></a>
     </div>
     <div class="quick">
-      <a href="https://claude.ai/projects">클로드 프로젝트 13방</a>
+      <a href="https://claude.ai/projects">클로드 프로젝트 14방</a>
       <a href="https://kmong.com/my-gigs">크몽 내 상품</a>
       <a href="https://rayple.ai/my/shorts">RAYPLE 내 출품</a>
     </div>
@@ -1469,6 +1513,7 @@
       <a class="act" data-for="11" href="#" data-copy="AI 오피스에서 11 이미지·상세디자이너에게 다음 릴스 카드뉴스 7장 표지랑 비교표 레이아웃 잡아 달라고 해 줘." hidden>지시 문장 복사</a>
       <a class="act" data-for="12" href="#" data-copy="AI 오피스에서 12 98점 심사위원에게 방금 쓴 릴스 대본을 98점 기준으로 채점해 달라고 해 줘." hidden>지시 문장 복사</a>
       <a class="act" data-for="13" href="#" data-copy="AI 오피스에서 13 아이마음선생님에게 아이가 방에 들어가 문을 닫았을 때 저녁에 할 말 3안 만들어 달라고 해 줘." hidden>지시 문장 복사</a>
+      <a class="act" data-for="14" href="#" data-copy="AI 오피스에서 14 고객의소리에게 이번 주 손님 문의·불만·기능 요청을 모아 P0, 반복 질문 TOP 5, 기능 요청 TOP 3로 정리해 달라고 해 줘." hidden>지시 문장 복사</a>
     </div>
   </div>
 </div>
@@ -1516,7 +1561,11 @@
       <button type="button" class="close" id="upClose">닫기</button>
     </div>
     <div class="sheet-body">
-      <div class="blk" style="padding-top:0">
+      <div class="blk" style="padding-top:0;padding-bottom:2px">
+        <a class="act primary" href="luxj-uploader://run" style="text-decoration:none"><span aria-hidden="true">🚀</span>집 PC에서 바로 실행하기</a>
+        <div class="repfoot" style="margin-top:7px">PC에서 <b>단골방_오피스_원클릭연결.bat</b>을 한 번만 실행해 두면, 이 버튼으로 웹에서 바로 켜집니다. 연결이 안 되면 아래 3단계로 직접 실행하세요.</div>
+      </div>
+      <div class="blk" style="padding-top:6px">
         <div class="blk-h">윈도우 PC에서 3단계</div>
         <ul class="duties">
           <li>바탕화면 폴더 <b>단골방_자동업로드</b>를 연다. — 탐색기 <b>Win+E</b> → 왼쪽 ‘바탕 화면’</li>
@@ -1543,7 +1592,7 @@
       <div class="blk">
         <div class="blk-h">왜 버튼으로는 안 되나</div>
         <div style="font-size:12.5px;line-height:1.7;color:var(--ink-2)">
-          보안 때문에 웹 페이지는 내 PC의 프로그램을 실행할 수 없습니다. 위 3단계로 직접 켜 주세요.
+          보안 때문에 웹 페이지가 내 PC 프로그램을 마음대로 실행할 수는 없습니다. 그래서 <b>단골방_오피스_원클릭연결.bat</b>을 PC에서 한 번 실행해 <b>luxj-uploader://</b> 연결을 등록해 둡니다. 등록해 두면 위 <b>🚀 집 PC에서 바로 실행하기</b> 버튼으로 켜지고, 안 되면 3단계로 직접 켜 주세요.
         </div>
       </div>
     </div>
@@ -1582,6 +1631,7 @@ var EMP = [
     ac: '#FF5A5F', kind: 'cat', team: 'mkt',
     doing: '릴스 대본이랑 첫 1.5초 훅 3안 쓰는 중',
     idle: '이번 주 소재·타깃 한 줄 기다리는 중',
+    today: '릴스·카드뉴스 마감',
     deliver: ['릴스·쇼츠 대본 + 훅 3안', '캡션 + 한 단어 댓글 키워드', '상세페이지·영업 카피'],
     when: '릴스·쇼츠 대본, 첫 1.5초 훅, 캡션, 댓글 키워드, 상세페이지 카피가 필요할 때',
     duties: [
@@ -1589,7 +1639,7 @@ var EMP = [
       '첫 1.5초 훅 3안 — 손실·역설·숫자·금기·실패 고백',
       '캡션·한 단어 댓글 키워드·스와이프/미끼오퍼로 카피 씀'
     ],
-    books: [['팔리는 문장 스와이프 100', '3.0MB'], ['미끼 오퍼 사전 100', '2.9MB'], ['영업의 정석', '24.2MB']],
+    books: [['마케팅정예병_규칙', '12.8kB'], ['이미지규정_무료툴_모음', '18.7kB'], ['심사기준 98점 통합판', '4.1kB'], ['쇼츠릴스 심사기준 강화판', '28kB'], ['팔로잉 터지는 계정 조사', '11kB'], ['솔브아크 이미지 기준표 v1', '13.7kB']],
     bookCount: 6, chars: 5215,
     url: 'https://claude.ai/code/project/chan_017ZvDtfgYoD6d7PjtT1HRPX'
   },
@@ -1605,7 +1655,7 @@ var EMP = [
       '1페이지 요약과 3·5·10분 발표 스크립트',
       '예상 압박질문 5개와 3문장 답변'
     ],
-    books: [], bookCount: 0, chars: 4003,
+    books: [['사업계획서_팁스_분류표100', '9.7kB'], ['경쟁자디테일조사_기준표98', '10.7kB']], bookCount: 2, chars: 4003,
     url: 'https://claude.ai/code/project/chan_01EbAC2V9HBVHs88QWBX2Pts'
   },
   {
@@ -1613,6 +1663,7 @@ var EMP = [
     ac: '#12A150', kind: 'bunny', team: 'care',
     doing: '',
     idle: '새 손님 문의 알림 기다리는 중',
+    today: '새 손님 답장',
     deliver: ['크래노·솔브 답장 12상황 문안', '가격·예약 접수 응답 세트'],
     when: '크래노프리·솔브아크 새 손님의 가격·예약·배송·환불 문의에 답할 때',
     duties: [
@@ -1635,7 +1686,7 @@ var EMP = [
       '심사위원 모의 압박면접 5라운드 채점',
       '첫 30초에 들어갈 한 문장 정의'
     ],
-    books: [], bookCount: 0, chars: 2470,
+    books: [['사업계획서_팁스_분류표100', '9.7kB']], bookCount: 1, chars: 2470,
     url: 'https://claude.ai/code/project/chan_01XqQV3xSL2AFesJkRXFWtLY'
   },
   {
@@ -1643,6 +1694,7 @@ var EMP = [
     ac: '#475569', kind: 'bot', team: 'biz',
     doing: '',
     idle: '새 공고 뜨는지 보는 중',
+    today: '장기전세 접수 준비',
     deliver: ['12월 공고 7건 판정표', '지원금 비목 초안'],
     when: '공고 조건을 뜯어보거나 지원금 비목을 짤 때',
     duties: [
@@ -1741,8 +1793,8 @@ var EMP = [
       '한 줄 10~14자, 상단 18%·하단 22%·우측 버튼 자리 비우기',
       '실제 캡처·표·완성품을 먼저 넣고, 장별 표로 뽑음'
     ],
-    books: [['솔브아크 이미지 기준표 v1', '13.7kB'], ['심사기준 98점 통합판', '4.1kB']],
-    bookCount: 2, chars: 3565,
+    books: [['마케팅정예병_규칙', '12.8kB'], ['이미지규정_무료툴_모음', '18.7kB'], ['솔브아크 이미지 기준표 v1', '13.7kB'], ['심사기준 98점 통합판', '4.1kB']],
+    bookCount: 4, chars: 3565,
     url: 'https://claude.ai/code/project/chan_01WrjGA6iRxLy62y3VRoij7d'
   },
   {
@@ -1757,8 +1809,8 @@ var EMP = [
       '98점 이상 + 전 항목 9점 이상 + 과락 0개만 통과',
       '감점마다 고칠 실제 문장·컷·숫자를 붙이고 재채점표까지'
     ],
-    books: [['심사기준 98점 통합판', '4.1kB'], ['쇼츠릴스 심사기준 강화판', '28kB'], ['솔브아크 이미지 기준표 v1', '13.7kB'], ['팔로잉 터지는 계정 조사', '11kB']],
-    bookCount: 4, chars: 3149,
+    books: [['마케팅정예병_규칙', '12.8kB'], ['심사기준 98점 통합판', '4.1kB'], ['쇼츠릴스 심사기준 강화판', '28kB'], ['솔브아크 이미지 기준표 v1', '13.7kB'], ['팔로잉 터지는 계정 조사', '11kB']],
+    bookCount: 5, chars: 3149,
     url: 'https://claude.ai/code/project/chan_012JiCs83cQ4rNNjTE3jZBeK'
   },
   {
@@ -1775,6 +1827,22 @@ var EMP = [
     ],
     books: [['ADHD_아이마음선생님_대답500선', '100.5kB'], ['아이마음선생님_800선_QA_찾기표', '2kB']], bookCount: 2, chars: 2948, model: 'Sonnet 5.5 중간',
     url: 'https://claude.ai/project/01a26ec4-89a3-7249-94c9-0885122f5be4'
+  },
+  {
+    no: '14', code: 'VOC', name: '고객의소리', sub: 'VOC 기록 · P0 보고 · FAQ 개선',
+    ac: '#0891B2', kind: 'bot', team: 'care',
+    doing: '',
+    idle: '오늘 손님 소리 모아 정리하는 중',
+    today: 'VOC 기록표 만들기',
+    deliver: ['P0 · 반복 질문 TOP 5 · 기능 요청 TOP 3', '바로 고칠 문장 교체안', '주간 고객의 소리 보고 1장'],
+    when: '손님 문의·불만·기능 요청을 모아 대표 보고와 다음 업데이트로 바꿀 때',
+    duties: [
+      '칭찬보다 구멍·반복·이탈 신호부터, 확인된 숫자만',
+      '이름·연락처·계좌·아이 정보 없이 익명 ID·요약만',
+      '결제·환불·개인정보는 결정하지 않고 대표에게 넘김'
+    ],
+    books: [], bookCount: 0, chars: 783,
+    url: ''
   }
 ];
 
@@ -1783,24 +1851,24 @@ var EMP = [
    ============================================================ */
 var TEAMS = [
   {
-    id: 'mkt', emoji: '🎬', name: '마케팅·콘텐츠팀', short: '마케팅·콘텐츠', color: '#E11D48',
-    box: { x: 60.0, y: 24.0, w: 38.0, h: 64.0 }, label: [86.2, 24.2]
+    id: 'mkt', emoji: '🎬', name: '마케팅·콘텐츠팀', short: '마케팅·콘텐츠', color: '#FF5E4D',
+    box: { x: 12.0, y: 11.4, w: 26.6, h: 19.6 }, label: [14.2, 12.4]
   },
   {
-    id: 'biz', emoji: '📊', name: '사업·공고·재무팀', short: '사업·공고·재무', color: '#1D4ED8',
-    box: { x: 30.0, y: 16.0, w: 30.0, h: 44.0 }, label: [45.0, 13.2]
+    id: 'biz', emoji: '🚀', name: '사업기획·세무팀', short: '사업기획·세무', color: '#1E3A8A',
+    box: { x: 55.9, y: 14.0, w: 28.9, h: 15.4 }, label: [59.4, 12.2]
   },
   {
-    id: 'brand', emoji: '🚀', name: '브랜드·서비스팀', short: '브랜드·서비스', color: '#0F766E',
-    box: { x: 2.0, y: 30.0, w: 30.0, h: 32.0 }, label: [9.6, 30.4]
+    id: 'brand', emoji: '🎨', name: '브랜드·에듀팀', short: '브랜드·에듀', color: '#2A9D8F',
+    box: { x: 11.5, y: 39.0, w: 24.9, h: 13.6 }, label: [12.6, 37.4]
   },
   {
-    id: 'care', emoji: '💬', name: '고객응대팀', short: '고객응대', color: '#7C3AED',
-    box: { x: 29.0, y: 44.0, w: 38.0, h: 36.0 }, label: [31.4, 42.4]
+    id: 'care', emoji: '💬', name: '고객응대·VOC팀', short: '고객응대·VOC', color: '#7C3AED',
+    box: { x: 58.4, y: 38.0, w: 26.5, h: 14.5 }, label: [60.6, 36.2]
   },
   {
     id: 'home', emoji: '💜', name: '육아·가정팀', short: '육아·가정', color: '#A21CAF',
-    box: { x: 8.0, y: 58.0, w: 35.0, h: 32.0 }, label: [13.0, 89.0]
+    box: { x: 38.3, y: 64.2, w: 28.0, h: 23.6 }, label: [40.0, 62.4]
   }
 ];
 
@@ -1953,7 +2021,8 @@ var POSTS = [
 
 var BUBBLE = {
   '01': '릴스·쇼츠 3편이랑 DM 시나리오 완료!',
-  '08': '팩폭 쇼츠 대본 3편 완료!'
+  '08': '팩폭 쇼츠 대본 3편 완료!',
+  '14': '이번 주 손님 소리 TOP 3 정리했어요'
 };
 
 var ROADMAP = [
@@ -1987,24 +2056,25 @@ var ROADMAP = [
 /* ============================================================
    stage geometry — 그림(1402 × 1122) 위 직원 자리
    ============================================================ */
-var IMG_W = 1402, IMG_H = 1122;
+var IMG_W = 1586, IMG_H = 992;
 
 /* x·y·w·h: 직원 몸을 덮는 클릭 영역 / tag: 이름표 중심 / tagM: 좁은 화면 이름표 중심
    bub: 말풍선 꼬리(머리 위) — 모두 그림 픽셀 기준 */
 var SPOT = {
-  '01': { x: 961,  y: 434, w: 110, h: 118, bub: [1016, 440],  spr: [1016, 536] },
-  '02': { x: 567,  y: 346, w: 110, h: 118, bub: [622, 352],   spr: [622, 448] },
-  '03': { x: 437,  y: 684, w: 110, h: 118, bub: [492, 690],   spr: [492, 786] },
-  '04': { x: 785,  y: 492, w: 110, h: 118, bub: [840, 498],   spr: [840, 594] },
-  '05': { x: 610,  y: 772, w: 110, h: 118, bub: [665, 778],   spr: [665, 874] },
-  '06': { x: 213,  y: 524, w: 110, h: 118, bub: [268, 530],   spr: [268, 626] },
-  '07': { x: 520,  y: 510, w: 110, h: 118, bub: [575, 516],   spr: [575, 612] },
-  '08': { x: 1095, y: 674, w: 110, h: 118, bub: [1150, 680],  spr: [1150, 776] },
-  '09': { x: 833,  y: 690, w: 110, h: 118, bub: [888, 696],   spr: [888, 792] },
-  '10': { x: 281, y: 842, w: 108, h: 118, bub: [335, 860],   spr: [335, 960] },
-  '11': { x: 805,  y: 278, w: 110, h: 118, bub: [860, 284],   spr: [860, 380] },
-  '12': { x: 1230, y: 838, w: 110, h: 118, bub: [1285, 844],  spr: [1285, 940] },
-  '13': { x: 402, y: 842, w: 106, h: 118, bub: [455, 860],   spr: [455, 960] }
+  '01': { x: 319,  y: 87,  w: 110, h: 118, bub: [374, 95],   spr: [374, 205] },
+  '08': { x: 484,  y: 102, w: 110, h: 118, bub: [539, 102],  spr: [539, 212] },
+  '11': { x: 286,  y: 167, w: 110, h: 118, bub: [341, 175],  spr: [341, 285] },
+  '12': { x: 454,  y: 167, w: 110, h: 118, bub: [509, 175],  spr: [509, 285] },
+  '02': { x: 965,  y: 132, w: 110, h: 118, bub: [1020, 140], spr: [1020, 250] },
+  '04': { x: 1093, y: 132, w: 110, h: 118, bub: [1148, 140], spr: [1148, 250] },
+  '05': { x: 1220, y: 133, w: 110, h: 118, bub: [1275, 141], spr: [1275, 251] },
+  '06': { x: 258,  y: 387, w: 110, h: 118, bub: [313, 395],  spr: [313, 505] },
+  '07': { x: 450,  y: 387, w: 110, h: 118, bub: [505, 395],  spr: [505, 505] },
+  '03': { x: 969,  y: 405, w: 110, h: 118, bub: [1024, 413], spr: [1024, 523] },
+  '09': { x: 1112, y: 406, w: 110, h: 118, bub: [1167, 414], spr: [1167, 524] },
+  '14': { x: 1259, y: 405, w: 110, h: 118, bub: [1314, 413], spr: [1314, 523] },
+  '10': { x: 645,  y: 677, w: 110, h: 118, bub: [700, 685],  spr: [700, 795] },
+  '13': { x: 880,  y: 677, w: 110, h: 118, bub: [935, 685],  spr: [935, 795] }
 };
 
 function pxX(v) { return (v / IMG_W * 100).toFixed(3) + '%'; }
@@ -2053,6 +2123,9 @@ var LOOK = {
   '13': { hair: '#6B4331', hair2: '#4E2F22', style: 'long', skin: '#FBDCC2', skin2: '#E6B996',
           top: '#D9788F', top2: '#B75A72', type: 'cardigan', shirt: '#FFF7EF', pants: '#4B3F5A',
           pants2: '#3A3046', shoe: '#332B3E', acc: 'card' },
+  '14': { hair: '#2F2A33', hair2: '#1E1A22', style: 'bob', skin: '#F8D8BB', skin2: '#E2B695',
+          top: '#0891B2', top2: '#0E7490', type: 'cardigan', shirt: '#F8FCFD',
+          pants: '#33405A', pants2: '#26314A', shoe: '#222B3D', acc: 'clip' },
   'CEO': { hair: '#241F26', hair2: '#16131A', style: 'bob', skin: '#F6D3B2', skin2: '#E0B490',
           top: '#2F3542', top2: '#1F242E', type: 'blazer', shirt: '#FBF6EC', pants: '#2A2F3A',
           pants2: '#1E222B', shoe: '#1C2029', acc: 'crown' }
@@ -2300,7 +2373,7 @@ function staffSVG(no) {
   s += torso(L);
   s += held(L);
   s += arms(L);
-  s += head(L);
+  s += '<g class="spr-head">' + head(L) + '</g>';
   s += '</g>';
   return '<svg class="csvg" viewBox="0 0 48 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' + s + '</svg>';
 }
@@ -2353,9 +2426,10 @@ function byNo(no) {
    ============================================================ */
 var hitEl = {};
 var SPR = {};
+var pinEl = {};
 
 function buildStage() {
-  var hits = '', sprs = '', bubs = '', zones = '';
+  var hits = '', sprs = '', bubs = '', zones = '', pins = '';
   EMP.forEach(function (e) {
     var s = SPOT[e.no];
     var t = teamOf(e.team);
@@ -2364,11 +2438,13 @@ function buildStage() {
       + ' style="' + st + 'left:' + pxX(s.x) + ';top:' + pxY(s.y) + ';width:' + pxX(s.w) + ';height:' + pxY(s.h) + '"'
       + ' aria-label="' + e.no + ' ' + e.name + ' 프로필 열기"><span class="ring"></span></button>';
     sprs += '<div class="spr" id="spr-' + e.no + '" data-no="' + e.no + '" role="button" tabindex="0"'
-      + ' style="' + st + 'left:' + pxX(s.spr[0]) + ';top:' + pxY(s.spr[1]) + ';--dur:0ms"'
+      + ' style="' + st + 'left:' + pxX(s.spr[0]) + ';top:' + pxY(s.spr[1]) + ';--dur:0ms;--nd:' + ((EMP.indexOf(e) * 0.71).toFixed(2)) + 's;--sd:' + ((EMP.indexOf(e) * 0.53).toFixed(2)) + 's' + '"'
       + ' aria-label="' + e.no + ' ' + e.name + ' 프로필 열기">'
       + '<div class="spr-flip"><div class="spr-body">' + staffSVG(e.no) + '</div></div>'
-      + '<span class="spr-pin"><i></i><b>' + e.no + '</b><span>' + e.name + '</span></span>'
       + '</div>';
+    pins += '<span class="pin" id="pin-' + e.no + '" role="button" tabindex="0"'
+      + ' style="' + st + '--x:' + pxX(s.spr[0]) + ';--y:' + pxY(s.spr[1]) + '"'
+      + ' aria-label="' + e.no + ' ' + e.name + ' 프로필 열기"><i></i><b>' + e.no + '</b><span>' + e.name + '</span></span>';
     bubs += '<span class="bub" id="bub-' + e.no + '" role="status"'
       + ' style="' + st + '--x:' + pxX(s.bub[0]) + ';--y:' + pxY(s.bub[1]) + '"></span>';
   });
@@ -2382,6 +2458,7 @@ function buildStage() {
   document.getElementById('layerSpr').innerHTML = sprs;
   document.getElementById('layerBub').innerHTML = bubs;
   document.getElementById('layerZone').innerHTML = zones;
+  document.getElementById('layerTags').innerHTML = pins;
 
   EMP.forEach(function (e) {
     var h = document.getElementById('hit-' + e.no);
@@ -2392,6 +2469,14 @@ function buildStage() {
     if (sp) {
       sp.addEventListener('click', function () { openSheet(e.no); });
       sp.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openSheet(e.no); }
+      });
+    }
+    var pin = document.getElementById('pin-' + e.no);
+    pinEl[e.no] = pin;
+    if (pin) {
+      pin.addEventListener('click', function () { openSheet(e.no); });
+      pin.addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openSheet(e.no); }
       });
     }
@@ -2427,6 +2512,7 @@ function paintStage() {
     var on = statusOf(e.no) === 'active';
     if (hitEl[e.no]) hitEl[e.no].classList.toggle('work', on);
     if (SPR[e.no]) SPR[e.no].classList.toggle('work', on);
+    if (pinEl[e.no]) pinEl[e.no].classList.toggle('work', on);
   });
 }
 
@@ -2435,7 +2521,7 @@ function paintStage() {
    ============================================================ */
 var sprState = {};
 var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-var DESK = { '01': 1, '02': 1, '06': 1, '08': 1 };
+var DESK = { '01': 1, '02': 1, '03': 1, '04': 1, '05': 1, '06': 1, '07': 1, '08': 1, '09': 1, '11': 1, '12': 1, '14': 1 };
 
 /* 평소에는 아무도 자리를 뜨지 않는다.
    걷는 순간은 두 가지뿐 — (1) 부를 때 (2) 보고 받을 때. 둘 다 아래 사장님 자리 흐름에서 처리한다. */
@@ -2509,6 +2595,13 @@ function refreshTexts() {
   document.getElementById('stWorking').innerHTML = work + '<small>/' + EMP.length + '</small>';
   var sc = document.getElementById('stChars');
   if (sc) sc.textContent = chars.toLocaleString('en-US');
+  var bookSet = {}, bookFiles = 0;
+  EMP.forEach(function (e) {
+    bookFiles += e.books.length;
+    e.books.forEach(function (b) { bookSet[b[0]] = 1; });
+  });
+  var sb = document.getElementById('stBooks');
+  if (sb) sb.innerHTML = Object.keys(bookSet).length + '<small>종</small>';
   document.getElementById('liveTxt').textContent = work + ' 근무';
   document.getElementById('panelNote').textContent = '누르면 프로필';
   var fs = document.getElementById('footState');
@@ -2887,13 +2980,15 @@ function fillSheet(e) {
       ? '<span class="bookchip">+ ' + (e.bookCount - e.books.length) + '권</span>' : '');
   } else {
     books.className = '';
-    books.innerHTML = '<div class="none-txt">참고서는 01·08 방에만 올라가 있어요. 이 방은 지침 원칙으로 답합니다.</div>';
+    books.innerHTML = '<div class="none-txt">고정한 참고서 없이 지침 원칙으로만 답하는 방이에요.</div>';
   }
 
   var chars = document.getElementById('sheetChars');
   chars.innerHTML = '지침 <b>' + e.chars.toLocaleString('en-US') + '자</b> / 16,000자 · 모델 ' + (e.model || 'Opus 5.5');
 
-  document.getElementById('sheetRoom').href = e.url;
+  var room = document.getElementById('sheetRoom');
+  if (e.url) { room.href = e.url; room.innerHTML = '클로드 방 열기 &#8599;'; }
+  else { room.href = 'https://claude.ai/projects'; room.innerHTML = '클로드 프로젝트 목록 &#8599;'; }
 
   var di = document.getElementById('dInput');
   if (di) {
@@ -2955,9 +3050,10 @@ var KW = {
   '10': ['시원', '시원이', '육아', '아이', '학원', '영재원', '대회', '방학', '숙제', '학교', '중학교', '엔트리'],
   '11': ['이미지', '디자이너', '이미지디자이너', '썸네일', '카드뉴스', '카드 뉴스', '상세페이지', '상세 페이지', '레이아웃', '색감', '이해면', '표지'],
   '12': ['98', '98점', '98점심사위원', '과락', '재채점', '채점표', '냉정', '심사위원'],
-  '13': ['아이마음', '마음선생님', '마음 선생님', '마음', '심리', '사춘기', '감정', '대화', '문 닫', '문닫', '대들', '울음', '친구', '갈등', '마음 읽기']
+  '13': ['아이마음', '마음선생님', '마음 선생님', '마음', '심리', '사춘기', '감정', '대화', '문 닫', '문닫', '대들', '울음', '친구', '갈등', '마음 읽기'],
+  '14': ['고객의소리', '고객의 소리', 'voc', '소리', '불만', '불편', '기능 요청', '기능요청', '해지', '반복 질문', 'faq', '후기', '리뷰', '설문', '피드백', '라운지']
 };
-var NUM_KO = { '일': 1, '삼': 3, '사': 4, '오': 5, '육': 6, '칠': 7, '팔': 8, '구': 9, '십일': 11, '십이': 12, '십삼': 13 };
+var NUM_KO = { '일': 1, '삼': 3, '사': 4, '오': 5, '육': 6, '칠': 7, '팔': 8, '구': 9, '십일': 11, '십이': 12, '십삼': 13, '십사': 14 };
 var CMD_KEY = 'office_cmd_v1';
 var DRAW_KEY = 'office_draft_';
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2972,10 +3068,10 @@ function findNo(text) {
   var t = String(text || '').toLowerCase().replace(/[(){}\[\],.!?~\u00B7\u2026"'\u201C\u201D\u2018\u2019]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!t) return null;
   var m = t.match(/(?:^|\s)(\d{1,2})\s*번/);
-  if (m) { var a = parseInt(m[1], 10); if (a >= 1 && a <= 13) return pad2(a); }
-  m = t.match(/(?:^|\s)(일|삼|사|오|육|칠|팔|구|십일|십이|십삼)\s*번/);
+  if (m) { var a = parseInt(m[1], 10); if (a >= 1 && a <= 14) return pad2(a); }
+  m = t.match(/(?:^|\s)(십일|십이|십삼|십사|일|삼|사|오|육|칠|팔|구)\s*번/);
   if (m) return pad2(NUM_KO[m[1]] || 1);
-  m = t.match(/(?:^|\s)0?(1[0-3]|[1-9])(?=\s|$)/);
+  m = t.match(/(?:^|\s)0?(1[0-4]|[1-9])(?=\s|$)/);
   if (m) return pad2(parseInt(m[1], 10));
   return null;
 }
@@ -3075,6 +3171,7 @@ function applyPick() {
     var c = document.getElementById('hit-' + e.no);
     if (c) c.classList.toggle('picked', sel);
     if (SPR[e.no]) SPR[e.no].classList.toggle('picked', sel);
+    if (pinEl[e.no]) pinEl[e.no].classList.toggle('picked', sel);
     var ob = document.querySelector('.sopen[data-no="' + e.no + '"]');
     if (ob && ob.parentNode) ob.parentNode.classList.toggle('picked', sel);
   });
@@ -3315,7 +3412,7 @@ function drawerCopy() {
 /* ============================================================
    사장님 자리 · 걸어와서 보고하기 (CEO desk + walk-up reports)
    ============================================================ */
-var CEO_SEAT = { x: 10.7, y: 74.6, stopX: 13.1, stopY: 77.8 };
+var CEO_SEAT = { x: 18.4, y: 71.2, stopX: 20.2, stopY: 77.6 };
 var REP_OK_KEY = 'office_rep_ok_';
 var REP_ADD_KEY = 'office_rep_add_';
 var REP_IDX_KEY = 'office_rep_idx_v1';
@@ -3324,19 +3421,29 @@ var REP_AUTO_KEY = 'office_rep_auto_v1';
 /* 실제로 확인된 것만 — 일정은 날짜·시간 그대로 */
 var REPORTS = [
   {
+    id: 'rp01', no: '01', kind: '보고',
+    text: '릴스·쇼츠 3편 & 매니챗 DM 시나리오 지침 세팅 완료',
+    say: '사장님! 릴스·쇼츠 3편이랑 매니챗 DM 시나리오 지침 세팅 다 끝냈어요!'
+  },
+  {
+    id: 'rp03', no: '03', kind: '할 일',
+    text: '오늘 새 손님 문의 답장 정리',
+    say: '사장님! 오늘 새 손님 문의 답장 정리해 놓을게요!'
+  },
+  {
     id: 'rp05', no: '05', kind: '일정',
     text: '12/14(월) 10:00~16:00 부영7단지 장기전세 PC 1순위 접수',
     say: '사장님! 12/14(월) 10시에 부영7단지 1순위 접수가 시작돼요. PC로만 돼요!'
   },
   {
+    id: 'rp14', no: '14', kind: '할 일',
+    text: 'VOC 기록표·분류 태그 초안 만들기',
+    say: '사장님! VOC 기록표랑 분류 태그 초안 만들고 있어요!'
+  },
+  {
     id: 'rp06', no: '06', kind: '일정',
     text: '12/14(월) 라인원격 기말고사 / 12/15(화) 10:00 학점은행제 전공변경·인정 신청',
     say: '사장님! 12/14는 라인원격 기말고사 시작이고, 12/15 10시에 전공변경·학점인정 신청이에요!'
-  },
-  {
-    id: 'rp01', no: '01', kind: '보고',
-    text: '릴스·쇼츠 3편 & 매니챗 DM 시나리오 지침 세팅 완료',
-    say: '사장님! 릴스·쇼츠 3편이랑 매니챗 DM 시나리오 지침 세팅 다 끝냈어요!'
   },
   {
     id: 'rp04', no: '04', kind: '보고',
@@ -3454,8 +3561,8 @@ function addReport() {
     callToast(who + ' 보고 추가 — 지금 보고 끝나면 결재함에서 부르면 와요');
     return;
   }
-  callToast(who + ' 보고 1건 추가 — 걸어옵니다');
-  window.setTimeout(function () { startReportFlow(id); }, 320);
+  callToast(who + ' — 사장님 앞 대기 줄로 나옵니다');
+  window.setTimeout(syncQueue, 320);
 }
 
 function resetReports() {
@@ -3467,6 +3574,7 @@ function resetReports() {
   });
   setLS(REP_IDX_KEY, '[]');
   renderRepPanel();
+  syncQueue();
   callToast('처음 5건으로 되돌렸어요');
 }
 
@@ -3772,6 +3880,7 @@ function confirmReport() {
   hint.hidden = false;
   paintRepBadges();
   renderRepPanel();
+  repLater(syncQueue, 60);
   repLater(function () {
     hideRepBubble();
     repCurrent = null;
@@ -3786,9 +3895,100 @@ function markReportDone(id) {
   setLS(REP_OK_KEY + r.id, 'true');
   renderRepPanel();
   callToast('확인 완료 — ' + r.no + ' ' + (emp(r.no) ? emp(r.no).name : ''));
+  window.setTimeout(syncQueue, 120);
+}
+
+/* ============================================================
+   사장님 앞 대기 줄 — 할 일·보고가 걸린 직원이 나와서 기다린다
+   ============================================================ */
+var WAIT_SPOTS = [
+  { x: 112, y: 788 }, { x: 212, y: 798 }, { x: 312, y: 806 }, { x: 408, y: 812 }
+];
+var waiting = {};
+
+function moveAssist(no, xp, yp, bubYp) {
+  var pin = pinEl[no];
+  if (pin) {
+    pin.style.setProperty('--x', xp.toFixed(3) + '%');
+    pin.style.setProperty('--y', yp.toFixed(3) + '%');
+  }
+  var b = document.getElementById('bub-' + no);
+  if (b) {
+    b.style.setProperty('--x', xp.toFixed(3) + '%');
+    b.style.setProperty('--y', bubYp.toFixed(3) + '%');
+  }
+  var h = hitEl[no];
+  if (h) {
+    var w = 110 / IMG_W * 100, hh = 118 / IMG_H * 100;
+    h.style.left = (xp - w / 2).toFixed(3) + '%';
+    h.style.top = (yp - hh).toFixed(3) + '%';
+  }
+}
+
+function waitText(t) {
+  var s = String(t || '').replace(/\s+/g, ' ').trim();
+  return s.length > 12 ? s.slice(0, 11) + '…' : s;
+}
+
+function queueWanted() {
+  var out = [], seen = {};
+  repPending().forEach(function (r) {
+    if (seen[r.no]) return;
+    seen[r.no] = 1;
+    var e = emp(r.no);
+    out.push({ no: r.no, text: (e && e.today) ? e.today : r.text });
+  });
+  return out.slice(0, WAIT_SPOTS.length);
+}
+
+function syncQueue() {
+  if (repBusy) return;
+  if (UP && UP.on) return;
+  var want = queueWanted(), wantMap = {};
+  want.forEach(function (w) { wantMap[w.no] = 1; });
+
+  Object.keys(waiting).forEach(function (no) {
+    if (wantMap[no]) return;
+    delete waiting[no];
+    var sp = SPOT[no];
+    if (!sp) return;
+    var s = SPR[no];
+    if (s) {
+      s.classList.remove('waiting');
+      if (DESK[no]) s.classList.add('typing');
+    }
+    hideSay(no);
+    moveAssist(no, sp.spr[0] / IMG_W * 100, sp.spr[1] / IMG_H * 100, sp.bub[1] / IMG_H * 100);
+    sprAt(no, sp.spr[0] / IMG_W * 100, sp.spr[1] / IMG_H * 100, 900);
+    if (s) window.setTimeout(function () { s.classList.remove('moving'); }, 980);
+  });
+
+  want.forEach(function (w, i) {
+    if (waiting[w.no] !== undefined) return;
+    var spot = WAIT_SPOTS[i];
+    if (!spot || !SPOT[w.no]) return;
+    var s = SPR[w.no];
+    waiting[w.no] = i;
+    if (s) { s.classList.add('waiting'); s.classList.remove('typing'); }
+    hideSay(w.no);
+    var xp = spot.x / IMG_W * 100, yp = spot.y / IMG_H * 100;
+    moveAssist(w.no, xp, yp, (spot.y - 118) / IMG_H * 100);
+    sprAt(w.no, xp, yp, 1150);
+    if (s) window.setTimeout(function () { s.classList.remove('moving'); }, 1230);
+    (function (no, text) {
+      window.setTimeout(function () {
+        if (waiting[no] !== undefined) say(no, text, 0, 'q');
+      }, 1180);
+    })(w.no, waitText(w.text));
+  });
 }
 
 function scheduleAutoReport() {
+  /* 대기 줄(syncQueue)이 보고를 대신 보여 준다 — 자동으로 한 명씩 부르지 않는다 */
+  return;
+}
+
+function scheduleAutoReportOld() {
   if (!repPending().length) return;
   if (getSS(REP_AUTO_KEY, '') === '1') return;
   var tries = 0;
@@ -3884,6 +4084,7 @@ function wireRepOffice() {
 
   paintRepBadges();
   scheduleAutoReport();
+  window.setTimeout(syncQueue, 1000);
 }
 
 /* ============================================================
