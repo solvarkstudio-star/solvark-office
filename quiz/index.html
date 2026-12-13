@@ -223,6 +223,15 @@
   @media (min-width:760px){.q{font-size:25px}}
   .pic{display:block;width:100%;max-width:340px;margin:0 auto 13px;border-radius:14px;
     border:1px solid var(--line);background:#f8fafd}
+  .pic svg{display:block;width:100%;height:auto;border-radius:14px}
+  .pic.svghint{max-width:360px;overflow:hidden;box-shadow:0 6px 18px rgba(30,41,59,.08)}
+  .speak-row{display:flex;align-items:center;gap:8px;margin:-2px 0 11px;flex-wrap:wrap}
+  .speak-btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(59,130,246,.45);
+    background:linear-gradient(180deg,#eff6ff,#dbeafe);color:#1d4ed8;font-family:Jua,sans-serif;
+    font-size:13.5px;padding:8px 14px;border-radius:999px;cursor:pointer;line-height:1.1}
+  .speak-btn:active{transform:scale(.97)}
+  .speak-btn.on{background:#2563eb;color:#fff;border-color:#2563eb}
+  .speak-note{font-size:11px;color:var(--soft)}
 
   .opts{display:grid;gap:8px}
   @media (min-width:760px){.opts{grid-template-columns:1fr 1fr}}
@@ -689,6 +698,7 @@
 <script src="rival-lines-f.js"></script>
 <script src="questions.js"></script>
 <script src="questions-extra.js"></script>
+<script src="questions-300.js"></script>
 <script src="funny-lines.js"></script>
 <script src="correct-funny.js"></script>
 <script src="dances.js"></script>
@@ -710,10 +720,12 @@
     ["16", "역전재판", "m1"], ["17", "거짓의 심판", "m1"],
     ["18", "과학", "sci"], ["19", "논리 추리", "reason"],
     ["20", "재판 추리", "reason"], ["21", "역전재판 증거", "m1"], ["22", "주술재판", "m1"],
-    ["23", "엄마랑 상식", "e6"], ["24", "마인크래프트", "m1"], ["25", "발로란트", "m1"]
+    ["23", "엄마랑 상식", "e6"], ["24", "마인크래프트", "m1"], ["25", "발로란트", "m1"],
+    ["26", "영어 단어·발음", "e6"], ["27", "속담·사자성어 그림", "e6"], ["28", "암호·도시·진실", "reason"]
   ];
   var GROUP_TITLE = { "20": "재판 추리", "21": "역전재판 증거제시", "22": "주술재판 5사건",
-    "23": "엄마랑 같이 상식", "24": "마인크래프트", "25": "발로란트" };
+    "23": "엄마랑 같이 상식", "24": "마인크래프트", "25": "발로란트",
+    "26": "영어 단어·발음", "27": "속담·사자성어 그림", "28": "암호·도시·진실" };
   var THEME = "";
 
   var TRACKS = [
@@ -929,6 +941,53 @@
     elToast.classList.add("show");
     if (toastT) clearTimeout(toastT);
     toastT = setTimeout(function () { elToast.classList.remove("show"); }, 1800);
+  }
+
+  /* ================= 영어 발음 듣기 (TTS) ================= */
+  var speakQ = -1, speakVoice = null, speakVoiceDone = false;
+  function stopSpeak() {
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function pickEnVoice() {
+    if (!window.speechSynthesis) return null;
+    if (speakVoice) return speakVoice;
+    var vs = [];
+    try { vs = window.speechSynthesis.getVoices() || []; } catch (e) { vs = []; }
+    var i, v;
+    for (i = 0; i < vs.length; i++) { v = vs[i]; if (/^en[-_]US/i.test(v.lang || "")) { speakVoice = v; return v; } }
+    for (i = 0; i < vs.length; i++) { v = vs[i]; if (/^en/i.test(v.lang || "")) { speakVoice = v; return v; } }
+    return null;
+  }
+  function speakEn(txt) {
+    if (!txt) return;
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+      toast("이 브라우저는 발음 재생이 안 돼요. 크롬·엣지에서 열어 보세요.");
+      return;
+    }
+    var btns = document.querySelectorAll(".speak-btn");
+    for (var b = 0; b < btns.length; b++) btns[b].classList.add("on");
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(txt));
+      u.lang = "en-US"; u.rate = 0.9; u.pitch = 1;
+      var v = pickEnVoice();
+      if (v) u.voice = v;
+      u.onend = u.onerror = function () {
+        for (var c = 0; c < btns.length; c++) btns[c].classList.remove("on");
+      };
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      for (var d = 0; d < btns.length; d++) btns[d].classList.remove("on");
+      toast("발음을 재생하지 못했어요. 다시 눌러 보세요.");
+    }
+  }
+  function speakBtnHtml(txt) {
+    return '<div class="speak-row"><button class="speak-btn" type="button" id="btnSpeak" data-speak="' +
+      esc(txt) + '"><span>🔊</span> 발음 듣기</button><span class="speak-note">영어로 읽어 줘요</span></div>';
+  }
+  function bindSpeak() {
+    var b = document.getElementById("btnSpeak");
+    if (b) b.addEventListener("click", function () { speakEn(b.getAttribute("data-speak")); });
   }
 
   /* ================= boot data ================= */
@@ -1481,6 +1540,7 @@
 
   function paintItem(i) {
     var p = POOL[i];
+    if (speakQ !== i) { stopSpeak(); speakQ = i; }
     st = { attempts: 0, eliminated: {}, locked: false, answered: false, revealed: false, hints: 0, self: "", gain: 0, fh: 0 };
     var t = p[0];
     var catLine = p[9] ? String(p[2] || groupName(p[1])) : groupName(p[1]) + " · " + (p[2] || "");
@@ -1508,8 +1568,11 @@
       '<span class="type-chip">' + typeLabel(t) + "</span></div>";
 
     if (t === 0 || t === 4) {
+      var ex = p[11] || null;
       if (t === 4 && p[7]) html += '<div class="pic">' + p[7] + "</div>";
+      if (t === 0 && ex && ex.svg) html += '<div class="pic svghint">' + ex.svg + "</div>";
       html += '<h2 class="q">' + esc(p[3]) + "</h2>";
+      if (t === 0 && ex && ex.speak) html += speakBtnHtml(ex.speak);
       if (p[7] && t === 0 && view !== "battle" && view !== "duo") html += '<button class="hint-free" type="button" id="btnFreeHint">🔦 힌트 콕!</button><div class="hint" id="freeHint" hidden></div>';
       html += '<div class="opts" id="opts">';
       for (var k = 0; k < p[4].length; k++) {
@@ -1573,6 +1636,7 @@
     if (t === 5 && view !== "battle" && view !== "duo") paintFreeHints(i);
     if (t === 3) paintPlay(i);
     if (view === "battle" && B) bindCards(i);
+    bindSpeak();
     bindRate(i);
     if (view === "battle" || view === "duo") broadcastLive();
   }
@@ -3424,6 +3488,7 @@
     if (D.qi >= D.len) { paintDuoDone(); return; }
     var qid = D.list[D.qi], p = POOL[qid];
     if (!p) { D.qi = 0; qid = D.list[0]; p = POOL[qid]; if (!p) { paintCoopLobby(); return; } }
+    if (speakQ !== qid) { stopSpeak(); speakQ = qid; }
     elCat.textContent = "👥 방 " + roomCode() + " · 라운드 " + (D.round || 1) + " · " + (D.qi + 1) + "/" + D.len;
     var lv3 = levelOf3(qid);
     var ans = D.answered;
@@ -3437,7 +3502,9 @@
       '<span class="case-tag">#' + nf(qid + 1) + '</span>' +
       '<span class="cat-chip">' + esc(p[2] || groupName(p[1])) + "</span></div>";
 
+    if (p[11] && p[11].svg) html += '<div class="pic svghint">' + p[11].svg + "</div>";
     html += '<h2 class="q">' + esc(p[3]) + "</h2>";
+    if (p[11] && p[11].speak) html += speakBtnHtml(p[11].speak);
     html += '<div class="opts" id="opts">';
     for (var k = 0; k < p[4].length; k++) {
       var cls = "opt";
@@ -3500,6 +3567,7 @@
     if (nx) nx.addEventListener("click", function () { coopNext(true); });
     var sk = main.querySelector("[data-skipq]");
     if (sk) sk.addEventListener("click", function () { coopNext(true); });
+    bindSpeak();
     paintChrome();
     if (ans) startAdvTimer();
   }
