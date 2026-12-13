@@ -3535,17 +3535,24 @@ var callBubEl = null;
 var UP = { no: null, want: null, raw: '', on: false, settle: null, wait: null, back: null };
 var CALL_HOLD_MS = 12000;
 
-/* 부른 말에서 직원 이름·번호·매칭 키워드를 덜어내고 짧게 — 부르기만 했으면 빈 값 */
+/* 부른 말 앞머리의 번호·이름·매칭 키워드 하나만 덜어낸다 — 뒤 문장은 그대로 살린다 */
 function callBody(e, raw) {
   var body = String(raw || '').replace(/\s+/g, ' ').trim();
-  if (e && e.name) body = body.split(e.name).join(' ');
-  var kws = (e && KW[e.no]) ? KW[e.no] : [];
-  for (var i = 0; i < kws.length; i++) {
-    if (kws[i] && kws[i].length >= 2) body = body.split(kws[i]).join(' ');
+  body = body.replace(/^\d{1,2}\s*번\s*/, '');
+  var words = [(e && e.name) ? e.name : ''].concat((e && KW[e.no]) ? KW[e.no] : []);
+  for (var i = 0; i < words.length; i++) {
+    var w = words[i];
+    if (!w || w.length < 2) continue;
+    var esc = String(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp('^' + esc + '(?=\\s|[,·:.!?]|$)');
+    if (re.test(body)) {
+      var rest = body.replace(re, '').replace(/^[\s,·:.!?]+/, '').trim();
+      body = (rest.length >= 3) ? rest : '';
+      break;
+    }
   }
-  body = body.replace(/\s+/g, ' ').trim().replace(/^\d{1,2}\s*번\s*/, '').replace(/^[,.·:\-]\s*/, '').trim();
-  if (body.length < 3) return '';
-  if (body.length > 44) body = body.slice(0, 44).replace(/\s+\S*$/, '') + '…';
+  body = body.trim();
+  if (body.length > 40) body = body.slice(0, 40).replace(/\s+\S*$/, '') + '…';
   return body;
 }
 
