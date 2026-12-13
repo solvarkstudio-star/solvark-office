@@ -3279,7 +3279,8 @@
     }
     if (view !== "watch") render();
     else paintWatch();
-    if (D.answered) startAdvTimer();
+    if (D.answered) { D.advAt = Date.now() + 18000; startAdvTimer(); }
+    else if (advTimer) { clearInterval(advTimer); advTimer = null; }
   }
 
   /* ---- 답 ---- */
@@ -3309,6 +3310,7 @@
       phrase: ok ? funny("correct") : funny("wrong"), helped: !!(D.mode !== "race" && D.helpOpen)
     };
     D.answered = ans;
+    D.advAt = Date.now() + 20000;
     if (ok) addPoint(MYID, 10);
     D.rev = (D.rev || 0) + 1;
     complete(qid);
@@ -3336,39 +3338,38 @@
     sendState(); render();
     toast("🙋 대신 풀게! 이제 보기를 누를 수 있어");
   }
-  function coopNext() {
-    if (!D) return;
+  function advanceLocal() {
     if (advTimer) { clearInterval(advTimer); advTimer = null; }
+    if (!D) return;
     if (D.qi + 1 >= D.len) {
-      D.qi = D.len; D.answered = null; D.rev = (D.rev || 0) + 1; D.saved = false;
-      sendState(); render(); top();
+      D.qi = D.len; D.answered = null; D.advAt = 0; D.saved = false;
       return;
     }
     D.qi++;
     D.answered = null;
     D.miss = {};
     D.helpOpen = false;
+    D.advAt = 0;
     D.turn = D.players.length ? (D.turn + 1) % D.players.length : 0;
-    D.rev = (D.rev || 0) + 1;
     qp = D.qi;
-    sendState();
+  }
+  function coopNext(send) {
+    if (!D) return;
+    advanceLocal();
+    if (send) { D.rev = (D.rev || 0) + 1; sendState(); }
+    else if (D.qi >= D.len) { D.rev = (D.rev || 0) + 1; sendState(); }
     render(); top();
-    if (D.qi === 0 || D.qi % 5 === 0) funnyPop("next", "라이벌");
   }
   function startAdvTimer() {
     if (advTimer) { clearInterval(advTimer); advTimer = null; }
-    if (!D || !D.answered) return;
-    var left = 16, at = D.qi;
+    if (!D || !D.answered || !D.advAt) return;
     advTimer = setInterval(function () {
-      left--;
+      if (!D || !D.answered || !D.advAt) { clearInterval(advTimer); advTimer = null; return; }
+      var left = Math.max(0, Math.ceil((D.advAt - Date.now()) / 1000));
       var el = document.getElementById("advCnt");
       if (el) el.textContent = String(left);
-      if (!D || !D.answered || D.qi !== at) { clearInterval(advTimer); advTimer = null; return; }
-      if (left <= 0) {
-        clearInterval(advTimer); advTimer = null;
-        coopNext();
-      }
-    }, 1000);
+      if (left <= 0) { clearInterval(advTimer); advTimer = null; coopNext(false); }
+    }, 500);
   }
 
   /* ---- 그리기 ---- */
@@ -3471,7 +3472,7 @@
         '<div class="a-ans">' + esc(ansText) + "</div>" +
         (p[6] ? '<div class="a-point"><span class="pl">💎 해설</span><p style="white-space:pre-line">' + esc(p[6]) + "</p></div>" : "") +
         '<div class="actions"><button class="btn next" id="btnCoopNext" type="button">' +
-        (D.qi + 1 >= D.len ? "라운드 결과 보기 🏁" : "다음 문제 ▶ <small id=\"advCnt\">16</small>") + "</button></div></div>";
+        (D.qi + 1 >= D.len ? "라운드 결과 보기 🏁" : "다음 문제로 Go! 🚀 <small id=\"advCnt\">20</small>") + "</button></div></div>";
     }
     html += "</section>";
     main.innerHTML = html;
@@ -3496,9 +3497,9 @@
       });
     }
     var nx = document.getElementById("btnCoopNext");
-    if (nx) nx.addEventListener("click", coopNext);
+    if (nx) nx.addEventListener("click", function () { coopNext(true); });
     var sk = main.querySelector("[data-skipq]");
-    if (sk) sk.addEventListener("click", coopNext);
+    if (sk) sk.addEventListener("click", function () { coopNext(true); });
     paintChrome();
     if (ans) startAdvTimer();
   }
