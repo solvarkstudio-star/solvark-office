@@ -100,6 +100,32 @@
   .chip.hot{border-color:rgba(255,107,94,.45);background:linear-gradient(180deg,rgba(255,107,94,.16),rgba(255,107,94,.05))}
   .chip.hot b{color:var(--coral)}
 
+  /* ---- 난이도 3단 (입문 / 표준 / 고난도) ---- */
+  .levels{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  @media (min-width:560px){.levels{grid-template-columns:repeat(4,1fr)}}
+  .lv{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 5px;border-radius:13px;
+    border:1px solid var(--line);background:var(--card2);color:var(--soft);cursor:pointer;
+    font-family:Jua,Pretendard,sans-serif;font-size:12.5px;line-height:1.25;min-width:0;white-space:nowrap;overflow:hidden}
+  .lv .tl{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .lv .tn{font-family:Galmuri11,monospace;font-size:10px;opacity:.7;letter-spacing:.01em}
+  .lv:active{transform:scale(.98)}
+  .lv.on{color:var(--ink);background:linear-gradient(180deg,var(--card3),var(--card));border-color:rgba(139,124,255,.65);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+  .lv.on .tn{opacity:1}
+  .lv.on.s-midhard{border-color:rgba(255,200,87,.7);background:linear-gradient(180deg,rgba(255,200,87,.2),rgba(255,200,87,.06))}
+  .lv.on.s-midhard .tn{color:var(--amber)}
+  .lv.on.s-hard{border-color:rgba(255,107,94,.7);background:linear-gradient(180deg,rgba(255,107,94,.22),rgba(255,107,94,.07))}
+  .lv.on.s-hard .tn{color:var(--coral)}
+  .lv.on.s-easy{border-color:rgba(61,220,151,.65);background:linear-gradient(180deg,rgba(61,220,151,.2),rgba(61,220,151,.06))}
+  .lv.on.s-easy .tn{color:var(--mint)}
+
+  .lv-badge{display:inline-flex;align-items:center;gap:3px;font-family:Jua,Pretendard,sans-serif;font-size:11.5px;
+    padding:2px 8px;border-radius:8px;white-space:nowrap;border:1px solid var(--line)}
+  .lv-badge.easy{color:var(--mint);border-color:rgba(61,220,151,.55);background:rgba(61,220,151,.13)}
+  .lv-badge.mid{color:var(--sky);border-color:rgba(90,200,250,.55);background:rgba(90,200,250,.13)}
+  .lv-badge.hard{color:var(--coral);border-color:rgba(255,107,94,.6);background:rgba(255,107,94,.15)}
+  .diff-chip.sub{color:var(--dim);border-color:var(--line2);font-size:10px;padding:1px 6px;opacity:.9}
+
   .tracks{display:flex;gap:5px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px}
   .track{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;
     padding:6px 3px;border-radius:11px;border:1px solid transparent;background:none;color:var(--soft);
@@ -362,7 +388,7 @@
         <div class="brand-ico">🏆</div>
         <div style="min-width:0">
           <h1 id="h1">언어천재 1% 챌린지</h1>
-          <p id="catLabel">오늘의 랜덤 도전! 🎲</p>
+          <p id="catLabel">오늘의 표준+고난도 도전! ⚡</p>
         </div>
       </div>
       <button class="icon-btn" id="btnMenu" aria-label="설정 열기">☰</button>
@@ -377,9 +403,11 @@
     </div>
 
     <div class="meta">
-      <span class="left" id="randLine">🎲 랜덤 출제 중 · 남은 <b>0</b>개</span>
+      <span class="left" id="randLine">⚡ 표준+고난도 · 남은 <b>0</b>개</span>
       <span id="doneLine">푼 문제 <b>0</b></span>
     </div>
+
+    <div class="levels" id="levels"></div>
 
     <div class="chips">
       <div class="chip" id="chipStreak"><span>🔥</span><b id="statStreak">0</b><i>콤보</i></div>
@@ -427,10 +455,24 @@
 
   var TRACKS = [
     { id: "all", label: "전체", ico: "🎲" },
-    { id: "e6", label: "초6", ico: "🌱" },
-    { id: "m1", label: "중1 심화", ico: "🔥" }
+    { id: "e6", label: "초6", ico: "📗" },
+    { id: "m1", label: "중1 심화", ico: "📕" }
   ];
   var DIFFS = ["쉬움", "보통", "어려움", "심화"];
+
+  /* 3단 난이도: 입문(easy) / 표준(mid) / 고난도(hard) — 데이터 10번 칸 */
+  var LEVEL3 = {
+    easy: { nm: "입문", ico: "🌱" },
+    mid: { nm: "표준", ico: "⚡" },
+    hard: { nm: "고난도", ico: "🔥" }
+  };
+  var SCOPES = [
+    { id: "all", nm: "전체", ico: "🎲" },
+    { id: "midhard", nm: "표준+고난도", ico: "⚡", rec: "추천" },
+    { id: "hard", nm: "고난도만", ico: "🔥" },
+    { id: "easy", nm: "입문만", ico: "🌱" }
+  ];
+  var SCOPE_DEFAULT = "midhard";
 
   var KEY = {
     order: "siwon_quiz_order",
@@ -445,7 +487,8 @@
     bonus: "siwon_quiz_bonus_xp",
     danceLeft: "siwon_quiz_dance_left",
     danceQueue: "siwon_quiz_dance_queue",
-    danceClear: "siwon_quiz_dance_clear_count"
+    danceClear: "siwon_quiz_dance_clear_count",
+    scope: "siwon_quiz_scope"
   };
 
   function intOf(v, lo, hi, def) { var n = parseInt(v, 10); if (!isFinite(n)) n = def; return Math.min(hi, Math.max(lo, n)); }
@@ -473,7 +516,7 @@
     wrong: [], wrongSet: {}
   };
   var correct = 0, streak = 0, score = 0, bonusXp = 0;
-  var cur = -1, view = "main", filter = "all", track = "all", diffFilter = "all";
+  var cur = -1, view = "main", filter = "all", track = "all", diffFilter = "all", diffScope = SCOPE_DEFAULT;
   var queue = [], qp = 0, qDone = 0;
   var st = {};
   var levelIdx = 0;
@@ -532,6 +575,33 @@
   function trackOf(i) { return trackOfGroup(POOL[i][1]); }
   function inTrack(i) { return track === "all" || trackOf(i) === track; }
   function inDiff(i) { return diffFilter === "all" || POOL[i][9] === diffFilter; }
+  function levelOf3(i) {
+    var v = POOL[i][10];
+    return v === "easy" || v === "hard" ? v : "mid";
+  }
+  function levelOk(i, sc) {
+    var v = levelOf3(i);
+    if (sc === "all") return true;
+    if (sc === "easy") return v === "easy";
+    if (sc === "hard") return v === "hard";
+    return v !== "easy";            /* midhard = 입문 제외 */
+  }
+  function inScope(i) { return levelOk(i, diffScope); }
+  function scopeRemain(id) {
+    var c = 0;
+    for (var k = 0; k < S.order.length; k++) {
+      var i = S.order[k];
+      if (S.doneSet[i] || S.masteredSet[i]) continue;
+      if (!inTrack(i) || !inDiff(i)) continue;
+      if (!levelOk(i, id)) continue;
+      c++;
+    }
+    return c;
+  }
+  function scopeInfo(id) {
+    for (var k = 0; k < SCOPES.length; k++) if (SCOPES[k].id === id) return SCOPES[k];
+    return SCOPES[0];
+  }
   function trackTotal(t) {
     var c = 0;
     for (var i = 0; i < N; i++) if (t === "all" || trackOf(i) === t) c++;
@@ -540,6 +610,7 @@
 
   /* ================= dom ================= */
   var main = document.getElementById("main");
+  var elLevels = document.getElementById("levels");
   var elTracks = document.getElementById("tracks");
   var elFilters = document.getElementById("filters");
   var elRank = document.getElementById("rankBadge");
@@ -585,6 +656,11 @@
     if (order.length !== N) { order = shuffle(range(N)); setArr(KEY.order, order); }
     S.order = order;
 
+    /* 난이도 기본값 = 입문 제외(표준+고난도). 예전 진행 기록은 그대로 둔다. */
+    var savedScope = null;
+    try { savedScope = localStorage.getItem(KEY.scope); } catch (e) {}
+    diffScope = (savedScope === "all" || savedScope === "hard" || savedScope === "easy") ? savedScope : SCOPE_DEFAULT;
+
     if (localStorage.getItem(KEY.danceLeft) === null) {
       setNum(KEY.danceLeft, randDanceGap());
     }
@@ -606,7 +682,7 @@
 
   /* ================= selection ================= */
   function matches(i) {
-    if (!inTrack(i) || !inDiff(i)) return false;
+    if (!inTrack(i) || !inDiff(i) || !inScope(i)) return false;
     if (filter === "all") return true;
     return String(POOL[i][1]) === filter;
   }
@@ -615,7 +691,7 @@
     for (var k = 0; k < S.order.length; k++) {
       var i = S.order[k];
       if (S.doneSet[i] || S.masteredSet[i]) continue;
-      if (!inTrack(i) || !inDiff(i)) continue;
+      if (!inTrack(i) || !inDiff(i) || !inScope(i)) continue;
       if (want === "all" || String(POOL[i][1]) === want) c++;
     }
     return c;
@@ -631,6 +707,36 @@
   }
 
   /* ================= render ================= */
+  function paintLevels() {
+    if (!elLevels) return;
+    var html = "";
+    for (var i = 0; i < SCOPES.length; i++) {
+      var s = SCOPES[i];
+      html += '<button class="lv' + (diffScope === s.id ? " on s-" + s.id : "") + '" type="button" data-sc="' + s.id + '">' +
+        '<span class="tl">' + s.ico + " " + s.nm +
+        (s.rec ? ' <b style="font-family:Jua,sans-serif;font-size:9.5px;color:var(--amber);font-weight:400">' + s.rec + "</b>" : "") +
+        '</span><span class="tn">남은 ' + nf(scopeRemain(s.id)) + "</span></button>";
+    }
+    elLevels.innerHTML = html;
+    var bs = elLevels.querySelectorAll("[data-sc]");
+    for (var j = 0; j < bs.length; j++) {
+      bs[j].addEventListener("click", function (ev) {
+        setScope(ev.currentTarget.getAttribute("data-sc"));
+      });
+    }
+  }
+
+  function setScope(id) {
+    if (diffScope === id && view === "main" && filter === "all") { render(); return; }
+    diffScope = id;
+    try { localStorage.setItem(KEY.scope, id); } catch (e) {}
+    filter = "all"; view = "main"; queue = []; qp = 0; qDone = 0;
+    cur = nextIndex();
+    render(); top();
+    var s = scopeInfo(id);
+    toast(s.ico + " " + s.nm + " · 남은 " + nf(scopeRemain(id)) + "문제!");
+  }
+
   function paintTracks() {
     var html = "";
     for (var i = 0; i < TRACKS.length; i++) {
@@ -656,8 +762,8 @@
     view = "main"; queue = []; qp = 0; qDone = 0;
     cur = nextIndex();
     render(); top();
-    toast(t === "m1" ? "🔥 중1 심화 " + nf(trackTotal("m1")) + "문제!" :
-      (t === "e6" ? "🌱 초6 문제로 출제!" : "🎲 전체 " + nf(N) + "문제 랜덤!"));
+    toast(t === "m1" ? "📕 중1 심화 " + nf(remaining("all")) + "문제!" :
+      (t === "e6" ? "📗 초6 " + nf(remaining("all")) + "문제!" : "🎲 전체 " + nf(remaining("all")) + "문제 랜덤!"));
   }
 
   function paintFilters() {
@@ -701,9 +807,11 @@
     elScore.textContent = nf(score);
     elChipStreak.className = "chip" + (streak > 0 ? " hot" : "");
     elDone.innerHTML = "푼 문제 <b>" + nf(S.done.length) + "</b> / " + nf(N);
-    var tname = track === "all" ? "전체 랜덤" : (track === "m1" ? "중1 심화" : "초6");
+    var tname = track === "all" ? "전체" : (track === "m1" ? "중1 심화" : "초6");
     if (diffFilter !== "all") tname += " · " + diffFilter;
-    elRand.innerHTML = "🎲 " + tname + " · 남은 <b>" + nf(remaining(filter)) + "</b>개";
+    var sInfo = scopeInfo(diffScope);
+    elRand.innerHTML = sInfo.ico + " " + sInfo.nm + (track === "all" ? "" : " · " + tname) +
+      " · 남은 <b>" + nf(remaining(filter)) + "</b>개";
     elNote.textContent = "⭐ 꿀잼 " + S.liked.length + " · 🙂 무난 " + S.neutral.length +
       " · ✅ 마스터 " + S.mastered.length + " (다시 안 나옴)";
   }
@@ -715,6 +823,7 @@
 
   function render() {
     paintChrome();
+    paintLevels();
     paintTracks();
     paintFilters();
     if (view === "main") {
@@ -745,10 +854,12 @@
     elCat.textContent = view === "main" ? catLine :
       (view === "review" ? "오답 복습 · " : "⭐ 꿀잼 · ") + groupName(p[1]);
 
+    var lv3 = levelOf3(i);
     var html = '<section class="card" id="card">';
-    html += '<div class="case-row"><span class="case-tag">#' + nf(i + 1) + "</span>" +
+    html += '<div class="case-row"><span class="lv-badge ' + lv3 + '">' + LEVEL3[lv3].ico + " " + LEVEL3[lv3].nm + "</span>" +
+      '<span class="case-tag">#' + nf(i + 1) + "</span>" +
       '<span class="cat-chip">' + esc(p[2] || groupName(p[1])) + "</span>" +
-      (p[9] ? '<span class="diff-chip d' + DIFFS.indexOf(p[9]) + '">' + esc(p[9]) + "</span>" : "") +
+      (p[9] ? '<span class="diff-chip sub">' + esc(p[9]) + "</span>" : "") +
       '<span class="type-chip">' + typeLabel(t) + "</span></div>";
 
     if (t === 0 || t === 4) {
@@ -1370,11 +1481,14 @@
   function paintEmpty() {
     var total = remaining("all");
     var scope = track === "all" ? "전체" : (track === "m1" ? "중1 심화" : "초6");
+    var sInfo = scopeInfo(diffScope);
+    var scopeTotal = 0;
+    for (var i2 = 0; i2 < N; i2++) if (inTrack(i2) && inDiff(i2) && levelOk(i2, diffScope)) scopeTotal++;
     elCat.textContent = "랜덤 도전";
     main.innerHTML = '<section class="card"><div class="done"><div class="big">🏆</div>' +
       "<h2>" + (total === 0 ? scope + " 풀 완주!" : "이 카테고리는 다 훑었어!") + "</h2>" +
       "<p>" + (total === 0
-        ? nf(trackTotal(track)) + "문제 전부 지나왔어. 진짜 언어천재 인정! 👑"
+        ? nf(scopeTotal) + "문제(" + sInfo.ico + " " + sInfo.nm + ") 전부 지나왔어. 진짜 언어천재 인정! 👑"
         : "다른 카테고리를 골라 보거나, 진행을 초기화해서 새로 돌려 봐 🎲") + "</p>" +
       '<div class="done-stats">' +
         "<div><b>" + nf(S.done.length) + "</b><span>푼 문제</span></div>" +
@@ -1383,6 +1497,9 @@
       "</div>" +
       '<div class="sheet-actions">' +
         (total > 0 ? '<button class="btn next" data-act="all" type="button">' + scope + ' 랜덤으로 Go! 🎲</button>' : "") +
+        (diffScope === "easy"
+          ? '<button class="btn plain" data-act="scopeMidhard" type="button">⚡ 표준+고난도로 올라가기</button>'
+          : '<button class="btn plain" data-act="scopeEasy" type="button">🌱 입문(쉬운 문제)만 풀기</button>') +
         (track !== "all" ? '<button class="btn plain" data-act="trackAll" type="button">전체 ' + nf(N) + '문제로 Go 🎲</button>' : "") +
         '<button class="btn plain" data-act="menu" type="button">난이도 · 카테고리 · 설정</button>' +
         '<button class="btn danger" data-act="resetMaster" type="button">✅ 마스터 다시 꺼내기</button>' +
@@ -1410,6 +1527,8 @@
         var a = ev.currentTarget.getAttribute("data-act");
         if (a === "back") { view = "main"; queue = []; qp = 0; qDone = 0; render(); }
         else if (a === "all") setFilter("all");
+        else if (a === "scopeEasy") setScope("easy");
+        else if (a === "scopeMidhard") setScope("midhard");
         else if (a === "trackAll") setTrack("all");
         else if (a === "menu") openMenu();
         else if (a === "resetMaster") askResetMaster();
@@ -1419,8 +1538,15 @@
 
   /* ================= menu ================= */
   function openMenu() {
-    var html = "<h2>난이도 · 카테고리</h2><p class=\"sub\">기본은 전체 랜덤! 초6과 중1 심화를 골라서 풀 수도 있어.</p>";
-    html += '<div class="drow" style="margin-bottom:4px">';
+    var html = "<h2>난이도 · 카테고리</h2><p class=\"sub\">기본은 입문을 뺀 ⚡ 표준+고난도! 너무 쉬운 문제는 빼고 풀 수 있어.</p>";
+    html += '<p class="sec-title">난이도</p><div class="drow" style="margin-bottom:4px">';
+    for (var sc = 0; sc < SCOPES.length; sc++) {
+      html += '<button class="dbtn' + (diffScope === SCOPES[sc].id ? " on" : "") + '" type="button" data-sc2="' +
+        SCOPES[sc].id + '">' + SCOPES[sc].ico + " " + SCOPES[sc].nm + " " + nf(scopeRemain(SCOPES[sc].id)) + "</button>";
+    }
+    html += "</div>";
+
+    html += '<p class="sec-title">출처</p><div class="drow" style="margin-bottom:4px">';
     for (var t = 0; t < TRACKS.length; t++) {
       html += '<button class="dbtn' + (track === TRACKS[t].id ? " on" : "") + '" type="button" data-tr="' +
         TRACKS[t].id + '">' + TRACKS[t].ico + " " + TRACKS[t].label + " " + nf(trackTotal(TRACKS[t].id)) + "</button>";
@@ -1477,8 +1603,15 @@
         view = "main"; queue = []; qp = 0; qDone = 0; cur = nextIndex();
         render();
         openMenu();
-        toast(id === "m1" ? "🔥 중1 심화 " + nf(trackTotal("m1")) + "문제!" :
-          (id === "e6" ? "🌱 초6 문제로 출제!" : "🎲 전체 " + nf(N) + "문제 랜덤!"));
+        toast(id === "m1" ? "📕 중1 심화 " + nf(remaining("all")) + "문제!" :
+          (id === "e6" ? "📗 초6 " + nf(remaining("all")) + "문제!" : "🎲 전체 " + nf(remaining("all")) + "문제 랜덤!"));
+      });
+    }
+    var scs = sheet.querySelectorAll("[data-sc2]");
+    for (var s2 = 0; s2 < scs.length; s2++) {
+      scs[s2].addEventListener("click", function (ev) {
+        setScope(ev.currentTarget.getAttribute("data-sc2"));
+        openMenu();
       });
     }
     var dfs = sheet.querySelectorAll("[data-df]");
