@@ -1284,7 +1284,7 @@
     </div>
     <div class="callbox">
       <div class="callbody">
-        <textarea id="cmdInput" rows="3" autocomplete="off" spellcheck="false" placeholder="여기에 시킬 말을 적으세요 (예: 마케팅총괄, 이번 주 릴스 3편이랑 DM 자동화 짜줘)"></textarea>
+        <textarea id="cmdInput" rows="3" autocomplete="off" spellcheck="false" placeholder="여기에 시킬 말을 적으세요 (예: 릴스·카피작가, 이번 주 릴스 3편 대본이랑 훅 3안 짜줘)"></textarea>
         <div class="chipgroups" id="callChips"></div>
         <div class="callrow">
           <button type="button" class="micbtn" id="micBtn" aria-pressed="false"><span class="mic-ic" aria-hidden="true">🎙️</span><span id="micLabel">말로 입력</span></button>
@@ -2952,7 +2952,7 @@ document.getElementById('sheetToggle').addEventListener('click', function () {
    부르기: 번호·역할 매칭 → 지시 문장 → 복사 → 클로드 방 열기
    ============================================================ */
 var KW = {
-  '01': ['카피', '카피라이터', '상세페이지', '상세 페이지', '상세', '릴스', '문장', '후킹', 'cta', '카드뉴스', '인스타 글', '인스타그램', '마케팅', '마케터', '유튜브', '쇼츠', '숏츠', '인스타', '퍼널', '자동화', '매니챗', 'manychat', '유입', '전환', '성과'],
+  '01': ['카피', '카피라이터', '카피작가', '릴스', '문장', '후킹', '훅', '캡션', 'cta', '키워드', '인스타 글', '인스타그램', '마케팅', '마케터', '유튜브', '쇼츠', '숏츠', '인스타', '퍼널', '매니챗', 'manychat', '유입', '전환', '성과'],
   '02': ['사업기획', '사업 기획', '기획', '사업계획', '사업 계획', '계획서', '공모전', '지원사업', '지원 사업', '창업', '채점', 'psst'],
   '03': ['새사업', '솔브아크', '솔브', '새 손님', '응대', '고객 응대', '문의', '문의 답장', '답장', '고객', '예약'],
   '04': ['심사위원', '심사', '면접', '발표', '장표', 'ppt', '피피티', '압박', '예상질문', '예상 질문'],
@@ -2961,9 +2961,11 @@ var KW = {
   '07': ['크래노프리', '공예', '자개', '체험', '상품 구성', '마진', '작가', '원데이'],
   '08': ['대본', '쇼츠', '숏폼', '미팅', '스크립트', '영상 대본'],
   '09': ['럭스제이', '럭스', '단골방', '마진', '도매', '패딩', '해외배송', '송장', '환불불가'],
-  '10': ['시원', '시원이', '육아', '아이', '학원', '영재원', '대회', '방학', '숙제', '학교', '중학교', '엔트리']
+  '10': ['시원', '시원이', '육아', '아이', '학원', '영재원', '대회', '방학', '숙제', '학교', '중학교', '엔트리'],
+  '11': ['이미지', '디자이너', '이미지디자이너', '썸네일', '카드뉴스', '카드 뉴스', '상세페이지', '상세 페이지', '레이아웃', '색감', '이해면', '표지'],
+  '12': ['98', '98점', '98점심사위원', '과락', '재채점', '채점표', '냉정', '심사위원']
 };
-var NUM_KO = { '일': 1, '삼': 3, '사': 4, '오': 5, '육': 6, '칠': 7, '팔': 8, '구': 9 };
+var NUM_KO = { '일': 1, '삼': 3, '사': 4, '오': 5, '육': 6, '칠': 7, '팔': 8, '구': 9, '십일': 11, '십이': 12 };
 var CMD_KEY = 'office_cmd_v1';
 var DRAW_KEY = 'office_draft_';
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2978,10 +2980,10 @@ function findNo(text) {
   var t = String(text || '').toLowerCase().replace(/[(){}\[\],.!?~\u00B7\u2026"'\u201C\u201D\u2018\u2019]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!t) return null;
   var m = t.match(/(?:^|\s)(\d{1,2})\s*번/);
-  if (m) { var a = parseInt(m[1], 10); if (a >= 1 && a <= 9) return pad2(a); }
-  m = t.match(/(?:^|\s)(일|삼|사|오|육|칠|팔|구)\s*번/);
-  if (m) return pad2(NUM_KO[m[1]]);
-  m = t.match(/(?:^|\s)0?([1-9])(?=\s|$)/);
+  if (m) { var a = parseInt(m[1], 10); if (a >= 1 && a <= 12) return pad2(a); }
+  m = t.match(/(?:^|\s)(일|삼|사|오|육|칠|팔|구|십일|십이)\s*번/);
+  if (m) return pad2(NUM_KO[m[1]] || 1);
+  m = t.match(/(?:^|\s)0?(1[0-2]|[1-9])(?=\s|$)/);
   if (m) return pad2(parseInt(m[1], 10));
   return null;
 }
