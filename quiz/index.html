@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23FFC857'/%3E%3Cpath d='M5 4h6v2.5a3 3 0 0 1-6 0z' fill='%23131b34'/%3E%3Cpath d='M5 5H4v1a2 2 0 0 0 2 2M11 5h1v1a2 2 0 0 1-2 2' stroke='%23131b34' stroke-width='1' fill='none'/%3E%3Cpath d='M7.4 9.5h1.2V12h1.4v1H6v-1h1.4z' fill='%23131b34'/%3E%3C/svg%3E">
 <title>시원이 퀴즈월드</title>
@@ -400,6 +399,113 @@
   .ru-card p{margin:0 0 16px;font-size:13px;color:var(--soft);line-height:1.55;word-break:keep-all}
   .ru-card .btn{width:100%}
 
+  /* ---- ⚔️ 라이벌 대결 ---- */
+  .rival-launch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;
+    padding:11px 10px;border-radius:16px;cursor:pointer;text-align:center;margin-top:0;
+    border:1px solid rgba(139,124,255,.55);
+    background:linear-gradient(100deg,rgba(139,124,255,.28),rgba(255,107,94,.22)),var(--card2);
+    color:var(--ink);font-family:Jua,Pretendard,sans-serif;font-size:15.5px;letter-spacing:-.01em}
+  .rival-launch .sub2{font-family:Pretendard,sans-serif;font-size:10.5px;color:var(--soft);font-weight:600}
+  .rival-launch:active{transform:scale(.985)}
+
+  .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  @media (min-width:700px){.rgrid{grid-template-columns:repeat(4,1fr)}}
+  .rcard{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px 9px 9px;border-radius:16px;
+    border:1.5px solid var(--line);background:linear-gradient(170deg,var(--card3),var(--card2));cursor:pointer;
+    text-align:left;color:var(--ink);font-family:inherit;overflow:hidden;min-width:0}
+  .rcard::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 80% at 50% -30%,var(--hue,rgba(139,124,255,.5)),transparent 62%);opacity:.4}
+  .rcard:active{transform:scale(.98)}
+  .rcard .rav{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+    background:rgba(255,255,255,.07);border:1px solid var(--line);position:relative;z-index:1}
+  .rcard .rnm{font-family:Jua,sans-serif;font-size:13.5px;line-height:1.2;position:relative;z-index:1}
+  .rcard .rmeta{font-size:10px;color:var(--soft);line-height:1.35;position:relative;z-index:1;word-break:keep-all}
+  .rcard .rtag{font-family:Galmuri11,monospace;font-size:9.5px;color:var(--dim);position:relative;z-index:1}
+  .rcard .rwin{font-family:Jua,sans-serif;font-size:10.5px;color:var(--amber);position:relative;z-index:1;line-height:1.3}
+  .rcard.beaten{border-color:rgba(255,200,87,.55)}
+  .rcard.boss{grid-column:1 / -1;border-color:rgba(255,107,94,.6);
+    background:linear-gradient(160deg,rgba(255,107,94,.16),var(--card2))}
+  .rcard.boss .rav{background:rgba(255,107,94,.16)}
+
+  .bhud{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+  .bside{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;
+    padding:7px 4px;border-radius:14px;background:var(--card3);border:1px solid var(--line)}
+  .bside .bav{font-size:18px;line-height:1.1}
+  .bside .bnm{font-family:Jua,sans-serif;font-size:11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bside .bpt{font-family:Galmuri11,monospace;font-size:21px;line-height:1.05}
+  .bside.foe{background:radial-gradient(120% 90% at 50% -20%,var(--hue,rgba(139,124,255,.5)),transparent 65%),var(--card3)}
+  .bside.me .bpt{color:var(--mint)}
+  .bside.foe .bpt{color:var(--coral)}
+  .bvs{flex:0 0 auto;font-family:Jua,sans-serif;font-size:13px;color:var(--dim);letter-spacing:.06em}
+  .bdots{display:flex;gap:3px;margin-bottom:8px}
+  .bdot{flex:1 1 0;height:6px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--line2)}
+  .bdot.on{background:var(--amber)}
+  .bdot.hit{background:var(--mint)}
+  .bdot.miss{background:var(--coral)}
+  .bdot.boss{box-shadow:inset 0 0 0 1px rgba(255,200,87,.65)}
+  .btaunt{display:flex;gap:6px;align-items:flex-start;margin:0 0 10px;padding:8px 10px;border-radius:12px;
+    background:var(--card3);border:1px dashed var(--line);font-size:12px;line-height:1.45;color:var(--soft);word-break:keep-all}
+  .btaunt .who{font-family:Jua,sans-serif;color:var(--violet);flex:0 0 auto;white-space:nowrap}
+
+  .cardbar{display:flex;gap:5px;margin:0 0 10px}
+  .hcard{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 3px;
+    border-radius:12px;border:1.5px dashed rgba(255,200,87,.5);background:rgba(255,200,87,.07);
+    color:var(--amber);font-family:Jua,sans-serif;font-size:11px;cursor:pointer;line-height:1.2;white-space:nowrap}
+  .hcard .ci{font-size:15px;line-height:1.15}
+  .hcard .cn{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .hcard:active{transform:scale(.97)}
+  .hcard.used{border-style:solid;border-color:var(--line2);background:var(--card2);color:var(--dim);opacity:.5}
+
+  .bubble{position:relative;margin:0 0 10px;padding:10px 12px;border-radius:16px 16px 16px 5px;
+    background:linear-gradient(170deg,rgba(139,124,255,.22),rgba(139,124,255,.07)),var(--card3);
+    border:1px solid rgba(139,124,255,.42);font-family:Jua,Pretendard,sans-serif;font-size:14px;line-height:1.5;
+    color:var(--ink);word-break:keep-all;animation:bubPop .34s cubic-bezier(.2,1.5,.4,1)}
+  @media (prefers-color-scheme: light){.bubble{background:linear-gradient(170deg,rgba(139,124,255,.14),rgba(139,124,255,.04)),#fff}}
+  .bubble.good{border-color:rgba(61,220,151,.48);background:linear-gradient(170deg,rgba(61,220,151,.18),rgba(61,220,151,.05)),var(--card3)}
+  .bubble.bad{border-color:rgba(255,200,87,.48);background:linear-gradient(170deg,rgba(255,200,87,.16),rgba(255,200,87,.04)),var(--card3)}
+  .bubble.foe{border-color:rgba(255,107,94,.45);background:linear-gradient(170deg,rgba(255,107,94,.18),rgba(139,124,255,.12)),var(--card3)}
+  .bubble.big{font-size:15.5px;line-height:1.5;padding:12px 13px;border-radius:18px 18px 18px 6px}
+  .bubble .bl{display:block;font-family:Galmuri11,monospace;font-size:9.5px;letter-spacing:.1em;color:var(--soft);margin-bottom:3px}
+  @keyframes bubPop{0%{transform:scale(.92) translateY(6px);opacity:0}60%{transform:scale(1.015)}100%{transform:none;opacity:1}}
+
+  .cheer{display:flex;gap:6px;align-items:flex-start;margin:0 0 9px;padding:8px 10px;border-radius:12px;
+    background:rgba(61,220,151,.09);border:1px solid rgba(61,220,151,.3);font-size:12.5px;line-height:1.45;
+    color:var(--ink);word-break:keep-all}
+  .cheer .ce{flex:0 0 auto;font-size:13px}
+
+  .rline{display:flex;align-items:center;gap:6px;margin-top:8px;padding:7px 9px;border-radius:11px;
+    background:var(--card2);border:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--ink);word-break:keep-all}
+  .rline .rf{font-size:14px;flex:0 0 auto}
+  .rline.hit{border-color:rgba(255,107,94,.4)}
+  .rline.miss{border-color:rgba(61,220,151,.4)}
+  .btn.jade{background:linear-gradient(180deg,var(--mint),#23b87b);color:#04231a}
+
+  .rev-card{margin:0 0 10px;padding:14px;border-radius:18px;text-align:center;
+    background:radial-gradient(120% 90% at 50% 0%,rgba(255,200,87,.25),transparent 65%),var(--card3);
+    border:1px solid rgba(255,200,87,.55);animation:bubPop .4s cubic-bezier(.2,1.4,.4,1)}
+  .rev-card .rk{font-family:Galmuri11,monospace;font-size:11px;letter-spacing:.12em;color:var(--amber)}
+  .rev-card h3{margin:5px 0 4px;font-family:Jua,sans-serif;font-weight:400;font-size:19px}
+  .rev-card p{margin:0;font-size:12.5px;line-height:1.55;color:var(--soft);word-break:keep-all}
+  .rev-card p b{color:var(--ink)}
+
+  .vswrap{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 10px}
+  .vsface{font-size:32px;line-height:1}
+  .vsbig{font-family:Jua,sans-serif;font-size:24px;color:var(--dim);letter-spacing:.05em}
+  .titlecard{margin:0 0 10px;padding:15px 14px;border-radius:20px;text-align:center;
+    background:radial-gradient(120% 90% at 50% 0%,rgba(255,200,87,.3),transparent 62%),linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid rgba(255,200,87,.6);animation:bubPop .45s cubic-bezier(.2,1.4,.4,1)}
+  .titlecard .tk{font-family:Galmuri11,monospace;font-size:11px;letter-spacing:.14em;color:var(--amber)}
+  .titlecard h3{margin:6px 0 3px;font-family:Jua,sans-serif;font-weight:400;font-size:22px}
+  .titlecard p{margin:0;font-size:12px;color:var(--soft)}
+
+  .hpick{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .hpick .pk{padding:11px 10px;border-radius:15px;border:1.5px solid var(--line);background:var(--card3);
+    color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;min-width:0;display:block}
+  .hpick .pk.on{border-color:rgba(255,200,87,.7);background:linear-gradient(180deg,rgba(255,200,87,.18),rgba(255,200,87,.05))}
+  .hpick .pk .pi{font-size:18px}
+  .hpick .pk .pn{display:block;font-family:Jua,sans-serif;font-size:13.5px;line-height:1.25}
+  .hpick .pk .pd{display:block;font-size:10.5px;color:var(--soft);line-height:1.35;word-break:keep-all;margin-top:2px}
+
   /* ---- dance ---- */
   .dance-card{width:100%;max-width:400px;border-radius:24px;padding:20px 18px 16px;
     background:radial-gradient(120% 90% at 50% 0%,rgba(255,138,194,.34),transparent 62%),
@@ -448,6 +554,9 @@
     <button class="challenge" id="btnChallenge" type="button">⚔️ 오늘의 10문제 챌린지
       <span class="sub2">쉬움1·어려움5·심화3·보스1</span></button>
 
+    <button class="rival-launch" id="btnRival" type="button">⚔️ 라이벌 8인 대결
+      <span class="sub2">10문제 · 힌트 카드 3장 · 이기면 칭호</span></button>
+
     <div class="meta">
       <span class="left" id="randLine">⚡ 표준+고난도 · 남은 <b>0</b>개</span>
       <span id="doneLine">푼 문제 <b>0</b></span>
@@ -480,6 +589,7 @@
 <div class="rankup" id="rankup"></div>
 <div class="rankup" id="danceWrap"></div>
 
+<script src="rival-lines.js"></script>
 <script src="questions.js"></script>
 <script src="dances.js"></script>
 <script>
@@ -605,18 +715,12 @@
     { at: 3300, name: "전설의 언어신", ico: "🌟" }
   ];
 
-  var REACT_OK = [
-    "오 나이스! 🎯", "헐, 이걸 한 번에?! 천재 모먼트 🔥", "와 대박! 추리력 폼 미쳤다 🕵️⚡",
-    "정답!! 완전 찰떡같이 맞혔어 👏✨", "미쳤다~ 완벽해! 다음 판 가보자 🚀", "오~ 센스 대폭발! 💯",
-    "딱 맞혔어! 머리 좋은데? 😎", "이건 좀 소름 돋았는데? 🔍", "정확해! 탐정 본능인가? 🧠",
-    "빙고! 이 감각 어디 안 간다 ⭐"
-  ];
-  var REACT_NO = [
-    "아 까비! 😅 힌트 보고 한 번 더?", "아깝다! 진짜 한 끗 차이였는데! 다시 골라봐 👀",
-    "오 노~ 아쉽! 다시 가보자고! 💪", "땡! 😜 정답이 다른 데 숨어 있어",
-    "앗, 함정에 빠졌네! 한 번 더 🪤", "괜찮아, 다음엔 터진다! 다시 골라봐 ✨",
-    "삐빅! 재도전 고고 🎯", "거의 다 왔어! 하나만 더 봐 👊"
-  ];
+  /* 자존감 100선 (아이자존감_말100) — 상황별 25개씩 */
+  var CL = window.CHEER_LINES || {};
+  var REACT_OK = (CL.ok && CL.ok.length) ? CL.ok : ["맞혔어. 네가 단서를 끝까지 본 덕분이야."];
+  var REACT_NO = (CL.no && CL.no.length) ? CL.no : ["틀렸어. 근데 네 추리 과정은 맞았어."];
+  var REACT_WIN = (CL.win && CL.win.length) ? CL.win : ["이겼어. 네가 상대보다 끝까지 집중했어."];
+  var REACT_LOSE = (CL.lose && CL.lose.length) ? CL.lose : ["졌어. 근데 끝까지 싸운 건 너야."];
   var COMBOS = {
     3: "🔥 3연속 콤보! 누구도 못 막는다!",
     4: "🔥🔥 4콤보! 손이 미끄러질라~",
@@ -1001,6 +1105,8 @@
     paintLevels();
     paintTracks();
     paintFilters();
+    if (view === "rivals") { paintRivals(); return; }
+    if (view === "hint") { paintHintPick(); return; }
     if (view === "main") {
       if (cur < 0) cur = nextIndex();
       if (cur < 0) { paintEmpty(); return; }
@@ -1028,10 +1134,12 @@
     var catLine = p[9] ? String(p[2] || groupName(p[1])) : groupName(p[1]) + " · " + (p[2] || "");
     if (view === "main") elCat.textContent = catLine;
     else if (view === "challenge") elCat.textContent = "⚔️ 챌린지 " + (qp + 1) + "/" + queue.length + " · " + groupName(p[1]);
+    else if (view === "battle" && B) elCat.textContent = "⚔️ " + RIVALS[B.r].nm + " · " + (qp + 1) + "/10";
     else elCat.textContent = (view === "review" ? "오답 복습(복수전) · " : "⭐ 꿀잼 · ") + groupName(p[1]);
 
     var lv3 = levelOf3(i);
     var html = '<section class="card" id="card">';
+    if (view === "battle" && B) html += battleTopHtml() + cardBarHtml();
     if (view === "challenge" && CH && queue.length) {
       var pc = Math.round((qp / queue.length) * 100);
       html += '<div class="ctop"><span class="chal-tag">⚔️ 10문제</span>' +
@@ -1042,13 +1150,13 @@
       '<span class="case-tag">#' + nf(i + 1) + "</span>" +
       '<span class="cat-chip">' + esc(p[2] || groupName(p[1])) + "</span>" +
       (p[9] ? '<span class="diff-chip sub">' + esc(p[9]) + "</span>" : "") +
-      (view === "challenge" && qp === queue.length - 1 ? '<span class="boss-tag">👑 BOSS</span>' : "") +
+      ((view === "challenge" && qp === queue.length - 1) || (view === "battle" && qp === 9) ? '<span class="boss-tag">👑 BOSS</span>' : "") +
       '<span class="type-chip">' + typeLabel(t) + "</span></div>";
 
     if (t === 0 || t === 4) {
       if (t === 4 && p[7]) html += '<div class="pic">' + p[7] + "</div>";
       html += '<h2 class="q">' + esc(p[3]) + "</h2>";
-      if (p[7] && t === 0) html += '<button class="hint-free" type="button" id="btnFreeHint">🔦 힌트 콕!</button><div class="hint" id="freeHint" hidden></div>';
+      if (p[7] && t === 0 && view !== "battle") html += '<button class="hint-free" type="button" id="btnFreeHint">🔦 힌트 콕!</button><div class="hint" id="freeHint" hidden></div>';
       html += '<div class="opts" id="opts">';
       for (var k = 0; k < p[4].length; k++) {
         html += '<button class="opt" type="button" data-i="' + k + '"><span class="badge">' + (LABELS[k] || "?") +
@@ -1057,11 +1165,10 @@
       html += "</div>";
       html += '<div class="hint" id="hintBox" hidden></div>';
       html += '<div id="answerBox"></div>';
-      html += '<div class="actions" id="actionBar"><button class="btn ghost" id="btnReveal" type="button" disabled>정답 열기 👀</button>' +
-        '<span class="spacer"></span><button class="btn link" id="btnSkip" type="button">이번 건 패스 🙈</button></div>';
+      html += actionBarHtml();
     } else if (t === 5) {
       html += '<h2 class="q">' + esc(p[3]) + "</h2>";
-      html += '<div class="hint-stack" id="freeStack"></div>';
+      if (view !== "battle") html += '<div class="hint-stack" id="freeStack"></div>';
       html += '<div class="opts" id="opts">';
       for (var k5 = 0; k5 < p[4].length; k5++) {
         html += '<button class="opt" type="button" data-i="' + k5 + '"><span class="badge">' + (LABELS[k5] || "?") +
@@ -1070,14 +1177,17 @@
       html += "</div>";
       html += '<div class="hint" id="hintBox" hidden></div>';
       html += '<div id="answerBox"></div>';
-      html += '<div class="actions" id="actionBar"><button class="btn ghost" id="btnReveal" type="button" disabled>정답 열기 👀</button>' +
-        '<span class="spacer"></span><button class="btn link" id="btnSkip" type="button">이번 건 패스 🙈</button></div>';
+      html += actionBarHtml();
     } else if (t === 1 || t === 2) {
       html += '<h3 class="gtitle">' + esc(p[3]) + "</h3>";
       if (p[5]) html += '<div class="mode-badge"><span>🎲</span><span><b>게임 방식</b> · ' + esc(p[5]) + "</span></div>";
       html += '<h2 class="q">' + esc(p[4]) + "</h2>";
-      html += '<div class="hint-stack" id="hintStack"></div>';
-      html += '<div class="score-line"><span>힌트 쓸수록 점수가 줄어요</span><span>이 문제 <b id="qScore">10</b>점</span></div>';
+      if (view === "battle") {
+        html += '<div class="hint" id="hintBox" hidden></div>';
+      } else {
+        html += '<div class="hint-stack" id="hintStack"></div>';
+        html += '<div class="score-line"><span>힌트 쓸수록 점수가 줄어요</span><span>이 문제 <b id="qScore">10</b>점</span></div>';
+      }
       html += '<div id="inputRow"></div>';
       html += '<div id="answerBox"></div>';
     } else {
@@ -1105,9 +1215,10 @@
       if (box) { box.hidden = false; box.innerHTML = '<span class="h-label">힌트 🔦</span>' + esc(p[7]); }
       fh.style.display = "none";
     });
-    if (t === 1 || t === 2) paintHints(i);
-    if (t === 5) paintFreeHints(i);
+    if (t === 1 || t === 2) { if (view === "battle") paintBattleInput(i); else paintHints(i); }
+    if (t === 5 && view !== "battle") paintFreeHints(i);
     if (t === 3) paintPlay(i);
+    if (view === "battle" && B) bindCards(i);
     bindRate(i);
   }
 
@@ -1244,6 +1355,7 @@
 
     st.attempts++;
     if (btns[k]) { btns[k].classList.add("wrong"); btns[k].setAttribute("disabled", "disabled"); }
+    if (view === "battle") { battleMiss(i, k); return; }
     if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
     addWrong(i);
     paintChrome();
@@ -1252,7 +1364,8 @@
     var rev = document.getElementById("btnReveal");
     if (st.attempts === 1) {
       showHint(hb, "힌트 타임 🔦 정답은 아직 비밀 🤫",
-        pick(REACT_NO) + "<br>이건 <b>‘" + esc(groupName(p[1])) + "’</b> 쪽 문제야. 보기를 질문에 하나씩 넣어 읽어 봐.");
+        '<div class="bubble bad" style="margin:0 0 8px">' + esc(pickFrom("no", REACT_NO)) + "</div>" +
+        "이건 <b>‘" + esc(groupName(p[1])) + "’</b> 쪽 문제야. 보기를 질문에 하나씩 넣어 읽어 봐.");
     } else {
       var cut = -1;
       for (var x = 0; x < p[4].length; x++) if (x !== ans && x !== k && !st.eliminated[x]) { cut = x; break; }
@@ -1303,7 +1416,8 @@
     if (card) { card.classList.add("flash"); setTimeout(function () { card.classList.remove("flash"); }, 520); }
     sparkle();
     hideBar();
-    answerPanel(i, false);
+    if (view === "battle" && B) { battleTurn(i, true); battlePanel(i, true, ""); }
+    else answerPanel(i, false);
     paintChrome(); paintFilters();
   }
 
@@ -1339,9 +1453,11 @@
     if (t === 1 || t === 2 || t === 3) exp = p[8];
     if (!exp && t === 2) exp = "정답만 콕! 다음에 또 만나면 바로 맞힌다 😎";
 
-    var note = revealed ? "정답 공개! 😎" : pick(REACT_OK);
+    var note = revealed ? "정답 공개" : "정답";
     var combo = streak >= 3 ? (COMBOS[streak] || ("🔥 " + streak + "연속 콤보! 이 기세로 쭉 가자!")) : "";
     var html = '<div class="answer' + (revealed ? " revealed" : "") + '">' +
+      '<div class="bubble ' + (revealed ? "bad" : "good") + '"><span class="bl">🎽 응원 배지</span>' +
+      esc(pickFrom(revealed ? "no" : "ok", revealed ? REACT_NO : REACT_OK)) + "</div>" +
       '<div class="a-head"><span class="a-stamp">' + (revealed ? "정답 공개" : "정답") + "</span>" +
       '<span class="a-note">' + esc(note) + "</span></div>" +
       '<div class="a-ans">' + esc(ansText) + "</div>";
@@ -1373,6 +1489,7 @@
   /* ================= answering: hint games ================= */
   function checkGame(i) {
     if (st.answered) return;
+    if (view === "battle") { battleCheck(i); return; }
     var p = POOL[i];
     var input = document.getElementById("ansInput");
     var typed = input ? input.value.trim() : "";
@@ -1539,6 +1656,7 @@
 
   /* ================= navigation ================= */
   function nextLabel() {
+    if (view === "battle") return qp + 1 >= queue.length ? "결과 보기 🏁" : "다음 문제로 Go! 🚀";
     if (view !== "main") return qp + 1 >= queue.length ? "끝내기 →" : "다음 문제로 Go! 🚀";
     return "다음 문제로 Go! 🚀";
   }
@@ -1551,6 +1669,9 @@
       maybeDance();
       return;
     }
+    if (view === "battle" && B && qp === 4 && !B.revShown) {
+      B.revShown = true; qp = 5; paintReversal(); top(); return;
+    }
     qp = nextQueue(qp + 1);
     render(); top();
   }
@@ -1562,6 +1683,7 @@
 
   function skip() {
     if (st.answered) return;
+    if (view === "battle") { battleSkip(); return; }
     st.answered = true; st.locked = true;
     if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
     if (view === "main") { if (cur >= 0) complete(cur); cur = nextIndex(); render(); top(); }
@@ -1761,6 +1883,668 @@
     playSfx("up");
   }
 
+  /* ================= ⚔️ 라이벌 8인 대결 ================= */
+  var K_R = { log: "siwon_quiz_rival_log", rec: "siwon_quiz_rival_record",
+    titles: "siwon_quiz_rival_titles", bonus: "siwon_quiz_rival_bonus_card" };
+
+  var RL = window.RIVAL_LINES || {};
+  var HL = window.HABIT_LINES || {};
+  var RL_KEYS = ["taunt", "evidence", "cross", "provoke", "react", "hint", "reverse", "final"];
+  var HL_KEYS = ["sleep", "screen", "study", "clean"];
+  var _rk;
+  for (_rk = 0; _rk < RL_KEYS.length; _rk++) {
+    if (!RL[RL_KEYS[_rk]] || !RL[RL_KEYS[_rk]].length) RL[RL_KEYS[_rk]] = ["승부는 여기서 갈린다."];
+  }
+  for (_rk = 0; _rk < HL_KEYS.length; _rk++) {
+    if (!HL[HL_KEYS[_rk]] || !HL[HL_KEYS[_rk]].length) HL[HL_KEYS[_rk]] = ["오늘 하루도 네가 이겼다. 내일 보자."];
+  }
+
+  var RIVALS = [
+    { nm: "탐정 루미", ico: "🕵️", hue: "rgba(139,124,255,.55)", strong: "추리·논리", weak: "넌센스",
+      title: "증거 수집가", groups: [1, 19], acc: .55,
+      win: "증거는 다 네가 모았어. 이번 법정은 네 승리야.",
+      lose: "오늘은 내가 한 발 빨랐네. 복수전은 언제든 환영이야.",
+      draw: "비겼네. 다음 판에서 결판내자." },
+    { nm: "과학왕 도윤", ico: "🔬", hue: "rgba(90,200,250,.5)", strong: "과학·우주", weak: "사자성어",
+      title: "실험실 챔피언", groups: [18], acc: .55,
+      win: "가설을 네가 증명했어. 실험실 챔피언 자리는 네 거야.",
+      lose: "이번 실험은 내가 성공했네. 다음엔 더 정밀하게 와.",
+      draw: "결과가 똑같이 나왔어. 재실험으로 결판내자." },
+    { nm: "게임러 지오", ico: "🎮", hue: "rgba(61,220,151,.5)", strong: "게임·주인공", weak: "속담",
+      title: "스피드 플레이어", groups: [9, 12, 13, 14, 15, 16, 17], acc: .52,
+      win: "너 오늘 컨트롤 미쳤어. 스피드 플레이어 칭호 가져가.",
+      lose: "한 판 더? 다음엔 내가 랭크 올리고 온다.",
+      draw: "동점이라니, 리매치 감이야." },
+    { nm: "이야기꾼 하린", ico: "📚", hue: "rgba(255,200,87,.5)", strong: "속담·사자성어", weak: "수학 퍼즐",
+      title: "이야기 탐험가", groups: [3], acc: .5,
+      win: "이야기의 결말을 네가 썼네. 이야기 탐험가야.",
+      lose: "이번 이야기는 내가 먼저 끝냈어. 다음 편에서 보자.",
+      draw: "같은 결말이야. 다음 장에서 갈리자." },
+    { nm: "지도왕 태오", ico: "🗺️", hue: "rgba(255,107,94,.5)", strong: "나라·지리", weak: "과학",
+      title: "세계 지도 마스터", groups: [11], acc: .5,
+      win: "지도 위에서 네가 나를 이겼어. 마스터 칭호는 네 거야.",
+      lose: "내 지도가 한 발 넓었네. 다음엔 더 멀리 와 봐.",
+      draw: "경계선이 딱 맞았어. 다음 판에서 넘어가자." },
+    { nm: "말장난왕 모모", ico: "🤪", hue: "rgba(255,138,194,.5)", strong: "넌센스·신조어", weak: "추리",
+      title: "말장난 챔피언", groups: [5, 7], acc: .48,
+      win: "웃기면서 이기다니, 말장난 챔피언은 너야.",
+      lose: "킥킥, 이번엔 내가 웃겼네. 다음엔 네가 웃겨 봐.",
+      draw: "둘 다 웃었으니 무승부! 다음엔 누가 더 웃길까?" },
+    { nm: "생존왕 준", ico: "🦺", hue: "rgba(47,199,184,.5)", strong: "상황 대처·안전", weak: "영어",
+      title: "위기 탈출왕", groups: [8, 4], acc: .48,
+      win: "위기를 네가 먼저 빠져나갔어. 탈출왕은 너야.",
+      lose: "이번 위기는 내가 먼저 빠져나왔어. 다음엔 더 침착하게.",
+      draw: "둘 다 살아남았네. 다음 위기에서 보자." },
+    { nm: "보스 그림자", ico: "🌑", hue: "rgba(201,192,255,.45)", strong: "전 과목 심화", weak: "없음",
+      title: "그림자 격파자", groups: [], acc: .62, boss: true,
+      win: "…인정한다. 내 그림자를 깬 건 네가 처음이야.",
+      lose: "아직 내 그림자는 짙다. 두 번째 도전을 기다리지.",
+      draw: "그림자와 동점이라니. 다음엔 어둠을 걷어 봐." }
+  ];
+
+  var CARDS = {
+    dir: { ico: "🔦", nm: "방향", desc: "이 문제의 첫 단서를 보여줘" },
+    cut: { ico: "✂️", nm: "소거", desc: "틀린 보기 2개를 지워" },
+    retry: { ico: "🔁", nm: "재도전", desc: "틀려도 한 번 더 답할 수 있어" },
+    letter: { ico: "🧭", nm: "글자", desc: "정답 첫 글자·글자 수" }
+  };
+  var CARD_IDS = ["dir", "cut", "retry", "letter"];
+  var CARD_PICK = 3;
+
+  var B = null, HINT_RIVAL = 0, PICK = [];
+  var LP = {};
+
+  function pickFrom(key, arr) {
+    if (!arr || !arr.length) return "";
+    if (arr.length === 1) return arr[0];
+    var i = Math.floor(Math.random() * arr.length);
+    if (i === LP[key]) i = (i + 1 + Math.floor(Math.random() * (arr.length - 1))) % arr.length;
+    LP[key] = i;
+    return arr[i];
+  }
+  function rlLine(key) { return pickFrom("rl_" + key, RL[key]); }
+
+  function habitLine() {
+    var d = new Date(), mins = d.getHours() * 60 + d.getMinutes(), pool;
+    if (mins >= 21 * 60 + 30 || mins < 6 * 60) pool = (HL.sleep || []).concat(HL.clean || []);
+    else pool = (HL.screen || []).concat(HL.study || []).concat(HL.clean || []);
+    return pickFrom("hb", pool);
+  }
+
+  function getObj(k) {
+    try {
+      var o = JSON.parse(localStorage.getItem(k) || "{}");
+      return (o && typeof o === "object" && !Array.isArray(o)) ? o : {};
+    } catch (e) { return {}; }
+  }
+  function setObj(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+  function rivalRecord() { return getObj(K_R.rec); }
+  function rivalTitles() { return getObj(K_R.titles); }
+  function battleTotal() {
+    var r = rivalRecord(), n = 0, k;
+    for (k in r) { if (!r.hasOwnProperty(k)) continue; n += (r[k].w || 0) + (r[k].l || 0) + (r[k].d || 0); }
+    return n;
+  }
+  function titleCount() {
+    var t = rivalTitles(), n = 0, k;
+    for (k = 0; k < RIVALS.length; k++) if (t[k]) n++;
+    return n;
+  }
+  function allTitles() { return titleCount() === RIVALS.length; }
+  function nextRival() {
+    var t = rivalTitles(), k;
+    for (k = 0; k < RIVALS.length - 1; k++) if (!t[k]) return k;
+    if (!t[7]) return 7;
+    return 0;
+  }
+
+  /* ---- 라이벌 고르기 ---- */
+  function openRivals() {
+    view = "rivals"; queue = []; qp = 0; B = null; PICK = [];
+    closeSheet(); render(); top();
+  }
+
+  function paintRivals() {
+    elCat.textContent = "⚔️ 라이벌 8인 대결 · 10문제";
+    var rec = rivalRecord(), ttl = rivalTitles();
+    var html = '<section class="card">' +
+      '<div class="case-row"><span class="chal-tag">⚔️ 라이벌 대결</span><span class="cat-chip">10문제 · 힌트 카드 3장</span></div>' +
+      '<h2 class="q" style="font-size:20px;margin-bottom:5px">오늘은 누구랑 붙을래?</h2>' +
+      '<p style="margin:0 0 12px;font-size:12.5px;line-height:1.55;color:var(--soft);word-break:keep-all">' +
+      '상대를 고르면 10문제 대결이 시작돼. <b>1~7번 일반, 8~9번 상대 특기, 10번 보스 문제</b>. 5번 뒤엔 역전 카드가 오고, 이기면 그 상대만의 칭호를 얻어.</p>' +
+      '<div class="rgrid">';
+    for (var k = 0; k < RIVALS.length; k++) {
+      var rv = RIVALS[k], r0 = rec[k] || {}, won = !!ttl[k];
+      html += '<button class="rcard' + (rv.boss ? " boss" : "") + (won ? " beaten" : "") + '" type="button" data-rival="' + k +
+        '" style="--hue:' + rv.hue + '">' +
+        '<span class="rav">' + rv.ico + '</span>' +
+        '<span class="rnm">' + esc(rv.nm) + '</span>' +
+        '<span class="rmeta">특기 ' + esc(rv.strong) + ' · 약점 ' + esc(rv.weak) + '</span>' +
+        '<span class="rtag">' + (r0.w || 0) + "승 " + (r0.d || 0) + "무 " + (r0.l || 0) + "패" + '</span>' +
+        '<span class="rwin">' + (won ? "🏅 " + esc(ttl[k]) : "이기면 ‘" + esc(rv.title) + "’") + '</span>' +
+        '</button>';
+    }
+    html += '</div>' +
+      '<p class="note">지금까지 <b>' + battleTotal() + '판</b> · 칭호 <b>' + titleCount() + '/' + RIVALS.length + '</b>' +
+      (allTitles() ? " · 👑 전설의 도전자" : "") + '</p>' +
+      '<div class="sheet-actions"><button class="btn plain" type="button" data-act="back">메인으로 돌아가기 🎲</button></div></section>';
+    main.innerHTML = html;
+    var cards = main.querySelectorAll("[data-rival]");
+    for (var c = 0; c < cards.length; c++) {
+      cards[c].addEventListener("click", function (ev) {
+        openHintPick(parseInt(ev.currentTarget.getAttribute("data-rival"), 10));
+      });
+    }
+    bindActs();
+    paintChrome(); paintFilters();
+  }
+
+  /* ---- 힌트 카드 3장 고르기 ---- */
+  function openHintPick(ri) {
+    HINT_RIVAL = ri; PICK = []; view = "hint"; queue = []; qp = 0;
+    closeSheet(); render(); top();
+  }
+
+  function pickNeed() { return CARD_PICK + Math.min(2, getNum(K_R.bonus, 0)); }
+
+  function paintHintPick() {
+    var rv = RIVALS[HINT_RIVAL], need = pickNeed(), bonus = Math.min(2, getNum(K_R.bonus, 0));
+    elCat.textContent = "⚔️ 대결 준비 · " + rv.nm;
+    var html = '<section class="card">' +
+      '<div class="case-row"><span class="chal-tag">🥊 대결 준비</span><span class="cat-chip">' + esc(rv.strong) + ' 특기</span></div>' +
+      '<div class="vswrap"><span class="vsface">🧒</span><span class="vsbig">VS</span><span class="vsface">' + rv.ico + '</span></div>' +
+      '<div class="bubble foe big"><span class="bl">' + esc(rv.nm) + '</span>' + esc(rlLine("taunt")) + '</div>' +
+      '<h2 class="q" style="font-size:18px;margin-bottom:5px">내 무기를 ' + need + '장 골라!</h2>' +
+      '<p style="margin:0 0 11px;font-size:12.5px;line-height:1.55;color:var(--soft);word-break:keep-all">힌트는 부끄러운 게 아니라 전략이야. 대결이 시작되면 카드 한 장을 딱 한 번씩 쓸 수 있어.</p>' +
+      '<div class="hpick">';
+    for (var k = 0; k < CARD_IDS.length; k++) {
+      var id = CARD_IDS[k], cd = CARDS[id], on = PICK.indexOf(id) >= 0;
+      html += '<button class="pk' + (on ? " on" : "") + '" type="button" data-pick="' + id + '">' +
+        '<span class="pi">' + cd.ico + '</span><span class="pn">' + esc(cd.nm) + ' 카드</span>' +
+        '<span class="pd">' + esc(cd.desc) + '</span></button>';
+    }
+    html += '</div><p class="note" id="pickNote">' + PICK.length + ' / ' + need + '장 골랐어' +
+      (bonus ? ' · 동점 보너스 +' + bonus + '장' : '') + '</p>' +
+      '<div class="sheet-actions">' +
+      '<button class="btn next" type="button" id="btnStartBattle"' + (PICK.length === need ? '' : ' disabled') + '>대결 시작! ⚔️</button>' +
+      '<button class="btn plain" type="button" data-act="rivals">상대 다시 고르기</button></div></section>';
+    main.innerHTML = html;
+    var pks = main.querySelectorAll("[data-pick]");
+    for (var p = 0; p < pks.length; p++) {
+      pks[p].addEventListener("click", function (ev) { togglePick(ev.currentTarget.getAttribute("data-pick")); });
+    }
+    var sb = document.getElementById("btnStartBattle");
+    if (sb) sb.addEventListener("click", function () { startBattle(HINT_RIVAL); });
+    bindActs();
+    paintChrome(); paintFilters();
+  }
+
+  function togglePick(id) {
+    var k = PICK.indexOf(id), need = pickNeed();
+    if (k >= 0) PICK.splice(k, 1);
+    else if (PICK.length < need) PICK.push(id);
+    else { toast("이미 " + need + "장 골랐어! 하나 빼고 바꿔 봐"); return; }
+    render();
+  }
+
+  /* ---- 10문제 뽑기 ---- */
+  var B_TYPES = { 0: 1, 2: 1, 4: 1, 5: 1 };
+  function bOk(i) { return !!B_TYPES[POOL[i][0]]; }
+  function lvlTag(i) {
+    var d = POOL[i][9];
+    if (d) return d;
+    var v = levelOf3(i);
+    return v === "easy" ? "쉬움" : (v === "hard" ? "어려움" : "보통");
+  }
+  function bPick(pred, n, used) {
+    var fresh = [], seen = [], i;
+    for (i = 0; i < N; i++) {
+      if (used[i] || S.masteredSet[i] || !bOk(i) || !pred(i)) continue;
+      if (S.doneSet[i]) seen.push(i); else fresh.push(i);
+    }
+    shuffle(fresh); shuffle(seen);
+    var out = fresh.concat(seen).slice(0, n);
+    for (i = 0; i < out.length; i++) used[out[i]] = 1;
+    return out;
+  }
+  function isSpec(i, ri) {
+    var g = parseInt(POOL[i][1], 10), gs = RIVALS[ri].groups || [];
+    for (var k = 0; k < gs.length; k++) if (gs[k] === g) return true;
+    return false;
+  }
+  function buildBattle(ri) {
+    var used = {}, boss = !!RIVALS[ri].boss, list = [], tmp;
+    if (boss) {
+      list = bPick(function (i) { return POOL[i][9] === "심화"; }, 7, used);
+    } else {
+      list = bPick(function (i) { return lvlTag(i) === "쉬움"; }, 1, used)
+        .concat(bPick(function (i) { return lvlTag(i) === "보통"; }, 3, used))
+        .concat(bPick(function (i) { return lvlTag(i) === "어려움"; }, 3, used));
+      if (list.length < 7) list = list.concat(bPick(function () { return true; }, 7 - list.length, used));
+    }
+    tmp = bPick(function (i) {
+      return boss ? POOL[i][9] === "심화" : (isSpec(i, ri) && lvlTag(i) !== "쉬움");
+    }, 2, used);
+    if (tmp.length < 2) {
+      tmp = tmp.concat(bPick(function (i) { return boss ? POOL[i][9] === "심화" : isSpec(i, ri); }, 2 - tmp.length, used));
+    }
+    list = list.concat(tmp);
+    tmp = bPick(function (i) { return POOL[i][9] === "심화"; }, 1, used);
+    if (!tmp.length) tmp = bPick(function (i) { return lvlTag(i) === "어려움"; }, 1, used);
+    list = list.concat(tmp);
+    if (list.length < 10) list = list.concat(bPick(function () { return true; }, 10 - list.length, used));
+    return list.slice(0, 10);
+  }
+
+  function startBattle(ri) {
+    var list = buildBattle(ri);
+    if (list.length < 10) { toast("문제를 준비하지 못했어 😅 잠시 뒤 다시!"); return; }
+    var d = new Date(), mins = d.getHours() * 60 + d.getMinutes();
+    B = { r: ri, list: list, score: 0, rivalScore: 0, res: [], rres: [], flip: {}, noHint: 0, miss: 0,
+      cards: PICK.slice(0), used: {}, hintCount: 0, rev: 0, revShown: false, revUsed: 0,
+      date: todayStr(), saved: false, taunts: {}, habitShown: false,
+      habitAt: (mins >= 21 * 60 + 30 || mins < 6 * 60) ? "half" : (Math.random() < .5 ? "half" : "end") };
+    setNum(K_R.bonus, 0);
+    view = "battle"; queue = list; qp = 0; PICK = [];
+    closeSheet(); render(); top();
+    toast("⚔️ " + RIVALS[ri].nm + "와의 대결 시작! 마지막은 보스 문제 👑");
+  }
+
+  /* ---- 대결 화면 ---- */
+  function tauntFor(q) {
+    if (B.taunts[q]) return B.taunts[q];
+    var key = "evidence";
+    if (q === 0) key = "taunt";
+    else if (q === 5) key = "reverse";
+    else if (q === 7 || q === 8) key = "cross";
+    else if (q === 9) key = "final";
+    var t = rlLine(key);
+    B.taunts[q] = t;
+    return t;
+  }
+
+  function battleTopHtml() {
+    var rv = RIVALS[B.r], q = qp, dots = "", k, cls;
+    for (k = 0; k < 10; k++) {
+      cls = "bdot";
+      if (B.res[k] === 1) cls += " hit";
+      else if (B.res[k] === 0) cls += " miss";
+      if (k === q) cls += " on";
+      if (k === 9) cls += " boss";
+      dots += '<span class="' + cls + '"></span>';
+    }
+    var h = '<div class="bhud">' +
+      '<div class="bside me"><span class="bav">🧒</span><span class="bnm">시원이</span><span class="bpt" id="ptMe">' + B.score + '</span></div>' +
+      '<div class="bvs">VS</div>' +
+      '<div class="bside foe" style="--hue:' + rv.hue + '"><span class="bav">' + rv.ico + '</span><span class="bnm">' + esc(rv.nm) + '</span><span class="bpt" id="ptFoe">' + B.rivalScore + '</span></div>' +
+      '</div><div class="bdots">' + dots + '</div>';
+    var tag = "";
+    if (q === 7 || q === 8) tag = "🎯 " + rv.nm + "의 특기 문제";
+    else if (q === 9) tag = "👑 보스 문제";
+    if (tag) h += '<div class="case-row" style="margin:0 0 7px"><span class="boss-tag">' + esc(tag) + '</span></div>';
+    h += '<div class="btaunt"><span class="who">' + esc(rv.nm) + '</span><span>' + esc(tauntFor(q)) + '</span></div>';
+    return h;
+  }
+
+  function cardBarHtml() {
+    var h = '<div class="cardbar" id="cardBar">', k;
+    for (k = 0; k < B.cards.length; k++) {
+      var cd = CARDS[B.cards[k]], used = !!B.used[k];
+      h += '<button class="hcard' + (used ? " used" : "") + '" type="button" data-card="' + k + '"' + (used ? " disabled" : "") + '>' +
+        '<span class="ci">' + cd.ico + '</span><span class="cn">' + esc(cd.nm) + '</span></button>';
+    }
+    return h + '</div>';
+  }
+  function repaintCards() {
+    var box = document.getElementById("cardBar");
+    if (!box) return;
+    var h = "", k;
+    for (k = 0; k < B.cards.length; k++) {
+      var cd = CARDS[B.cards[k]], used = !!B.used[k];
+      h += '<button class="hcard' + (used ? " used" : "") + '" type="button" data-card="' + k + '"' + (used ? " disabled" : "") + '>' +
+        '<span class="ci">' + cd.ico + '</span><span class="cn">' + esc(cd.nm) + '</span></button>';
+    }
+    box.innerHTML = h;
+  }
+  function bindCards(i) {
+    var box = document.getElementById("cardBar");
+    if (!box) return;
+    box.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("[data-card]") : null;
+      if (b && !b.hasAttribute("disabled")) useCard(i, parseInt(b.getAttribute("data-card"), 10));
+    });
+  }
+
+  function answerTextOf(i) {
+    var p = POOL[i], t = p[0];
+    if (t === 0 || t === 4 || t === 5) return String(p[4][p[5]]);
+    return String(p[7]);
+  }
+  function choseong(ch) {
+    var code = ch.charCodeAt(0);
+    if (code < 0xAC00 || code > 0xD7A3) return ch;
+    return "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ".charAt(Math.floor((code - 0xAC00) / 588));
+  }
+  function dirHint(i) {
+    var p = POOL[i], t = p[0];
+    if (t === 5) return p[7] && p[7][0] ? esc(p[7][0]) : ("정답은 <b>" + esc(groupName(p[1])) + "</b> 문제야.");
+    if (t === 2) return p[6] && p[6][0] ? esc(p[6][0]) : ("정답은 <b>" + esc(groupName(p[1])) + "</b> 쪽이야.");
+    if (t === 0 && p[7]) return esc(p[7]);
+    return "이건 <b>" + esc(p[2] || groupName(p[1])) + "</b> 문제야. 물어보는 것부터 다시 찾아봐.";
+  }
+  function useCard(i, k) {
+    if (!B || view !== "battle" || st.answered) return;
+    var id = B.cards[k];
+    if (!id) return;
+    var p = POOL[i], t = p[0], isMC = (t === 0 || t === 4 || t === 5);
+    var box = document.getElementById("hintBox");
+    if (id === "cut") {
+      if (!isMC || !p[4] || p[4].length < 3) { toast("이 문제엔 소거 카드를 쓸 수 없어 😅 다른 카드를 써봐"); return; }
+      var btns = main.querySelectorAll(".opt"), cut = 0, x;
+      for (x = 0; x < p[4].length && cut < 2; x++) {
+        if (x === p[5] || st.eliminated[x]) continue;
+        st.eliminated[x] = 1; cut++;
+        if (btns[x]) { btns[x].classList.add("out"); btns[x].setAttribute("disabled", "disabled"); }
+      }
+      showHint(box, "✂️ 소거 카드 · " + esc(RIVALS[B.r].nm),
+        esc(rlLine("hint")) + "<br><br>말이 안 되는 보기 <b>" + cut + "</b>개를 지웠어. 마지막 선택은 네가 해!");
+    } else if (id === "letter") {
+      var a = answerTextOf(i);
+      showHint(box, "🧭 글자 카드 · " + esc(RIVALS[B.r].nm),
+        esc(rlLine("hint")) + "<br><br>정답은 <b>" + esc(choseong(a.charAt(0))) + "</b>으로 시작하고 <b>" +
+        a.replace(/\s/g, "").length + "글자</b>야. 마지막 선택은 네가 해!");
+    } else if (id === "retry") {
+      st.retry = true;
+      showHint(box, "🔁 재도전 카드 · " + esc(RIVALS[B.r].nm),
+        esc(rlLine("hint")) + "<br><br>이 문제는 <b>한 번 더</b> 갈 수 있어. 틀려도 끝이 아니야!");
+    } else {
+      showHint(box, "🔦 방향 카드 · " + esc(RIVALS[B.r].nm), esc(rlLine("hint")) + "<br><br>" + dirHint(i));
+    }
+    B.used[k] = 1; B.hintCount++; st.cardUsed = true;
+    repaintCards();
+  }
+
+  /* ---- 점수 ---- */
+  function paintHud() {
+    var a = document.getElementById("ptMe"), b = document.getElementById("ptFoe");
+    if (a) a.textContent = String(B.score);
+    if (b) b.textContent = String(B.rivalScore);
+    var dots = document.querySelectorAll(".bdots .bdot"), k;
+    for (k = 0; k < dots.length; k++) {
+      dots[k].className = "bdot" + (B.res[k] === 1 ? " hit" : (B.res[k] === 0 ? " miss" : "")) +
+        (k === qp ? " on" : "") + (k === 9 ? " boss" : "");
+    }
+  }
+  function rivalChance(i, q) {
+    var rv = RIVALS[B.r], p = rv.acc, rec = rivalRecord()[B.r] || {};
+    if (rv.boss) { if ((rec.l || 0) > 0) p -= .15; }
+    else if ((q === 7 || q === 8) && isSpec(i, B.r)) p += .15;
+    if (battleTotal() < 3) p -= .1;
+    return Math.max(.15, Math.min(.9, p));
+  }
+  function battleTurn(i, ok) {
+    if (!B || view !== "battle") return;
+    var q = qp;
+    B.res[q] = ok ? 1 : 0;
+    if (ok) {
+      B.score++;
+      if (!st.cardUsed && !st.attempts) B.noHint++;
+    } else B.miss++;
+    var hit = Math.random() < rivalChance(i, q);
+    B.rres[q] = hit ? 1 : 0;
+    if (hit) B.rivalScore++;
+  }
+
+  function battleMiss(i, k) {
+    var p = POOL[i], ans = p[5], btns = main.querySelectorAll(".opt"), j;
+    if (btns[k]) { btns[k].classList.add("wrong"); btns[k].setAttribute("disabled", "disabled"); }
+    st.eliminated[k] = 1;
+    if (st.attempts === 0) st.attempts = 1;
+    if (st.retry && !st.retryUsed) {
+      st.retryUsed = true;
+      showHint(document.getElementById("hintBox"), "🔁 재도전 카드",
+        "한 번 더! 아직 기회는 남아 있어. 남은 보기를 다시 봐 👀");
+      return;
+    }
+    st.answered = true; st.locked = true;
+    if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
+    addWrong(i);
+    if (btns[ans]) { btns[ans].classList.remove("out", "wrong"); btns[ans].classList.add("correct"); }
+    for (j = 0; j < btns.length; j++) btns[j].setAttribute("disabled", "disabled");
+    var hb = document.getElementById("hintBox");
+    if (hb) { hb.hidden = true; hb.innerHTML = ""; }
+    battleTurn(i, false);
+    battlePanel(i, false, "");
+    paintChrome(); paintFilters();
+  }
+
+  function battlePanel(i, ok, typed) {
+    var p = POOL[i], rv = RIVALS[B.r], q = qp, t = p[0];
+    var ansText = (t === 0 || t === 4 || t === 5) ? (LABELS[p[5]] + ". " + p[4][p[5]]) : p[7];
+    var exp = (t === 1 || t === 2 || t === 3) ? p[8] : p[6];
+    var flip = !!B.flip[q], rvHit = B.rres[q] === 1;
+    var html = '<div class="answer' + (ok ? "" : " revealed") + '">';
+    if (flip) {
+      html += '<div class="bubble good big"><span class="bl">🔄 역전 카드 발동</span>' + esc(rlLine("reverse")) + '</div>';
+    } else {
+      html += '<div class="bubble foe big"><span class="bl">' + esc(rv.nm) + '</span>' + esc(rlLine(ok ? "react" : "provoke")) + '</div>';
+    }
+    html += '<div class="a-head"><span class="a-stamp">' + (ok ? "정답" : "정답 공개") + '</span>' +
+      '<span class="a-note">' + esc(ansText) + '</span></div>';
+    if (typed) html += '<p class="a-verdict">✍️ “' + esc(typed) + '”</p>';
+    html += '<div class="rline ' + (rvHit ? "hit" : "miss") + '"><span class="rf">' + rv.ico + '</span><span>' +
+      (rvHit ? esc(rv.nm) + "도 맞혔어. 다음 문제에서 따라잡자!" : esc(rv.nm) + "가 놓쳤어! 여기서 점수 벌자 🔥") + '</span></div>';
+    html += '<div class="cheer"><span class="ce">🎽</span><span>' + esc(pickFrom(ok ? "ok" : "no", ok ? REACT_OK : REACT_NO)) + '</span></div>';
+    if (exp && ok) html += '<div class="a-point"><span class="pl">💎 오늘의 한 줄 포인트</span><p>' + esc(exp) + '</p></div>';
+    if (!ok && B.rev > 0 && !flip) {
+      html += '<button class="btn jade" type="button" id="btnRev" style="width:100%;margin-top:9px">🔄 역전 카드로 이 문제 뒤집기 (남은 ' + B.rev + '장)</button>';
+    }
+    if (t === 1 || t === 2) {
+      html += '<div class="selfcheck" id="selfcheck"><button type="button" data-self="yes">내가 맞혔음 😎</button>' +
+        '<button type="button" data-self="no">놓쳤음 😅</button></div>';
+    }
+    html += '<div class="actions"><button class="btn next" id="btnNext" type="button">' + nextLabel() + '</button></div></div>';
+    var box = document.getElementById("answerBox");
+    box.innerHTML = html;
+    document.getElementById("btnNext").addEventListener("click", advance);
+    var rb = document.getElementById("btnRev");
+    if (rb) rb.addEventListener("click", function () { useRev(i); });
+    var sc = document.getElementById("selfcheck");
+    if (sc) sc.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("[data-self]") : null;
+      if (b) battleSelf(i, b.getAttribute("data-self"));
+    });
+    var n = document.getElementById("btnNext");
+    if (n && n.scrollIntoView) {
+      setTimeout(function () { try { n.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }, 70);
+    }
+    paintChrome();
+  }
+
+  function battleCheck(i) {
+    if (st.answered) return;
+    var p = POOL[i], inp = document.getElementById("ansInput");
+    var typed = inp ? inp.value.trim() : "";
+    var ok = !!(typed && same(typed, p[7]));
+    st.answered = true; st.locked = true;
+    if (ok) {
+      correct++; streak++;
+      setNum(KEY.correct, correct); setNum(KEY.streak, streak);
+      complete(i); markDeep(i);
+      addCoins(coinGain(i, !!st.cardUsed));
+      playSfx("ok"); sparkle();
+    } else {
+      if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
+      addWrong(i);
+    }
+    bumpLevel();
+    battleTurn(i, ok);
+    var ir = document.getElementById("inputRow"); if (ir) ir.innerHTML = "";
+    var hb = document.getElementById("hintBox"); if (hb) hb.hidden = true;
+    battlePanel(i, ok, typed);
+    paintChrome(); paintFilters();
+  }
+
+  function battleSelf(i, kind) {
+    if (!B || view !== "battle" || st.self) return;
+    st.self = kind;
+    var q = qp, btns, k, v;
+    if (kind === "yes" && B.res[q] === 0) {
+      B.res[q] = 1; B.score++;
+      if (B.rres[q]) B.rivalScore = Math.max(0, B.rivalScore - 1);
+      correct++; streak++;
+      setNum(KEY.correct, correct); setNum(KEY.streak, streak);
+      complete(i); addCoins(coinGain(i, true));
+      playSfx("ok"); sparkle();
+    } else if (kind === "no" && B.res[q] === 1) {
+      B.res[q] = 0; B.score = Math.max(0, B.score - 1);
+    }
+    btns = document.querySelectorAll("#selfcheck button");
+    for (k = 0; k < btns.length; k++) {
+      v = btns[k].getAttribute("data-self");
+      btns[k].className = v === st.self ? ("on" + (st.self === "no" ? " no" : "")) : "";
+      btns[k].setAttribute("disabled", "disabled");
+    }
+    paintHud(); paintChrome();
+  }
+
+  function useRev(i) {
+    if (!B || view !== "battle" || B.rev <= 0) return;
+    var q = qp;
+    if (B.res[q] === 1) return;
+    B.rev--; B.revUsed++;
+    B.res[q] = 1; B.score++;
+    if (B.rres[q]) B.rivalScore = Math.max(0, B.rivalScore - 1);
+    B.flip[q] = 1;
+    paintHud(); sparkle(); playSfx("up");
+    battlePanel(i, true, "");
+    toast("🔄 역전 카드 발동! 이 문제는 네 거야");
+  }
+
+  function battleSkip() {
+    if (st.answered) return;
+    st.answered = true; st.locked = true;
+    if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
+    addWrong(queue[qp]);
+    battleTurn(queue[qp], false);
+    advance();
+  }
+
+  /* ---- 중간 역전 카드 ---- */
+  function paintReversal() {
+    var rv = RIVALS[B.r], lead = B.score - B.rivalScore, status, hb = "";
+    if (lead > 0) status = "지금 <b>" + B.score + " : " + B.rivalScore + "</b>로 앞서 있어!";
+    else if (lead === 0) status = "지금 <b>" + B.score + " : " + B.rivalScore + "</b>, 동점이야!";
+    else status = "지금 <b>" + B.score + " : " + B.rivalScore + "</b>로 뒤지고 있어. 그래서 역전 카드가 더 필요해!";
+    elCat.textContent = "⚔️ 대결 중반 · " + rv.nm;
+    if (B.habitAt === "half" && !B.habitShown) { B.habitShown = true; hb = habitLine(); }
+    var html = '<section class="card">' +
+      '<div class="case-row"><span class="chal-tag">HALF TIME · 5문제 남음</span><span class="cat-chip">' + esc(rv.nm) + '</span></div>' +
+      '<div class="rev-card"><div class="rk">REVERSE CARD</div><h3>🔄 역전 카드 1장!</h3>' +
+      '<p>' + status + ' 이 카드는 <b>틀린 문제 하나를 네 점수로 뒤집어</b>. 아껴 쓰면 더 짜릿해.</p></div>' +
+      '<div class="bubble foe big"><span class="bl">' + esc(rv.nm) + '</span>' + esc(rlLine("reverse")) + '</div>';
+    if (hb) {
+      html += '<div class="bubble big"><span class="bl">' + esc(rv.nm) + ' · 승부를 거는 한마디</span>' + esc(hb) + '</div>';
+    }
+    html += '<div class="sheet-actions"><button class="btn next" type="button" id="btnHalf">후반전 시작 ⚔️</button>' +
+      '<button class="btn plain" type="button" id="btnHalfDance">💃 춤·운동 미션 한 번 하고 갈래</button></div></section>';
+    main.innerHTML = html;
+    B.rev = 1;
+    document.getElementById("btnHalf").addEventListener("click", function () { render(); top(); });
+    document.getElementById("btnHalfDance").addEventListener("click", function () { openDance(); render(); top(); });
+    paintChrome(); paintFilters();
+  }
+
+  /* ---- 결과 ---- */
+  var FIN_PICK = { win: [2, 5, 7, 10, 12, 14, 20, 23], lose: [3, 4, 11, 13, 18, 21, 23], draw: [8, 9, 15, 17, 22] };
+
+  function paintBattleDone() {
+    var rv = RIVALS[B.r], win = B.score > B.rivalScore, draw = B.score === B.rivalScore;
+    var ttl = rivalTitles(), isNew = win && !ttl[B.r], hb = "";
+    if (!B.saved) { saveBattle(win, draw, isNew); B.saved = true; }
+    if (B.habitAt === "end" && !B.habitShown) { B.habitShown = true; hb = habitLine(); }
+    elCat.textContent = "⚔️ 대결 결과 · " + rv.nm;
+    var face = win ? "🏆" : (draw ? "🤝" : "🛡️");
+    var head = win ? "승리!" : (draw ? "무승부!" : "멋진 도전이었어");
+    var finals = RL["final"] || [""], pool = [], idx = FIN_PICK[win ? "win" : (draw ? "draw" : "lose")], z;
+    for (z = 0; z < idx.length; z++) if (finals[idx[z]]) pool.push(finals[idx[z]]);
+    var cheer = win ? pickFrom("win", REACT_WIN) : (draw ? "비겼어! 다음 판에서 결판내자." : pickFrom("lose", REACT_LOSE));
+    var html = '<section class="card"><div class="done">' +
+      '<div class="big">' + face + '</div><h2>' + head + '</h2>' +
+      '<p style="margin-bottom:10px"><b>' + B.score + " : " + B.rivalScore + '</b> · ' + rv.ico + " " + esc(rv.nm) + '</p>' +
+      '<div class="bubble foe big"><span class="bl">' + esc(rv.nm) + '</span>' + esc(pickFrom("fin", pool)) + '</div>' +
+      '<div class="bubble ' + (win ? "good" : (draw ? "" : "bad")) + ' big"><span class="bl">🎽 응원 배지</span>' + esc(cheer) + '</div>';
+    if (hb) html += '<div class="bubble big"><span class="bl">' + esc(rv.nm) + ' · 승부를 거는 한마디</span>' + esc(hb) + '</div>';
+    html += '<div class="done-stats">' +
+        '<div><b>' + B.score + '</b><span>맞힌 문제</span></div>' +
+        '<div><b>' + B.noHint + '</b><span>힌트 없이</span></div>' +
+        '<div><b>' + B.revUsed + '</b><span>역전 성공</span></div>' +
+        '<div><b>' + B.hintCount + '</b><span>쓴 카드</span></div>' +
+      '</div>';
+    if (win) {
+      html += '<div class="titlecard"><div class="tk">' + (isNew ? "NEW TITLE" : "TITLE DEFENDED") + '</div>' +
+        '<h3>🏅 ' + esc(rv.title) + '</h3><p>' +
+        (isNew ? "이 칭호는 이제 네 이름 옆에 계속 붙어 있어." : "이미 가진 칭호를 또 지켰어! +30 🪙") + '</p></div>';
+    } else if (draw) {
+      html += '<div class="rev-card" style="margin:0 0 10px"><div class="rk">DRAW</div><h3>🤝 동점 배지</h3>' +
+        '<p>다음 대결엔 힌트 카드가 <b>1장 더</b>! 바로 써먹어.</p></div>';
+    }
+    html += '<div class="rline"><span class="rf">' + rv.ico + '</span><span>' + esc(win ? rv.win : (draw ? rv.draw : rv.lose)) + '</span></div>';
+    if (allTitles()) {
+      html += '<div class="titlecard"><div class="tk">LEGEND</div><h3>👑 전설의 도전자</h3>' +
+        '<p>8명 라이벌을 모두 이겼어. 이건 진짜 대기록이야!</p></div>';
+    }
+    var nx = nextRival();
+    html += '<p class="note" style="margin-top:12px">다음 상대는 <b>' + esc(RIVALS[nx].nm) + '</b>. 이기면 ‘' + esc(RIVALS[nx].title) + '’ 칭호를 얻어.</p>' +
+      '<div class="sheet-actions">' +
+      '<button class="btn next" type="button" data-act="battleAgain">' + (win ? "한 판 더! ⚔️" : "복수전 예약! ⚔️") + '</button>' +
+      '<button class="btn plain" type="button" data-act="rivals">다른 상대 고르기 🥊</button>' +
+      '<button class="btn plain" type="button" data-act="review">📕 틀린 문제 복수전 (' + S.wrong.length + ')</button>' +
+      '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></div></section>';
+    main.innerHTML = html;
+    bindActs();
+    paintChrome(); paintFilters();
+    if (win) { sparkle(); playSfx("up"); }
+  }
+
+  function saveBattle(win, draw, isNew) {
+    var rec = rivalRecord(), r = rec[B.r] || { w: 0, l: 0, d: 0, best: 0 }, ttl = rivalTitles();
+    if (win) r.w = (r.w || 0) + 1;
+    else if (draw) r.d = (r.d || 0) + 1;
+    else r.l = (r.l || 0) + 1;
+    r.best = Math.max(r.best || 0, B.score);
+    rec[B.r] = r; setObj(K_R.rec, rec);
+    if (win) { ttl[B.r] = RIVALS[B.r].title; setObj(K_R.titles, ttl); }
+    var logs = getObjArr(K_R.log);
+    logs.push({ d: B.date, r: B.r, s: B.score, rs: B.rivalScore, res: win ? "W" : (draw ? "D" : "L"), nh: B.noHint, rev: B.revUsed });
+    if (logs.length > 120) logs = logs.slice(-120);
+    setObjArr(K_R.log, logs);
+    addCoins(win ? 50 : (draw ? 20 : 10));
+    if (win && !isNew) addCoins(30);
+    if (draw) setNum(K_R.bonus, Math.min(2, getNum(K_R.bonus, 0) + 1));
+  }
+
+  function actionBarHtml() {
+    if (view === "battle" && B) {
+      return '<div class="actions" id="actionBar"><span class="spacer"></span>' +
+        '<button class="btn link" id="btnSkip" type="button">이번 문제는 넘어갈래 🙈</button></div>';
+    }
+    return '<div class="actions" id="actionBar"><button class="btn ghost" id="btnReveal" type="button" disabled>정답 열기 👀</button>' +
+      '<span class="spacer"></span><button class="btn link" id="btnSkip" type="button">이번 건 패스 🙈</button></div>';
+  }
+
+  function paintBattleInput(i) {
+    var ir = document.getElementById("inputRow");
+    if (!ir || document.getElementById("ansInput")) return;
+    ir.innerHTML = '<div class="ans-row"><input id="ansInput" type="text" autocomplete="off" autocapitalize="off" ' +
+      'spellcheck="false" placeholder="답을 적어 봐 (말로 했으면 그냥 확인!)">' +
+      '<button class="btn check" id="btnCheck" type="button">정답 확인 👀</button></div>';
+    document.getElementById("btnCheck").addEventListener("click", function () { battleCheck(i); });
+    document.getElementById("ansInput").addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); battleCheck(i); }
+    });
+  }
+
   /* ================= empty / done ================= */
   function paintEmpty() {
     var total = remaining("all");
@@ -1794,6 +2578,7 @@
 
   function paintQueueDone() {
     if (view === "challenge") { paintChallengeDone(); return; }
+    if (view === "battle") { paintBattleDone(); return; }
     var isRev = view === "review";
     main.innerHTML = '<section class="card"><div class="done"><div class="big">' + (isRev ? "📕" : "⭐") + "</div>" +
       "<h2>" + (isRev ? "오답 정리 끝!" : "꿀잼 문제 끝!") + "</h2>" +
@@ -1812,6 +2597,9 @@
         var a = ev.currentTarget.getAttribute("data-act");
         if (a === "back") { view = "main"; queue = []; qp = 0; qDone = 0; CH = null; render(); top(); }
         else if (a === "chalAgain") startChallenge();
+        else if (a === "battleAgain") openHintPick(B ? B.r : 0);
+        else if (a === "rivals") openRivals();
+        else if (a === "review") startQueue("review");
         else if (a === "all") setFilter("all");
         else if (a === "scopeEasy") setScope("easy");
         else if (a === "scopeMidhard") setScope("midhard");
@@ -1889,6 +2677,17 @@
       '<button class="btn plain" type="button" data-m="mute">' + (muted ? "🔇 효과음 꺼짐" : "🔊 효과음 켜짐") + "</button>" +
       "</div>";
 
+    html += '<p class="sec-title">⚔️ 라이벌 대결 · 전적</p><div class="flist">';
+    var rrec = rivalRecord(), rttl = rivalTitles();
+    for (var rk2 = 0; rk2 < RIVALS.length; rk2++) {
+      var rr = rrec[rk2] || {};
+      html += '<div class="fitem" style="cursor:default"><span class="nm">' + RIVALS[rk2].ico + " " + esc(RIVALS[rk2].nm) +
+        (rttl[rk2] ? " · <b>" + esc(rttl[rk2]) + "</b>" : "") + '</span><span class="st">' +
+        ((rr.w || 0) + "승 " + (rr.d || 0) + "무 " + (rr.l || 0) + "패" + (rr.best ? " · 최고 " + rr.best : "")) + "</span></div>";
+    }
+    html += '</div>';
+    html += '<div class="sheet-actions" style="margin-top:8px"><button class="btn next" type="button" data-m="rivals">⚔️ 라이벌 8인 대결 열기</button></div>';
+
     html += '<p class="sec-title">초기화</p><div class="sheet-actions">' +
       '<button class="btn plain" type="button" data-m="resetMaster">✅ 마스터 ' + S.mastered.length + "개 다시 꺼내기</button>" +
       '<button class="btn danger" type="button" data-m="resetProgress">진행 초기화 (푼 문제·정답·오답)</button>' +
@@ -1940,6 +2739,7 @@
       ms[k2].addEventListener("click", function (ev) {
         var a = ev.currentTarget.getAttribute("data-m");
         if (a === "challenge") { closeSheet(); startChallenge(); }
+        else if (a === "rivals") { closeSheet(); openRivals(); }
         else if (a === "review") startQueue("review");
         else if (a === "liked") startQueue("liked");
         else if (a === "neutral") startQueue("neutral");
@@ -2031,6 +2831,7 @@
   /* ================= boot ================= */
   document.getElementById("btnMenu").addEventListener("click", openMenu);
   document.getElementById("btnChallenge").addEventListener("click", startChallenge);
+  document.getElementById("btnRival").addEventListener("click", openRivals);
 
   if (!N) {
     main.innerHTML = '<section class="card"><div class="done"><div class="big">😵</div><h2>문제를 못 불러왔어</h2><p>잠시 뒤 다시 열어 봐.</p></div></section>';
