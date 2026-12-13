@@ -1316,6 +1316,7 @@
     html += '</div><p class="note">라운드가 끝나면 순위가 뜨고, 다음 라운드는 버튼을 눌러 시작해.</p>';
     html += '<div class="sheet-actions">' +
       '<button class="btn plain" type="button" data-copylink="1">🔗 시원이에게 링크 복사</button>' +
+      '<p class="note" style="text-align:center;word-break:break-all;user-select:text;-webkit-user-select:text">' + esc(roomLink(false)) + '</p>' +
       '<button class="btn plain" type="button" data-watch="1">👀 관전 화면 열기</button>' +
       '<button class="btn plain" type="button" data-m3="close">닫기</button></div>' +
       '<p class="note" data-net style="text-align:center">' + netLabel() + ' · 방 ' + roomCode() + (n ? " · 지금 " + n + "명 신호" : "") + '</p>';
@@ -3514,6 +3515,8 @@
       (coopMode() === "race" ? "⚡ 먼저 맞히기" : "🔄 번갈아 풀기") + '<br>' +
       (peers.length ? "지금 방에 " + esc(peers.join(" · ")) : "아직 다른 사람 신호가 없어. 링크를 보내 봐!") + '</p>' +
       (NET.state === "on" ? "" : '<p class="note" style="text-align:center">실시간 연결이 안 되면 <b>🔗 링크 복사</b>로 카톡에 보내서, 그 링크를 브라우저에서 열면 돼.</p>') + '</div>' +
+      '<p class="note" style="text-align:center;word-break:break-all;user-select:text;-webkit-user-select:text">🔗 <b>' +
+      esc(roomLink(false)) + '</b><br>길게 눌러 복사해 카톡으로 보내면 바로 들어와!</p>' +
       '<div class="sheet-actions">' +
       '<button class="btn next" type="button" data-act="startRound">🎯 라운드 시작 (' + roundLen() + '문제)</button>' +
       '<button class="btn plain" type="button" data-act="copyLink">🔗 링크 복사해서 보내기</button>' +
@@ -3558,7 +3561,7 @@
       document.body.removeChild(ta);
       toast("🔗 링크 복사! " + url);
     } catch (e) {
-      toast("링크: " + url);
+      toast("링크를 길게 눌러 복사해 줘: " + url);
     }
   }
 
@@ -3612,7 +3615,7 @@
     var url = roomLink(true);
     var w = null;
     try { w = window.open(url, "_blank"); } catch (e) { w = null; }
-    if (!w) { toast("새 창이 막혔어 — 이 화면에서 관전할게"); openWatch(); }
+    if (!w) { toast("이 화면에선 새 창이 안 열려 — 관전 화면으로 볼게"); openWatch(); }
   }
   function paintWatch() {
     elCat.textContent = "👀 관전 · 방 " + roomCode();
