@@ -100,6 +100,31 @@
   .chip.hot{border-color:rgba(255,107,94,.45);background:linear-gradient(180deg,rgba(255,107,94,.16),rgba(255,107,94,.05))}
   .chip.hot b{color:var(--coral)}
 
+  .tracks{display:flex;gap:5px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px}
+  .track{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;
+    padding:6px 3px;border-radius:11px;border:1px solid transparent;background:none;color:var(--soft);
+    font-family:Jua,Pretendard,sans-serif;font-size:12.5px;line-height:1.25;cursor:pointer;white-space:nowrap;overflow:hidden}
+  .track .tl{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .track .tn{font-family:Galmuri11,monospace;font-size:10px;opacity:.72;letter-spacing:.01em}
+  .track:active{transform:scale(.98)}
+  .track.on{background:linear-gradient(180deg,var(--card3),var(--card));border-color:rgba(139,124,255,.6);color:var(--ink);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+  .track.on .tn{opacity:.95;color:var(--violet)}
+  .track.m1.on{border-color:rgba(255,107,94,.6)}
+  .track.m1.on .tn{color:var(--coral)}
+
+  .diff-chip{font-family:Jua,Pretendard,sans-serif;font-size:11px;padding:2px 8px;border-radius:7px;
+    border:1px solid var(--line);white-space:nowrap}
+  .diff-chip.d0{color:var(--mint);border-color:rgba(61,220,151,.5);background:rgba(61,220,151,.1)}
+  .diff-chip.d1{color:var(--sky);border-color:rgba(90,200,250,.5);background:rgba(90,200,250,.1)}
+  .diff-chip.d2{color:var(--amber);border-color:rgba(255,200,87,.5);background:rgba(255,200,87,.1)}
+  .diff-chip.d3{color:var(--coral);border-color:rgba(255,107,94,.55);background:rgba(255,107,94,.12)}
+
+  .drow{display:flex;gap:5px;flex-wrap:wrap}
+  .dbtn{flex:1 1 auto;border:1px solid var(--line);background:var(--card3);color:var(--soft);
+    font-family:Jua,Pretendard,sans-serif;font-size:12.5px;padding:8px 10px;border-radius:11px;cursor:pointer;white-space:nowrap}
+  .dbtn.on{background:linear-gradient(180deg,rgba(255,107,94,.2),rgba(255,107,94,.06));border-color:rgba(255,107,94,.6);color:var(--ink)}
+
   .filters{display:flex;gap:6px;overflow-x:auto;padding:1px 1px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .filters::-webkit-scrollbar{display:none}
   .fchip{flex:0 0 auto;border:1px solid var(--line);background:var(--card2);color:var(--soft);
@@ -363,6 +388,7 @@
       <div class="chip"><span>🎯</span><b id="statScore">0</b><i>점</i></div>
     </div>
 
+    <div class="tracks" id="tracks"></div>
     <div class="filters" id="filters"></div>
   </header>
 
@@ -392,10 +418,19 @@
   var LABELS = ["A", "B", "C", "D", "E"];
 
   var GROUPS = [
-    ["all", "전체"], ["1", "추리"], ["2", "일반"], ["3", "사자성어·속담"], ["4", "영어"],
-    ["5", "신조어"], ["6", "넌센스"], ["7", "친구 센스"], ["8", "상황 대처·안전"],
-    ["9", "캐릭터·주인공"], ["10", "그림·도형"], ["11", "나라 맞추기"]
+    ["all", "전체", "all"], ["1", "추리", "e6"], ["2", "일반", "e6"], ["3", "사자성어·속담", "e6"], ["4", "영어", "e6"],
+    ["5", "신조어", "e6"], ["6", "넌센스", "e6"], ["7", "친구 센스", "e6"], ["8", "상황 대처·안전", "e6"],
+    ["9", "캐릭터·주인공", "e6"], ["10", "그림·도형", "e6"], ["11", "나라 맞추기", "e6"],
+    ["12", "잠뜰", "m1"], ["13", "좀비고", "m1"], ["14", "귀칼", "m1"], ["15", "주술회전", "m1"],
+    ["16", "역전재판", "m1"], ["17", "거짓의 심판", "m1"]
   ];
+
+  var TRACKS = [
+    { id: "all", label: "전체", ico: "🎲" },
+    { id: "e6", label: "초6", ico: "🌱" },
+    { id: "m1", label: "중1 심화", ico: "🔥" }
+  ];
+  var DIFFS = ["쉬움", "보통", "어려움", "심화"];
 
   var KEY = {
     order: "siwon_quiz_order",
@@ -438,7 +473,7 @@
     wrong: [], wrongSet: {}
   };
   var correct = 0, streak = 0, score = 0, bonusXp = 0;
-  var cur = -1, view = "main", filter = "all";
+  var cur = -1, view = "main", filter = "all", track = "all", diffFilter = "all";
   var queue = [], qp = 0, qDone = 0;
   var st = {};
   var levelIdx = 0;
@@ -452,7 +487,10 @@
     { at: 700, name: "두뇌 서바이버", ico: "🧠" },
     { at: 1000, name: "퀴즈 챔피언", ico: "🏅" },
     { at: 1400, name: "지식 스프린터", ico: "⚡" },
-    { at: 1800, name: "상위 1% 언어천재", ico: "👑" }
+    { at: 1800, name: "상위 1% 언어천재", ico: "👑" },
+    { at: 2300, name: "심화 돌파러", ico: "🔥" },
+    { at: 2800, name: "두뇌 초월자", ico: "🧿" },
+    { at: 3300, name: "전설의 언어신", ico: "🌟" }
   ];
 
   var REACT_OK = [
@@ -486,9 +524,23 @@
     for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i][0] === String(g)) return GROUPS[i][1];
     return "퀴즈";
   }
+  function groupRow(g) {
+    for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i][0] === String(g)) return GROUPS[i];
+    return null;
+  }
+  function trackOfGroup(g) { var r = groupRow(g); return r ? r[2] : "e6"; }
+  function trackOf(i) { return trackOfGroup(POOL[i][1]); }
+  function inTrack(i) { return track === "all" || trackOf(i) === track; }
+  function inDiff(i) { return diffFilter === "all" || POOL[i][9] === diffFilter; }
+  function trackTotal(t) {
+    var c = 0;
+    for (var i = 0; i < N; i++) if (t === "all" || trackOf(i) === t) c++;
+    return c;
+  }
 
   /* ================= dom ================= */
   var main = document.getElementById("main");
+  var elTracks = document.getElementById("tracks");
   var elFilters = document.getElementById("filters");
   var elRank = document.getElementById("rankBadge");
   var elRankNext = document.getElementById("rankNext");
@@ -554,6 +606,7 @@
 
   /* ================= selection ================= */
   function matches(i) {
+    if (!inTrack(i) || !inDiff(i)) return false;
     if (filter === "all") return true;
     return String(POOL[i][1]) === filter;
   }
@@ -562,6 +615,7 @@
     for (var k = 0; k < S.order.length; k++) {
       var i = S.order[k];
       if (S.doneSet[i] || S.masteredSet[i]) continue;
+      if (!inTrack(i) || !inDiff(i)) continue;
       if (want === "all" || String(POOL[i][1]) === want) c++;
     }
     return c;
@@ -577,17 +631,53 @@
   }
 
   /* ================= render ================= */
-  function paintFilters() {
+  function paintTracks() {
     var html = "";
+    for (var i = 0; i < TRACKS.length; i++) {
+      var t = TRACKS[i];
+      html += '<button class="track' + (t.id !== "all" ? " " + t.id : "") + (track === t.id ? " on" : "") +
+        '" type="button" data-t="' + t.id + '"><span class="tl">' + t.ico + " " + t.label +
+        '</span><span class="tn">' + nf(trackTotal(t.id)) + "</span></button>";
+    }
+    elTracks.innerHTML = html;
+    var bs = elTracks.querySelectorAll("[data-t]");
+    for (var j = 0; j < bs.length; j++) {
+      bs[j].addEventListener("click", function (ev) {
+        setTrack(ev.currentTarget.getAttribute("data-t"));
+      });
+    }
+  }
+
+  function setTrack(t) {
+    if (track === t && filter === "all" && view === "main" && diffFilter === "all") return;
+    track = t;
+    filter = "all";
+    if (t !== "m1") diffFilter = "all";
+    view = "main"; queue = []; qp = 0; qDone = 0;
+    cur = nextIndex();
+    render(); top();
+    toast(t === "m1" ? "🔥 중1 심화 " + nf(trackTotal("m1")) + "문제!" :
+      (t === "e6" ? "🌱 초6 문제로 출제!" : "🎲 전체 " + nf(N) + "문제 랜덤!"));
+  }
+
+  function paintFilters() {
+    var rows = [["all", "전체"]];
     for (var i = 0; i < GROUPS.length; i++) {
-      var k = GROUPS[i][0];
+      var r = GROUPS[i];
+      if (r[0] === "all") continue;
+      if (track !== "all" && r[2] !== track) continue;
+      rows.push(r);
+    }
+    var html = "";
+    for (var j = 0; j < rows.length; j++) {
+      var k = rows[j][0];
       html += '<button class="fchip' + (filter === k ? " on" : "") + '" type="button" data-f="' + k + '">' +
-        GROUPS[i][1] + '<span class="n">' + nf(remaining(k)) + "</span></button>";
+        rows[j][1] + '<span class="n">' + nf(remaining(k)) + "</span></button>";
     }
     elFilters.innerHTML = html;
     var bs = elFilters.querySelectorAll("[data-f]");
-    for (var j = 0; j < bs.length; j++) {
-      bs[j].addEventListener("click", function (ev) {
+    for (var m = 0; m < bs.length; m++) {
+      bs[m].addEventListener("click", function (ev) {
         setFilter(ev.currentTarget.getAttribute("data-f"));
       });
     }
@@ -611,7 +701,9 @@
     elScore.textContent = nf(score);
     elChipStreak.className = "chip" + (streak > 0 ? " hot" : "");
     elDone.innerHTML = "푼 문제 <b>" + nf(S.done.length) + "</b> / " + nf(N);
-    elRand.innerHTML = "🎲 랜덤 출제 중 · 남은 <b>" + nf(remaining(filter)) + "</b>개";
+    var tname = track === "all" ? "전체 랜덤" : (track === "m1" ? "중1 심화" : "초6");
+    if (diffFilter !== "all") tname += " · " + diffFilter;
+    elRand.innerHTML = "🎲 " + tname + " · 남은 <b>" + nf(remaining(filter)) + "</b>개";
     elNote.textContent = "⭐ 꿀잼 " + S.liked.length + " · 🙂 무난 " + S.neutral.length +
       " · ✅ 마스터 " + S.mastered.length + " (다시 안 나옴)";
   }
@@ -623,6 +715,7 @@
 
   function render() {
     paintChrome();
+    paintTracks();
     paintFilters();
     if (view === "main") {
       if (cur < 0) cur = nextIndex();
@@ -648,12 +741,14 @@
     var p = POOL[i];
     st = { attempts: 0, eliminated: {}, locked: false, answered: false, revealed: false, hints: 0, self: "", gain: 0, fh: 0 };
     var t = p[0];
-    elCat.textContent = view === "main" ? groupName(p[1]) + " · " + (p[2] || "") :
+    var catLine = p[9] ? String(p[2] || groupName(p[1])) : groupName(p[1]) + " · " + (p[2] || "");
+    elCat.textContent = view === "main" ? catLine :
       (view === "review" ? "오답 복습 · " : "⭐ 꿀잼 · ") + groupName(p[1]);
 
     var html = '<section class="card" id="card">';
     html += '<div class="case-row"><span class="case-tag">#' + nf(i + 1) + "</span>" +
       '<span class="cat-chip">' + esc(p[2] || groupName(p[1])) + "</span>" +
+      (p[9] ? '<span class="diff-chip d' + DIFFS.indexOf(p[9]) + '">' + esc(p[9]) + "</span>" : "") +
       '<span class="type-chip">' + typeLabel(t) + "</span></div>";
 
     if (t === 0 || t === 4) {
@@ -1274,11 +1369,12 @@
   /* ================= empty / done ================= */
   function paintEmpty() {
     var total = remaining("all");
+    var scope = track === "all" ? "전체" : (track === "m1" ? "중1 심화" : "초6");
     elCat.textContent = "랜덤 도전";
     main.innerHTML = '<section class="card"><div class="done"><div class="big">🏆</div>' +
-      "<h2>" + (total === 0 ? "전체 랜덤 풀 완주!" : "이 카테고리는 다 훑었어!") + "</h2>" +
+      "<h2>" + (total === 0 ? scope + " 풀 완주!" : "이 카테고리는 다 훑었어!") + "</h2>" +
       "<p>" + (total === 0
-        ? nf(N) + "문제 전부 지나왔어. 진짜 언어천재 인정! 👑"
+        ? nf(trackTotal(track)) + "문제 전부 지나왔어. 진짜 언어천재 인정! 👑"
         : "다른 카테고리를 골라 보거나, 진행을 초기화해서 새로 돌려 봐 🎲") + "</p>" +
       '<div class="done-stats">' +
         "<div><b>" + nf(S.done.length) + "</b><span>푼 문제</span></div>" +
@@ -1286,8 +1382,9 @@
         "<div><b>" + nf(xpValue()) + "</b><span>XP</span></div>" +
       "</div>" +
       '<div class="sheet-actions">' +
-        (total > 0 ? '<button class="btn next" data-act="all" type="button">전체 랜덤으로 Go! 🎲</button>' : "") +
-        '<button class="btn plain" data-act="menu" type="button">카테고리 · 설정</button>' +
+        (total > 0 ? '<button class="btn next" data-act="all" type="button">' + scope + ' 랜덤으로 Go! 🎲</button>' : "") +
+        (track !== "all" ? '<button class="btn plain" data-act="trackAll" type="button">전체 ' + nf(N) + '문제로 Go 🎲</button>' : "") +
+        '<button class="btn plain" data-act="menu" type="button">난이도 · 카테고리 · 설정</button>' +
         '<button class="btn danger" data-act="resetMaster" type="button">✅ 마스터 다시 꺼내기</button>' +
       "</div></div></section>";
     bindActs();
@@ -1313,6 +1410,7 @@
         var a = ev.currentTarget.getAttribute("data-act");
         if (a === "back") { view = "main"; queue = []; qp = 0; qDone = 0; render(); }
         else if (a === "all") setFilter("all");
+        else if (a === "trackAll") setTrack("all");
         else if (a === "menu") openMenu();
         else if (a === "resetMaster") askResetMaster();
       });
@@ -1321,11 +1419,35 @@
 
   /* ================= menu ================= */
   function openMenu() {
-    var html = "<h2>카테고리 · 설정</h2><p class=\"sub\">기본은 전체 랜덤! 골라서 바꿀 수도 있어.</p><div class=\"flist\">";
+    var html = "<h2>난이도 · 카테고리</h2><p class=\"sub\">기본은 전체 랜덤! 초6과 중1 심화를 골라서 풀 수도 있어.</p>";
+    html += '<div class="drow" style="margin-bottom:4px">';
+    for (var t = 0; t < TRACKS.length; t++) {
+      html += '<button class="dbtn' + (track === TRACKS[t].id ? " on" : "") + '" type="button" data-tr="' +
+        TRACKS[t].id + '">' + TRACKS[t].ico + " " + TRACKS[t].label + " " + nf(trackTotal(TRACKS[t].id)) + "</button>";
+    }
+    html += "</div>";
+
+    if (track === "m1") {
+      html += '<p class="sec-title">중1 심화 난이도</p><div class="drow">';
+      var dnames = ["전체"].concat(DIFFS);
+      for (var d = 0; d < dnames.length; d++) {
+        var dv = d === 0 ? "all" : dnames[d];
+        html += '<button class="dbtn' + (diffFilter === dv ? " on" : "") + '" type="button" data-df="' + dv + '">' +
+          dnames[d] + "</button>";
+      }
+      html += "</div>";
+    }
+
+    html += '<p class="sec-title">카테고리</p><div class="flist">';
+    html += '<button class="fitem' + (filter === "all" ? " on" : "") + '" type="button" data-g="all">' +
+      '<span class="nm">전체 랜덤</span><span class="st">남은 ' + nf(remaining("all")) + "</span></button>";
     for (var i = 0; i < GROUPS.length; i++) {
-      var k = GROUPS[i][0], r = remaining(k);
+      var r = GROUPS[i];
+      if (r[0] === "all") continue;
+      if (track !== "all" && r[2] !== track) continue;
+      var k = r[0], rem = remaining(k);
       html += '<button class="fitem' + (filter === k ? " on" : "") + '" type="button" data-g="' + k + '">' +
-        '<span class="nm">' + GROUPS[i][1] + '</span><span class="st">남은 ' + nf(r) + "</span></button>";
+        '<span class="nm">' + r[1] + '</span><span class="st">남은 ' + nf(rem) + "</span></button>";
     }
     html += "</div>";
 
@@ -1346,6 +1468,30 @@
 
     sheet.innerHTML = html;
     overlay.classList.add("open");
+    var trs = sheet.querySelectorAll("[data-tr]");
+    for (var t2 = 0; t2 < trs.length; t2++) {
+      trs[t2].addEventListener("click", function (ev) {
+        var id = ev.currentTarget.getAttribute("data-tr");
+        track = id; filter = "all";
+        if (id !== "m1") diffFilter = "all";
+        view = "main"; queue = []; qp = 0; qDone = 0; cur = nextIndex();
+        render();
+        openMenu();
+        toast(id === "m1" ? "🔥 중1 심화 " + nf(trackTotal("m1")) + "문제!" :
+          (id === "e6" ? "🌱 초6 문제로 출제!" : "🎲 전체 " + nf(N) + "문제 랜덤!"));
+      });
+    }
+    var dfs = sheet.querySelectorAll("[data-df]");
+    for (var d2 = 0; d2 < dfs.length; d2++) {
+      dfs[d2].addEventListener("click", function (ev) {
+        diffFilter = ev.currentTarget.getAttribute("data-df");
+        filter = "all";
+        view = "main"; queue = []; qp = 0; qDone = 0; cur = nextIndex();
+        render();
+        openMenu();
+        toast(diffFilter === "all" ? "🔎 중1 심화 전체 난이도" : "🔎 " + diffFilter + "만 출제!");
+      });
+    }
     var gs = sheet.querySelectorAll("[data-g]");
     for (var j = 0; j < gs.length; j++) {
       gs[j].addEventListener("click", function (ev) {
