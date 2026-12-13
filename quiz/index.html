@@ -2542,6 +2542,7 @@
       '<div class="sheet-actions">' +
       '<button class="btn next" type="button" data-act="battleAgain">' + (win ? "한 판 더! ⚔️" : "복수전 예약! ⚔️") + '</button>' +
       '<button class="btn plain" type="button" data-act="rivals">다른 상대 고르기 🥊</button>' +
+      '<button class="btn plain" type="button" data-act="watch">👀 관전 화면</button>' +
       '<button class="btn plain" type="button" data-act="review">📕 틀린 문제 복수전 (' + S.wrong.length + ')</button>' +
       '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></div></section>';
     main.innerHTML = html;
@@ -2667,14 +2668,14 @@
       sendRoom({ kind: "live", mode: "battle", title: RIVALS[B.r].nm + " 대결", who: "시원이",
         q: Math.min(qp + 1, 10), total: 10, qText: mc ? p[3] : p[4],
         qSub: groupName(p[1]) + (qp === 9 ? " · 보스" : ((qp === 7 || qp === 8) ? " · 특기" : "")),
-        scores: [{ nm: "시원이", sc: B.score }, { nm: RIVALS[B.r].nm, sc: B.rivalScore }],
+        scores: [{ nm: "시원이", sc: B.score, ico: "🧒" }, { nm: RIVALS[B.r].nm, sc: B.rivalScore, ico: RIVALS[B.r].ico }],
         last: B.last || null, done: false });
     } else if (view === "duo" && D && queue.length) {
       var q2 = POOL[queue[Math.min(qp, 9)]];
       var mc2 = (q2[0] === 0 || q2[0] === 4 || q2[0] === 5);
       sendRoom({ kind: "live", mode: "duo", title: "같이 풀기", who: D.names[duoTurn()] + " 차례",
         q: Math.min(qp + 1, 10), total: 10, qText: mc2 ? q2[3] : q2[4], qSub: groupName(q2[1]),
-        scores: [{ nm: D.names[0], sc: D.sc[0] }, { nm: D.names[1], sc: D.sc[1] }],
+        scores: [{ nm: D.names[0], sc: D.sc[0], ico: "🧒" }, { nm: D.names[1], sc: D.sc[1], ico: "👩" }],
         last: D.last || null, done: false });
     }
   }
@@ -2693,7 +2694,7 @@
   }
   function sideHtml(s, cls) {
     if (!s) return '<div class="bside ' + cls + '"><span class="bav">🙂</span><span class="bnm">-</span><span class="bpt">0</span></div>';
-    return '<div class="bside ' + cls + '"><span class="bav">' + (cls === "me" ? "🧒" : "🕵️") + '</span>' +
+    return '<div class="bside ' + cls + '"><span class="bav">' + (s.ico || (cls === "me" ? "🧒" : "🕵️")) + '</span>' +
       '<span class="bnm">' + esc(s.nm) + '</span><span class="bpt">' + s.sc + '</span></div>';
   }
   function paintWatch() {
@@ -2702,10 +2703,19 @@
     var html = '<section class="card"><div class="case-row"><span class="chal-tag">👀 관전 모드</span>' +
       '<span class="cat-chip">방 ' + roomCode() + '</span></div>';
     if (!fresh) {
+      var logs = getObjArr(K_R.log), lastB = logs.length ? logs[logs.length - 1] : null;
+      var dlogs = getObjArr(K_D.log), lastD = dlogs.length ? dlogs[dlogs.length - 1] : null;
       html += '<div class="done"><div class="big">📡</div><h2>아직 연결된 화면이 없어</h2>' +
         '<p>같은 브라우저에서 시원이 화면을 열고 <b>방 번호 ' + roomCode() + '</b>로 들어오면 여기에 실시간으로 떠.<br>' +
-        'PC라면 아래 버튼으로 관전 창을 따로 열어 두면 돼.</p></div>' +
-        '<div class="sheet-actions"><button class="btn plain" type="button" data-act="watchwin">🖥️ 새 창으로 열기</button>' +
+        'PC라면 아래 버튼으로 관전 창을 따로 열어 두면 돼.</p></div>';
+      if (lastB) {
+        html += '<div class="rline"><span class="rf">' + RIVALS[lastB.r].ico + '</span><span>최근 대결: ' +
+          esc(RIVALS[lastB.r].nm) + ' ' + lastB.s + ' : ' + lastB.rs + ' (' + (lastB.res === "W" ? "승리" : (lastB.res === "D" ? "무승부" : "패배")) + ')</span></div>';
+      }
+      if (lastD) {
+        html += '<div class="rline"><span class="rf">👥</span><span>최근 같이 풀기: ' + esc(lastD.n[0]) + ' ' + lastD.s[0] + ' : ' + lastD.s[1] + ' ' + esc(lastD.n[1]) + '</span></div>';
+      }
+      html += '<div class="sheet-actions"><button class="btn plain" type="button" data-act="watchwin">🖥️ 새 창으로 열기</button>' +
         '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
       main.innerHTML = html; bindActs(); paintChrome(); return;
     }
@@ -2906,7 +2916,7 @@
     bindActs();
     paintChrome(); paintFilters();
     sendRoom({ kind: "live", mode: "duo", title: "같이 풀기", who: "결과", q: 10, total: 10,
-      qText: "", qSub: "끝", scores: [{ nm: D.names[0], sc: a }, { nm: D.names[1], sc: b }],
+      qText: "", qSub: "끝", scores: [{ nm: D.names[0], sc: a, ico: "🧒" }, { nm: D.names[1], sc: b, ico: "👩" }],
       last: D.last, done: true });
     if (w === 0) { sparkle(); playSfx("up"); }
   }
