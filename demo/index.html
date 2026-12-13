@@ -1413,7 +1413,8 @@ function fullListHtml() {
     if (id === 'me') {
       if (!state.custom) return;
       callStaff('me', state.custom.name + '입니다. ' + state.custom.role + ' 맡고 있어요.');
-      var c = $('card-me'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var c = $('card-me');
+      if (c) { c.classList.add('pulse'); setTimeout(function () { c.classList.remove('pulse'); }, 1600); }
       return;
     }
     var s = byId[id];
@@ -1422,9 +1423,8 @@ function fullListHtml() {
     callStaff(id, s.hello);
     var card = $('card-' + id);
     if (card) {
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
       card.classList.add('pulse');
-      setTimeout(function () { card.classList.remove('pulse'); }, 1400);
+      setTimeout(function () { card.classList.remove('pulse'); }, 1600);
     }
   }
   var stageEl = $('stage');
@@ -1446,7 +1446,10 @@ function fullListHtml() {
     callIdx++;
     callStaff(s.id, s.hello);
     var card = $('card-' + s.id);
-    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (card) {
+      card.classList.add('pulse');
+      setTimeout(function () { card.classList.remove('pulse'); }, 1600);
+    }
   }
   var callBtn = $('callBtn');
   if (callBtn) callBtn.addEventListener('click', callNext);
