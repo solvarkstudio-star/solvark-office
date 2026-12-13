@@ -92,13 +92,57 @@
   .meta b{color:var(--ink)}
   .meta .left{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 
-  .chips{display:flex;gap:6px}
-  .chip{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;
-    padding:6px 4px;border-radius:12px;background:var(--card2);border:1px solid var(--line);
-    font-size:11.5px;color:var(--soft);white-space:nowrap;overflow:hidden}
-  .chip b{font-family:Galmuri11,Pretendard,monospace;font-size:13px;color:var(--ink);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{flex:1 1 52px;min-width:0;display:flex;align-items:center;justify-content:center;gap:3px;
+    padding:6px 3px;border-radius:12px;background:var(--card2);border:1px solid var(--line);
+    font-size:10.5px;color:var(--soft);white-space:nowrap;overflow:hidden}
+  .chip b{font-family:Galmari11,Pretendard,monospace;font-size:12.5px;color:var(--ink);font-weight:700}
+  .chip i{font-style:normal;font-size:10px;opacity:.85}
   .chip.hot{border-color:rgba(255,107,94,.45);background:linear-gradient(180deg,rgba(255,107,94,.16),rgba(255,107,94,.05))}
   .chip.hot b{color:var(--coral)}
+  .chip.coin{border-color:rgba(255,200,87,.5);background:linear-gradient(180deg,rgba(255,200,87,.17),rgba(255,200,87,.04))}
+  .chip.coin b{color:var(--amber)}
+
+  /* ---- 칭호 · 챌린지 · 코인 ---- */
+  .titles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .ttl{display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 4px 4px;border-radius:12px;
+    border:1px solid var(--line);background:var(--card2);min-width:0;text-align:center}
+  .ttl .ico{font-size:14px;line-height:1.2}
+  .ttl .nm{font-family:Jua,Pretendard,sans-serif;font-size:11.5px;line-height:1.25;max-width:100%;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+  .ttl .pg{font-family:Galmari11,monospace;font-size:9px;color:var(--dim);letter-spacing:.01em}
+  .ttl.sci{border-color:rgba(61,220,151,.42);background:linear-gradient(180deg,rgba(61,220,151,.13),rgba(61,220,151,.03))}
+  .ttl.sci .nm{color:var(--mint)}
+  .ttl.reason{border-color:rgba(139,124,255,.45);background:linear-gradient(180deg,rgba(139,124,255,.15),rgba(139,124,255,.03))}
+  .ttl.reason .nm{color:#c9c0ff}
+  .ttl.anime{border-color:rgba(255,107,94,.42);background:linear-gradient(180deg,rgba(255,107,94,.13),rgba(255,107,94,.03))}
+  .ttl.anime .nm{color:var(--coral)}
+  .ttl.king{box-shadow:inset 0 0 0 1px rgba(255,200,87,.55)}
+
+  .challenge{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 7px;width:100%;padding:11px 10px;text-align:center;
+    border:none;border-radius:16px;cursor:pointer;font-family:Jua,Pretendard,sans-serif;font-size:15.5px;
+    color:#2a1500;background:linear-gradient(100deg,#ffc857,#ff8f6b);box-shadow:0 9px 22px rgba(255,143,107,.26)}
+  .challenge:active{transform:scale(.985)}
+  .challenge .sub2{font-family:Pretendard,sans-serif;font-size:10.5px;font-weight:600;opacity:.72}
+  .ctop{display:flex;align-items:center;gap:7px;margin-bottom:10px;min-width:0}
+  .ctop .bar{flex:1 1 auto;min-width:60px;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid var(--line2)}
+  .ctop .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--amber));transition:width .4s ease}
+  .ctop .n{font-family:Galmari11,monospace;font-size:11px;color:var(--soft);white-space:nowrap}
+  .boss-tag{display:inline-flex;align-items:center;gap:4px;font-family:Jua,sans-serif;font-size:11.5px;
+    color:#2a1c00;background:linear-gradient(90deg,#ffc857,#ffb03a);padding:3px 9px;border-radius:8px;white-space:nowrap}
+  .chal-tag{display:inline-flex;align-items:center;gap:4px;font-family:Jua,sans-serif;font-size:11.5px;
+    color:#2a1500;background:linear-gradient(90deg,#ff9f7a,#ff8f6b);padding:3px 9px;border-radius:8px;white-space:nowrap}
+  .coin-earn{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-family:Jua,sans-serif;font-size:13.5px;
+    color:var(--amber);background:rgba(255,200,87,.14);border:1px solid rgba(255,200,87,.4);padding:3px 10px;border-radius:99px}
+  .coin-earn.big{background:linear-gradient(180deg,rgba(255,200,87,.26),rgba(255,200,87,.08));border-color:rgba(255,200,87,.7)}
+  .btn.coinpass{background:linear-gradient(180deg,#ffd76e,#f0a92f);color:#2a1c00;font-weight:400}
+
+  /* 5개 트랙(전체·초6·중1·과학·추리)이 한 줄에 들어가도록 */
+  .tracks{gap:4px}
+  .track{font-size:11.5px;padding:6px 2px}
+  .track .tn{font-size:9.5px}
+  .done-stats b{font-size:17px}
+  .done-stats span{font-size:10px}
 
   /* ---- 난이도 3단 (입문 / 표준 / 고난도) ---- */
   .levels{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -384,8 +428,8 @@
       <div class="brand">
         <div class="brand-ico">🏆</div>
         <div style="min-width:0">
-          <h1 id="h1">언어천재 1% 챌린지</h1>
-          <p id="catLabel">오늘의 표준+고난도 도전! ⚡</p>
+          <h1 id="h1">시원이 퀴즈월드</h1>
+          <p id="catLabel">과학·추리·애니 3,884문제 · 오늘도 한 판! ⚡</p>
         </div>
       </div>
       <button class="icon-btn" id="btnMenu" aria-label="설정 열기">☰</button>
@@ -399,6 +443,11 @@
       <div class="xp"><span id="xpFill"></span></div>
     </div>
 
+    <div class="titles" id="titles"></div>
+
+    <button class="challenge" id="btnChallenge" type="button">⚔️ 오늘의 10문제 챌린지
+      <span class="sub2">쉬움1·어려움5·심화3·보스1</span></button>
+
     <div class="meta">
       <span class="left" id="randLine">⚡ 표준+고난도 · 남은 <b>0</b>개</span>
       <span id="doneLine">푼 문제 <b>0</b></span>
@@ -407,6 +456,7 @@
     <div class="levels" id="levels"></div>
 
     <div class="chips">
+      <div class="chip coin" id="chipCoin"><span>🪙</span><b id="statCoins">0</b><i>코인</i></div>
       <div class="chip" id="chipStreak"><span>🔥</span><b id="statStreak">0</b><i>콤보</i></div>
       <div class="chip"><span>✅</span><b id="statCorrect">0</b><i>맞힘</i></div>
       <div class="chip"><span>📕</span><b id="statWrong">0</b><i>오답</i></div>
@@ -447,13 +497,28 @@
     ["5", "신조어", "e6"], ["6", "넌센스", "e6"], ["7", "친구 센스", "e6"], ["8", "상황 대처·안전", "e6"],
     ["9", "캐릭터·주인공", "e6"], ["10", "그림·도형", "e6"], ["11", "나라 맞추기", "e6"],
     ["12", "잠뜰", "m1"], ["13", "좀비고", "m1"], ["14", "귀칼", "m1"], ["15", "주술회전", "m1"],
-    ["16", "역전재판", "m1"], ["17", "거짓의 심판", "m1"]
+    ["16", "역전재판", "m1"], ["17", "거짓의 심판", "m1"],
+    ["18", "과학", "sci"], ["19", "논리 추리", "reason"]
   ];
 
   var TRACKS = [
     { id: "all", label: "전체", ico: "🎲" },
     { id: "e6", label: "초6", ico: "📗" },
-    { id: "m1", label: "중1 심화", ico: "📕" }
+    { id: "m1", label: "중1", ico: "📕" },
+    { id: "sci", label: "과학", ico: "🔬" },
+    { id: "reason", label: "추리", ico: "🕵️" }
+  ];
+  var TRACK_NAME = { all: "전체", e6: "초6", m1: "중1 심화", sci: "과학", reason: "추리" };
+  function trackName(t) { return TRACK_NAME[t] || "전체"; }
+
+  /* 과목별 칭호 — 심화 정답 개수로만 승급 */
+  var SUBJECTS = [
+    { id: "sci", nm: "과학", ico: "🔬",
+      tiers: [["실험실 조수", 0], ["연구원", 5], ["수석 연구원", 15], ["과학왕", 30]] },
+    { id: "reason", nm: "추리", ico: "🕵️",
+      tiers: [["견습 탐정", 0], ["탐정", 5], ["명탐정", 15], ["거짓의 심판관", 30]] },
+    { id: "anime", nm: "애니·게임", ico: "🎮",
+      tiers: [["입문자", 0], ["덕후", 5], ["고인물", 15], ["디테일 마스터", 30]] }
   ];
   var DIFFS = ["쉬움", "보통", "어려움", "심화"];
 
@@ -485,7 +550,12 @@
     danceLeft: "siwon_quiz_dance_left",
     danceQueue: "siwon_quiz_dance_queue",
     danceClear: "siwon_quiz_dance_clear_count",
-    scope: "siwon_quiz_scope"
+    scope: "siwon_quiz_scope",
+    coins: "siwon_quiz_coins",
+    deep: "siwon_quiz_deep_ids",
+    chlog: "siwon_quiz_challenge_log",
+    chalToday: "siwon_quiz_challenge_today",
+    mute: "siwon_quiz_mute"
   };
 
   function intOf(v, lo, hi, def) { var n = parseInt(v, 10); if (!isFinite(n)) n = def; return Math.min(hi, Math.max(lo, n)); }
@@ -513,6 +583,8 @@
     wrong: [], wrongSet: {}
   };
   var correct = 0, streak = 0, score = 0, bonusXp = 0;
+  var coins = 0, deep = [], deepSet = {};
+  var CH = null;                       /* 오늘의 10문제 챌린지 진행 상태 */
   var cur = -1, view = "main", filter = "all", track = "all", diffFilter = "all", diffScope = SCOPE_DEFAULT;
   var queue = [], qp = 0, qDone = 0;
   var st = {};
@@ -620,6 +692,8 @@
   var elLevels = document.getElementById("levels");
   var elTracks = document.getElementById("tracks");
   var elFilters = document.getElementById("filters");
+  var elTitles = document.getElementById("titles");
+  var elCoins = document.getElementById("statCoins");
   var elRank = document.getElementById("rankBadge");
   var elRankNext = document.getElementById("rankNext");
   var elXp = document.getElementById("xpFill");
@@ -658,6 +732,11 @@
     S.masteredSet = toSet(S.mastered); S.wrongSet = toSet(S.wrong);
     correct = getNum(KEY.correct); streak = getNum(KEY.streak);
     score = getNum(KEY.score); bonusXp = getNum(KEY.bonus);
+    coins = getNum(KEY.coins);
+    deep = getArr(KEY.deep); deepSet = toSet(deep);
+    for (var si = 0; si < SUBJECTS.length; si++) {
+      try { if (localStorage.getItem("siwon_quiz_tier_" + SUBJECTS[si].id) === null) setNum("siwon_quiz_tier_" + SUBJECTS[si].id, tierOf(SUBJECTS[si].id)); } catch (e) {}
+    }
 
     var order = getArr(KEY.order);
     if (order.length !== N) { order = shuffle(range(N)); setArr(KEY.order, order); }
@@ -681,6 +760,93 @@
     return a;
   }
   function xpValue() { return S.done.length + bonusXp; }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function getObjArr(k) {
+    try { var a = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function setObjArr(k, a) { try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} }
+
+  /* ---- 과목 · 칭호 ---- */
+  function subjectOf(i) {
+    var g = parseInt(POOL[i][1], 10);
+    if (g === 18) return "sci";
+    if (g === 1 || g === 17 || g === 19) return "reason";
+    if (g >= 12 && g <= 16) return "anime";
+    return "";
+  }
+  function subjectInfo(id) {
+    for (var k = 0; k < SUBJECTS.length; k++) if (SUBJECTS[k].id === id) return SUBJECTS[k];
+    return SUBJECTS[0];
+  }
+  function isDeep(i) { return POOL[i][9] === "심화"; }
+  function deepCount(id) {
+    var c = 0;
+    for (var k = 0; k < deep.length; k++) if (subjectOf(deep[k]) === id) c++;
+    return c;
+  }
+  function tierOf(id) {
+    var sj = subjectInfo(id), n = deepCount(id), t = 0;
+    for (var k = 0; k < sj.tiers.length; k++) if (n >= sj.tiers[k][1]) t = k;
+    return t;
+  }
+  function markDeep(i) {
+    if (!isDeep(i) || deepSet[i] || i < 0) return;
+    deep.push(i); deepSet[i] = 1; setArr(KEY.deep, deep);
+    var sid = subjectOf(i), t = tierOf(sid), key = "siwon_quiz_tier_" + sid;
+    var seen = getNum(key, 0);
+    if (t > seen) { setNum(key, t); showTitleUp(subjectInfo(sid), t); }
+    paintTitles();
+  }
+  function showTitleUp(sj, t) {
+    var tier = sj.tiers[t];
+    rankup.innerHTML = '<div class="ru-card"><div class="ru-ico">' + sj.ico + "</div>" +
+      '<div class="ru-kicker">' + esc(sj.nm) + " 칭호 승급!</div>" +
+      "<h2>" + esc(tier[0]) + "</h2>" +
+      "<p>심화 정답 " + deepCount(sj.id) + "개 — " + esc(sj.nm) + " 칭호가 올라갔어! 👑</p>" +
+      '<button class="btn next" id="ruClose" type="button">좋아, 계속! 🚀</button></div>';
+    rankup.classList.add("open");
+    playSfx("up"); sparkle();
+    document.getElementById("ruClose").addEventListener("click", function () { rankup.classList.remove("open"); });
+    setTimeout(function () { rankup.classList.remove("open"); }, 4600);
+  }
+  function paintTitles() {
+    if (!elTitles) return;
+    var html = "";
+    for (var k = 0; k < SUBJECTS.length; k++) {
+      var sj = SUBJECTS[k], t = tierOf(sj.id), tier = sj.tiers[t], nxt = sj.tiers[t + 1], n = deepCount(sj.id);
+      html += '<div class="ttl ' + sj.id + (nxt ? "" : " king") + '">' +
+        '<span class="ico">' + sj.ico + "</span>" +
+        '<span class="nm">' + esc(tier[0]) + "</span>" +
+        '<span class="pg">' + (nxt ? "심화 " + n + "/" + nxt[1] : "심화 " + n + " · MAX") + "</span></div>";
+    }
+    elTitles.innerHTML = html;
+  }
+
+  /* ---- 코인 ---- */
+  function coinBase(i) {
+    var tag = POOL[i][9];
+    if (tag === "쉬움") return 5;
+    if (tag === "보통") return 10;
+    if (tag === "어려움") return 20;
+    if (tag === "심화") return 40;
+    var lv = levelOf3(i);
+    return lv === "easy" ? 5 : (lv === "mid" ? 10 : 20);
+  }
+  function coinGain(i, halved) {
+    var amt = coinBase(i);
+    if (halved) amt = Math.floor(amt / 2);
+    if (view === "review") amt *= 2;          /* 복수전은 2배 */
+    return amt;
+  }
+  function addCoins(n) {
+    if (!n) return 0;
+    coins += n; setNum(KEY.coins, coins);
+    if (elCoins) elCoins.textContent = nf(coins);
+    return n;
+  }
   function levelOf(xp) {
     var i = 0;
     for (var k = 0; k < LEVELS.length; k++) if (xp >= LEVELS[k].at) i = k;
@@ -769,8 +935,7 @@
     view = "main"; queue = []; qp = 0; qDone = 0;
     cur = nextIndex();
     render(); top();
-    toast(t === "m1" ? "📕 중1 심화 " + nf(remaining("all")) + "문제!" :
-      (t === "e6" ? "📗 초6 " + nf(remaining("all")) + "문제!" : "🎲 전체 " + nf(remaining("all")) + "문제 랜덤!"));
+    toast((t === "all" ? "🎲 " : "") + trackName(t) + " " + nf(remaining("all")) + "문제!");
   }
 
   function paintFilters() {
@@ -814,14 +979,16 @@
     elWrong.textContent = nf(idsOf(KEY.wrong).length);
     elScore.textContent = nf(score);
     elChipStreak.className = "chip" + (streak > 0 ? " hot" : "");
+    if (elCoins) elCoins.textContent = nf(coins);
     elDone.innerHTML = "푼 문제 <b>" + nf(S.done.length) + "</b> / " + nf(N);
-    var tname = track === "all" ? "전체" : (track === "m1" ? "중1 심화" : "초6");
+    var tname = trackName(track);
     if (diffFilter !== "all") tname += " · " + diffFilter;
     var sInfo = scopeInfo(diffScope);
     elRand.innerHTML = sInfo.ico + " " + sInfo.nm + (track === "all" ? "" : " · " + tname) +
       " · 남은 <b>" + nf(remaining(filter)) + "</b>개";
     elNote.textContent = "⭐ 꿀잼 " + S.liked.length + " · 🙂 무난 " + S.neutral.length +
       " · ✅ 마스터 " + S.mastered.length + " (다시 안 나옴)";
+    paintTitles();
   }
 
   function idsOf(key) {
@@ -859,15 +1026,23 @@
     st = { attempts: 0, eliminated: {}, locked: false, answered: false, revealed: false, hints: 0, self: "", gain: 0, fh: 0 };
     var t = p[0];
     var catLine = p[9] ? String(p[2] || groupName(p[1])) : groupName(p[1]) + " · " + (p[2] || "");
-    elCat.textContent = view === "main" ? catLine :
-      (view === "review" ? "오답 복습 · " : "⭐ 꿀잼 · ") + groupName(p[1]);
+    if (view === "main") elCat.textContent = catLine;
+    else if (view === "challenge") elCat.textContent = "⚔️ 챌린지 " + (qp + 1) + "/" + queue.length + " · " + groupName(p[1]);
+    else elCat.textContent = (view === "review" ? "오답 복습(복수전) · " : "⭐ 꿀잼 · ") + groupName(p[1]);
 
     var lv3 = levelOf3(i);
     var html = '<section class="card" id="card">';
+    if (view === "challenge" && CH && queue.length) {
+      var pc = Math.round((qp / queue.length) * 100);
+      html += '<div class="ctop"><span class="chal-tag">⚔️ 10문제</span>' +
+        '<span class="bar"><i style="width:' + pc + '%"></i></span>' +
+        '<span class="n">' + (qp + 1) + "/" + queue.length + "</span></div>";
+    }
     html += '<div class="case-row"><span class="lv-badge ' + lv3 + '">' + LEVEL3[lv3].ico + " " + LEVEL3[lv3].nm + "</span>" +
       '<span class="case-tag">#' + nf(i + 1) + "</span>" +
       '<span class="cat-chip">' + esc(p[2] || groupName(p[1])) + "</span>" +
       (p[9] ? '<span class="diff-chip sub">' + esc(p[9]) + "</span>" : "") +
+      (view === "challenge" && qp === queue.length - 1 ? '<span class="boss-tag">👑 BOSS</span>' : "") +
       '<span class="type-chip">' + typeLabel(t) + "</span></div>";
 
     if (t === 0 || t === 4) {
@@ -1110,6 +1285,16 @@
     }
     var hb = document.getElementById("hintBox"); if (hb) hb.hidden = true;
     streak++; correct++;
+    var usedHint = st.fh > 0 || st.attempts > 0 || st.hints > 0;
+    var got = coinGain(i, usedHint);
+    var bonus = (streak > 0 && streak % 5 === 0) ? 50 : 0;
+    st.coins = got; st.bonus = bonus;
+    addCoins(got + bonus);
+    if (isDeep(i)) markDeep(i);
+    if (view === "challenge" && CH) {
+      CH.correct++; if (isDeep(i)) CH.deep++; CH.coins += got + bonus;
+      var rel = streak - CH.start; if (rel > CH.best) CH.best = rel;
+    }
     playSfx("ok");
     setNum(KEY.streak, streak); setNum(KEY.correct, correct);
     complete(i); bumpLevel();
@@ -1160,6 +1345,9 @@
       '<div class="a-head"><span class="a-stamp">' + (revealed ? "정답 공개" : "정답") + "</span>" +
       '<span class="a-note">' + esc(note) + "</span></div>" +
       '<div class="a-ans">' + esc(ansText) + "</div>";
+    if (st.coins) html += '<div class="coin-earn' + (st.coins >= 40 ? " big" : "") + '">🪙 +' + nf(st.coins) + " 코인" +
+      (view === "review" ? " (복수전 2배)" : (st.attempts > 0 || st.fh > 0 ? " · 힌트 절반" : "")) + "</div>";
+    if (st.bonus) html += '<div class="coin-earn">🔥 ' + streak + "연속 보너스 +" + nf(st.bonus) + " 코인</div>";
     if (exp) html += '<div class="a-point"><span class="pl">💎 1% 감각 UP! 오늘의 한 줄 포인트</span><p>' + esc(exp) + "</p></div>";
     if (combo) html += '<div class="combo">' + esc(combo) + "</div>";
     var self = "";
@@ -1251,6 +1439,10 @@
     }
     if (kind === "yes") {
       correct++; streak++;
+      var gotS = coinGain(i, st.hints > 0);
+      st.coins = gotS;
+      addCoins(gotS);
+      if (isDeep(i)) markDeep(i);
       playSfx("ok");
       setNum(KEY.correct, correct); setNum(KEY.streak, streak);
       if (view === "review") dropWrong(i);
@@ -1422,7 +1614,8 @@
     danceWrap.innerHTML = '<div class="dance-card">' +
       '<div class="d-kicker">' + (isWork ? "🚨 깜짝 운동 미션 발동!!" : "🚨 깜짝 댄스 미션 발동!!") + "</div>" +
       "<h2>" + (isWork ? "💪 " : "💃 ") + esc(d[0]) + "</h2>" +
-      '<div class="d-song">' + (isWork ? "🎵 노래 없이 조용히 " + Math.round(secs / 60) + "분!" : "🎵 추천 노래 · " + esc(d[1])) + "</div>" +
+      '<div class="d-song">' + (isWork ? "🎵 노래 없이 조용히 " + Math.round(secs / 60) + "분!" : "🎵 추천 노래 · " + esc(d[1])) +
+        " · 🪙 " + nf(coins) + "</div>" +
       '<div class="d-line"><b>하는 방법</b><span>' + esc(d[2]) + "</span></div>" +
       '<div class="d-line"><b>통과 기준</b><span>' + esc(d[3]) + "</span></div>" +
       '<div class="timer" id="dTimer">' + fmtTime(secs) + "</div>" +
@@ -1431,6 +1624,8 @@
         '<button class="btn sk" id="dFreeze" type="button">⏸ 잠깐 얼음!</button>' +
         '<button class="btn sk" id="dResume" type="button">▶ 다시!</button>' +
         '<button class="btn jade wide" id="dClear" type="button">미션 클리어! 보너스 +30 XP 🎉</button>' +
+        '<button class="btn coinpass wide" id="dPass300" type="button"' + (coins >= 300 ? "" : " disabled") +
+          ">🪙 300코인으로 미션 통과권 쓰기 (" + nf(coins) + "/300)</button>" +
         '<button class="btn sk wide" id="dPass" type="button">이번엔 패스 😴</button>' +
       "</div></div>";
     danceWrap.classList.add("open");
@@ -1479,16 +1674,97 @@
       sparkle(); playSfx("up"); toast("🎉 미션 클리어! +30 XP");
       bumpLevel(); paintChrome();
     });
+    document.getElementById("dPass300").addEventListener("click", function () {
+      if (coins < 300) { toast("🪙 코인이 모자라! " + nf(coins) + "/300"); return; }
+      coins -= 300; setNum(KEY.coins, coins);
+      setNum(KEY.danceClear, getNum(KEY.danceClear) + 1);
+      stop(); musicOff(); danceWrap.classList.remove("open");
+      sparkle(); playSfx("up");
+      toast("🪙 300코인 사용! 미션 통과권 🎟");
+      paintChrome();
+    });
     document.getElementById("dPass").addEventListener("click", function () {
       stop(); musicOff(); danceWrap.classList.remove("open");
     });
     paintT();
   }
 
+  /* ================= 오늘의 10문제 챌린지 (보스전) ================= */
+  var CH_FILL = 10;
+
+  function chalPick(pred, n, used) {
+    var fresh = [], seen = [];
+    for (var i = 0; i < N; i++) {
+      if (POOL[i][0] !== 0 || POOL[i][4].length !== 4) continue;
+      if (S.masteredSet[i] || used[i] || !pred(i)) continue;
+      (S.doneSet[i] ? seen : fresh).push(i);
+    }
+    shuffle(fresh); shuffle(seen);
+    var out = fresh.concat(seen).slice(0, n);
+    for (var k = 0; k < out.length; k++) used[out[k]] = 1;
+    return out;
+  }
+
+  function startChallenge() {
+    if (N < CH_FILL) return;
+    var used = {};
+    var warm = chalPick(function (i) { return POOL[i][9] === "쉬움" || (!POOL[i][9] && levelOf3(i) === "easy"); }, 1, used);
+    var hard = chalPick(function (i) { return POOL[i][9] === "어려움" || (!POOL[i][9] && levelOf3(i) === "hard"); }, 5, used);
+    var dip = chalPick(function (i) { return POOL[i][9] === "심화"; }, 3, used);
+    var boss = chalPick(function (i) { return POOL[i][9] === "심화" && !!POOL[i][8]; }, 1, used);
+    if (!boss.length) boss = chalPick(function (i) { return POOL[i][9] === "심화"; }, 1, used);
+    var list = warm.concat(hard, dip, boss);
+    if (list.length < CH_FILL) list = list.concat(chalPick(function () { return true; }, CH_FILL - list.length, used));
+    CH = { list: list, start: streak, correct: 0, deep: 0, coins: 0, best: 0, date: todayStr(), saved: false };
+    view = "challenge"; queue = list; qp = 0; qDone = 0;
+    closeSheet();
+    render(); top();
+    toast("⚔️ 10문제 챌린지 시작! 마지막은 보스 문제 👑");
+  }
+
+  function finishChallenge() {
+    if (!CH || CH.saved) return;
+    CH.saved = true;
+    var logs = getObjArr(KEY.chlog);
+    var rec = { d: CH.date, c: CH.correct, deep: CH.deep, best: CH.best, coins: CH.coins };
+    var replaced = false;
+    for (var k = 0; k < logs.length; k++) if (logs[k] && logs[k].d === CH.date) { logs[k] = rec; replaced = true; }
+    if (!replaced) logs.push(rec);
+    if (logs.length > 60) logs = logs.slice(-60);
+    setObjArr(KEY.chlog, logs);
+    try { localStorage.setItem(KEY.chalToday, CH.date); } catch (e) {}
+  }
+
+  function paintChallengeDone() {
+    finishChallenge();
+    var total = Math.max(1, queue.length), pct = Math.round((CH.correct / total) * 100);
+    var face = pct >= 80 ? "👑" : (pct >= 50 ? "⚔️" : "🛡️");
+    elCat.textContent = "⚔️ 오늘의 10문제 챌린지";
+    main.innerHTML = '<section class="card"><div class="done"><div class="big">' + face + "</div>" +
+      "<h2>오늘의 챌린지 완료!</h2>" +
+      "<p>" + CH.date + " · " + total + "문제 중 <b>" + CH.correct + "</b>개 정답 (정답률 " + pct + "%)</p>" +
+      '<div class="done-stats">' +
+        "<div><b>" + CH.correct + "</b><span>맞힌 개수</span></div>" +
+        "<div><b>" + CH.deep + "</b><span>심화 정답</span></div>" +
+        "<div><b>" + CH.best + "</b><span>연속 기록</span></div>" +
+        "<div><b>" + nf(CH.coins) + "</b><span>획득 코인</span></div>" +
+      "</div>" +
+      '<p class="note" style="margin:-2px 0 14px">틀린 문제는 복수전 목록에 담겼어 · 보유 코인 ' + nf(coins) + " 🪙</p>" +
+      '<div class="sheet-actions">' +
+        '<button class="btn next" data-act="chalAgain" type="button">한 판 더! ⚔️</button>' +
+        '<button class="btn plain" data-act="menu" type="button">칭호 · 복수전 보기</button>' +
+        '<button class="btn plain" data-act="back" type="button">랜덤으로 복귀 🎲</button>' +
+      "</div></div></section>";
+    bindActs();
+    paintChrome(); paintFilters();
+    if (pct >= 80) sparkle();
+    playSfx("up");
+  }
+
   /* ================= empty / done ================= */
   function paintEmpty() {
     var total = remaining("all");
-    var scope = track === "all" ? "전체" : (track === "m1" ? "중1 심화" : "초6");
+    var scope = trackName(track);
     var sInfo = scopeInfo(diffScope);
     var scopeTotal = 0;
     for (var i2 = 0; i2 < N; i2++) if (inTrack(i2) && inDiff(i2) && levelOk(i2, diffScope)) scopeTotal++;
@@ -1517,6 +1793,7 @@
   }
 
   function paintQueueDone() {
+    if (view === "challenge") { paintChallengeDone(); return; }
     var isRev = view === "review";
     main.innerHTML = '<section class="card"><div class="done"><div class="big">' + (isRev ? "📕" : "⭐") + "</div>" +
       "<h2>" + (isRev ? "오답 정리 끝!" : "꿀잼 문제 끝!") + "</h2>" +
@@ -1533,7 +1810,8 @@
     for (var i = 0; i < acts.length; i++) {
       acts[i].addEventListener("click", function (ev) {
         var a = ev.currentTarget.getAttribute("data-act");
-        if (a === "back") { view = "main"; queue = []; qp = 0; qDone = 0; render(); }
+        if (a === "back") { view = "main"; queue = []; qp = 0; qDone = 0; CH = null; render(); top(); }
+        else if (a === "chalAgain") startChallenge();
         else if (a === "all") setFilter("all");
         else if (a === "scopeEasy") setScope("easy");
         else if (a === "scopeMidhard") setScope("midhard");
@@ -1546,7 +1824,24 @@
 
   /* ================= menu ================= */
   function openMenu() {
-    var html = "<h2>난이도 · 카테고리</h2><p class=\"sub\">기본은 입문을 뺀 ⚡ 표준+고난도! 너무 쉬운 문제는 빼고 풀 수 있어.</p>";
+    var html = "<h2>칭호 · 난이도 · 카테고리</h2><p class=\"sub\">기본은 입문을 뺀 ⚡ 표준+고난도! 칭호는 과목별 심화 정답으로만 올라가.</p>";
+
+    html += '<div class="ctop" style="margin:0 0 8px"><span class="chal-tag">🪙 코인</span>' +
+      '<span class="bar"><i style="width:' + Math.min(100, Math.round(coins / 300 * 100)) + '%"></i></span>' +
+      '<span class="n">' + nf(coins) + " / 300</span></div>";
+    html += '<p class="sec-title">과목별 칭호 · 심화 정답 개수</p><div class="flist">';
+    for (var ts = 0; ts < SUBJECTS.length; ts++) {
+      var sj = SUBJECTS[ts], tt = tierOf(sj.id), tier = sj.tiers[tt], nx = sj.tiers[tt + 1], dn = deepCount(sj.id);
+      html += '<div class="fitem" style="cursor:default"><span class="nm">' + sj.ico + " " + esc(sj.nm) + " · <b>" + esc(tier[0]) + "</b></span>" +
+        '<span class="st">' + (nx ? "심화 " + dn + "/" + nx[1] + " → " + esc(nx[0]) : "심화 " + dn + " · 👑 MAX") + "</span></div>";
+    }
+    html += "</div>";
+    var logs2 = getObjArr(KEY.chlog), lastLog = logs2.length ? logs2[logs2.length - 1] : null;
+    html += '<p class="sec-title">오늘 기록</p><div class="fitem" style="cursor:default"><span class="nm">' +
+      (lastLog ? esc(lastLog.d) + " · 맞힌 " + lastLog.c + "/10 · 심화 " + lastLog.deep + " · 연속 " + lastLog.best + " · 🪙 " + nf(lastLog.coins)
+        : "아직 기록이 없어 — 아래 챌린지로 한 판!") + "</span></div>";
+    html += '<div class="sheet-actions" style="margin-top:8px"><button class="btn next" type="button" data-m="challenge">⚔️ 오늘의 10문제 챌린지 시작</button></div>';
+
     html += '<p class="sec-title">난이도</p><div class="drow" style="margin-bottom:4px">';
     for (var sc = 0; sc < SCOPES.length; sc++) {
       html += '<button class="dbtn' + (diffScope === SCOPES[sc].id ? " on" : "") + '" type="button" data-sc2="' +
@@ -1587,7 +1882,7 @@
     html += "</div>";
 
     html += '<p class="sec-title">모아 풀기</p><div class="sheet-actions">' +
-      '<button class="btn primary" type="button" data-m="review"' + (S.wrong.length ? "" : " disabled") + ">📕 오답 노트 (" + S.wrong.length + ")</button>" +
+      '<button class="btn primary" type="button" data-m="review"' + (S.wrong.length ? "" : " disabled") + ">📕 오답 노트 · 복수전 (" + S.wrong.length + ")</button>" +
       '<button class="btn plain" type="button" data-m="liked"' + (S.liked.length ? "" : " disabled") + ">⭐ 꿀잼 문제만 (" + S.liked.length + ")</button>" +
       '<button class="btn plain" type="button" data-m="neutral"' + (S.neutral.length ? "" : " disabled") + ">🙂 무난 문제만 (" + S.neutral.length + ")</button>" +
       '<button class="btn dance" type="button" data-m="dance">💃 댄스·운동 미션 지금 뽑기</button>' +
@@ -1612,8 +1907,7 @@
         view = "main"; queue = []; qp = 0; qDone = 0; cur = nextIndex();
         render();
         openMenu();
-        toast(id === "m1" ? "📕 중1 심화 " + nf(remaining("all")) + "문제!" :
-          (id === "e6" ? "📗 초6 " + nf(remaining("all")) + "문제!" : "🎲 전체 " + nf(remaining("all")) + "문제 랜덤!"));
+        toast(trackName(id) + " " + nf(remaining("all")) + "문제!");
       });
     }
     var scs = sheet.querySelectorAll("[data-sc2]");
@@ -1645,7 +1939,8 @@
     for (var k2 = 0; k2 < ms.length; k2++) {
       ms[k2].addEventListener("click", function (ev) {
         var a = ev.currentTarget.getAttribute("data-m");
-        if (a === "review") startQueue("review");
+        if (a === "challenge") { closeSheet(); startChallenge(); }
+        else if (a === "review") startQueue("review");
         else if (a === "liked") startQueue("liked");
         else if (a === "neutral") startQueue("neutral");
         else if (a === "dance") { closeSheet(); openDance(); }
@@ -1735,6 +2030,7 @@
 
   /* ================= boot ================= */
   document.getElementById("btnMenu").addEventListener("click", openMenu);
+  document.getElementById("btnChallenge").addEventListener("click", startChallenge);
 
   if (!N) {
     main.innerHTML = '<section class="card"><div class="done"><div class="big">😵</div><h2>문제를 못 불러왔어</h2><p>잠시 뒤 다시 열어 봐.</p></div></section>';
