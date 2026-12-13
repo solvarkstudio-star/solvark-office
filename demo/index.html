@@ -568,14 +568,7 @@
       <div class="sec-note">파일 1개 · 인터넷 없이</div>
     </div>
     <div class="fullbox">
-      <div class="fullgrid">
-        <div class="fitem"><b>✓</b><span>최정예 AI 직원 <b>8명 전원</b> — 지침·빠른 실행 버튼 모두 열림</span></div>
-        <div class="fitem"><b>✓</b><span>내 직원 <b>무제한</b> 추가·수정·삭제</span></div>
-        <div class="fitem"><b>✓</b><span>회사 이름 + <b>4자리 PIN</b> 잠금</span></div>
-        <div class="fitem"><b>✓</b><span><b>JSON 백업·불러오기</b> — 새 PC·폰으로 그대로</span></div>
-        <div class="fitem"><b>✓</b><span><b>단일 HTML 파일</b> — 인터넷 없이 브라우저에서 열림</span></div>
-        <div class="fitem"><b>✓</b><span>구매자 1인 사용 라이선스 · 평생 수정 없이 사용</span></div>
-      </div>
+      <div class="fullgrid" id="fullGrid"></div>
       <div class="fullcta">
         <button type="button" class="btn primary" id="fullCta">풀버전 구성 보기</button>
         <span class="fullnote">체험판의 잠긴 5명 지침은 이 파일에 담겨 있지 않습니다.</span>
@@ -1160,9 +1153,9 @@ function fullListHtml() {
       +   '</div>'
       + '</div>'
       + '<div class="card-body">'
-      +   '<div><span class="lockpill">🔒 풀버전에서 열림</span></div>'
+      +   '<div><span class="lockpill">➕ 추가 고용 가능</span></div>'
       +   '<ul class="teaser">' + s.teaser.map(function (t) { return '<li>' + escHtml(t) + '</li>'; }).join('') + '</ul>'
-      +   '<button type="button" class="btn ghost block" data-pay="' + s.id + '">이 직원 열기</button>'
+      +   '<button type="button" class="btn ghost block" data-pay="' + s.id + '">이 직원 추가 고용</button>'
       + '</div>'
       + '</article>';
   }
@@ -1236,9 +1229,18 @@ function fullListHtml() {
     }).join('');
   }
 
+  function renderFullList() {
+    var g = $('fullGrid');
+    if (!g) return;
+    g.innerHTML = FULL_FEATURES.map(function (f) {
+      return '<div class="fitem"><b>✓</b><span>' + escHtml(f) + '</span></div>';
+    }).join('');
+  }
+
   function renderAll() {
     renderTexts();
     renderPlans();
+    renderFullList();
     renderStage(people());
     renderCards();
   }
@@ -1251,7 +1253,7 @@ function fullListHtml() {
       idText: 'LOCKED · 풀버전',
       title: s ? s.name + ' — 추가 고용 직원' : '추가 고용이 필요해요',
       sub: '기본 입주(정예 3인) 후 1명씩 추가 고용합니다',
-      body: '<p>' + (s ? '<b>' + escHtml(s.name) + '</b>은(는) 기본 입주에 포함되지 않은 <b>추가 고용 직무</b>입니다. ' : '')
+      body: '<p>' + (s ? '<b>' + escHtml(s.name) + '</b> — 기본 입주(정예 3인)에 없는 <b>추가 고용 직무</b>입니다. ' : '')
         + '체험판에는 이 직원의 지침이 담겨 있지 않습니다.</p>'
         + '<p>필요할 때 1명씩 추가 고용하고, 그만두면 그 직원만 빠집니다. 고용한 직원은 정기 업데이트를 받습니다.</p>'
         + '<h4>입주·고용 구조</h4>' + fullListHtml()
