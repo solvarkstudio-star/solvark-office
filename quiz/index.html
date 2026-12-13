@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23FFC857'/%3E%3Cpath d='M5 4h6v2.5a3 3 0 0 1-6 0z' fill='%23131b34'/%3E%3Cpath d='M5 5H4v1a2 2 0 0 0 2 2M11 5h1v1a2 2 0 0 1-2 2' stroke='%23131b34' stroke-width='1' fill='none'/%3E%3Cpath d='M7.4 9.5h1.2V12h1.4v1H6v-1h1.4z' fill='%23131b34'/%3E%3C/svg%3E">
 <title>시원이 퀴즈월드</title>
@@ -217,7 +218,7 @@
     border-radius:12px;padding:8px 10px;margin-bottom:11px;font-size:12px;line-height:1.45;color:var(--soft);
     word-break:keep-all}
   .mode-badge b{color:var(--ink);font-weight:600}
-  .q{margin:0 0 13px;font-family:Jua,Pretendard,sans-serif;font-weight:400;
+  .q{margin:0 0 13px;font-family:Jua,Pretendard,sans-serif;font-weight:400;white-space:pre-line;
     font-size:clamp(17px,4.7vw,23px);line-height:1.42;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
   @media (min-width:760px){.q{font-size:25px}}
   .pic{display:block;width:100%;max-width:340px;margin:0 auto 13px;border-radius:14px;
@@ -548,6 +549,77 @@
   .d-btns .btn{font-size:14px;padding:11px}
   .btn.jade{background:linear-gradient(180deg,var(--mint),#23b87b);color:#04231a}
   .btn.sk{background:var(--card3);color:var(--soft);border:1px solid var(--line)}
+
+  /* ---- 상단 3대 설정 ---- */
+  .big3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 2px}
+  .b3{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px 7px;min-width:0;
+    border-radius:15px;border:1.5px solid var(--line);background:linear-gradient(170deg,var(--card3),var(--card2));
+    color:var(--ink);font-family:inherit;cursor:pointer;text-align:center;overflow:hidden}
+  .b3:active{transform:scale(.97)}
+  .b3 .b3i{font-size:17px;line-height:1.15}
+  .b3 .b3t{font-family:Jua,sans-serif;font-size:12.5px;line-height:1.2}
+  .b3 .b3v{font-size:9.5px;color:var(--soft);line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .b3.on{border-color:rgba(255,200,87,.65);background:linear-gradient(180deg,rgba(255,200,87,.17),rgba(255,200,87,.04))}
+  .b3.live{border-color:rgba(61,220,151,.6);background:linear-gradient(180deg,rgba(61,220,151,.15),rgba(61,220,151,.04))}
+  .b3.live .b3v{color:var(--mint)}
+  .netbadge{display:inline-flex;align-items:center;gap:4px;font-family:Galmuri11,monospace;font-size:10px;
+    padding:2px 7px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--soft);white-space:nowrap}
+  .netbadge.on{border-color:rgba(61,220,151,.6);color:var(--mint)}
+  .netbadge.mid{border-color:rgba(255,200,87,.5);color:var(--amber)}
+
+  /* ---- 방 · 참가자 ---- */
+  .plyrow{display:flex;gap:5px;overflow-x:auto;padding-bottom:3px;margin:0 0 8px;scrollbar-width:none}
+  .plyrow::-webkit-scrollbar{display:none}
+  .ply{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:0;min-width:64px;padding:6px 8px;
+    border-radius:13px;border:1.5px solid var(--line);background:var(--card2)}
+  .ply .pn{font-family:Jua,sans-serif;font-size:11px;max-width:74px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ply .ps{font-family:Galmuri11,monospace;font-size:17px;line-height:1.1}
+  .ply .pav{font-size:14px;line-height:1.1}
+  .ply.turn{border-color:rgba(255,200,87,.85);box-shadow:0 0 0 2px rgba(255,200,87,.18);background:rgba(255,200,87,.1)}
+  .ply.me .ps{color:var(--mint)}
+  .ply.med1{border-color:#ffd76e;background:rgba(255,215,110,.12)}
+  .ply.med2{border-color:#cfd8e6}
+  .ply.med3{border-color:#e2a06a}
+  .turnbar{display:flex;align-items:center;gap:8px;margin:0 0 9px;padding:10px 12px;border-radius:15px;
+    background:linear-gradient(100deg,rgba(255,200,87,.2),rgba(139,124,255,.14));border:1px solid rgba(255,200,87,.5);
+    font-family:Jua,sans-serif;font-size:16px;line-height:1.3;color:var(--ink);word-break:keep-all}
+  .turnbar .tb{font-size:20px;line-height:1}
+  .turnbar.race{background:linear-gradient(100deg,rgba(255,107,94,.2),rgba(255,200,87,.14));border-color:rgba(255,107,94,.5)}
+  .turnbar small{display:block;font-family:Pretendard,sans-serif;font-size:10.5px;color:var(--soft);font-weight:600}
+  .moderow{display:flex;gap:5px;margin:0 0 9px}
+  .modechip{flex:1 1 0;min-width:0;padding:8px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);
+    color:var(--soft);font-family:Jua,sans-serif;font-size:11.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .modechip.on{border-color:rgba(255,200,87,.7);background:linear-gradient(180deg,rgba(255,200,87,.18),rgba(255,200,87,.04));color:var(--ink)}
+  .opt.dim{opacity:.42}
+  .opt.picked{border-color:rgba(255,200,87,.9);background:rgba(255,200,87,.14)}
+  .opt.first{border-color:rgba(61,220,151,.9);box-shadow:0 0 0 2px rgba(61,220,151,.18)}
+  .helpbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:8px 0 0;padding:11px;
+    border-radius:14px;border:1.5px dashed rgba(139,124,255,.6);background:rgba(139,124,255,.1);
+    color:#c9c0ff;font-family:Jua,sans-serif;font-size:14px;cursor:pointer}
+  .helpbtn:active{transform:scale(.98)}
+  .helpbtn.ask{border-color:rgba(255,107,94,.65);background:rgba(255,107,94,.12);color:#ffb3ac}
+  .ranklist{margin:4px 0 10px}
+  .rkrow{display:flex;align-items:center;gap:8px;padding:10px 11px;border-radius:14px;margin-bottom:6px;
+    background:var(--card2);border:1px solid var(--line)}
+  .rkrow .rkmed{font-size:20px;width:26px;text-align:center;flex:0 0 auto}
+  .rkrow .rkname{flex:1 1 auto;min-width:0;font-family:Jua,sans-serif;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rkrow .rksc{font-family:Galmuri11,monospace;font-size:18px;flex:0 0 auto}
+  .rkrow.top{background:linear-gradient(100deg,rgba(255,215,110,.24),rgba(255,200,87,.06));border-color:rgba(255,215,110,.75)}
+  .crown{font-family:Jua,sans-serif;font-size:17px;text-align:center;padding:12px;border-radius:16px;margin-bottom:10px;
+    background:radial-gradient(120% 90% at 50% 0%,rgba(255,215,110,.4),transparent 65%),var(--card3);
+    border:1px solid rgba(255,215,110,.75);animation:bubPop .4s cubic-bezier(.2,1.4,.4,1)}
+
+  /* ---- 웃긴 대사 말풍선 ---- */
+  .funpop{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px) scale(.94);
+    z-index:70;display:none;align-items:flex-start;gap:8px;max-width:calc(100% - 22px);width:max-content;
+    padding:11px 14px 12px;border-radius:18px 18px 18px 6px;
+    background:linear-gradient(160deg,#fff6e2,#ffe6c9);color:#3a2400;font-family:Jua,sans-serif;font-size:14px;
+    line-height:1.45;border:1.5px solid #ffc857;box-shadow:0 16px 36px rgba(0,0,0,.42);word-break:keep-all}
+  .funpop.show{display:flex;animation:funIn .38s cubic-bezier(.2,1.5,.4,1) forwards}
+  .funpop .fp-av{flex:0 0 auto;font-size:19px;line-height:1.15}
+  .funpop .fp-tx{flex:1 1 auto;min-width:0}
+  .funpop .fp-k{display:block;font-family:Galmuri11,monospace;font-size:9px;letter-spacing:.08em;color:#9a6a13;margin-bottom:2px}
+  @keyframes funIn{0%{opacity:0;transform:translate(-50%,26px) scale(.9)}70%{opacity:1;transform:translate(-50%,-3px) scale(1.02)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
 </style>
 </head>
 <body>
@@ -577,21 +649,15 @@
     <button class="challenge" id="btnChallenge" type="button">⚔️ 오늘의 10문제 챌린지
       <span class="sub2">쉬움1·어려움5·심화3·보스1</span></button>
 
-    <div class="launchrow">
-      <button class="rival-launch" id="btnRival" type="button">⚔️ 라이벌 8인 대결
-        <span class="sub2">10문제 · 이기면 칭호</span></button>
-      <button class="rival-launch duo" id="btnDuo" type="button">👥 엄마랑 같이 풀기
-        <span class="sub2">한 화면 2인 · 관전</span></button>
-    </div>
+    <div class="big3" id="big3"></div>
 
     <div class="meta">
       <span class="left" id="randLine">⚡ 표준+고난도 · 남은 <b>0</b>개</span>
       <span id="doneLine">푼 문제 <b>0</b></span>
     </div>
 
-    <div class="levels" id="levels"></div>
-
     <div class="chips">
+      <div class="chip" id="chipTotal"><span>📚</span><b id="statTotal">0</b><i>전체</i></div>
       <div class="chip coin" id="chipCoin"><span>🪙</span><b id="statCoins">0</b><i>코인</i></div>
       <div class="chip" id="chipStreak"><span>🔥</span><b id="statStreak">0</b><i>콤보</i></div>
       <div class="chip"><span>✅</span><b id="statCorrect">0</b><i>맞힘</i></div>
@@ -609,6 +675,7 @@
 
 <div id="livePill" class="livepill"></div>
 <div id="cheerPop" class="cheerpop"></div>
+<div id="funnyPop" class="funpop"></div>
 <audio id="bgm" loop preload="none"></audio>
 <audio id="sfxOk" src="sfx-ok.mp3" preload="auto"></audio>
 <audio id="sfxUp" src="sfx-up.mp3" preload="auto"></audio>
@@ -619,7 +686,11 @@
 <div class="rankup" id="danceWrap"></div>
 
 <script src="rival-lines.js"></script>
+<script src="rival-lines-f.js"></script>
 <script src="questions.js"></script>
+<script src="questions-extra.js"></script>
+<script src="funny-lines.js"></script>
+<script src="correct-funny.js"></script>
 <script src="dances.js"></script>
 <script>
 (function () {
@@ -637,8 +708,13 @@
     ["9", "캐릭터·주인공", "e6"], ["10", "그림·도형", "e6"], ["11", "나라 맞추기", "e6"],
     ["12", "잠뜰", "m1"], ["13", "좀비고", "m1"], ["14", "귀칼", "m1"], ["15", "주술회전", "m1"],
     ["16", "역전재판", "m1"], ["17", "거짓의 심판", "m1"],
-    ["18", "과학", "sci"], ["19", "논리 추리", "reason"]
+    ["18", "과학", "sci"], ["19", "논리 추리", "reason"],
+    ["20", "재판 추리", "reason"], ["21", "역전재판 증거", "m1"], ["22", "주술재판", "m1"],
+    ["23", "엄마랑 상식", "e6"], ["24", "마인크래프트", "m1"], ["25", "발로란트", "m1"]
   ];
+  var GROUP_TITLE = { "20": "재판 추리", "21": "역전재판 증거제시", "22": "주술재판 5사건",
+    "23": "엄마랑 같이 상식", "24": "마인크래프트", "25": "발로란트" };
+  var THEME = "";
 
   var TRACKS = [
     { id: "all", label: "전체", ico: "🎲" },
@@ -838,6 +914,7 @@
   var elScore = document.getElementById("statScore");
   var elChipStreak = document.getElementById("chipStreak");
   var elCat = document.getElementById("catLabel");
+  var elTotal = document.getElementById("statTotal");
   var elNote = document.getElementById("note");
   var overlay = document.getElementById("overlay");
   var sheet = document.getElementById("sheet");
@@ -932,6 +1009,7 @@
     var seen = getNum(key, 0);
     if (t > seen) { setNum(key, t); showTitleUp(subjectInfo(sid), t); }
     paintTitles();
+    paintBig3();
   }
   function showTitleUp(sj, t) {
     var tier = sj.tiers[t];
@@ -1114,6 +1192,7 @@
     elChipStreak.className = "chip" + (streak > 0 ? " hot" : "");
     if (elCoins) elCoins.textContent = nf(coins);
     elDone.innerHTML = "푼 문제 <b>" + nf(S.done.length) + "</b> / " + nf(N);
+    if (elTotal) elTotal.textContent = nf(N);
     var tname = trackName(track);
     if (diffFilter !== "all") tname += " · " + diffFilter;
     var sInfo = scopeInfo(diffScope);
@@ -1122,6 +1201,247 @@
     elNote.textContent = "⭐ 꿀잼 " + S.liked.length + " · 🙂 무난 " + S.neutral.length +
       " · ✅ 마스터 " + S.mastered.length + " (다시 안 나옴)";
     paintTitles();
+  }
+
+  /* ================= 상단 3대 설정 ================= */
+  function rivalTone() {
+    var v = "";
+    try { v = localStorage.getItem("siwon_quiz_rival_tone") || ""; } catch (e) {}
+    return v === "f" ? "f" : "m";
+  }
+  function setRivalTone(v) {
+    try { localStorage.setItem("siwon_quiz_rival_tone", v === "f" ? "f" : "m"); } catch (e) {}
+    buildLines();
+    paintBig3();
+    toast(v === "f" ? "🎀 여자 톤 라이벌로 바꿨어" : "⚔️ 남자 톤 라이벌로 바꿨어");
+  }
+  function lastRival() { return intOf(getNum("siwon_quiz_rival_last", 0), 0, RIVALS.length - 1, 0); }
+  function paintBig3() {
+    var el = document.getElementById("big3");
+    if (!el) return;
+    var sc = scopeInfo(diffScope);
+    var rv = RIVALS[lastRival()] || RIVALS[0];
+    var toneNm = rivalTone() === "f" ? "🎀 여자" : "⚔️ 남자";
+    var net = NET.state === "on" ? "🟢" : (NET.state === "connecting" ? "🟡" : "⚪");
+    var who = D && D.players ? D.players.length : 0;
+    el.innerHTML =
+      '<button class="b3' + (diffScope !== "midhard" ? " on" : "") + '" type="button" data-b3="diff">' +
+        '<span class="b3i">🎯</span><span class="b3t">난이도</span><span class="b3v">' + sc.ico + " " + sc.nm + '</span></button>' +
+      '<button class="b3" type="button" data-b3="rival">' +
+        '<span class="b3i">⚔️</span><span class="b3t">라이벌</span><span class="b3v">' + rv.ico + " " + esc(rv.nm) + " · " + toneNm + '</span></button>' +
+      '<button class="b3' + (NET.state === "on" ? " live" : "") + '" type="button" data-b3="coop">' +
+        '<span class="b3i">👥</span><span class="b3t">함께하기</span><span class="b3v">방 ' + roomCode() + " · " + net + (who > 1 ? " · " + who + "명" : "") + '</span></button>';
+    var bs = el.querySelectorAll("[data-b3]");
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].addEventListener("click", function (ev) { openB3(ev.currentTarget.getAttribute("data-b3")); });
+    }
+  }
+
+  function openB3(which) {
+    if (which === "diff") { paintDiffSheet(); return; }
+    if (which === "rival") { paintRivalSheet(); return; }
+    paintCoopSheet();
+  }
+
+  function paintDiffSheet() {
+    var html = "<h2>🎯 난이도 설정</h2><p class=\"sub\">지금 고른 난이도 안에서 문제가 나와. 기본은 입문을 뺀 ⚡ 표준+고난도!</p>";
+    html += '<div class="drow" style="flex-direction:column;gap:6px">';
+    for (var i = 0; i < SCOPES.length; i++) {
+      var s = SCOPES[i];
+      html += '<button class="b3' + (diffScope === s.id ? " on" : "") + '" style="flex-direction:row;justify-content:flex-start;gap:9px;padding:11px 12px" type="button" data-sc3="' + s.id + '">' +
+        '<span class="b3i">' + s.ico + '</span><span class="b3t" style="font-size:14px">' + s.nm + "</span>" +
+        '<span class="b3v" style="margin-left:auto;font-size:11px">남은 ' + nf(scopeRemain(s.id)) + "문제" + (s.rec ? " · " + s.rec : "") + "</span></button>";
+    }
+    html += "</div>";
+    html += '<p class="sec-title">새 문제 모아 풀기</p><div class="sheet-actions">' +
+      '<button class="btn plain" type="button" data-theme="20">⚖️ 재판 추리 200제</button>' +
+      '<button class="btn plain" type="button" data-theme="21">🎬 역전재판 증거제시 100제</button>' +
+      '<button class="btn plain" type="button" data-theme="22">🔮 주술재판 5사건</button>' +
+      '<button class="btn plain" type="button" data-theme="23">🧠 엄마랑 같이 상식 200제</button>' +
+      '<button class="btn primary" type="button" data-m3="menu">카테고리 · 전체 설정 열기</button>' +
+      '<button class="btn plain" type="button" data-m3="close">닫기</button></div>';
+    sheet.innerHTML = html;
+    overlay.classList.add("open");
+    bindSheet3();
+  }
+
+  function paintRivalSheet() {
+    var tone = rivalTone(), last = lastRival(), rec = rivalRecord();
+    var html = "<h2>⚔️ 라이벌 설정</h2><p class=\"sub\">상대를 고르면 10문제 대결이 바로 시작돼. 톤은 라이벌이 말하는 말투야.</p>";
+    html += '<p class="sec-title">라이벌 말투</p><div class="drow">' +
+      '<button class="dbtn' + (tone === "m" ? " on" : "") + '" type="button" data-tone="m">⚔️ 남자 톤</button>' +
+      '<button class="dbtn' + (tone === "f" ? " on" : "") + '" type="button" data-tone="f">🎀 여자 톤</button></div>';
+    html += '<p class="sec-title">현재 상대</p>' +
+      '<div class="fitem" style="cursor:default"><span class="nm">' + RIVALS[last].ico + " " + esc(RIVALS[last].nm) +
+      '</span><span class="st">' + esc(RIVALS[last].strong) + " 특기</span></div>" +
+      '<div class="sheet-actions" style="margin-top:8px"><button class="btn next" type="button" data-battle="' + last + '">⚔️ ' +
+      esc(RIVALS[last].nm) + "와 바로 대결!</button></div>";
+    html += '<p class="sec-title">라이벌 8인</p><div class="flist">';
+    for (var i = 0; i < RIVALS.length; i++) {
+      var r = RIVALS[i], rr = rec[i] || {};
+      html += '<button class="fitem' + (i === last ? " on" : "") + '" type="button" data-pickr="' + i + '">' +
+        '<span class="nm">' + r.ico + " " + esc(r.nm) + "</span>" +
+        '<span class="st">' + (rr.w || 0) + "승 " + (rr.d || 0) + "무 " + (rr.l || 0) + "패 · " + esc(r.strong) + "</span></button>";
+    }
+    html += '</div><div class="sheet-actions"><button class="btn plain" type="button" data-m3="close">닫기</button></div>';
+    sheet.innerHTML = html;
+    overlay.classList.add("open");
+    bindSheet3();
+  }
+
+  var PICK_NAME = "";
+  function paintCoopSheet() {
+    var len = D ? D.len : roundLen(), mode = D ? D.mode : coopMode(), n = 0;
+    var elN = document.getElementById("b3Name"), elR = document.getElementById("b3Room");
+    var nmVal = elN ? elN.value : (PICK_NAME || MYNAME || "");
+    var rmVal = elR ? elR.value : roomCode();
+    for (var k in PEERS) n++;
+    var html = "<h2>👥 함께하기</h2><p class=\"sub\">방 번호만 같으면 폰이 달라도 같은 문제가 떠. 2명도 3명도 OK!</p>";
+    html += '<p class="sec-title">방 번호 · 내 이름</p>' +
+      '<div class="ans-row"><input id="b3Room" type="text" inputmode="numeric" maxlength="6" value="' + esc(rmVal || roomCode()) + '">' +
+      '<input id="b3Name" type="text" maxlength="12" placeholder="내 이름" value="' + esc(nmVal) + '"></div>' +
+      '<div class="drow" style="margin-top:7px">' +
+      '<button class="dbtn" type="button" data-name="시원이">🧒 시원이</button>' +
+      '<button class="dbtn" type="button" data-name="엄마">👩 엄마</button>' +
+      '<button class="dbtn" type="button" data-name="삼촌">🧑 도전자</button></div>' +
+      '<div class="sheet-actions" style="margin-top:9px"><button class="btn next" type="button" data-join="1">🚪 방 ' + roomCode() + '에 들어가기</button></div>';
+    html += '<p class="sec-title">플레이 방식</p><div class="drow">' +
+      '<button class="dbtn' + (mode !== "race" ? " on" : "") + '" type="button" data-cm="turn">🔄 번갈아 풀기</button>' +
+      '<button class="dbtn' + (mode === "race" ? " on" : "") + '" type="button" data-cm="race">⚡ 먼저 맞히기</button></div>';
+    html += '<p class="sec-title">라운드 문제 수</p><div class="drow">';
+    var lens = [10, 20, 50, 80];
+    for (var i = 0; i < lens.length; i++) {
+      html += '<button class="dbtn' + (len === lens[i] ? " on" : "") + '" type="button" data-len="' + lens[i] + '">' + lens[i] + "문제</button>";
+    }
+    html += '</div><p class="note">라운드가 끝나면 순위가 뜨고, 다음 라운드는 버튼을 눌러 시작해.</p>';
+    html += '<div class="sheet-actions">' +
+      '<button class="btn plain" type="button" data-copylink="1">🔗 시원이에게 링크 복사</button>' +
+      '<button class="btn plain" type="button" data-watch="1">👀 관전 화면 열기</button>' +
+      '<button class="btn plain" type="button" data-m3="close">닫기</button></div>' +
+      '<p class="note" data-net style="text-align:center">' + netLabel() + ' · 방 ' + roomCode() + (n ? " · 지금 " + n + "명 신호" : "") + '</p>';
+    sheet.innerHTML = html;
+    overlay.classList.add("open");
+    bindSheet3();
+  }
+
+  function bindSheet3() {
+    var scs = sheet.querySelectorAll("[data-sc3]");
+    for (var i = 0; i < scs.length; i++) {
+      scs[i].addEventListener("click", function (ev) { closeSheet(); setScope(ev.currentTarget.getAttribute("data-sc3")); });
+    }
+    var ths = sheet.querySelectorAll("[data-theme]");
+    for (var t = 0; t < ths.length; t++) {
+      ths[t].addEventListener("click", function (ev) { closeSheet(); startGroup(ev.currentTarget.getAttribute("data-theme")); });
+    }
+    var m3 = sheet.querySelectorAll("[data-m3]");
+    for (var m = 0; m < m3.length; m++) {
+      m3[m].addEventListener("click", function (ev) {
+        if (ev.currentTarget.getAttribute("data-m3") === "menu") { closeSheet(); openMenu(); }
+        else closeSheet();
+      });
+    }
+    var tones = sheet.querySelectorAll("[data-tone]");
+    for (var k2 = 0; k2 < tones.length; k2++) {
+      tones[k2].addEventListener("click", function (ev) { setRivalTone(ev.currentTarget.getAttribute("data-tone")); paintRivalSheet(); });
+    }
+    var prs = sheet.querySelectorAll("[data-pickr]");
+    for (var p2 = 0; p2 < prs.length; p2++) {
+      prs[p2].addEventListener("click", function (ev) {
+        var ri = parseInt(ev.currentTarget.getAttribute("data-pickr"), 10);
+        setNum("siwon_quiz_rival_last", ri);
+        closeSheet();
+        openHintPick(ri);
+      });
+    }
+    var bts = sheet.querySelectorAll("[data-battle]");
+    for (var b2 = 0; b2 < bts.length; b2++) {
+      bts[b2].addEventListener("click", function (ev) {
+        var ri = parseInt(ev.currentTarget.getAttribute("data-battle"), 10);
+        setNum("siwon_quiz_rival_last", ri);
+        closeSheet();
+        openHintPick(ri);
+      });
+    }
+    var nms = sheet.querySelectorAll("[data-name]");
+    for (var n2 = 0; n2 < nms.length; n2++) {
+      nms[n2].addEventListener("click", function (ev) {
+        var el = document.getElementById("b3Name");
+        PICK_NAME = ev.currentTarget.getAttribute("data-name");
+        if (el) el.value = PICK_NAME;
+        paintCoopSheet();
+      });
+    }
+    var cms = sheet.querySelectorAll("[data-cm]");
+    for (var c2 = 0; c2 < cms.length; c2++) {
+      cms[c2].addEventListener("click", function (ev) {
+        setCoopMode(ev.currentTarget.getAttribute("data-cm"));
+        paintCoopSheet();
+      });
+    }
+    var lns = sheet.querySelectorAll("[data-len]");
+    for (var l2 = 0; l2 < lns.length; l2++) {
+      lns[l2].addEventListener("click", function (ev) {
+        setRoundLen(parseInt(ev.currentTarget.getAttribute("data-len"), 10));
+        if (D) D.len = roundLen();
+        paintCoopSheet();
+        toast("라운드 " + roundLen() + "문제로 설정!");
+      });
+    }
+    var jb = sheet.querySelector("[data-join]");
+    if (jb) jb.addEventListener("click", function () {
+      var rv = document.getElementById("b3Room");
+      var nv = document.getElementById("b3Name");
+      if (rv) setRoom(rv.value);
+      if (nv && nv.value.trim()) setName(nv.value);
+      if (!MYNAME) { toast("이름을 골라줘! (시원이 · 엄마 · 도전자)"); return; }
+      setRoundLen(roundLen());
+      joinRoom(MYNAME);
+    });
+    var cb = sheet.querySelector("[data-copylink]");
+    if (cb) cb.addEventListener("click", copyRoomLink);
+    var wb = sheet.querySelector("[data-watch]");
+    if (wb) wb.addEventListener("click", function () { closeSheet(); openWatchWindow(); });
+  }
+
+  function startGroup(g) {
+    var list = [];
+    for (var i = 0; i < N; i++) if (String(POOL[i][1]) === String(g)) list.push(i);
+    if (!list.length) { toast("문제를 못 찾았어 😅"); return; }
+    shuffle(list);
+    THEME = GROUP_TITLE[g] || "모아 풀기";
+    view = "theme"; queue = list; qp = 0; qDone = 0;
+    var q = sheet; closeSheet();
+    render(); top();
+    toast(THEME + " " + list.length + "문제 시작!");
+  }
+
+  function funnyCorrect(i) {
+    var CF = window.CORRECT_FUNNY || {};
+    var cat = correctCat(i);
+    var arr = CF[cat] && CF[cat].length ? CF[cat] : null;
+    if (!arr) { funPopText(funny("correct"), "라이벌"); return; }
+    var k = "cf_" + cat;
+    var idx = Math.floor(Math.random() * arr.length);
+    if (idx === FUN_LAST[k]) idx = (idx + 1) % arr.length;
+    FUN_LAST[k] = idx;
+    funPopText(arr[idx], correctLabel(cat));
+  }
+  function correctLabel(cat) {
+    return { fx: "효과음", rival: "라이벌", clue: "탐정", court: "변호사", pride: "자존감",
+      combo: "콤보", reverse: "역전", boss: "보스전" }[cat] || "라이벌";
+  }
+  function correctCat(i) {
+    var p = POOL[i], g = String(p[1]);
+    var isBoss = (view === "challenge" && queue.length && qp === queue.length - 1) ||
+      (view === "battle" && qp === 9) || (p[2] && String(p[2]).indexOf("보스") >= 0) ||
+      (view === "duo" && D && D.qi === D.len - 1);
+    if (isBoss) return "boss";
+    if (view === "review" || (view === "battle" && B && B.revUsed)) return "reverse";
+    if (streak >= 2) return "combo";
+    if (g === "20" || g === "21" || g === "22") return "court";
+    if (trackOf(i) === "reason" || g === "1" || g === "19" || g === "10") return "clue";
+    if (view === "battle") return "rival";
+    return Math.random() < 0.5 ? "fx" : "pride";
   }
 
   function idsOf(key) {
@@ -1136,7 +1456,7 @@
     paintFilters();
     if (view === "rivals") { paintRivals(); return; }
     if (view === "hint") { paintHintPick(); return; }
-    if (view === "duoSetup") { paintDuoSetup(); return; }
+    if (view === "duo") { paintCoop(); return; }
     if (view === "watch") { paintWatch(); return; }
     if (view === "main") {
       if (cur < 0) cur = nextIndex();
@@ -1166,13 +1486,13 @@
     if (view === "main") elCat.textContent = catLine;
     else if (view === "challenge") elCat.textContent = "⚔️ 챌린지 " + (qp + 1) + "/" + queue.length + " · " + groupName(p[1]);
     else if (view === "battle" && B) elCat.textContent = "⚔️ " + RIVALS[B.r].nm + " · " + (qp + 1) + "/10";
-    else if (view === "duo" && D) elCat.textContent = "👥 같이 풀기 · " + (qp + 1) + "/10";
+    else if (view === "duo" && D) elCat.textContent = "👥 방 " + roomCode() + " · " + (D.qi + 1) + "/" + D.len;
+    else if (view === "theme") elCat.textContent = (THEME || "모아 풀기") + " · " + (qp + 1) + "/" + queue.length;
     else elCat.textContent = (view === "review" ? "오답 복습(복수전) · " : "⭐ 꿀잼 · ") + groupName(p[1]);
 
     var lv3 = levelOf3(i);
     var html = '<section class="card" id="card">';
     if (view === "battle" && B) html += battleTopHtml() + cardBarHtml();
-    if (view === "duo" && D) html += duoTopHtml();
     if (view === "challenge" && CH && queue.length) {
       var pc = Math.round((qp / queue.length) * 100);
       html += '<div class="ctop"><span class="chal-tag">⚔️ 10문제</span>' +
@@ -1390,7 +1710,6 @@
     st.attempts++;
     if (btns[k]) { btns[k].classList.add("wrong"); btns[k].setAttribute("disabled", "disabled"); }
     if (view === "battle") { battleMiss(i, k); return; }
-    if (view === "duo") { duoMiss(i, k); return; }
     if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
     addWrong(i);
     paintChrome();
@@ -1452,8 +1771,8 @@
     sparkle();
     hideBar();
     if (view === "battle" && B) { battleTurn(i, true); battlePanel(i, true, ""); }
-    else if (view === "duo" && D) { duoMark(true); duoPanel(i, true); }
     else answerPanel(i, false);
+    funnyCorrect(i);
     paintChrome(); paintFilters();
   }
 
@@ -1720,7 +2039,7 @@
   function skip() {
     if (st.answered) return;
     if (view === "battle") { battleSkip(); return; }
-    if (view === "duo") { duoSkip(); return; }
+    if (view === "duo") { coopNext(); return; }
     st.answered = true; st.locked = true;
     if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
     if (view === "main") { if (cur >= 0) complete(cur); cur = nextIndex(); render(); top(); }
@@ -1934,6 +2253,16 @@
   }
   for (_rk = 0; _rk < HL_KEYS.length; _rk++) {
     if (!HL[HL_KEYS[_rk]] || !HL[HL_KEYS[_rk]].length) HL[HL_KEYS[_rk]] = ["오늘 하루도 네가 이겼다. 내일 보자."];
+  }
+
+  function buildLines() {
+    var base = window.RIVAL_LINES || {}, fem = window.RIVAL_LINES_F || {};
+    var useFem = rivalTone() === "f" && fem && fem.taunt && fem.taunt.length;
+    var src = useFem ? fem : base;
+    RL = src || {};
+    for (var i = 0; i < RL_KEYS.length; i++) {
+      if (!RL[RL_KEYS[i]] || !RL[RL_KEYS[i]].length) RL[RL_KEYS[i]] = [useFem ? "오늘은 내가 끝까지 볼게요." : "승부는 여기서 갈린다."];
+    }
   }
 
   var RIVALS = [
@@ -2593,11 +2922,35 @@
     });
   }
 
-  /* ================= 👥 엄마랑 같이 풀기 · 방 번호 관전 ================= */
-  var K_D = { log: "siwon_quiz_duo_log", room: "siwon_quiz_room" };
-  var D = null, MYID = "p" + Math.floor(Math.random() * 1e9).toString(36);
-  var ROOM = "", CHAN = null, LIVE = null, LIVE_T = 0;
+  function mcOnly(i) { var t = POOL[i][0]; return t === 0 || t === 4 || t === 5; }
 
+  /* ================= 👥 함께하기 · 같은 방 실시간 (ntfy.sh SSE) ================= */
+  var K_D = { log: "siwon_quiz_duo_log", room: "siwon_quiz_room", name: "siwon_quiz_myname",
+    len: "siwon_quiz_round_len", mode: "siwon_quiz_coop_mode", pid: "siwon_quiz_pid" };
+  var FUN = window.FUNNY_LINES || {};
+  var MYID = (function () {
+    var v = "";
+    try { v = sessionStorage.getItem(K_D.pid) || ""; } catch (e) {}
+    if (!/^[a-z0-9]{4,24}$/.test(v)) {
+      v = "p" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+      try { sessionStorage.setItem(K_D.pid, v); } catch (e) {}
+    }
+    return v;
+  })();
+  var MYNAME = "";
+  try { MYNAME = localStorage.getItem(K_D.name) || ""; } catch (e) {}
+  var ROOM = "", CHAN = null, LIVE = null, LIVE_T = 0;
+  var NET = { es: null, state: "off", lastRx: 0, hb: null, req: null, reqN: 0, joined: false };
+  var PEERS = {};
+  var D = null, advTimer = null;
+
+  function myIco(nm) {
+    nm = String(nm || "");
+    if (nm.indexOf("시원") >= 0) return "🧒";
+    if (nm.indexOf("엄마") >= 0 || nm.indexOf("어머니") >= 0) return "👩";
+    if (nm.indexOf("아빠") >= 0 || nm.indexOf("삼촌") >= 0 || nm.indexOf("이모") >= 0) return "🧑";
+    return "🙂";
+  }
   function roomCode() {
     if (!ROOM) {
       try { ROOM = localStorage.getItem(K_D.room) || "8504"; } catch (e) { ROOM = "8504"; }
@@ -2605,49 +2958,714 @@
     }
     return ROOM;
   }
+  function netTopic() { return "solvark-quiz-v1-" + roomCode() + "-8504sync"; }
+  var RELAY_OVR = "";
+  try { var _rm = (location.search || "").match(/[?&]relay=([^&]+)/); if (_rm) RELAY_OVR = decodeURIComponent(_rm[1]); } catch (e) {}
+  function relayBase() { return RELAY_OVR || "https://ntfy.sh"; }
+  function netUrl() { return relayBase() + "/" + netTopic(); }
+
+  /* ---- 연결 상태 ---- */
+  function netLabel() {
+    if (NET.state === "on") return "🟢 실시간 연결됨";
+    if (NET.state === "connecting") return "🟡 연결 중...";
+    return "⚪ 연결 안 됨";
+  }
+  function paintNetUi() {
+    var els = document.querySelectorAll("[data-net]");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      el.className = "netbadge" + (NET.state === "on" ? " on" : (NET.state === "connecting" ? " mid" : ""));
+      el.textContent = netLabel() + " · 방 " + roomCode();
+    }
+    paintBig3();
+    if (view === "duo") { /* 스코어·턴 갱신 */ }
+  }
+  function netConnect() {
+    if (!window.EventSource) { NET.state = "off"; paintNetUi(); return; }
+    if (NET.es) { try { NET.es.close(); } catch (e) {} NET.es = null; }
+    var url = netUrl() + "/sse?since=30s";
+    NET.state = "connecting";
+    paintNetUi();
+    try {
+      var es = new EventSource(url);
+      NET.es = es;
+      es.onerror = function () {
+        NET.state = "connecting"; paintNetUi();
+        if (es.readyState === 2) {          /* CLOSED — 브라우저가 재시도하지 않는다 */
+          NET.retryN = (NET.retryN || 0) + 1;
+          var wait = Math.min(60000, 8000 * NET.retryN);
+          if (NET.retryT) clearTimeout(NET.retryT);
+          NET.retryT = setTimeout(function () { netConnect(); if (NET.joined) reqSync(); }, wait);
+        }
+      };
+      es.onopen = function () { NET.retryN = 0; NET.state = "on"; NET.lastRx = Date.now(); paintNetUi(); };
+      es.onmessage = function (ev) { handleRaw(ev && ev.data); };
+    } catch (e) {
+      NET.state = "off"; paintNetUi();
+    }
+  }
+  var OUTQ = [], sending = false, lastSend = 0;
+  function netSend(obj) {
+    if (!NET.joined) return;
+    obj.v = 1; obj.r = roomCode(); obj.s = MYID; obj.nm = MYNAME || "친구";
+    obj.t = Date.now();
+    if (obj.type === "state") {
+      OUTQ = OUTQ.filter(function (x) { return x.type !== "state"; });
+    }
+    OUTQ.push(obj);
+    if (OUTQ.length > 12) OUTQ = OUTQ.slice(-12);
+    flushQ();
+  }
+  function flushQ() {
+    if (sending || !OUTQ.length) return;
+    var wait = 2200 - (Date.now() - lastSend);
+    if (wait > 0) { setTimeout(flushQ, wait); return; }
+    var m = OUTQ.shift();
+    var body = "";
+    try { body = JSON.stringify(m); } catch (e) { return; }
+    sending = true;
+    lastSend = Date.now();
+    try {
+      fetch(relayBase() + "/" + netTopic(), { method: "POST", body: body, headers: { "Content-Type": "text/plain;charset=UTF-8" } })
+        .then(function (r) {
+          sending = false;
+          if (r.status === 429) {
+            NET.state = "connecting"; paintNetUi();
+            if (!m._retry) { m._retry = 1; OUTQ.unshift(m); }
+            setTimeout(flushQ, 20000);
+            return;
+          }
+          setTimeout(flushQ, 40);
+        })
+        .catch(function () { sending = false; setTimeout(flushQ, 1800); });
+    } catch (e) { sending = false; }
+  }
+  var SEEN = {};
+  function handleRaw(raw) {
+    if (!raw) return;
+    var env = null;
+    try { env = JSON.parse(raw); } catch (e) { return; }
+    if (!env || !env.id) return;
+    if (SEEN[env.id]) return;
+    SEEN[env.id] = 1;
+    if (env.event && env.event !== "message") return;
+    var m = env;
+    if (typeof env.message === "string") {
+      try { m = JSON.parse(env.message); } catch (e) { return; }
+    }
+    if (!m || m.v !== 1 || String(m.r) !== roomCode()) return;
+    if (m.s === MYID) return;
+    NET.lastRx = Date.now();
+    if (m.nm) {
+      var fresh = !PEERS[m.s];
+      PEERS[m.s] = { nm: m.nm, t: Date.now() };
+      if (fresh && m.type !== "bye") paintNetUi();
+    }
+    if (m.type === "hi") { paintNetUi(); return; }
+    if (m.type === "join") {
+      paintNetUi();
+      if (D && D.hostId === MYID) {
+        if (!hasPlayer(m.s)) {
+          D.players.push({ id: m.s, name: m.nm || "친구" });
+          if (!D.pts[m.s]) D.pts[m.s] = 0;
+          D.rev = (D.rev || 0) + 1;
+          sendState();
+          render();
+        }
+      } else if (D) {
+        sendState(m.s);
+      }
+      return;
+    }
+    if (m.type === "bye") { delete PEERS[m.s]; paintNetUi(); return; }
+    if (m.type === "cheer") { cheerPop((m.nm || "친구") + " · " + (m.text || "화이팅!")); return; }
+    if (m.type === "sync_req") { if (D) sendState(m.s); return; }
+    if (m.type === "state" && m.st) { adoptState(m.st, m.to, m.t); return; }
+  }
+  function sendHi() { netSend({ type: "hi" }); }
+  function reqSync() {
+    if (!NET.joined) return;
+    netSend({ type: "sync_req" });
+  }
+  function sendState(to) {
+    if (!D) return;
+    netSend({ type: "state", to: to || null, st: D });
+  }
+
+  /* ---- 웃긴 대사 말풍선 ---- */
+  var FUN_LAST = {};
+  function funny(cat) {
+    var arr = (FUN[cat] && FUN[cat].length) ? FUN[cat] : null;
+    if (!arr) return "";
+    if (arr.length === 1) return arr[0];
+    var i = Math.floor(Math.random() * arr.length);
+    if (i === FUN_LAST[cat]) i = (i + 1) % arr.length;
+    FUN_LAST[cat] = i;
+    return arr[i];
+  }
+  var funT = null;
+  function funPopText(tx, label) {
+    var el = document.getElementById("funnyPop");
+    if (!el || !tx) return;
+    var who = label || "라이벌";
+    el.innerHTML = '<span class="fp-av">' + (who === "시원이" || who === "엄마" ? myIco(who) : "🗯️") +
+      '</span><span class="fp-tx"><span class="fp-k">' + esc(who) + " 한마디</span>" + esc(tx) + "</span>";
+    el.classList.remove("show");
+    void el.offsetWidth;
+    el.classList.add("show");
+    if (funT) clearTimeout(funT);
+    funT = setTimeout(function () { el.classList.remove("show"); }, 5400);
+  }
+  function funnyPop(cat, who) { funPopText(funny(cat), who || "라이벌"); }
+
+  /* ---- 방 입장 ---- */
   function setRoom(v) {
     var s = String(v || "").replace(/[^0-9]/g, "").slice(0, 6);
     ROOM = s || "8504";
     try { localStorage.setItem(K_D.room, ROOM); } catch (e) {}
-    if (CHAN && CHAN.close) { try { CHAN.close(); } catch (e) {} }
-    CHAN = null; chan();
+    if (NET.es) { try { NET.es.close(); } catch (e) {} NET.es = null; }
+    if (NET.joined) { netConnect(); sendHi(); reqSync(); }
+    paintBig3();
   }
-  function chan() {
-    if (CHAN) return CHAN;
-    try {
-      CHAN = window.BroadcastChannel ? new BroadcastChannel("siwon_quiz_room_" + roomCode()) : false;
-      if (CHAN) CHAN.onmessage = onRoomMsg;
-    } catch (e) { CHAN = false; }
-    return CHAN;
+  function setName(v) {
+    MYNAME = String(v || "").trim().slice(0, 12) || "친구";
+    try { localStorage.setItem(K_D.name, MYNAME); } catch (e) {}
+    paintBig3();
   }
-  function sendRoom(msg) {
-    msg.room = roomCode(); msg.src = MYID; msg.t = Date.now();
-    if (msg.kind === "live") {
-      try { localStorage.setItem("siwon_quiz_live", JSON.stringify(msg)); } catch (e) {}
+  function roundLen() {
+    var v = 0;
+    try { v = parseInt(localStorage.getItem(K_D.len), 10); } catch (e) { v = 0; }
+    return (v === 10 || v === 20 || v === 50 || v === 80) ? v : 50;
+  }
+  function setRoundLen(n) {
+    try { localStorage.setItem(K_D.len, String(n)); } catch (e) {}
+    paintBig3();
+  }
+  function coopMode() {
+    var v = "";
+    try { v = localStorage.getItem(K_D.mode) || ""; } catch (e) {}
+    return v === "race" ? "race" : "turn";
+  }
+  function setCoopMode(v) {
+    try { localStorage.setItem(K_D.mode, v === "race" ? "race" : "turn"); } catch (e) {}
+    if (D) { D.mode = v === "race" ? "race" : "turn"; D.rev = (D.rev || 0) + 1; D.answered = null; D.miss = {}; D.helpOpen = false; sendState(); }
+    toast(v === "race" ? "⚡ 먼저 맞히기 모드!" : "🔄 번갈아 풀기 모드!");
+    paintBig3(); render();
+  }
+  function joinRoom(name) {
+    if (name) setName(name);
+    if (!MYNAME) MYNAME = "친구";
+    NET.joined = true;
+    var wasPlaying = !!D;
+    if (!D) { view = "duo"; queue = []; }
+    netConnect();
+    netSend({ type: "join" });
+    if (NET.req) clearInterval(NET.req);
+    NET.reqN = 0;
+    NET.req = setTimeout(function () { if (!D) reqSync(); }, 1500);
+    NET.req2 = setTimeout(function () { if (!D) reqSync(); }, 5000);
+    if (NET.hb) clearInterval(NET.hb);
+    NET.hb = setInterval(sendHi, 45000);
+    closeSheet();
+    render(); top();
+    toast(wasPlaying ? "방 " + roomCode() + " 다시 연결!" : "방 " + roomCode() + " 입장! " + MYNAME + " 준비 완료");
+  }
+  function hasPlayer(id) {
+    if (!D || !D.players) return false;
+    for (var i = 0; i < D.players.length; i++) if (D.players[i].id === id) return true;
+    return false;
+  }
+  function playerName(id) {
+    if (!D || !D.players) return "친구";
+    for (var i = 0; i < D.players.length; i++) if (D.players[i].id === id) return D.players[i].name;
+    return "친구";
+  }
+  function turnPlayer() {
+    if (!D || !D.players || !D.players.length) return null;
+    return D.players[D.turn % D.players.length];
+  }
+
+  /* ---- 라운드 ---- */
+  function pickRound(pred, n, used) {
+    var fresh = [], seen = [], i;
+    for (i = 0; i < N; i++) {
+      if (used[i] || S.masteredSet[i] || !mcOnly(i) || !pred(i)) continue;
+      if (S.doneSet[i]) seen.push(i); else fresh.push(i);
     }
-    var c = chan();
-    if (!c || !c.postMessage) return;
-    try { c.postMessage(msg); } catch (e) {}
+    shuffle(fresh); shuffle(seen);
+    var out = fresh.concat(seen).slice(0, n);
+    for (i = 0; i < out.length; i++) used[out[i]] = 1;
+    return out;
   }
-  function onRoomMsg(ev) {
-    var d = ev && ev.data;
-    if (!d || d.room !== roomCode()) return;
-    if (d.kind === "cheer") { cheerPop(d.text); return; }
-    if (d.kind === "live") {
-      LIVE = d; LIVE_T = Date.now();
-      paintLivePill();
-      if (view === "watch") paintWatch();
+  function buildRound(len) {
+    var used = {}, l = [];
+    var nEasy = Math.max(1, Math.round(len * 0.1));
+    var nDeep = Math.round(len * 0.2);
+    var nHard = Math.round(len * 0.3);
+    var nMid = len - nEasy - nDeep - nHard;
+    l = l.concat(pickRound(function (i) { return lvlTag(i) === "쉬움"; }, nEasy, used));
+    l = l.concat(pickRound(function (i) { return lvlTag(i) === "보통"; }, nMid, used));
+    l = l.concat(pickRound(function (i) { return lvlTag(i) === "어려움"; }, nHard, used));
+    l = l.concat(pickRound(function (i) { return POOL[i][9] === "심화"; }, nDeep, used));
+    if (l.length < len) l = l.concat(pickRound(function () { return true; }, len - l.length, used));
+    return l.slice(0, len);
+  }
+  function startRound(len) {
+    if (!MYNAME) MYNAME = "친구";
+    if (!NET.joined) {
+      NET.joined = true; netConnect();
+      if (NET.hb) clearInterval(NET.hb);
+      NET.hb = setInterval(sendHi, 45000);
+      netSend({ type: "join" });
+    }
+    var n = len || roundLen();
+    var list = buildRound(n);
+    if (list.length < 4) { toast("문제를 준비하지 못했어 😅"); return; }
+    var prev = D;
+    D = {
+      sid: "s" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
+      hostId: MYID, round: prev ? (prev.round || 1) + 1 : 1,
+      len: list.length, list: list, qi: 0, mode: coopMode(),
+      players: [], pts: {}, answered: null, miss: {}, helpOpen: false, turn: 0,
+      rev: 1, saved: false
+    };
+    D.players.push({ id: MYID, name: MYNAME });
+    D.pts[MYID] = 0;
+    if (prev && prev.players) {
+      for (var i = 0; i < prev.players.length; i++) {
+        var pl = prev.players[i];
+        if (pl.id !== MYID) { D.players.push({ id: pl.id, name: pl.name }); D.pts[pl.id] = 0; }
+      }
+    }
+    for (var k in PEERS) {
+      if (!hasPlayer(k)) { D.players.push({ id: k, name: PEERS[k].nm }); D.pts[k] = 0; }
+    }
+    view = "duo"; queue = D.list; qp = 0;
+    sendState();
+    render(); top();
+    toast("라운드 " + D.round + " 시작! " + D.len + "문제 · " + (D.mode === "race" ? "⚡ 먼저 맞히기" : "🔄 번갈아 풀기"));
+  }
+  function addPoint(pid, n) {
+    if (!D.pts[pid]) D.pts[pid] = 0;
+    D.pts[pid] += n;
+  }
+  function rankList() {
+    var arr = [];
+    if (!D) return arr;
+    for (var i = 0; i < D.players.length; i++) {
+      var p = D.players[i];
+      arr.push({ id: p.id, name: p.name, sc: D.pts[p.id] || 0 });
+    }
+    arr.sort(function (a, b) { return b.sc - a.sc; });
+    return arr;
+  }
+  function medal(i) { return i === 0 ? "🥇" : (i === 1 ? "🥈" : (i === 2 ? "🥉" : "·")); }
+
+  function adoptState(st, to, at) {
+    if (to && to !== MYID) return;
+    if (!st || !st.list || !st.list.length) return;
+    if (at && Date.now() - at > 60000 && (!D || D.sid !== st.sid)) return;   /* 오래된 재생 메시지 무시 */
+    if (D && st.sid === D.sid && (st.rev || 0) <= (D.rev || 0)) return;
+    var isNew = !D || st.sid !== D.sid;
+    D = st;
+    if (!D.pts) D.pts = {};
+    if (!D.players) D.players = [];
+    queue = D.list;
+    qp = D.qi;
+    if (isNew) {
+      view = "duo";
+      toast("같은 방 " + roomCode() + " · " + (D.qi + 1) + "/" + D.len + " 문제");
+    }
+    if (view !== "watch") render();
+    else paintWatch();
+    if (D.answered) startAdvTimer();
+  }
+
+  /* ---- 답 ---- */
+  var OPT_LBL = ["A", "B", "C", "D"];
+  function canAnswerNow() {
+    if (!D || D.answered) return false;
+    if (D.miss && D.miss[MYID]) return false;
+    var tp = turnPlayer();
+    if (D.mode === "race") return true;
+    if (!tp) return true;
+    return tp.id === MYID || !!D.helpOpen;
+  }
+  function coopAnswer(k) {
+    if (!canAnswerNow()) return;
+    var qid = D.list[D.qi], p = POOL[qid];
+    if (!p) return;
+    var ok = (k === p[5]);
+    if (!ok && D.mode === "race") {
+      D.miss[MYID] = 1;                       /* 내 화면에서만 표시 (메시지 절약) */
+      render();
+      funnyPop("wrong", MYNAME);
+      toast("아쉬워! 이번 문제는 넘어가거나, 다른 사람 정답을 기다려 🙋");
       return;
     }
-    if (d.kind === "bye") {
-      LIVE = null; LIVE_T = 0; paintLivePill();
-      if (view === "watch") paintWatch();
+    var ans = {
+      pid: MYID, name: MYNAME, ok: ok, k: k, qi: D.qi,
+      phrase: ok ? funny("correct") : funny("wrong"), helped: !!(D.mode !== "race" && D.helpOpen)
+    };
+    D.answered = ans;
+    if (ok) addPoint(MYID, 10);
+    D.rev = (D.rev || 0) + 1;
+    complete(qid);
+    if (ok) { addCoins(D.mode === "race" ? 5 : 3); }
+    sendState();
+    render();
+    if (ok) {
+      playSfx("ok"); sparkle(); funnyCorrect(qid);
+      toast("🎉 " + MYNAME + " +10점!");
+    } else {
+      funnyPop("wrong", MYNAME);
     }
   }
+  function askHelp() {
+    if (!D || D.answered) return;
+    D.helpOpen = true;
+    D.rev = (D.rev || 0) + 1;
+    sendState(); render();
+    toast("🙋 도와달라고 했어! 누구든 답할 수 있어");
+  }
+  function takeHelp() {
+    if (!D || D.answered) return;
+    D.helpOpen = true;
+    D.rev = (D.rev || 0) + 1;
+    sendState(); render();
+    toast("🙋 대신 풀게! 이제 보기를 누를 수 있어");
+  }
+  function coopNext() {
+    if (!D) return;
+    if (advTimer) { clearInterval(advTimer); advTimer = null; }
+    if (D.qi + 1 >= D.len) {
+      D.qi = D.len; D.answered = null; D.rev = (D.rev || 0) + 1; D.saved = false;
+      sendState(); render(); top();
+      return;
+    }
+    D.qi++;
+    D.answered = null;
+    D.miss = {};
+    D.helpOpen = false;
+    D.turn = D.players.length ? (D.turn + 1) % D.players.length : 0;
+    D.rev = (D.rev || 0) + 1;
+    qp = D.qi;
+    sendState();
+    render(); top();
+    if (D.qi === 0 || D.qi % 5 === 0) funnyPop("next", "라이벌");
+  }
+  function startAdvTimer() {
+    if (advTimer) { clearInterval(advTimer); advTimer = null; }
+    if (!D || !D.answered) return;
+    var left = 16, at = D.qi;
+    advTimer = setInterval(function () {
+      left--;
+      var el = document.getElementById("advCnt");
+      if (el) el.textContent = String(left);
+      if (!D || !D.answered || D.qi !== at) { clearInterval(advTimer); advTimer = null; return; }
+      if (left <= 0) {
+        clearInterval(advTimer); advTimer = null;
+        coopNext();
+      }
+    }, 1000);
+  }
+
+  /* ---- 그리기 ---- */
+  function playersHtml() {
+    if (!D || !D.players || !D.players.length) return "";
+    var rk = rankList(), html = '<div class="plyrow">';
+    var tp = turnPlayer();
+    for (var i = 0; i < rk.length; i++) {
+      var r = rk[i];
+      var cls = "ply";
+      if (tp && tp.id === r.id && D.mode === "turn") cls += " turn";
+      if (r.id === MYID) cls += " me";
+      if (i === 0 && r.sc > 0) cls += " med1";
+      else if (i === 1 && r.sc > 0) cls += " med2";
+      else if (i === 2 && r.sc > 0) cls += " med3";
+      html += '<span class="' + cls + '"><span class="pav">' + (r.sc > 0 && i < 3 ? medal(i) : myIco(r.name)) +
+        '</span><span class="pn">' + esc(r.name) + '</span><span class="ps">' + r.sc + "</span></span>";
+    }
+    html += "</div>";
+    return html;
+  }
+  function modeChipsHtml() {
+    return '<div class="moderow">' +
+      '<button class="modechip' + (D.mode !== "race" ? " on" : "") + '" type="button" data-coopmode="turn">🔄 번갈아 풀기</button>' +
+      '<button class="modechip' + (D.mode === "race" ? " on" : "") + '" type="button" data-coopmode="race">⚡ 먼저 맞히기</button></div>';
+  }
+  function dotsHtml() {
+    var total = Math.min(D.len, 40), html = '<div class="bdots">';
+    var step = D.len / total;
+    for (var k = 0; k < total; k++) {
+      var qi = Math.floor(k * step);
+      var cls = "bdot";
+      if (qi < D.qi) cls += " hit";
+      if (qi === D.qi) cls += " on";
+      html += '<span class="' + cls + '"></span>';
+    }
+    return html + "</div>";
+  }
+  function turnBarHtml() {
+    var tp = turnPlayer();
+    if (D.mode === "race") {
+      return '<div class="turnbar race"><span class="tb">⚡</span><span>먼저 맞히기!<small>가장 먼저 정답을 누른 사람이 +10점</small></span></div>';
+    }
+    if (!tp) return "";
+    var mine = tp.id === MYID;
+    var extra = D.helpOpen ? " · 🙋 도와주는 중" : "";
+    return '<div class="turnbar"><span class="tb">' + myIco(tp.name) + "</span><span>" +
+      esc(tp.name) + " 차례!" + extra + "<small>" + (mine ? "보기를 골라봐 (모르면 도와달라고 해도 돼)" : "기다리거나 🙋 대신 풀어줄 수 있어") + "</small></span></div>";
+  }
+  function paintCoop() {
+    if (!D) { paintCoopLobby(); return; }
+    if (D.qi >= D.len) { paintDuoDone(); return; }
+    var qid = D.list[D.qi], p = POOL[qid];
+    if (!p) { D.qi = 0; qid = D.list[0]; p = POOL[qid]; if (!p) { paintCoopLobby(); return; } }
+    elCat.textContent = "👥 방 " + roomCode() + " · 라운드 " + (D.round || 1) + " · " + (D.qi + 1) + "/" + D.len;
+    var lv3 = levelOf3(qid);
+    var ans = D.answered;
+    var can = canAnswerNow();
+    var html = '<section class="card">' +
+      '<div class="case-row"><span class="chal-tag">👥 방 ' + roomCode() + '</span>' +
+      '<span data-net class="netbadge">' + netLabel() + '</span>' +
+      '<span class="cat-chip">' + (D.qi + 1) + "/" + D.len + "</span></div>" +
+      playersHtml() + modeChipsHtml() + turnBarHtml() + dotsHtml() +
+      '<div class="case-row"><span class="lv-badge ' + lv3 + '">' + LEVEL3[lv3].ico + " " + LEVEL3[lv3].nm + "</span>" +
+      '<span class="case-tag">#' + nf(qid + 1) + '</span>' +
+      '<span class="cat-chip">' + esc(p[2] || groupName(p[1])) + "</span></div>";
+
+    html += '<h2 class="q">' + esc(p[3]) + "</h2>";
+    html += '<div class="opts" id="opts">';
+    for (var k = 0; k < p[4].length; k++) {
+      var cls = "opt";
+      if (ans) {
+        if (k === p[5]) cls += " correct";
+        else if (k === ans.k) cls += " wrong";
+      }
+      if (!ans && !can) cls += " dim";
+      html += '<button class="' + cls + '" type="button" data-k="' + k + '"><span class="badge">' + OPT_LBL[k] +
+        '</span><span class="txt">' + esc(p[4][k]) + "</span></button>";
+    }
+    html += "</div>";
+
+    if (!ans) {
+      var tp = turnPlayer();
+      if (D.mode === "turn" && tp && tp.id === MYID) {
+        html += '<button class="helpbtn ask" type="button" data-help="ask">🙋 다른 사람 도와줘!</button>';
+      } else if (D.mode === "turn" && !D.helpOpen) {
+        html += '<button class="helpbtn" type="button" data-help="take">🙋 내가 대신 풀기</button>';
+      }
+      if (D.miss && D.miss[MYID] && D.mode === "race") {
+        html += '<button class="helpbtn" type="button" data-skipq="1">🙈 이번 문제는 넘어가기</button>';
+      }
+    } else {
+      var aName = ans.name || "친구";
+      var stamp = ans.ok ? (D.mode === "race" ? "🎉 " + aName + "님이 먼저 맞혔어요!" : "🎉 " + aName + " 정답!") : "이번엔 아쉬움";
+      var ansText = OPT_LBL[p[5]] + ". " + p[4][p[5]];
+      html += '<div class="answer' + (ans.ok ? "" : " revealed") + '">' +
+        '<div class="bubble ' + (ans.ok ? "good" : "bad") + ' big"><span class="bl">' + esc(stamp) + "</span>" +
+        esc(ans.phrase || "") + "</div>" +
+        '<div class="a-head"><span class="a-stamp">' + (ans.ok ? "정답" : "정답 공개") + '</span><span class="a-note">' + esc(ansText) + "</span></div>" +
+        '<div class="a-ans">' + esc(ansText) + "</div>" +
+        (p[6] ? '<div class="a-point"><span class="pl">💎 해설</span><p style="white-space:pre-line">' + esc(p[6]) + "</p></div>" : "") +
+        '<div class="actions"><button class="btn next" id="btnCoopNext" type="button">' +
+        (D.qi + 1 >= D.len ? "라운드 결과 보기 🏁" : "다음 문제 ▶ <small id=\"advCnt\">16</small>") + "</button></div></div>";
+    }
+    html += "</section>";
+    main.innerHTML = html;
+
+    var opts = document.getElementById("opts");
+    if (opts) opts.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".opt") : null;
+      if (!b) return;
+      if (b.classList.contains("dim") || b.classList.contains("correct") || b.classList.contains("wrong")) return;
+      coopAnswer(parseInt(b.getAttribute("data-k"), 10));
+    });
+    var mb = main.querySelectorAll("[data-coopmode]");
+    for (var mi = 0; mi < mb.length; mi++) {
+      mb[mi].addEventListener("click", function (ev) {
+        setCoopMode(ev.currentTarget.getAttribute("data-coopmode"));
+      });
+    }
+    var hb = main.querySelectorAll("[data-help]");
+    for (var hi = 0; hi < hb.length; hi++) {
+      hb[hi].addEventListener("click", function (ev) {
+        if (ev.currentTarget.getAttribute("data-help") === "ask") askHelp(); else takeHelp();
+      });
+    }
+    var nx = document.getElementById("btnCoopNext");
+    if (nx) nx.addEventListener("click", coopNext);
+    var sk = main.querySelector("[data-skipq]");
+    if (sk) sk.addEventListener("click", coopNext);
+    paintChrome();
+    if (ans) startAdvTimer();
+  }
+
+  function paintCoopLobby() {
+    elCat.textContent = "👥 함께하기 · 방 " + roomCode();
+    var peers = [];
+    for (var k in PEERS) peers.push(PEERS[k].nm);
+    var html = '<section class="card">' +
+      '<div class="case-row"><span class="chal-tag">👥 방 ' + roomCode() + '</span>' +
+      '<span data-net class="netbadge">' + netLabel() + '</span></div>' +
+      '<div class="done" style="padding:8px 0 4px"><div class="big">🎪</div><h2>같이 풀 준비 완료</h2>' +
+      '<p>내 이름 <b>' + esc(MYNAME || "친구") + '</b> · 라운드 <b>' + roundLen() + '문제</b> · ' +
+      (coopMode() === "race" ? "⚡ 먼저 맞히기" : "🔄 번갈아 풀기") + '<br>' +
+      (peers.length ? "지금 방에 " + esc(peers.join(" · ")) : "아직 다른 사람 신호가 없어. 링크를 보내 봐!") + '</p>' +
+      (NET.state === "on" ? "" : '<p class="note" style="text-align:center">실시간 연결이 안 되면 <b>🔗 링크 복사</b>로 카톡에 보내서, 그 링크를 브라우저에서 열면 돼.</p>') + '</div>' +
+      '<div class="sheet-actions">' +
+      '<button class="btn next" type="button" data-act="startRound">🎯 라운드 시작 (' + roundLen() + '문제)</button>' +
+      '<button class="btn plain" type="button" data-act="copyLink">🔗 링크 복사해서 보내기</button>' +
+      '<button class="btn plain" type="button" data-act="coop">방 설정 바꾸기</button>' +
+      '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
+    main.innerHTML = html;
+    var cs = main.querySelectorAll("[data-coopmode]");
+    for (var i = 0; i < cs.length; i++) {
+      cs[i].addEventListener("click", function (ev) { setCoopMode(ev.currentTarget.getAttribute("data-coopmode")); });
+    }
+    bindActs();
+    paintChrome();
+  }
+
+  function roomLink(watch) {
+    var base = "https://solvarkstudio-star.github.io/solvark-office/quiz/";
+    try {
+      if (/^https?:/.test(location.protocol)) {
+        base = location.origin + location.pathname.replace(/index\.html$/, "");
+        if (base.charAt(base.length - 1) !== "/") base += "/";
+      }
+    } catch (e) {}
+    return base + "?room=" + roomCode() + (watch ? "&watch=1" : "&coop=1");
+  }
+  function copyRoomLink() {
+    var url = roomLink(false);
+    var done = function () { toast("🔗 링크 복사! 카톡에 붙여 보내면 바로 들어와"); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(url);
+  }
+  function fallbackCopy(url) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast("🔗 링크 복사! " + url);
+    } catch (e) {
+      toast("링크: " + url);
+    }
+  }
+
+  /* ---- 결과 · 순위 ---- */
+  function saveDuo() {
+    if (!D) return;
+    var rk = rankList();
+    var logs = getObjArr(K_D.log);
+    logs.push({ d: todayStr(), r: D.round || 1, n: rk.map(function (x) { return x.name; }),
+      s: rk.map(function (x) { return x.sc; }), len: D.len });
+    if (logs.length > 40) logs = logs.slice(-40);
+    setObjArr(K_D.log, logs);
+  }
+  function paintDuoDone() {
+    if (!D) { paintCoopLobby(); return; }
+    if (!D.saved) { saveDuo(); D.saved = true; }
+    var rk = rankList();
+    var top = rk[0];
+    var tie = rk.length > 1 && rk[1].sc === top.sc;
+    elCat.textContent = "👥 라운드 " + (D.round || 1) + " 결과 · 방 " + roomCode();
+    var html = '<section class="card">' +
+      '<div class="case-row"><span class="chal-tag">🏁 라운드 ' + (D.round || 1) + ' 끝</span>' +
+      '<span class="cat-chip">' + D.len + '문제</span>' +
+      '<span data-net class="netbadge">' + netLabel() + '</span></div>' +
+      '<div class="crown">👑 ' + (tie ? "공동 1등! " : "") + esc(top.name) + " 1등! · " + top.sc + "점</div>" +
+      '<div class="ranklist">';
+    for (var i = 0; i < rk.length; i++) {
+      html += '<div class="rkrow' + (i === 0 ? " top" : "") + '"><span class="rkmed">' + medal(i) + '</span>' +
+        '<span class="rkname">' + myIco(rk[i].name) + " " + esc(rk[i].name) + (rk[i].id === MYID ? " <b style=\"color:var(--mint)\">(나)</b>" : "") + '</span>' +
+        '<span class="rksc">' + rk[i].sc + "점</span></div>";
+    }
+    html += '</div>' +
+      '<div class="bubble good big"><span class="bl">🎽 응원 배지</span>' + esc(funny("together")) + '</div>' +
+      '<div class="sheet-actions">' +
+      '<button class="btn next" type="button" data-act="nextRound">🔄 다음 라운드 시작 (' + (D.len || roundLen()) + '문제)</button>' +
+      '<button class="btn plain" type="button" data-act="copyLink">🔗 링크 복사</button>' +
+      '<button class="btn plain" type="button" data-act="coop">방 설정</button>' +
+      '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
+    main.innerHTML = html;
+    bindActs();
+    paintChrome();
+    setTimeout(function () { if (D && D.qi >= D.len) sparkle(); }, 120);
+  }
+
+  /* ---- 관전 ---- */
+  function openWatch() {
+    view = "watch"; queue = []; qp = 0;
+    closeSheet(); render(); top();
+  }
+  function openWatchWindow() {
+    var url = roomLink(true);
+    var w = null;
+    try { w = window.open(url, "_blank"); } catch (e) { w = null; }
+    if (!w) { toast("새 창이 막혔어 — 이 화면에서 관전할게"); openWatch(); }
+  }
+  function paintWatch() {
+    elCat.textContent = "👀 관전 · 방 " + roomCode();
+    var st = (LIVE && (Date.now() - LIVE_T < 120000)) ? LIVE : D;
+    var html = '<section class="card"><div class="case-row"><span class="chal-tag">👀 관전 모드</span>' +
+      '<span class="cat-chip">방 ' + roomCode() + '</span>' +
+      '<span data-net class="netbadge">' + netLabel() + '</span></div>';
+    if (!st || !st.list) {
+      html += '<div class="done"><div class="big">📡</div><h2>아직 시작한 방이 없어</h2>' +
+        '<p>같은 방 번호 <b>' + roomCode() + '</b>로 누가 입장해서 라운드를 시작하면 여기에 실시간으로 떠.<br>' +
+        '지금 방 신호를 기다리는 중이야.</p></div>' +
+        '<div class="sheet-actions"><button class="btn plain" type="button" data-act="watchwin">🖥️ 새 창으로 열기</button>' +
+        '<button class="btn plain" type="button" data-act="coop">👥 내가 방에 들어가기</button>' +
+        '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
+      main.innerHTML = html; bindActs(); paintChrome(); return;
+    }
+    var p = (st.qi < st.len) ? POOL[st.list[st.qi]] : null;
+    html += playersHtml();
+    html += '<div class="btaunt"><span class="who">' + (st.mode === "race" ? "⚡ 먼저 맞히기" : "🔄 번갈아") +
+      '</span><span>지금 ' + (st.qi + 1) + "/" + st.len + " 문제</span></div>";
+    if (p) {
+      html += '<div class="watchq"><span class="wq-label">' + esc(p[2] || groupName(p[1])) + '</span>' +
+        '<div class="wq">' + esc(p[3]) + "</div></div>";
+    }
+    if (st.answered && p) {
+      html += '<div class="bubble ' + (st.answered.ok ? "good" : "bad") + '"><span class="bl">' +
+        esc(st.answered.name + (st.answered.ok ? " 정답!" : " 아쉬움")) + "</span>" +
+        esc((st.answered.ok ? "" : "정답은 ") + OPT_LBL[p[5]] + ". " + p[4][p[5]]) + "</div>";
+    }
+    html += '<p class="sec-title">응원 보내기</p><div class="drow">';
+    var CH2 = ["👏 잘했어!", "🔥 멋지다!", "💪 계속 가자!", "🦷 양치하고 자자!"];
+    for (var k = 0; k < CH2.length; k++) html += '<button class="dbtn" type="button" data-cheer="' + k + '">' + CH2[k] + "</button>";
+    html += "</div>";
+    html += '<div class="sheet-actions"><button class="btn plain" type="button" data-act="coop">👥 나도 같이 풀기</button>' +
+      '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
+    main.innerHTML = html;
+    bindActs();
+    var cs = main.querySelectorAll("[data-cheer]");
+    for (var c = 0; c < cs.length; c++) {
+      cs[c].addEventListener("click", function (ev) {
+        var tx = CH2[parseInt(ev.currentTarget.getAttribute("data-cheer"), 10)];
+        netSend({ type: "cheer", text: tx });
+        toast("응원 보냈어 " + tx);
+      });
+    }
+    paintChrome();
+  }
+
+  /* ---- 관전 알림 · 응원 ---- */
   function cheerPop(text) {
     var el = document.getElementById("cheerPop");
     if (!el || !text) return;
-    el.innerHTML = '<span class="cp">👩 엄마</span><span>' + esc(text) + "</span>";
+    el.innerHTML = '<span class="cp">📣 응원</span><span>' + esc(text) + "</span>";
     el.classList.add("show");
     if (el._t) clearTimeout(el._t);
     el._t = setTimeout(function () { el.classList.remove("show"); }, 5200);
@@ -2655,284 +3673,14 @@
   function paintLivePill() {
     var el = document.getElementById("livePill");
     if (!el) return;
-    var fresh = LIVE && (Date.now() - LIVE_T < 45000) && LIVE.src !== MYID;
-    if (!fresh || view === "watch") { el.classList.remove("show"); return; }
-    var s = LIVE.scores || [];
-    var txt = s.length ? (s[0].nm + " " + s[0].sc + " : " + (s[1] ? s[1].sc + " " + s[1].nm : "")) : "";
-    el.innerHTML = '<span class="dot"></span><span>' + esc(LIVE.title || "대결 중") + " · " + esc(txt) +
-      '</span><span class="go">관전 →</span>';
+    var fresh = D && D.list && !isMineTurnView() && view === "main";
+    if (!fresh) { el.classList.remove("show"); return; }
+    el.innerHTML = '<span class="dot"></span><span>방 ' + roomCode() + " · " + (D.qi + 1) + "/" + D.len + " 진행 중</span><span class=\"go\">보기 →</span>";
     el.classList.add("show");
   }
-  function broadcastLive() {
-    if (!chan()) return;
-    if (view === "battle" && B && queue.length) {
-      var p = POOL[queue[Math.min(qp, 9)]];
-      var mc = (p[0] === 0 || p[0] === 4 || p[0] === 5);
-      sendRoom({ kind: "live", mode: "battle", title: RIVALS[B.r].nm + " 대결", who: "시원이",
-        q: Math.min(qp + 1, 10), total: 10, qText: mc ? p[3] : p[4],
-        qSub: groupName(p[1]) + (qp === 9 ? " · 보스" : ((qp === 7 || qp === 8) ? " · 특기" : "")),
-        scores: [{ nm: "시원이", sc: B.score, ico: "🧒" }, { nm: RIVALS[B.r].nm, sc: B.rivalScore, ico: RIVALS[B.r].ico }],
-        last: B.last || null, done: false });
-    } else if (view === "duo" && D && queue.length) {
-      var q2 = POOL[queue[Math.min(qp, 9)]];
-      var mc2 = (q2[0] === 0 || q2[0] === 4 || q2[0] === 5);
-      sendRoom({ kind: "live", mode: "duo", title: "같이 풀기", who: D.names[duoTurn()] + " 차례",
-        q: Math.min(qp + 1, 10), total: 10, qText: mc2 ? q2[3] : q2[4], qSub: groupName(q2[1]),
-        scores: [{ nm: D.names[0], sc: D.sc[0], ico: "🧒" }, { nm: D.names[1], sc: D.sc[1], ico: "👩" }],
-        last: D.last || null, done: false });
-    }
-  }
-
-  /* ---- 관전 화면 ---- */
-  function openWatch() {
-    view = "watch"; queue = []; qp = 0;
-    closeSheet(); render(); top();
-  }
-  function openWatchWindow() {
-    var url = "";
-    try { url = location.pathname + "?room=" + roomCode() + "&watch=1"; } catch (e) {}
-    var w = null;
-    try { w = window.open(url, "_blank"); } catch (e) { w = null; }
-    if (!w) { toast("새 창이 막혔어 — 이 화면에서 관전할게"); openWatch(); }
-  }
-  function sideHtml(s, cls) {
-    if (!s) return '<div class="bside ' + cls + '"><span class="bav">🙂</span><span class="bnm">-</span><span class="bpt">0</span></div>';
-    return '<div class="bside ' + cls + '"><span class="bav">' + (s.ico || (cls === "me" ? "🧒" : "🕵️")) + '</span>' +
-      '<span class="bnm">' + esc(s.nm) + '</span><span class="bpt">' + s.sc + '</span></div>';
-  }
-  function paintWatch() {
-    var fresh = LIVE && (Date.now() - LIVE_T < 45000 && LIVE.src !== MYID);
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem("siwon_quiz_live") || "null"); } catch (e) { saved = null; }
-    var L = fresh ? LIVE : ((saved && saved.qText) ? saved : null);
-    elCat.textContent = "👀 관전 · 방 " + roomCode();
-    var html = '<section class="card"><div class="case-row"><span class="chal-tag">👀 관전 모드</span>' +
-      '<span class="cat-chip">방 ' + roomCode() + '</span></div>';
-    if (!L) {
-      var logs = getObjArr(K_R.log), lastB = logs.length ? logs[logs.length - 1] : null;
-      var dlogs = getObjArr(K_D.log), lastD = dlogs.length ? dlogs[dlogs.length - 1] : null;
-      html += '<div class="done"><div class="big">📡</div><h2>아직 연결된 화면이 없어</h2>' +
-        '<p>같은 브라우저에서 시원이 화면을 열고 <b>방 번호 ' + roomCode() + '</b>로 들어오면 여기에 실시간으로 떠.<br>' +
-        'PC라면 아래 버튼으로 관전 창을 따로 열어 두면 돼.</p></div>';
-      if (lastB) {
-        html += '<div class="rline"><span class="rf">' + RIVALS[lastB.r].ico + '</span><span>최근 대결: ' +
-          esc(RIVALS[lastB.r].nm) + ' ' + lastB.s + ' : ' + lastB.rs + ' (' + (lastB.res === "W" ? "승리" : (lastB.res === "D" ? "무승부" : "패배")) + ')</span></div>';
-      }
-      if (lastD) {
-        html += '<div class="rline"><span class="rf">👥</span><span>최근 같이 풀기: ' + esc(lastD.n[0]) + ' ' + lastD.s[0] + ' : ' + lastD.s[1] + ' ' + esc(lastD.n[1]) + '</span></div>';
-      }
-      html += '<div class="sheet-actions"><button class="btn plain" type="button" data-act="watchwin">🖥️ 새 창으로 열기</button>' +
-        '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
-      main.innerHTML = html; bindActs(); paintChrome(); return;
-    }
-    var s = L.scores || [];
-    if (!fresh) {
-      var t = "";
-      try { t = new Date(L.t).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }); } catch (e) { t = ""; }
-      html += '<div class="rline"><span class="rf">📡</span><span>실시간 연결은 없어. <b>' + esc(t) + '</b>에 남은 마지막 화면이야.</span></div>';
-    }
-    html += '<div class="bhud">' + sideHtml(s[0], "me") + '<div class="bvs">VS</div>' + sideHtml(s[1], "foe") + '</div>';
-    html += '<div class="btaunt"><span class="who">' + esc(L.who || "") + '</span><span>' +
-      (L.done ? "대결이 끝났어!" : "지금 " + L.q + "/" + L.total + " 문제째야") + '</span></div>';
-    if (L.qText) {
-      html += '<div class="watchq"><span class="wq-label">' + esc(L.qSub || "") + '</span>' +
-        '<div class="wq">' + esc(L.qText) + '</div></div>';
-    }
-    if (L.last) {
-      html += '<div class="bubble ' + (L.last.ok ? "good" : "bad") + '"><span class="bl">' +
-        (L.last.ok ? "정답!" : "이번엔 아쉬움") + '</span>' + esc(L.last.phrase || "") + '</div>';
-    }
-    if (fresh) {
-      html += '<p class="sec-title">응원 보내기</p><div class="drow">';
-      var CH2 = ["👏 잘했어!", "🔥 멋지다!", "💪 계속 가자!", "🦷 양치하고 자자!"];
-      for (var k = 0; k < CH2.length; k++) {
-        html += '<button class="dbtn" type="button" data-cheer="' + k + '">' + CH2[k] + '</button>';
-      }
-      html += '</div>';
-    }
-    html += '<div class="sheet-actions"><button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
-    main.innerHTML = html;
-    bindActs();
-    var cs = main.querySelectorAll("[data-cheer]");
-    for (var c = 0; c < cs.length; c++) {
-      cs[c].addEventListener("click", function (ev) {
-        var tx = CH2[parseInt(ev.currentTarget.getAttribute("data-cheer"), 10)];
-        sendRoom({ kind: "cheer", text: tx });
-        toast("응원 보냈어 " + tx);
-      });
-    }
-    paintChrome();
-  }
-
-  /* ---- 같이 풀기 ---- */
-  function openDuo() {
-    view = "duoSetup"; queue = []; qp = 0; D = null;
-    closeSheet(); render(); top();
-  }
-  function duoLast() { var a = getObjArr(K_D.log); return a.length ? a[a.length - 1] : null; }
-  function duoTurn() { return D ? (qp + D.base) % 2 : 0; }
-
-  function paintDuoSetup() {
-    elCat.textContent = "👥 엄마랑 같이 풀기";
-    var last = duoLast();
-    var html = '<section class="card">' +
-      '<div class="case-row"><span class="chal-tag">👥 같이 풀기</span><span class="cat-chip">한 화면 · 10문제</span></div>' +
-      '<h2 class="q" style="font-size:20px;margin-bottom:5px">엄마랑 번갈아 풀기</h2>' +
-      '<p style="margin:0 0 12px;font-size:12.5px;line-height:1.55;color:var(--soft);word-break:keep-all">' +
-      '한 문제씩 번갈아 풀어. 맞히면 그 사람 점수 +1. 10문제가 끝나면 오늘의 승자가 정해져. 같은 화면이라 폰 하나면 돼.</p>' +
-      '<p class="sec-title">방 번호 · 관전</p>' +
-      '<div class="ans-row"><input id="roomInput" type="text" inputmode="numeric" maxlength="6" value="' + esc(roomCode()) + '">' +
-      '<button class="btn check" id="btnRoom" type="button">저장</button></div>' +
-      '<p class="note" style="text-align:left;margin-top:6px">같은 브라우저에서 같은 방 번호로 창을 하나 더 열면, 엄마 화면에 시원이 대결이 실시간으로 떠.</p>' +
-      (last ? '<div class="rline"><span class="rf">📜</span><span>지난번: ' + esc(last.n[0]) + " " + last.s[0] + " : " + last.s[1] + " " + esc(last.n[1]) + '</span></div>' : "") +
-      '<div class="sheet-actions">' +
-      '<button class="btn next" type="button" id="btnDuoStart">시작! 시원이부터 🎯</button>' +
-      '<button class="btn plain" type="button" id="btnDuoMom">엄마부터 시작</button>' +
-      '<button class="btn plain" type="button" id="btnDuoWatch">👀 관전 창 열기</button>' +
-      '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
-    main.innerHTML = html;
-    document.getElementById("btnRoom").addEventListener("click", function () {
-      var v = document.getElementById("roomInput").value;
-      setRoom(v);
-      toast("방 번호 " + roomCode() + " 저장!");
-      paintDuoSetup();
-    });
-    document.getElementById("btnDuoStart").addEventListener("click", function () { startDuo(0); });
-    document.getElementById("btnDuoMom").addEventListener("click", function () { startDuo(1); });
-    document.getElementById("btnDuoWatch").addEventListener("click", openWatchWindow);
-    bindActs();
-    paintChrome(); paintFilters();
-  }
-
-  function mcOnly(i) {
-    var t = POOL[i][0];
-    return t === 0 || t === 4 || t === 5;
-  }
-  function buildDuo() {
-    var used = {}, l;
-    function P(f) { return function (i) { return mcOnly(i) && f(i); }; }
-    l = bPick(P(function (i) { return lvlTag(i) === "쉬움"; }), 1, used)
-      .concat(bPick(P(function (i) { return lvlTag(i) === "보통"; }), 4, used))
-      .concat(bPick(P(function (i) { return lvlTag(i) === "어려움"; }), 3, used))
-      .concat(bPick(P(function (i) { return POOL[i][9] === "심화"; }), 2, used));
-    if (l.length < 10) l = l.concat(bPick(P(function () { return true; }), 10 - l.length, used));
-    return l.slice(0, 10);
-  }
-  function startDuo(base) {
-    var list = buildDuo();
-    if (list.length < 10) { toast("문제를 준비하지 못했어 😅"); return; }
-    D = { list: list, base: base || 0, sc: [0, 0], res: [], last: null, names: ["시원이", "엄마"],
-      date: todayStr(), saved: false };
-    view = "duo"; queue = list; qp = 0;
-    closeSheet(); render(); top();
-    toast("👥 같이 풀기 시작! " + D.names[base || 0] + "부터!");
-  }
-
-  function duoTopHtml() {
-    var t = duoTurn(), dots = "", k, cls;
-    for (k = 0; k < 10; k++) {
-      cls = "bdot";
-      if (D.res[k] === 1) cls += " hit";
-      else if (D.res[k] === 0) cls += " miss";
-      if (k === qp) cls += " on";
-      dots += '<span class="' + cls + '"></span>';
-    }
-    return '<div class="bhud">' +
-      '<div class="bside me' + (t === 0 ? " turn" : "") + '"><span class="bav">🧒</span><span class="bnm">' + esc(D.names[0]) + '</span><span class="bpt" id="ptMe">' + D.sc[0] + '</span></div>' +
-      '<div class="bvs">VS</div>' +
-      '<div class="bside foe' + (t === 1 ? " turn" : "") + '"><span class="bav">👩</span><span class="bnm">' + esc(D.names[1]) + '</span><span class="bpt" id="ptFoe">' + D.sc[1] + '</span></div>' +
-      '</div><div class="bdots">' + dots + '</div>' +
-      '<div class="btaunt"><span class="who">' + (t === 0 ? "🧒 " + esc(D.names[0]) : "👩 " + esc(D.names[1])) + '</span><span>' +
-      (t === 0 ? "시원이 차례! 맞히면 +1점" : "엄마 차례! 맞히면 +1점") + '</span></div>';
-  }
-  function paintDuoHud() {
-    var a = document.getElementById("ptMe"), b = document.getElementById("ptFoe");
-    if (a) a.textContent = String(D.sc[0]);
-    if (b) b.textContent = String(D.sc[1]);
-  }
-  function duoMark(ok) {
-    if (!D || view !== "duo") return;
-    var q = qp, t = duoTurn();
-    D.res[q] = ok ? 1 : 0;
-    if (ok) D.sc[t]++;
-    paintDuoHud();
-  }
-  function duoPanel(i, ok) {
-    var p = POOL[i], t = duoTurn(), who = D.names[t], oth = D.names[1 - t];
-    var t2 = p[0];
-    var ansText = (t2 === 0 || t2 === 4 || t2 === 5) ? (LABELS[p[5]] + ". " + p[4][p[5]]) : p[7];
-    var phrase = pickFrom(ok ? "ok" : "no", ok ? REACT_OK : REACT_NO);
-    D.last = { ok: !!ok, phrase: phrase, ans: ansText, who: who };
-    var html = '<div class="answer' + (ok ? "" : " revealed") + '">' +
-      '<div class="bubble ' + (ok ? "good" : "bad") + ' big"><span class="bl">' + esc(who) + (ok ? " 정답! +1" : " 아쉬움") + '</span>' + esc(phrase) + '</div>' +
-      '<div class="a-head"><span class="a-stamp">' + (ok ? "정답" : "정답 공개") + '</span>' +
-      '<span class="a-note">' + esc(ansText) + '</span></div>' +
-      '<div class="rline"><span class="rf">🎽</span><span>다음 문제는 <b>' + esc(oth) + '</b> 차례야.</span></div>' +
-      '<div class="actions"><button class="btn next" id="btnNext" type="button">' + nextLabel() + '</button></div></div>';
-    var box = document.getElementById("answerBox");
-    box.innerHTML = html;
-    document.getElementById("btnNext").addEventListener("click", advance);
-    var n = document.getElementById("btnNext");
-    if (n && n.scrollIntoView) {
-      setTimeout(function () { try { n.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }, 70);
-    }
-    broadcastLive();
-    paintChrome();
-  }
-  function duoMiss(i, k) {
-    var p = POOL[i], ans = p[5], btns = main.querySelectorAll(".opt"), j;
-    if (btns[k]) { btns[k].classList.add("wrong"); btns[k].setAttribute("disabled", "disabled"); }
-    st.answered = true; st.locked = true;
-    if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
-    addWrong(i);
-    if (btns[ans]) { btns[ans].classList.remove("out", "wrong"); btns[ans].classList.add("correct"); }
-    for (j = 0; j < btns.length; j++) btns[j].setAttribute("disabled", "disabled");
-    hideBar();
-    duoMark(false);
-    duoPanel(i, false);
-    paintChrome(); paintFilters();
-  }
-  function duoSkip() {
-    if (st.answered) return;
-    st.answered = true; st.locked = true;
-    if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
-    duoMark(false);
-    advance();
-  }
-  function saveDuo() {
-    var logs = getObjArr(K_D.log);
-    logs.push({ d: D.date, n: D.names, s: D.sc });
-    if (logs.length > 40) logs = logs.slice(-40);
-    setObjArr(K_D.log, logs);
-  }
-  function paintDuoDone() {
-    if (!D) return;
-    if (!D.saved) { saveDuo(); D.saved = true; }
-    var a = D.sc[0], b = D.sc[1], w = a > b ? 0 : (b > a ? 1 : -1);
-    elCat.textContent = "👥 같이 풀기 결과";
-    var face = w === 0 ? "🦸" : (w === 1 ? "👩" : "🤝");
-    var head = w === 0 ? "시원이 승리!" : (w === 1 ? "엄마 승리!" : "무승부!");
-    var phrase = w === 0 ? pickFrom("win", REACT_WIN) : (w === 1 ? pickFrom("lose", REACT_LOSE) : "둘이 똑같이 맞혔어. 다음 판에서 결판내자!");
-    var html = '<section class="card"><div class="done">' +
-      '<div class="big">' + face + '</div><h2>' + head + '</h2>' +
-      '<p style="margin-bottom:10px"><b>' + a + " : " + b + '</b> · 시원이 : 엄마</p>' +
-      '<div class="bubble ' + (w === 0 ? "good" : (w === 1 ? "bad" : "")) + ' big"><span class="bl">🎽 응원 배지</span>' + esc(phrase) + '</div>' +
-      '<div class="done-stats">' +
-        '<div><b>' + a + '</b><span>시원이</span></div>' +
-        '<div><b>' + b + '</b><span>엄마</span></div>' +
-      '</div>' +
-      '<div class="sheet-actions">' +
-      '<button class="btn next" type="button" data-act="duoAgain">한 판 더! 👥</button>' +
-      '<button class="btn plain" type="button" data-act="watch">👀 관전 화면</button>' +
-      '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></div></section>';
-    main.innerHTML = html;
-    bindActs();
-    paintChrome(); paintFilters();
-    sendRoom({ kind: "live", mode: "duo", title: "같이 풀기", who: "결과", q: 10, total: 10,
-      qText: "", qSub: "끝", scores: [{ nm: D.names[0], sc: a, ico: "🧒" }, { nm: D.names[1], sc: b, ico: "👩" }],
-      last: D.last, done: true });
-    if (w === 0) { sparkle(); playSfx("up"); }
-  }
+  function isMineTurnView() { return view === "duo"; }
+  function broadcastLive() { /* 대결 화면은 관전 알림만 사용 */ }
+  function switchRoundUI() { startRound(roundLen()); }
 
   /* ================= empty / done ================= */
   function paintEmpty() {
@@ -2989,7 +3737,11 @@
         else if (a === "chalAgain") startChallenge();
         else if (a === "battleAgain") openHintPick(B ? B.r : 0);
         else if (a === "rivals") openRivals();
-        else if (a === "duoAgain") startDuo(0);
+        else if (a === "duoAgain") startRound(roundLen());
+        else if (a === "nextRound") startRound(D ? D.len : roundLen());
+        else if (a === "startRound") startRound(roundLen());
+        else if (a === "copyLink") copyRoomLink();
+        else if (a === "coop") openB3("coop");
         else if (a === "watch") openWatch();
         else if (a === "watchwin") openWatchWindow();
         else if (a === "review") startQueue("review");
@@ -3224,8 +3976,6 @@
   /* ================= boot ================= */
   document.getElementById("btnMenu").addEventListener("click", openMenu);
   document.getElementById("btnChallenge").addEventListener("click", startChallenge);
-  document.getElementById("btnRival").addEventListener("click", openRivals);
-  document.getElementById("btnDuo").addEventListener("click", openDuo);
   document.getElementById("livePill").addEventListener("click", openWatch);
   setInterval(function () { if (LIVE) paintLivePill(); }, 8000);
 
@@ -3234,15 +3984,26 @@
     try { qs = location.search || ""; } catch (e) { qs = ""; }
     var m = qs.match(/[?&]room=([0-9]{2,6})/);
     if (m) setRoom(m[1]);
-    if (/[?&]watch=1/.test(qs)) setTimeout(openWatch, 30);
+    if (/[?&]watch=1/.test(qs)) { setTimeout(openWatch, 30); return; }
+    if (/[?&]coop=1/.test(qs)) {
+      setTimeout(function () {
+        NET.joined = true;
+        netConnect(); sendHi(); reqSync();
+        if (NET.hb) clearInterval(NET.hb);
+        NET.hb = setInterval(sendHi, 45000);
+        view = "duo"; render(); top();
+      }, 60);
+    }
   })();
 
   if (!N) {
     main.innerHTML = '<section class="card"><div class="done"><div class="big">😵</div><h2>문제를 못 불러왔어</h2><p>잠시 뒤 다시 열어 봐.</p></div></section>';
     return;
   }
+  buildLines();
   cur = nextIndex();
   render();
+  paintBig3();
 })();
 </script>
 </body>
