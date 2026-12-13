@@ -1198,22 +1198,23 @@
       <div class="live"><i></i><span id="liveTxt">2 근무</span></div>
       <div class="today mono" id="today"></div>
       <button type="button" class="icon-link repbtn" id="repBtn" aria-label="사장님께 보고 받기 — 직원이 걸어옵니다"><span aria-hidden="true">📢</span><span class="lbl">보고 받기</span><b id="repCount">5</b></button>
+      <button type="button" class="icon-link" id="upBtn" title="웹에서는 실행 파일을 직접 켜 수 없어요. 윈도우에서 실행하기.bat을 더블클릭하는 방법을 열어 봅니다." aria-label="단골방 업로더 실행 안내 열기"><span aria-hidden="true">🖥️</span><span class="lbl">단골방 업로더</span></button>
       <button type="button" class="icon-link lockbtn" id="lockBtn">잠그기</button>
       <a class="icon-link" href="https://claude.ai/projects"><span class="lbl">claude.ai/projects</span><span aria-hidden="true">&#8599;</span></a>
     </div>
   </header>
 
   <section class="hero">
-    <div class="eyebrow">Pixel diorama — 5 teams · 10 staff</div>
-    <h1>10명이 <em>5개 팀</em>으로<br>일하는 사무실</h1>
+    <div class="eyebrow">Pixel diorama — 5 teams · 12 staff</div>
+    <h1>12명이 <em>5개 팀</em>으로<br>일하는 사무실</h1>
     <p class="lede">
-      클로드 프로젝트 10개 방을 이 사무실 한 장에 옮겼어요. <b>팀 구역을 누르면</b> 그 팀만 남고, <b>직원을 누르면</b> 프로필이 열립니다. <b>📮 우체통</b>에는 최근 결과물이 모여 있어요. 실명·연락처·계좌는 넣지 않았어요.
+      클로드 프로젝트 12개 방을 이 사무실 한 장에 옮겼어요. <b>팀 구역을 누르면</b> 그 팀만 남고, <b>직원을 누르면</b> 프로필이 열립니다. <b>📮 우체통</b>에는 최근 결과물이 모여 있어요. 실명·연락처·계좌는 넣지 않았어요.
     </p>
     <div class="stats">
-      <div class="stat"><b class="num" id="stWorking">2<small>/10</small></b><span>근무 중</span></div>
+      <div class="stat"><b class="num" id="stWorking">2<small>/12</small></b><span>근무 중</span></div>
       <div class="stat"><b class="num">5<small>팀</small></b><span>팀 구역</span></div>
       <div class="stat"><b class="num">6<small>권</small></b><span>탑재 자료</span></div>
-      <div class="stat"><b class="num" id="stChars">37,505</b><span>지침 글자</span></div>
+      <div class="stat"><b class="num" id="stChars">38,003</b><span>지침 글자</span></div>
     </div>
   </section>
 
@@ -1227,7 +1228,7 @@
     </div>
 
     <div class="stage" id="stage">
-      <img class="office-bg" id="officeBg" src="assets/office-bg.webp" width="1402" height="1122" decoding="async" fetchpriority="high" alt="도트 디오라마 사무실 — 빈 책상 네 자리와 가운데 회의 테이블, 오른쪽 아래 빨간 우체통">
+      <img class="office-bg" id="officeBg" src="assets/office-bg.png" width="1402" height="1122" decoding="async" fetchpriority="high" alt="도트 디오라마 사무실 — 책상 네 자리와 가운데 회의 테이블에 직원 아홉 명이 모여 일하고 있어요">
       <div class="layer-hit" id="layerHit"></div>
       <div class="zonespot" id="zoneSpot" aria-hidden="true"></div>
       <div class="layer-spr" id="layerSpr"></div>
@@ -1272,7 +1273,7 @@
 
     <div class="stage-foot">
       <span>직원을 누르면 프로필 · 👔 대표실을 누르면 결재함 · 📮 우체통은 결과물</span>
-      <span id="footState">2 근무 · 8 대기</span>
+      <span id="footState">2 근무 · 10 대기</span>
     </div>
   </section>
 
@@ -1312,7 +1313,7 @@
     </div>
     <div class="panelgrid">
       <div>
-        <div class="blk-h" style="margin-bottom:6px">직원 10명</div>
+        <div class="blk-h" style="margin-bottom:6px">직원 12명</div>
         <div id="roster"></div>
       </div>
       <div>
@@ -1328,7 +1329,9 @@
       <div class="sec-note">와플에게 전달</div>
     </div>
     <div class="plinks">
-      <a class="plink" href="#" data-copy="AI 오피스에서 01 마케팅총괄에게 이번 주 인스타 릴스·유튜브 쇼츠 대본 3편이랑 매니챗 댓글 키워드 DM 시나리오 짜 달라고 해 줘."><span>01 마케팅총괄 — 릴스·쇼츠 3편 + DM 자동화</span><i>MKT &#8594;</i></a>
+      <a class="plink" href="#" data-copy="AI 오피스에서 01 릴스·카피작가에게 이번 주 인스타 릴스 3편 대본이랑 첫 1.5초 훅 3안, 캡션, 댓글 키워드 짜 달라고 해 줘."><span>01 릴스·카피작가 — 대본 3편 + 훅 3안</span><i>MKT &#8594;</i></a>
+      <a class="plink" href="#" data-copy="AI 오피스에서 11 이미지·상세디자이너에게 다음 릴스 카드뉴스 7장 표지랑 비교표 레이아웃 잡아 달라고 해 줘."><span>11 이미지디자이너 — 카드뉴스 7장 레이아웃</span><i>ART &#8594;</i></a>
+      <a class="plink" href="#" data-copy="AI 오피스에서 12 98점 심사위원에게 방금 쓴 릴스 대본을 98점 기준으로 채점해 달라고 해 줘."><span>12 98점심사위원 — 대본 98점 채점</span><i>AUDIT &#8594;</i></a>
       <a class="plink" href="#" data-copy="AI 오피스에서 02 사업기획에게 2027 모두의 창업 3차 사업계획서 초안 채점해 달라고 해 줘."><span>02 사업기획 — 3차 사업계획서 채점</span><i>PLAN &#8594;</i></a>
       <a class="plink" href="#" data-copy="AI 오피스에서 03 새사업응대에게 오늘 온 크래노프리·솔브아크 새 손님 문의 답장 써 달라고 해 줘."><span>03 새사업응대 — 크래노·솔브 새 손님 답장</span><i>CARE &#8594;</i></a>
       <a class="plink" href="#" data-copy="AI 오피스에서 07 크래노프리에게 1월 자개 체험 상품 구성이랑 마진 잡아 달라고 해 줘."><span>07 크래노프리 — 자개 체험 상품 구성</span><i>CRAFT &#8594;</i></a>
@@ -1337,7 +1340,7 @@
       <a class="plink" href="#" data-copy="AI 오피스에서 10 시원이·육아교육에게 겨울방학 생활표랑 1월 영재원·대회 일정을 한 표로 정리해 달라고 해 줘."><span>10 시원이·육아교육 — 겨울방학 + 1월 일정</span><i>HOME &#8594;</i></a>
     </div>
     <div class="quick">
-      <a href="https://claude.ai/projects">클로드 프로젝트 10방</a>
+      <a href="https://claude.ai/projects">클로드 프로젝트 12방</a>
       <a href="https://kmong.com/my-gigs">크몽 내 상품</a>
       <a href="https://rayple.ai/my/shorts">RAYPLE 내 출품</a>
     </div>
@@ -1442,7 +1445,7 @@
 
     <div class="sheet-acts">
       <a class="act primary" id="sheetRoom" href="https://claude.ai/projects" target="_blank" rel="noopener">클로드 방 열기 &#8599;</a>
-      <a class="act" data-for="01" href="#" data-copy="AI 오피스에서 01 마케팅총괄에게 이번 주 인스타 릴스·유튜브 쇼츠 대본 3편이랑 매니챗 댓글 키워드 DM 시나리오 짜 달라고 해 줘." hidden>지시 문장 복사</a>
+      <a class="act" data-for="01" href="#" data-copy="AI 오피스에서 01 릴스·카피작가에게 이번 주 인스타 릴스 3편 대본이랑 첫 1.5초 훅 3안, 캡션, 댓글 키워드 짜 달라고 해 줘." hidden>지시 문장 복사</a>
       <a class="act" data-for="02" href="#" data-copy="AI 오피스에서 02 사업기획에게 2027 모두의 창업 3차 사업계획서 초안 채점해 달라고 해 줘." hidden>지시 문장 복사</a>
       <a class="act" data-for="03" href="#" data-copy="AI 오피스에서 03 새사업응대에게 오늘 온 크래노프리·솔브아크 새 손님 문의 답장 써 달라고 해 줘." hidden>지시 문장 복사</a>
       <a class="act" data-for="04" href="#" data-copy="AI 오피스에서 04 심사위원압박에게 발표 장표랑 예상 압박질문 뽑아 달라고 해 줘." hidden>지시 문장 복사</a>
@@ -1452,6 +1455,8 @@
       <a class="act" data-for="08" href="#" data-copy="AI 오피스에서 08 매일대본에게 내일 올릴 사주 팩폭 쇼츠 대본 3편 뽑아 달라고 해 줘." hidden>지시 문장 복사</a>
       <a class="act" data-for="09" href="#" data-copy="AI 오피스에서 09 럭스제이에게 오늘 단골방 새 주문·댓글 답장 써 달라고 해 줘." hidden>지시 문장 복사</a>
       <a class="act" data-for="10" href="#" data-copy="AI 오피스에서 10 시원이·육아교육에게 겨울방학 생활표랑 1월 영재원·대회 일정을 한 표로 정리해 달라고 해 줘." hidden>지시 문장 복사</a>
+      <a class="act" data-for="11" href="#" data-copy="AI 오피스에서 11 이미지·상세디자이너에게 다음 릴스 카드뉴스 7장 표지랑 비교표 레이아웃 잡아 달라고 해 줘." hidden>지시 문장 복사</a>
+      <a class="act" data-for="12" href="#" data-copy="AI 오피스에서 12 98점 심사위원에게 방금 쓴 릴스 대본을 98점 기준으로 채점해 달라고 해 줘." hidden>지시 문장 복사</a>
     </div>
   </div>
 </div>
@@ -1488,6 +1493,54 @@
   </div>
 </div>
 
+<div class="backdrop" id="upBack">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="upTitle">
+    <div class="sheet-top">
+      <div class="sheet-meta">
+        <div class="sheet-id" style="color:#B45309">LOCAL APP · 단골방 자동 업로드</div>
+        <div class="sheet-name" id="upTitle">🖥️ 단골방 업로더 실행 안내</div>
+        <div class="sheet-sub">웹 브라우저에서는 PC의 실행 파일(.bat)을 직접 켜 수 없습니다</div>
+      </div>
+      <button type="button" class="close" id="upClose">닫기</button>
+    </div>
+    <div class="sheet-body">
+      <div class="blk" style="padding-top:0">
+        <div class="blk-h">윈도우 PC에서 3단계</div>
+        <ul class="duties">
+          <li>바상화면 폴더 <b>단골방_자동업로드</b>를 연다. — 탐색기 <b>Win+E</b> → 왼쪽 ‘바상 화면’</li>
+          <li><b>실행하기.bat</b> 더블클릭. 선택한 뒤 <b>Enter</b>도 같은 동작</li>
+          <li>검은 창이 뜨고 크롬이 자동으로 <b>127.0.0.1:8765</b>를 연다 → 화면 점검 → 미리보기 → 실제 업로드 시작</li>
+        </ul>
+      </div>
+      <div class="blk">
+        <div class="blk-h">단축키로 폴더 바로 열기</div>
+        <div style="font-size:12.5px;line-height:1.7;color:var(--ink-2)">
+          <b>Win+R</b> → <b>%USERPROFILE%\Desktop\단골방_자동업로드</b> 붙여넣고 Enter<br>
+          폴더가 다른 곳에 있으면 그 폴더에서 <b>실행하기.bat</b>을 더블클릭해도 됩니다.
+        </div>
+      </div>
+      <div class="blk">
+        <div class="blk-h">알아둘 것</div>
+        <ul class="duties">
+          <li>처음 한 번만 파이썬 패키지·크롬을 받아 <b>1~3분</b> 걸립니다(인터넷 필요)</li>
+          <li>작업이 끝날 때까지 <b>크롬 창을 닫지 않습니다.</b> 그 창에서 글이 올라갑니다</li>
+          <li>가져올 곳: 단골방 다른 방 · 네이버 밴드 · 카카오스토리 / 올릴 방: <b>럭스제이(131)</b></li>
+          <li>가격표·마진 규칙은 바꾸지 않았습니다. 중복은 장부와 최근 글로 걸러냅니다</li>
+        </ul>
+      </div>
+      <div class="blk">
+        <div class="blk-h">왜 버튼으로는 안 되나</div>
+        <div style="font-size:12.5px;line-height:1.7;color:var(--ink-2)">
+          보안 때문에 웹 페이지는 내 PC의 프로그램을 실행할 수 없습니다. 위 3단계로 직접 켜 주세요.
+        </div>
+      </div>
+    </div>
+    <div class="sheet-acts">
+      <button type="button" class="act primary" id="upOk">알겠어요</button>
+    </div>
+  </div>
+</div>
+
 <div class="backdrop" id="postBack">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="postTitle">
     <div class="sheet-top post-top">
@@ -1513,19 +1566,19 @@
    ============================================================ */
 var EMP = [
   {
-    no: '01', code: 'MKT', name: '마케팅총괄', sub: '숏츠·릴스·인스타 퍼널',
+    no: '01', code: 'MKT', name: '릴스·카피작가', sub: '릴스 대본·훅·캡션·카피',
     ac: '#FF5A5F', kind: 'cat', team: 'mkt',
-    doing: '주 4회 릴스·쇼츠 퍼널이랑 매니챗 DM 시나리오 짜는 중',
-    idle: '이번 주 콘텐츠 브리프 기다리는 중',
-    deliver: ['쇼츠·릴스 대본 + 캡션 세트', '매니챗 댓글→DM 시나리오', '주간 성과표 1장'],
-    when: '쇼츠·릴스·인스타 콘텐츠, 매니챗 DM 자동화, 유입→결제 퍼널, 성과 분석이 필요할 때',
+    doing: '릴스 대본이랑 첫 1.5초 훅 3안 쓰는 중',
+    idle: '이번 주 소재·타깃 한 줄 기다리는 중',
+    deliver: ['릴스·쇼츠 대본 + 훅 3안', '캡션 + 한 단어 댓글 키워드', '상세페이지·영업 카피'],
+    when: '릴스·쇼츠 대본, 첫 1.5초 훅, 캡션, 댓글 키워드, 상세페이지 카피가 필요할 때',
     duties: [
-      '채널별 규격으로 쇼츠·릴스·피드 대본과 캡션을 씀',
-      '1개 소재를 3채널로 재활용하고 퍼널 5단계 표를 붙임',
-      '매니챗 키워드→DM 3단과 주간 성과표로 다음 테스트를 정함'
+      '릴스·쇼츠 대본을 구간표(초·화면·대사·자막)로 뽑음',
+      '첫 1.5초 훅 3안 — 손실·역설·숫자·금기·실패 고백',
+      '캡션·한 단어 댓글 키워드·스와이프/미끼오퍼로 카피 씀'
     ],
     books: [['팔리는 문장 스와이프 100', '3.0MB'], ['미끼 오퍼 사전 100', '2.9MB'], ['영업의 정석', '24.2MB']],
-    bookCount: 6, chars: 12400,
+    bookCount: 6, chars: 5215,
     url: 'https://claude.ai/code/project/chan_017ZvDtfgYoD6d7PjtT1HRPX'
   },
   {
@@ -1631,7 +1684,7 @@ var EMP = [
       '미팅 전 체크리스트까지 같이'
     ],
     books: [['팔리는 문장 스와이프 100', '3.0MB'], ['영업의 정석', '24.2MB']],
-    bookCount: 2, chars: 4341,
+    bookCount: 2, chars: 5786,
     url: 'https://claude.ai/code/project/chan_01G1dDEsnXa2BTBp4nVSLpX1'
   },
   {
@@ -1663,6 +1716,38 @@ var EMP = [
     ],
     books: [], bookCount: 0, chars: 1277, model: 'Sonnet 5.5 중간',
     url: 'https://claude.ai/project/01a26b81-7668-764e-a609-1dd26ec1822c'
+  },
+  {
+    no: '11', code: 'ART', name: '이미지디자이너', sub: '썸네일·카드뉴스·상세페이지',
+    ac: '#FF5E4D', kind: 'fox', team: 'mkt',
+    doing: '',
+    idle: '카드뉴스 표지 시안 기다리는 중',
+    deliver: ['릴스 썸네일·첫 화면 시안', '카드뉴스 7장 구성표', '상세페이지 이미지 순서'],
+    when: '릴스 썸네일, 카드뉴스(1080×1350), 상세페이지 이미지, 이해면 그림 레이아웃이 필요할 때',
+    duties: [
+      '솔브아크 이미지 기준표 v1 — 네이비·화이트·코랄 3색, 노란 기 금지',
+      '한 줄 10~14자, 상단 18%·하단 22%·우측 버튼 자리 비우기',
+      '실제 캡처·표·완성품을 먼저 넣고, 장별 표로 뽑음'
+    ],
+    books: [['솔브아크 이미지 기준표 v1', '13.7kB'], ['심사기준 98점 통합판', '4.1kB']],
+    bookCount: 2, chars: 3565,
+    url: 'https://claude.ai/code/project/chan_01WrjGA6iRxLy62y3VRoij7d'
+  },
+  {
+    no: '12', code: 'AUDIT', name: '98점심사위원', sub: '대본·이미지 냉정 채점',
+    ac: '#B91C1C', kind: 'bot', team: 'mkt',
+    doing: '',
+    idle: '빨간펜 들고 채점 대기 중',
+    deliver: ['과락 12종 O/X 판정', '항목별 10점 채점표', '고칠 문장·컷 + 재채점표'],
+    when: '대본·카드뉴스·이미지·릴스 기획안을 98점 기준으로 채점받을 때',
+    duties: [
+      '과락 12종을 먼저 O/X — 하나라도 걸리면 총점 무관 탈락',
+      '98점 이상 + 전 항목 9점 이상 + 과락 0개만 통과',
+      '감점마다 고칠 실제 문장·컷·숫자를 붙이고 재채점표까지'
+    ],
+    books: [['심사기준 98점 통합판', '4.1kB'], ['쇼츠릴스 심사기준 강화판', '28kB'], ['솔브아크 이미지 기준표 v1', '13.7kB'], ['팔로잉 터지는 계정 조사', '11kB']],
+    bookCount: 4, chars: 3149,
+    url: 'https://claude.ai/code/project/chan_012JiCs83cQ4rNNjTE3jZBeK'
   }
 ];
 
@@ -1672,11 +1757,11 @@ var EMP = [
 var TEAMS = [
   {
     id: 'mkt', emoji: '🎬', name: '마케팅·콘텐츠팀', short: '마케팅·콘텐츠', color: '#E11D48',
-    box: { x: 66.0, y: 27.0, w: 32.0, h: 42.0 }, label: [86.2, 24.2]
+    box: { x: 60.0, y: 24.0, w: 38.0, h: 54.0 }, label: [86.2, 24.2]
   },
   {
     id: 'biz', emoji: '📊', name: '사업·공고·재무팀', short: '사업·공고·재무', color: '#1D4ED8',
-    box: { x: 32.0, y: 16.0, w: 34.0, h: 44.0 }, label: [45.0, 13.2]
+    box: { x: 30.0, y: 16.0, w: 30.0, h: 44.0 }, label: [45.0, 13.2]
   },
   {
     id: 'brand', emoji: '🚀', name: '브랜드·서비스팀', short: '브랜드·서비스', color: '#0F766E',
@@ -1889,7 +1974,9 @@ var SPOT = {
   '07': { x: 520,  y: 510, w: 110, h: 118, bub: [575, 516],   spr: [575, 612] },
   '08': { x: 1095, y: 674, w: 110, h: 118, bub: [1150, 680],  spr: [1150, 776] },
   '09': { x: 833,  y: 690, w: 110, h: 118, bub: [888, 696],   spr: [888, 792] },
-  '10': { x: 366,  y: 844, w: 108, h: 108, bub: [420, 848],   spr: [420, 948] }
+  '10': { x: 366,  y: 844, w: 108, h: 108, bub: [420, 848],   spr: [420, 948] },
+  '11': { x: 835,  y: 288, w: 110, h: 118, bub: [890, 294],   spr: [890, 390] },
+  '12': { x: 1000, y: 598, w: 110, h: 118, bub: [1055, 604],  spr: [1055, 700] }
 };
 
 function pxX(v) { return (v / IMG_W * 100).toFixed(3) + '%'; }
@@ -1929,6 +2016,12 @@ var LOOK = {
   '10': { hair: '#2B2320', hair2: '#1C1614', style: 'cap', cap: '#FF6A5F', cap2: '#D9453C',
           skin: '#FBDDBC', skin2: '#E7BB99', top: '#A21CAF', top2: '#7E1289', type: 'hoodie',
           pants: '#37415A', pants2: '#2A3145', shoe: '#262E42', acc: 'pack', small: true },
+  '11': { hair: '#2F2A33', hair2: '#1E1A22', style: 'side', skin: '#F7D7B9', skin2: '#E1B592',
+          top: '#F8F9FC', top2: '#DCE2EC', type: 'apron', apron: '#FF5E4D', apron2: '#D9453C',
+          pants: '#33405A', pants2: '#26314A', shoe: '#222B3D', acc: 'pen' },
+  '12': { hair: '#3A2F4A', hair2: '#271F33', style: 'bun', skin: '#F2CBA8', skin2: '#DCAF8B',
+          top: '#2B2B33', top2: '#1B1B21', type: 'blazer', shirt: '#F8F9FC', pants: '#232733',
+          pants2: '#191C25', shoe: '#171A21', acc: 'glasses pen' },
   'CEO': { hair: '#241F26', hair2: '#16131A', style: 'bob', skin: '#F6D3B2', skin2: '#E0B490',
           top: '#2F3542', top2: '#1F242E', type: 'blazer', shirt: '#FBF6EC', pants: '#2A2F3A',
           pants2: '#1E222B', shoe: '#1C2029', acc: 'crown' }
@@ -2302,7 +2395,7 @@ function paintStage() {
    ============================================================ */
 var sprState = {};
 var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-var DESK = { '01': 1, '02': 1, '06': 1, '08': 1 };
+var DESK = { '01': 1, '02': 1, '06': 1, '08': 1, '11': 1 };
 
 /* 12~18초에 한 번, 한 명만. 우체통 · 탕비실 커피 테이블까지만 다녀온다 */
 var STROLL = { timer: null, busy: false };
@@ -3661,6 +3754,36 @@ if (teamFilter !== 'all' && !teamOf(teamFilter)) teamFilter = 'all';
 applyTeamFilter();
 renderRoad();
 wireRepOffice();
+
+/* 단골방 업로더 — 웹에서는 실행 파일을 켜 수 없어서 안내 시트만 연다 */
+(function wireUploader() {
+  var btn = document.getElementById('upBtn');
+  var back = document.getElementById('upBack');
+  var open = false;
+  function show() {
+    if (!back) return;
+    open = true;
+    back.classList.add('open');
+    var c = document.getElementById('upClose');
+    if (c) c.focus();
+  }
+  function hide() {
+    open = false;
+    if (back) back.classList.remove('open');
+    if (btn) btn.focus();
+  }
+  if (btn) btn.addEventListener('click', show);
+  var cl = document.getElementById('upClose');
+  if (cl) cl.addEventListener('click', hide);
+  var ok = document.getElementById('upOk');
+  if (ok) ok.addEventListener('click', hide);
+  if (back) back.addEventListener('click', function (ev) {
+    if (ev.target === ev.currentTarget) hide();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && open) hide();
+  });
+})();
 </script>
 <div class="toast" id="toast"></div>
 
