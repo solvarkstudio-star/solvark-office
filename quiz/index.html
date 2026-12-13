@@ -2621,9 +2621,12 @@
     return CHAN;
   }
   function sendRoom(msg) {
+    msg.room = roomCode(); msg.src = MYID; msg.t = Date.now();
+    if (msg.kind === "live") {
+      try { localStorage.setItem("siwon_quiz_live", JSON.stringify(msg)); } catch (e) {}
+    }
     var c = chan();
     if (!c || !c.postMessage) return;
-    msg.room = roomCode(); msg.src = MYID;
     try { c.postMessage(msg); } catch (e) {}
   }
   function onRoomMsg(ev) {
@@ -2699,10 +2702,13 @@
   }
   function paintWatch() {
     var fresh = LIVE && (Date.now() - LIVE_T < 45000 && LIVE.src !== MYID);
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem("siwon_quiz_live") || "null"); } catch (e) { saved = null; }
+    var L = fresh ? LIVE : ((saved && saved.qText) ? saved : null);
     elCat.textContent = "👀 관전 · 방 " + roomCode();
     var html = '<section class="card"><div class="case-row"><span class="chal-tag">👀 관전 모드</span>' +
       '<span class="cat-chip">방 ' + roomCode() + '</span></div>';
-    if (!fresh) {
+    if (!L) {
       var logs = getObjArr(K_R.log), lastB = logs.length ? logs[logs.length - 1] : null;
       var dlogs = getObjArr(K_D.log), lastD = dlogs.length ? dlogs[dlogs.length - 1] : null;
       html += '<div class="done"><div class="big">📡</div><h2>아직 연결된 화면이 없어</h2>' +
@@ -2719,33 +2725,40 @@
         '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
       main.innerHTML = html; bindActs(); paintChrome(); return;
     }
-    var s = LIVE.scores || [];
+    var s = L.scores || [];
+    if (!fresh) {
+      var t = "";
+      try { t = new Date(L.t).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }); } catch (e) { t = ""; }
+      html += '<div class="rline"><span class="rf">📡</span><span>실시간 연결은 없어. <b>' + esc(t) + '</b>에 남은 마지막 화면이야.</span></div>';
+    }
     html += '<div class="bhud">' + sideHtml(s[0], "me") + '<div class="bvs">VS</div>' + sideHtml(s[1], "foe") + '</div>';
-    html += '<div class="btaunt"><span class="who">' + esc(LIVE.who || "") + '</span><span>' +
-      (LIVE.done ? "대결이 끝났어!" : "지금 " + LIVE.q + "/" + LIVE.total + " 문제째야") + '</span></div>';
-    if (LIVE.qText) {
-      html += '<div class="watchq"><span class="wq-label">' + esc(LIVE.qSub || "") + '</span>' +
-        '<div class="wq">' + esc(LIVE.qText) + '</div></div>';
+    html += '<div class="btaunt"><span class="who">' + esc(L.who || "") + '</span><span>' +
+      (L.done ? "대결이 끝났어!" : "지금 " + L.q + "/" + L.total + " 문제째야") + '</span></div>';
+    if (L.qText) {
+      html += '<div class="watchq"><span class="wq-label">' + esc(L.qSub || "") + '</span>' +
+        '<div class="wq">' + esc(L.qText) + '</div></div>';
     }
-    if (LIVE.last) {
-      html += '<div class="bubble ' + (LIVE.last.ok ? "good" : "bad") + '"><span class="bl">' +
-        (LIVE.last.ok ? "정답!" : "이번엔 아쉬움") + '</span>' + esc(LIVE.last.phrase || "") + '</div>';
+    if (L.last) {
+      html += '<div class="bubble ' + (L.last.ok ? "good" : "bad") + '"><span class="bl">' +
+        (L.last.ok ? "정답!" : "이번엔 아쉬움") + '</span>' + esc(L.last.phrase || "") + '</div>';
     }
-    html += '<p class="sec-title">응원 보내기</p><div class="drow">';
-    var CH2 = ["👏 잘했어!", "🔥 멋지다!", "💪 계속 가자!", "🦷 양치하고 자자!"];
-    for (var k = 0; k < CH2.length; k++) {
-      html += '<button class="dbtn" type="button" data-cheer="' + k + '">' + CH2[k] + '</button>';
+    if (fresh) {
+      html += '<p class="sec-title">응원 보내기</p><div class="drow">';
+      var CH2 = ["👏 잘했어!", "🔥 멋지다!", "💪 계속 가자!", "🦷 양치하고 자자!"];
+      for (var k = 0; k < CH2.length; k++) {
+        html += '<button class="dbtn" type="button" data-cheer="' + k + '">' + CH2[k] + '</button>';
+      }
+      html += '</div>';
     }
-    html += '</div>';
     html += '<div class="sheet-actions"><button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
     main.innerHTML = html;
     bindActs();
     var cs = main.querySelectorAll("[data-cheer]");
     for (var c = 0; c < cs.length; c++) {
       cs[c].addEventListener("click", function (ev) {
-        var t = CH2[parseInt(ev.currentTarget.getAttribute("data-cheer"), 10)];
-        sendRoom({ kind: "cheer", text: t });
-        toast("응원 보냈어 " + t);
+        var tx = CH2[parseInt(ev.currentTarget.getAttribute("data-cheer"), 10)];
+        sendRoom({ kind: "cheer", text: tx });
+        toast("응원 보냈어 " + tx);
       });
     }
     paintChrome();
