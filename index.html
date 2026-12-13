@@ -3569,13 +3569,24 @@ function showCallBub(no) {
   if (who) who.textContent = no + ' ' + e.name + ' · 부름';
   if (txt) txt.textContent = body ? ('네, 사장님 — “' + body + '” 바로 할게요.') : '네 사장님, 부르셨어요?';
   if (hint) { hint.textContent = '잠시 뒤 자리로 돌아갑니다 · [자리로] 누르면 바로 복귀'; hint.hidden = false; }
-  callBubEl.style.left = CEO_SEAT.stopX + '%';
   callBubEl.style.top = CEO_SEAT.stopY + '%';
   callBubEl.style.setProperty('--lift', (walkerEl.offsetHeight + 6) + 'px');
-  callBubEl.style.setProperty('--tail', '50%');
   callBubEl.classList.add('on');
-  placeBubble(callBubEl);
+  placeCallBubble();
   UP.on = true;
+}
+
+/* 부르는 말풍선은 👔 사장님 자리를 가리지 않게 걸어온 직원 옆으로 붙인다 */
+function placeCallBubble() {
+  var st = document.getElementById('stage');
+  if (!st || !callBubEl) return;
+  var w = st.clientWidth, bw = callBubEl.offsetWidth;
+  if (!w || !bw) return;
+  var anchor = w * CEO_SEAT.stopX / 100;
+  var leftEdge = Math.max(Math.min(anchor + 18, w - bw - 6), 4);
+  callBubEl.style.left = ((leftEdge + bw / 2) / w * 100).toFixed(2) + '%';
+  var tail = ((anchor + 12 - leftEdge) / bw) * 100;
+  callBubEl.style.setProperty('--tail', Math.max(7, Math.min(40, tail)).toFixed(1) + '%');
 }
 
 function hideCallBub() {
@@ -3785,7 +3796,7 @@ function wireRepOffice() {
     }
     if (callBubEl && callBubEl.classList.contains('on')) {
       callBubEl.style.setProperty('--lift', (walkerEl.offsetHeight + 6) + 'px');
-      placeBubble(callBubEl);
+      placeCallBubble();
     }
   });
 
