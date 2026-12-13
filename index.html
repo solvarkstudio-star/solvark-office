@@ -1542,12 +1542,12 @@
           <input id="repText" type="text" maxlength="90" placeholder="예: 12/16(화) 14시 크몽 심사 결과 확인">
           <button type="button" id="repAddBtn">추가</button>
         </div>
-        <div class="repfoot">추가하면 그 직원이 바로 걸어옵니다. 확인한 보고는 이 브라우저에 남습니다.</div>
+        <div class="repfoot">추가하면 그 직원이 사장님 앞 대기 줄로 걸어 나옵니다. 확인한 보고는 이 브라우저에 남습니다.</div>
       </div>
     </div>
     <div class="sheet-acts">
       <button type="button" class="act primary" id="repGo">🚶 걸어오게 하기</button>
-      <button type="button" class="act" id="repReset">처음 5건으로 되돌리기</button>
+      <button type="button" class="act" id="repReset">처음 7건으로 되돌리기</button>
     </div>
   </div>
 </div>
@@ -3578,7 +3578,7 @@ function resetReports() {
   setLS(REP_IDX_KEY, '[]');
   renderRepPanel();
   syncQueue();
-  callToast('처음 5건으로 되돌렸어요');
+  callToast('처음 7건으로 되돌렸어요');
 }
 
 /* ---------- 걷기 ---------- */
