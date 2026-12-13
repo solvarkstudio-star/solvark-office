@@ -1256,6 +1256,14 @@
           <div class="walk-flip"><div class="walk-body" id="walkBody"></div></div>
           <span class="walk-no" id="walkNo">05</span>
         </div>
+        <div class="rbub callbub" id="callBub" role="status" aria-live="polite">
+          <div class="rbub-who" id="callWho"></div>
+          <div class="rbub-text" id="callText"></div>
+          <div class="rbub-acts" id="callBubActs">
+            <button type="button" id="callBackBtn">자리로</button>
+          </div>
+          <div class="rbub-hint" id="callBubHint" hidden></div>
+        </div>
         <div class="rbub" id="repBub" role="status" aria-live="polite">
           <div class="rbub-who" id="rbubWho"></div>
           <div class="rbub-text" id="rbubText"></div>
@@ -2378,7 +2386,7 @@ function buildStage() {
   EMP.forEach(function (e) {
     if (statusOf(e.no) === 'active' && BUBBLE[e.no]) say(e.no, BUBBLE[e.no], 0);
   });
-  nextStroll(9000);
+  /* 산책 타이머 없음 — 평소엔 전원 제자리, 부르거나 보고할 때만 나온다 */
 }
 
 /* 상태 점 · 근무/대기 표시 */
@@ -2397,14 +2405,10 @@ var sprState = {};
 var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 var DESK = { '01': 1, '02': 1, '06': 1, '08': 1 };
 
-/* 12~18초에 한 번, 한 명만. 우체통 · 탕비실 커피 테이블까지만 다녀온다 */
-var STROLL = { timer: null, busy: false };
-var STROLL_SPOT = {
-  mail: { x: 79.3, y: 88.6 },
-  lounge: { x: 20.6, y: 83.4 }
-};
-var STROLLER = { '08': 'mail', '03': 'lounge', '06': 'lounge', '10': 'lounge' };
+/* 평소에는 아무도 자리를 뜨지 않는다.
+   걷는 순간은 두 가지뿐 — (1) 부를 때 (2) 보고 받을 때. 둘 다 아래 사장님 자리 흐름에서 처리한다. */
 
+/* 자리 캐릭터를 지정 좌표로 (dur=0이면 그 자리에서 즉시) */
 function sprAt(no, x, y, dur, cb) {
   var s = SPR[no], st = sprState[no];
   if (!s || !st) return;
@@ -2424,59 +2428,14 @@ function sprAt(no, x, y, dur, cb) {
   if (cb) st.timer = window.setTimeout(cb, d + 60);
 }
 
-function walkDur(x1, y1, x2, y2) {
-  var dist = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
-  return Math.round(Math.min(6200, Math.max(2400, 260 + dist * 130)));
-}
-
-function nextStroll(delay) {
-  if (REDUCE) return;
-  window.clearTimeout(STROLL.timer);
-  var d = (typeof delay === 'number') ? delay : (12000 + Math.random() * 6000);
-  STROLL.timer = window.setTimeout(tryStroll, d);
-}
-
-function tryStroll() {
-  if (STROLL.busy || openNo || document.hidden || document.querySelector('.backdrop.open')) {
-    nextStroll(5000);
-    return;
-  }
-  var pool = [];
-  for (var no in STROLLER) {
-    var st = sprState[no];
-    if (st && !st.paused && !SPR[no].classList.contains('out')) pool.push(no);
-  }
-  if (!pool.length) { nextStroll(); return; }
-  var pick = pool[Math.floor(Math.random() * pool.length)];
-  var sst = sprState[pick];
-  var spot = STROLL_SPOT[STROLLER[pick]];
-  if (!spot) { nextStroll(); return; }
-  STROLL.busy = true;
-  sprAt(pick, spot.x, spot.y, walkDur(sst.x, sst.y, spot.x, spot.y), function () {
-    window.setTimeout(function () {
-      var st2 = sprState[pick];
-      if (!st2) { STROLL.busy = false; nextStroll(); return; }
-      sprAt(pick, st2.ax, st2.ay, walkDur(st2.x, st2.y, st2.ax, st2.ay), function () {
-        STROLL.busy = false;
-        nextStroll();
-      });
-    }, 3200 + Math.random() * 1800);
-  });
-}
-
 function sprAway(no, away) {
   var s = SPR[no], st = sprState[no];
   if (!s) return;
   s.classList.toggle('away', !!away);
   if (!st) return;
   st.paused = !!away;
-  if (away) {
-    window.clearTimeout(st.timer);
-    STROLL.busy = false;
-    sprAt(no, st.ax, st.ay, 0);
-  } else {
-    nextStroll(2400 + Math.random() * 3000);
-  }
+  window.clearTimeout(st.timer);
+  if (away) sprAt(no, st.ax, st.ay, 0);
 }
 
 /* ============================================================
@@ -3075,7 +3034,7 @@ function setHint(html, warn) {
   el.classList.toggle('warn', !!warn);
 }
 
-var HINT_DEFAULT = '직원 칩을 누르거나, 번호(<b>9번</b>)·이름(<b>럭스제이</b>)을 적으면 그 직원이 잡혀요. 다 적으면 <b>문장 복사</b> → <b>방 열기</b> → Ctrl+V.';
+var HINT_DEFAULT = '직원 칩을 누르거나 번호(<b>11번</b>)·이름(<b>카피</b>)을 적으면 그 직원이 <b>사장님 앞으로 걸어옵니다</b>. 평소엔 전원 제자리에 있어요. 다 적으면 <b>문장 복사</b> → <b>방 열기</b> → Ctrl+V.';
 
 function applyPick() {
   EMP.forEach(function (e) {
@@ -3092,7 +3051,7 @@ function applyPick() {
   }
 }
 
-function paintMatch(no, raw) {
+function paintMatch(no, raw, quiet) {
   var card = document.getElementById('matchCard');
   var open = document.getElementById('mOpen');
   if (!card || !open) return;
@@ -3119,13 +3078,14 @@ function paintMatch(no, raw) {
   open.classList.remove('dim');
   open.setAttribute('aria-disabled', 'false');
   applyPick();
+  if (!quiet) callupAsk(e.no, raw);
 }
 
-function refreshCall() {
+function refreshCall(quiet) {
   var input = document.getElementById('cmdInput');
   if (!input) return;
   var no = findEmp(input.value) || pickedNo;
-  paintMatch(no, input.value);
+  paintMatch(no, input.value, quiet);
 }
 
 function buildChips() {
@@ -3274,7 +3234,7 @@ function drawerCopy() {
       else callToast('먼저 직원을 고르거나 번호·이름을 적어 주세요');
     }
   });
-  refreshCall();
+  refreshCall(true);
   setHint();
   if (!SR) {
     var mb = document.getElementById('micBtn');
@@ -3548,17 +3508,18 @@ function showRepBubble(r) {
 }
 
 /* 좁은 화면에서도 말풍선이 무대 밖으로 잘리지 않게 가운데를 옮긴다 */
-function placeBubble() {
+function placeBubble(el) {
+  el = el || bubEl;
   var st = document.getElementById('stage');
-  if (!st || !bubEl) return;
+  if (!st || !el) return;
   var w = st.clientWidth;
-  var bw = bubEl.offsetWidth;
+  var bw = el.offsetWidth;
   if (!w || !bw) return;
   var cx = w * CEO_SEAT.stopX / 100;
   var left = Math.min(Math.max(cx, bw / 2 + 4), Math.max(w - bw / 2 - 4, bw / 2 + 4));
-  bubEl.style.left = (left / w * 100).toFixed(2) + '%';
+  el.style.left = (left / w * 100).toFixed(2) + '%';
   var tail = ((cx - (left - bw / 2)) / bw) * 100;
-  bubEl.style.setProperty('--tail', Math.max(12, Math.min(88, tail)).toFixed(1) + '%');
+  el.style.setProperty('--tail', Math.max(12, Math.min(88, tail)).toFixed(1) + '%');
 }
 function hideRepBubble() {
   if (!bubEl) return;
@@ -3567,6 +3528,132 @@ function hideRepBubble() {
   if (acts) acts.hidden = false;
   var hint = document.getElementById('rbubHint');
   if (hint) { hint.hidden = true; hint.textContent = ''; }
+}
+
+/* ---------- 부를 때만 사장님 앞으로 (call-up) ---------- */
+var callBubEl = null;
+var UP = { no: null, want: null, raw: '', on: false, settle: null, wait: null, back: null };
+var CALL_HOLD_MS = 12000;
+
+/* 부른 말에서 직원 이름·번호·매칭 키워드를 덜어내고 짧게 — 부르기만 했으면 빈 값 */
+function callBody(e, raw) {
+  var body = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (e && e.name) body = body.split(e.name).join(' ');
+  var kws = (e && KW[e.no]) ? KW[e.no] : [];
+  for (var i = 0; i < kws.length; i++) {
+    if (kws[i] && kws[i].length >= 2) body = body.split(kws[i]).join(' ');
+  }
+  body = body.replace(/\s+/g, ' ').trim().replace(/^\d{1,2}\s*번\s*/, '').replace(/^[,.·:\-]\s*/, '').trim();
+  if (body.length < 3) return '';
+  if (body.length > 44) body = body.slice(0, 44).replace(/\s+\S*$/, '') + '…';
+  return body;
+}
+
+function showCallBub(no) {
+  if (!callBubEl) return;
+  var e = emp(no) || { name: '직원 ' + no, ac: '#FF5A5F' };
+  var body = callBody(e, UP.raw);
+  callBubEl.style.setProperty('--ac', e.ac || '#FF5A5F');
+  var who = document.getElementById('callWho');
+  var txt = document.getElementById('callText');
+  var hint = document.getElementById('callBubHint');
+  if (who) who.textContent = no + ' ' + e.name + ' · 부름';
+  if (txt) txt.textContent = body ? ('네, 사장님 — “' + body + '” 바로 할게요.') : '네 사장님, 부르셨어요?';
+  if (hint) { hint.textContent = '잠시 뒤 자리로 돌아갑니다 · [자리로] 누르면 바로 복귀'; hint.hidden = false; }
+  callBubEl.style.left = CEO_SEAT.stopX + '%';
+  callBubEl.style.top = CEO_SEAT.stopY + '%';
+  callBubEl.style.setProperty('--lift', (walkerEl.offsetHeight + 6) + 'px');
+  callBubEl.style.setProperty('--tail', '50%');
+  callBubEl.classList.add('on');
+  placeBubble(callBubEl);
+  UP.on = true;
+}
+
+function hideCallBub() {
+  if (callBubEl) callBubEl.classList.remove('on');
+  UP.on = false;
+}
+
+function callupHold() {
+  window.clearTimeout(UP.back);
+  UP.back = window.setTimeout(function () { if (UP.no) callupSendHome(UP.no); }, CALL_HOLD_MS);
+}
+
+function callupStart(no) {
+  if (!emp(no) || !walkerEl) return;
+  UP.no = no;
+  UP.on = false;
+  walkerSet({ no: no });
+  walkTo(CEO_SEAT.stopX, CEO_SEAT.stopY, function () {
+    if (UP.no !== no) return;
+    showCallBub(no);
+    callupHold();
+  });
+}
+
+function callupSendHome(no, cb) {
+  window.clearTimeout(UP.back);
+  hideCallBub();
+  var sp = SPOT[no] || SPOT['01'];
+  walkTo((sp.x + sp.w / 2) / IMG_W * 100, (sp.y + sp.h) / IMG_H * 100, function () {
+    repLater(function () {
+      if (UP.no === no) {
+        walkerEl.classList.remove('show', 'moving', 'flip');
+        sprAway(no, false);
+        UP.no = null;
+        UP.on = false;
+      }
+      if (cb) cb();
+    }, 130);
+  });
+}
+
+/* 보고 흐름이 시작되면 부름은 즉시 정리 — 걷는 사람은 한 명뿐 */
+function callupAbort() {
+  window.clearTimeout(UP.settle);
+  window.clearTimeout(UP.wait);
+  window.clearTimeout(UP.back);
+  UP.want = null;
+  hideCallBub();
+  if (!UP.no) return;
+  var no = UP.no;
+  UP.no = null;
+  var st = sprState[no];
+  if (st) sprAt(no, st.ax, st.ay, 0);
+  if (SPR[no]) SPR[no].classList.remove('moving');
+  if (walkerEl) walkerEl.classList.remove('show', 'moving', 'flip');
+  sprAway(no, false);
+}
+
+function callupTry() {
+  var no = UP.want;
+  if (!no) return;
+  if (repBusy) {
+    window.clearTimeout(UP.wait);
+    UP.wait = window.setTimeout(callupTry, 700);
+    return;
+  }
+  if (UP.no === no) { showCallBub(no); callupHold(); return; }
+  if (UP.no) {
+    var prev = UP.no;
+    UP.want = null;
+    callupSendHome(prev, function () { UP.want = no; callupTry(); });
+    return;
+  }
+  callupStart(no);
+}
+
+/* 부름 요청 — 같은 사람이면 말만 새로, 다른 사람이면 앞사람 먼저 자리로 */
+function callupAsk(no, raw) {
+  if (!no || !emp(no) || !walkerEl) return;
+  if (raw != null) UP.raw = raw;
+  if (UP.no === no) {
+    if (UP.on) { showCallBub(no); callupHold(); }
+    return;
+  }
+  UP.want = no;
+  window.clearTimeout(UP.settle);
+  UP.settle = window.setTimeout(callupTry, 520);
 }
 
 function startReportFlow(onlyId) {
@@ -3581,6 +3668,7 @@ function startReportFlow(onlyId) {
     if (!pend.length) { callToast('확인할 보고가 없어요 — 사장님 자리에서 새 보고를 추가할 수 있어요'); return; }
     repQueue = pend.map(function (x) { return x.id; });
   }
+  callupAbort();
   repClearTimers();
   closeRepPanel();
   nextReport();
@@ -3613,6 +3701,7 @@ function walkerHome(r) {
         repCurrent = null;
         var left = repPending().length;
         callToast(left ? ('보고 끝 — 남은 ' + left + '건은 📢로 다시 부르면 와요') : '보고 다 받았어요. 수고했어요!');
+        if (UP.want) repLater(callupTry, 300);
       }
     }, 140);
   });
@@ -3672,7 +3761,11 @@ function wireRepOffice() {
   walkerEl = document.getElementById('walker');
   walkBodyEl = document.getElementById('walkBody');
   bubEl = document.getElementById('repBub');
+  callBubEl = document.getElementById('callBub');
   if (!walkerEl || !walkBodyEl || !bubEl) return;
+
+  var cback = document.getElementById('callBackBtn');
+  if (cback) cback.addEventListener('click', function () { if (UP.no) callupSendHome(UP.no); });
 
   setStageScale();
   window.addEventListener('resize', function () {
@@ -3680,6 +3773,10 @@ function wireRepOffice() {
     if (bubEl.classList.contains('on')) {
       bubEl.style.setProperty('--lift', (walkerEl.offsetHeight + 6) + 'px');
       placeBubble();
+    }
+    if (callBubEl && callBubEl.classList.contains('on')) {
+      callBubEl.style.setProperty('--lift', (walkerEl.offsetHeight + 6) + 'px');
+      placeBubble(callBubEl);
     }
   });
 
