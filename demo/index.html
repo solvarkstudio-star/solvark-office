@@ -467,9 +467,9 @@
     table.price tr { display: block; padding: 14px 16px; border-top: 1px solid var(--line); }
     table.price tr:first-child { border-top: 0; }
     table.price tr.hl { background: var(--accent-soft); }
-    table.price td { border: 0; padding: 0; background: transparent !important; }
+    table.price td { display: block; border: 0; padding: 0; background: transparent !important; }
     table.price td.name { font-size: 15px; }
-    table.price td.name small { display: inline; margin-left: 6px; font-size: 10.5px; }
+    table.price td.name small { display: inline; margin-left: 6px; font-size: 10.5px; color: var(--muted); }
     table.price td.what { margin-top: 3px; font-size: 12px; }
     table.price td.num { display: inline-block; width: 33%; margin-top: 10px; font-size: 10px; color: var(--muted); vertical-align: top; }
     table.price td.num::before { content: attr(data-l); display: block; font-size: 9.5px; letter-spacing: .08em; font-weight: 800; color: var(--muted); }
