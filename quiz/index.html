@@ -610,7 +610,7 @@
     border:1px solid rgba(255,215,110,.75);animation:bubPop .4s cubic-bezier(.2,1.4,.4,1)}
 
   /* ---- 웃긴 대사 말풍선 ---- */
-  .funpop{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px) scale(.94);
+  .funpop{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px) scale(.94);
     z-index:70;display:none;align-items:flex-start;gap:8px;max-width:calc(100% - 22px);width:max-content;
     padding:11px 14px 12px;border-radius:18px 18px 18px 6px;
     background:linear-gradient(160deg,#fff6e2,#ffe6c9);color:#3a2400;font-family:Jua,sans-serif;font-size:14px;
@@ -3587,7 +3587,8 @@
       '<div class="case-row"><span class="chal-tag">🏁 라운드 ' + (D.round || 1) + ' 끝</span>' +
       '<span class="cat-chip">' + D.len + '문제</span>' +
       '<span data-net class="netbadge">' + netLabel() + '</span></div>' +
-      '<div class="crown">👑 ' + (tie ? "공동 1등! " : "") + esc(top.name) + " 1등! · " + top.sc + "점</div>" +
+      '<div class="crown">👑 ' + (tie ? "공동 1등! " + esc(top.name) + " · " + esc(rk[1].name) : esc(top.name) + " 1등!") +
+      " · " + top.sc + "점</div>" +
       '<div class="ranklist">';
     for (var i = 0; i < rk.length; i++) {
       html += '<div class="rkrow' + (i === 0 ? " top" : "") + '"><span class="rkmed">' + medal(i) + '</span>' +
