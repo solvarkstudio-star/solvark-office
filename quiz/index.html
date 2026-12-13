@@ -506,6 +506,29 @@
   .hpick .pk .pn{display:block;font-family:Jua,sans-serif;font-size:13.5px;line-height:1.25}
   .hpick .pk .pd{display:block;font-size:10.5px;color:var(--soft);line-height:1.35;word-break:keep-all;margin-top:2px}
 
+  .launchrow{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .rival-launch.duo{border-color:rgba(61,220,151,.55);
+    background:linear-gradient(100deg,rgba(61,220,151,.24),rgba(90,200,250,.18)),var(--card2)}
+  .bside.turn{border-color:rgba(255,200,87,.8);box-shadow:0 0 0 2px rgba(255,200,87,.2)}
+
+  .livepill{position:fixed;left:50%;transform:translate(-50%,18px);bottom:calc(58px + env(safe-area-inset-bottom));
+    z-index:45;display:none;align-items:center;gap:7px;padding:9px 14px;border-radius:99px;
+    background:rgba(19,27,52,.97);border:1px solid rgba(61,220,151,.55);color:var(--ink);font-size:12px;
+    box-shadow:0 10px 26px rgba(0,0,0,.45);cursor:pointer;max-width:calc(100% - 26px);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .livepill.show{display:flex}
+  .livepill .dot{width:8px;height:8px;border-radius:99px;background:var(--mint);box-shadow:0 0 8px var(--mint);flex:0 0 auto}
+  .livepill .go{color:var(--mint);font-family:Jua,sans-serif;flex:0 0 auto}
+  .cheerpop{position:fixed;left:50%;transform:translate(-50%,-14px);top:calc(10px + env(safe-area-inset-top));
+    z-index:80;display:none;align-items:center;gap:7px;padding:11px 15px;border-radius:16px;max-width:calc(100% - 26px);
+    background:linear-gradient(160deg,#fff3d6,#ffe0bd);color:#3a2400;font-family:Jua,sans-serif;font-size:14px;
+    border:1px solid #ffc857;box-shadow:0 14px 34px rgba(0,0,0,.35);word-break:keep-all}
+  .cheerpop.show{display:flex;animation:bubPop .3s cubic-bezier(.2,1.5,.4,1)}
+  .cheerpop .cp{flex:0 0 auto;font-size:11px;background:rgba(0,0,0,.08);padding:3px 7px;border-radius:99px}
+  .watchq{margin:0 0 10px;padding:12px 13px;border-radius:16px;background:var(--card3);border:1px solid var(--line)}
+  .watchq .wq-label{display:block;font-family:Galmuri11,monospace;font-size:10px;letter-spacing:.06em;color:var(--dim);margin-bottom:4px}
+  .watchq .wq{font-family:Jua,sans-serif;font-size:16px;line-height:1.45;word-break:keep-all}
+
   /* ---- dance ---- */
   .dance-card{width:100%;max-width:400px;border-radius:24px;padding:20px 18px 16px;
     background:radial-gradient(120% 90% at 50% 0%,rgba(255,138,194,.34),transparent 62%),
@@ -554,8 +577,12 @@
     <button class="challenge" id="btnChallenge" type="button">⚔️ 오늘의 10문제 챌린지
       <span class="sub2">쉬움1·어려움5·심화3·보스1</span></button>
 
-    <button class="rival-launch" id="btnRival" type="button">⚔️ 라이벌 8인 대결
-      <span class="sub2">10문제 · 힌트 카드 3장 · 이기면 칭호</span></button>
+    <div class="launchrow">
+      <button class="rival-launch" id="btnRival" type="button">⚔️ 라이벌 8인 대결
+        <span class="sub2">10문제 · 이기면 칭호</span></button>
+      <button class="rival-launch duo" id="btnDuo" type="button">👥 엄마랑 같이 풀기
+        <span class="sub2">한 화면 2인 · 관전</span></button>
+    </div>
 
     <div class="meta">
       <span class="left" id="randLine">⚡ 표준+고난도 · 남은 <b>0</b>개</span>
@@ -580,6 +607,8 @@
   <p class="note" id="note"></p>
 </div>
 
+<div id="livePill" class="livepill"></div>
+<div id="cheerPop" class="cheerpop"></div>
 <audio id="bgm" loop preload="none"></audio>
 <audio id="sfxOk" src="sfx-ok.mp3" preload="auto"></audio>
 <audio id="sfxUp" src="sfx-up.mp3" preload="auto"></audio>
@@ -1107,6 +1136,8 @@
     paintFilters();
     if (view === "rivals") { paintRivals(); return; }
     if (view === "hint") { paintHintPick(); return; }
+    if (view === "duoSetup") { paintDuoSetup(); return; }
+    if (view === "watch") { paintWatch(); return; }
     if (view === "main") {
       if (cur < 0) cur = nextIndex();
       if (cur < 0) { paintEmpty(); return; }
@@ -1135,11 +1166,13 @@
     if (view === "main") elCat.textContent = catLine;
     else if (view === "challenge") elCat.textContent = "⚔️ 챌린지 " + (qp + 1) + "/" + queue.length + " · " + groupName(p[1]);
     else if (view === "battle" && B) elCat.textContent = "⚔️ " + RIVALS[B.r].nm + " · " + (qp + 1) + "/10";
+    else if (view === "duo" && D) elCat.textContent = "👥 같이 풀기 · " + (qp + 1) + "/10";
     else elCat.textContent = (view === "review" ? "오답 복습(복수전) · " : "⭐ 꿀잼 · ") + groupName(p[1]);
 
     var lv3 = levelOf3(i);
     var html = '<section class="card" id="card">';
     if (view === "battle" && B) html += battleTopHtml() + cardBarHtml();
+    if (view === "duo" && D) html += duoTopHtml();
     if (view === "challenge" && CH && queue.length) {
       var pc = Math.round((qp / queue.length) * 100);
       html += '<div class="ctop"><span class="chal-tag">⚔️ 10문제</span>' +
@@ -1156,7 +1189,7 @@
     if (t === 0 || t === 4) {
       if (t === 4 && p[7]) html += '<div class="pic">' + p[7] + "</div>";
       html += '<h2 class="q">' + esc(p[3]) + "</h2>";
-      if (p[7] && t === 0 && view !== "battle") html += '<button class="hint-free" type="button" id="btnFreeHint">🔦 힌트 콕!</button><div class="hint" id="freeHint" hidden></div>';
+      if (p[7] && t === 0 && view !== "battle" && view !== "duo") html += '<button class="hint-free" type="button" id="btnFreeHint">🔦 힌트 콕!</button><div class="hint" id="freeHint" hidden></div>';
       html += '<div class="opts" id="opts">';
       for (var k = 0; k < p[4].length; k++) {
         html += '<button class="opt" type="button" data-i="' + k + '"><span class="badge">' + (LABELS[k] || "?") +
@@ -1168,7 +1201,7 @@
       html += actionBarHtml();
     } else if (t === 5) {
       html += '<h2 class="q">' + esc(p[3]) + "</h2>";
-      if (view !== "battle") html += '<div class="hint-stack" id="freeStack"></div>';
+      if (view !== "battle" && view !== "duo") html += '<div class="hint-stack" id="freeStack"></div>';
       html += '<div class="opts" id="opts">';
       for (var k5 = 0; k5 < p[4].length; k5++) {
         html += '<button class="opt" type="button" data-i="' + k5 + '"><span class="badge">' + (LABELS[k5] || "?") +
@@ -1216,10 +1249,11 @@
       fh.style.display = "none";
     });
     if (t === 1 || t === 2) { if (view === "battle") paintBattleInput(i); else paintHints(i); }
-    if (t === 5 && view !== "battle") paintFreeHints(i);
+    if (t === 5 && view !== "battle" && view !== "duo") paintFreeHints(i);
     if (t === 3) paintPlay(i);
     if (view === "battle" && B) bindCards(i);
     bindRate(i);
+    if (view === "battle" || view === "duo") broadcastLive();
   }
 
   function rateRow(i) {
@@ -1356,6 +1390,7 @@
     st.attempts++;
     if (btns[k]) { btns[k].classList.add("wrong"); btns[k].setAttribute("disabled", "disabled"); }
     if (view === "battle") { battleMiss(i, k); return; }
+    if (view === "duo") { duoMiss(i, k); return; }
     if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
     addWrong(i);
     paintChrome();
@@ -1417,6 +1452,7 @@
     sparkle();
     hideBar();
     if (view === "battle" && B) { battleTurn(i, true); battlePanel(i, true, ""); }
+    else if (view === "duo" && D) { duoMark(true); duoPanel(i, true); }
     else answerPanel(i, false);
     paintChrome(); paintFilters();
   }
@@ -1656,7 +1692,7 @@
 
   /* ================= navigation ================= */
   function nextLabel() {
-    if (view === "battle") return qp + 1 >= queue.length ? "결과 보기 🏁" : "다음 문제로 Go! 🚀";
+    if (view === "battle" || view === "duo") return qp + 1 >= queue.length ? "결과 보기 🏁" : "다음 문제로 Go! 🚀";
     if (view !== "main") return qp + 1 >= queue.length ? "끝내기 →" : "다음 문제로 Go! 🚀";
     return "다음 문제로 Go! 🚀";
   }
@@ -1684,6 +1720,7 @@
   function skip() {
     if (st.answered) return;
     if (view === "battle") { battleSkip(); return; }
+    if (view === "duo") { duoSkip(); return; }
     st.answered = true; st.locked = true;
     if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
     if (view === "main") { if (cur >= 0) complete(cur); cur = nextIndex(); render(); top(); }
@@ -2040,8 +2077,11 @@
   }
 
   /* ---- 힌트 카드 3장 고르기 ---- */
+  var HINT_TAUNT = "";
+
   function openHintPick(ri) {
     HINT_RIVAL = ri; PICK = []; view = "hint"; queue = []; qp = 0;
+    HINT_TAUNT = rlLine("taunt");
     closeSheet(); render(); top();
   }
 
@@ -2053,7 +2093,7 @@
     var html = '<section class="card">' +
       '<div class="case-row"><span class="chal-tag">🥊 대결 준비</span><span class="cat-chip">' + esc(rv.strong) + ' 특기</span></div>' +
       '<div class="vswrap"><span class="vsface">🧒</span><span class="vsbig">VS</span><span class="vsface">' + rv.ico + '</span></div>' +
-      '<div class="bubble foe big"><span class="bl">' + esc(rv.nm) + '</span>' + esc(rlLine("taunt")) + '</div>' +
+      '<div class="bubble foe big"><span class="bl">' + esc(rv.nm) + '</span>' + esc(HINT_TAUNT) + '</div>' +
       '<h2 class="q" style="font-size:18px;margin-bottom:5px">내 무기를 ' + need + '장 골라!</h2>' +
       '<p style="margin:0 0 11px;font-size:12.5px;line-height:1.55;color:var(--soft);word-break:keep-all">힌트는 부끄러운 게 아니라 전략이야. 대결이 시작되면 카드 한 장을 딱 한 번씩 쓸 수 있어.</p>' +
       '<div class="hpick">';
@@ -2293,6 +2333,7 @@
     var hit = Math.random() < rivalChance(i, q);
     B.rres[q] = hit ? 1 : 0;
     if (hit) B.rivalScore++;
+    paintHud();
   }
 
   function battleMiss(i, k) {
@@ -2313,6 +2354,7 @@
     for (j = 0; j < btns.length; j++) btns[j].setAttribute("disabled", "disabled");
     var hb = document.getElementById("hintBox");
     if (hb) { hb.hidden = true; hb.innerHTML = ""; }
+    hideBar();
     battleTurn(i, false);
     battlePanel(i, false, "");
     paintChrome(); paintFilters();
@@ -2378,6 +2420,7 @@
       addWrong(i);
     }
     bumpLevel();
+    hideBar();
     battleTurn(i, ok);
     var ir = document.getElementById("inputRow"); if (ir) ir.innerHTML = "";
     var hb = document.getElementById("hintBox"); if (hb) hb.hidden = true;
@@ -2525,6 +2568,10 @@
   }
 
   function actionBarHtml() {
+    if (view === "duo" && D) {
+      return '<div class="actions" id="actionBar"><span class="spacer"></span>' +
+        '<button class="btn link" id="btnSkip" type="button">이번 문제 넘기기 🙈</button></div>';
+    }
     if (view === "battle" && B) {
       return '<div class="actions" id="actionBar"><span class="spacer"></span>' +
         '<button class="btn link" id="btnSkip" type="button">이번 문제는 넘어갈래 🙈</button></div>';
@@ -2543,6 +2590,325 @@
     document.getElementById("ansInput").addEventListener("keydown", function (ev) {
       if (ev.key === "Enter") { ev.preventDefault(); battleCheck(i); }
     });
+  }
+
+  /* ================= 👥 엄마랑 같이 풀기 · 방 번호 관전 ================= */
+  var K_D = { log: "siwon_quiz_duo_log", room: "siwon_quiz_room" };
+  var D = null, MYID = "p" + Math.floor(Math.random() * 1e9).toString(36);
+  var ROOM = "", CHAN = null, LIVE = null, LIVE_T = 0;
+
+  function roomCode() {
+    if (!ROOM) {
+      try { ROOM = localStorage.getItem(K_D.room) || "8504"; } catch (e) { ROOM = "8504"; }
+      if (!/^[0-9]{2,6}$/.test(ROOM)) ROOM = "8504";
+    }
+    return ROOM;
+  }
+  function setRoom(v) {
+    var s = String(v || "").replace(/[^0-9]/g, "").slice(0, 6);
+    ROOM = s || "8504";
+    try { localStorage.setItem(K_D.room, ROOM); } catch (e) {}
+    if (CHAN && CHAN.close) { try { CHAN.close(); } catch (e) {} }
+    CHAN = null; chan();
+  }
+  function chan() {
+    if (CHAN) return CHAN;
+    try {
+      CHAN = window.BroadcastChannel ? new BroadcastChannel("siwon_quiz_room_" + roomCode()) : false;
+      if (CHAN) CHAN.onmessage = onRoomMsg;
+    } catch (e) { CHAN = false; }
+    return CHAN;
+  }
+  function sendRoom(msg) {
+    var c = chan();
+    if (!c || !c.postMessage) return;
+    msg.room = roomCode(); msg.src = MYID;
+    try { c.postMessage(msg); } catch (e) {}
+  }
+  function onRoomMsg(ev) {
+    var d = ev && ev.data;
+    if (!d || d.room !== roomCode()) return;
+    if (d.kind === "cheer") { cheerPop(d.text); return; }
+    if (d.kind === "live") {
+      LIVE = d; LIVE_T = Date.now();
+      paintLivePill();
+      if (view === "watch") paintWatch();
+      return;
+    }
+    if (d.kind === "bye") {
+      LIVE = null; LIVE_T = 0; paintLivePill();
+      if (view === "watch") paintWatch();
+    }
+  }
+  function cheerPop(text) {
+    var el = document.getElementById("cheerPop");
+    if (!el || !text) return;
+    el.innerHTML = '<span class="cp">👩 엄마</span><span>' + esc(text) + "</span>";
+    el.classList.add("show");
+    if (el._t) clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove("show"); }, 5200);
+  }
+  function paintLivePill() {
+    var el = document.getElementById("livePill");
+    if (!el) return;
+    var fresh = LIVE && (Date.now() - LIVE_T < 45000) && LIVE.src !== MYID;
+    if (!fresh || view === "watch") { el.classList.remove("show"); return; }
+    var s = LIVE.scores || [];
+    var txt = s.length ? (s[0].nm + " " + s[0].sc + " : " + (s[1] ? s[1].sc + " " + s[1].nm : "")) : "";
+    el.innerHTML = '<span class="dot"></span><span>' + esc(LIVE.title || "대결 중") + " · " + esc(txt) +
+      '</span><span class="go">관전 →</span>';
+    el.classList.add("show");
+  }
+  function broadcastLive() {
+    if (!chan()) return;
+    if (view === "battle" && B && queue.length) {
+      var p = POOL[queue[Math.min(qp, 9)]];
+      var mc = (p[0] === 0 || p[0] === 4 || p[0] === 5);
+      sendRoom({ kind: "live", mode: "battle", title: RIVALS[B.r].nm + " 대결", who: "시원이",
+        q: Math.min(qp + 1, 10), total: 10, qText: mc ? p[3] : p[4],
+        qSub: groupName(p[1]) + (qp === 9 ? " · 보스" : ((qp === 7 || qp === 8) ? " · 특기" : "")),
+        scores: [{ nm: "시원이", sc: B.score }, { nm: RIVALS[B.r].nm, sc: B.rivalScore }],
+        last: B.last || null, done: false });
+    } else if (view === "duo" && D && queue.length) {
+      var q2 = POOL[queue[Math.min(qp, 9)]];
+      var mc2 = (q2[0] === 0 || q2[0] === 4 || q2[0] === 5);
+      sendRoom({ kind: "live", mode: "duo", title: "같이 풀기", who: D.names[duoTurn()] + " 차례",
+        q: Math.min(qp + 1, 10), total: 10, qText: mc2 ? q2[3] : q2[4], qSub: groupName(q2[1]),
+        scores: [{ nm: D.names[0], sc: D.sc[0] }, { nm: D.names[1], sc: D.sc[1] }],
+        last: D.last || null, done: false });
+    }
+  }
+
+  /* ---- 관전 화면 ---- */
+  function openWatch() {
+    view = "watch"; queue = []; qp = 0;
+    closeSheet(); render(); top();
+  }
+  function openWatchWindow() {
+    var url = "";
+    try { url = location.pathname + "?room=" + roomCode() + "&watch=1"; } catch (e) {}
+    var w = null;
+    try { w = window.open(url, "_blank"); } catch (e) { w = null; }
+    if (!w) { toast("새 창이 막혔어 — 이 화면에서 관전할게"); openWatch(); }
+  }
+  function sideHtml(s, cls) {
+    if (!s) return '<div class="bside ' + cls + '"><span class="bav">🙂</span><span class="bnm">-</span><span class="bpt">0</span></div>';
+    return '<div class="bside ' + cls + '"><span class="bav">' + (cls === "me" ? "🧒" : "🕵️") + '</span>' +
+      '<span class="bnm">' + esc(s.nm) + '</span><span class="bpt">' + s.sc + '</span></div>';
+  }
+  function paintWatch() {
+    var fresh = LIVE && (Date.now() - LIVE_T < 45000 && LIVE.src !== MYID);
+    elCat.textContent = "👀 관전 · 방 " + roomCode();
+    var html = '<section class="card"><div class="case-row"><span class="chal-tag">👀 관전 모드</span>' +
+      '<span class="cat-chip">방 ' + roomCode() + '</span></div>';
+    if (!fresh) {
+      html += '<div class="done"><div class="big">📡</div><h2>아직 연결된 화면이 없어</h2>' +
+        '<p>같은 브라우저에서 시원이 화면을 열고 <b>방 번호 ' + roomCode() + '</b>로 들어오면 여기에 실시간으로 떠.<br>' +
+        'PC라면 아래 버튼으로 관전 창을 따로 열어 두면 돼.</p></div>' +
+        '<div class="sheet-actions"><button class="btn plain" type="button" data-act="watchwin">🖥️ 새 창으로 열기</button>' +
+        '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
+      main.innerHTML = html; bindActs(); paintChrome(); return;
+    }
+    var s = LIVE.scores || [];
+    html += '<div class="bhud">' + sideHtml(s[0], "me") + '<div class="bvs">VS</div>' + sideHtml(s[1], "foe") + '</div>';
+    html += '<div class="btaunt"><span class="who">' + esc(LIVE.who || "") + '</span><span>' +
+      (LIVE.done ? "대결이 끝났어!" : "지금 " + LIVE.q + "/" + LIVE.total + " 문제째야") + '</span></div>';
+    if (LIVE.qText) {
+      html += '<div class="watchq"><span class="wq-label">' + esc(LIVE.qSub || "") + '</span>' +
+        '<div class="wq">' + esc(LIVE.qText) + '</div></div>';
+    }
+    if (LIVE.last) {
+      html += '<div class="bubble ' + (LIVE.last.ok ? "good" : "bad") + '"><span class="bl">' +
+        (LIVE.last.ok ? "정답!" : "이번엔 아쉬움") + '</span>' + esc(LIVE.last.phrase || "") + '</div>';
+    }
+    html += '<p class="sec-title">응원 보내기</p><div class="drow">';
+    var CH2 = ["👏 잘했어!", "🔥 멋지다!", "💪 계속 가자!", "🦷 양치하고 자자!"];
+    for (var k = 0; k < CH2.length; k++) {
+      html += '<button class="dbtn" type="button" data-cheer="' + k + '">' + CH2[k] + '</button>';
+    }
+    html += '</div>';
+    html += '<div class="sheet-actions"><button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
+    main.innerHTML = html;
+    bindActs();
+    var cs = main.querySelectorAll("[data-cheer]");
+    for (var c = 0; c < cs.length; c++) {
+      cs[c].addEventListener("click", function (ev) {
+        var t = CH2[parseInt(ev.currentTarget.getAttribute("data-cheer"), 10)];
+        sendRoom({ kind: "cheer", text: t });
+        toast("응원 보냈어 " + t);
+      });
+    }
+    paintChrome();
+  }
+
+  /* ---- 같이 풀기 ---- */
+  function openDuo() {
+    view = "duoSetup"; queue = []; qp = 0; D = null;
+    closeSheet(); render(); top();
+  }
+  function duoLast() { var a = getObjArr(K_D.log); return a.length ? a[a.length - 1] : null; }
+  function duoTurn() { return D ? (qp + D.base) % 2 : 0; }
+
+  function paintDuoSetup() {
+    elCat.textContent = "👥 엄마랑 같이 풀기";
+    var last = duoLast();
+    var html = '<section class="card">' +
+      '<div class="case-row"><span class="chal-tag">👥 같이 풀기</span><span class="cat-chip">한 화면 · 10문제</span></div>' +
+      '<h2 class="q" style="font-size:20px;margin-bottom:5px">엄마랑 번갈아 풀기</h2>' +
+      '<p style="margin:0 0 12px;font-size:12.5px;line-height:1.55;color:var(--soft);word-break:keep-all">' +
+      '한 문제씩 번갈아 풀어. 맞히면 그 사람 점수 +1. 10문제가 끝나면 오늘의 승자가 정해져. 같은 화면이라 폰 하나면 돼.</p>' +
+      '<p class="sec-title">방 번호 · 관전</p>' +
+      '<div class="ans-row"><input id="roomInput" type="text" inputmode="numeric" maxlength="6" value="' + esc(roomCode()) + '">' +
+      '<button class="btn check" id="btnRoom" type="button">저장</button></div>' +
+      '<p class="note" style="text-align:left;margin-top:6px">같은 브라우저에서 같은 방 번호로 창을 하나 더 열면, 엄마 화면에 시원이 대결이 실시간으로 떠.</p>' +
+      (last ? '<div class="rline"><span class="rf">📜</span><span>지난번: ' + esc(last.n[0]) + " " + last.s[0] + " : " + last.s[1] + " " + esc(last.n[1]) + '</span></div>' : "") +
+      '<div class="sheet-actions">' +
+      '<button class="btn next" type="button" id="btnDuoStart">시작! 시원이부터 🎯</button>' +
+      '<button class="btn plain" type="button" id="btnDuoMom">엄마부터 시작</button>' +
+      '<button class="btn plain" type="button" id="btnDuoWatch">👀 관전 창 열기</button>' +
+      '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
+    main.innerHTML = html;
+    document.getElementById("btnRoom").addEventListener("click", function () {
+      var v = document.getElementById("roomInput").value;
+      setRoom(v);
+      toast("방 번호 " + roomCode() + " 저장!");
+      paintDuoSetup();
+    });
+    document.getElementById("btnDuoStart").addEventListener("click", function () { startDuo(0); });
+    document.getElementById("btnDuoMom").addEventListener("click", function () { startDuo(1); });
+    document.getElementById("btnDuoWatch").addEventListener("click", openWatchWindow);
+    bindActs();
+    paintChrome(); paintFilters();
+  }
+
+  function mcOnly(i) {
+    var t = POOL[i][0];
+    return t === 0 || t === 4 || t === 5;
+  }
+  function buildDuo() {
+    var used = {}, l;
+    function P(f) { return function (i) { return mcOnly(i) && f(i); }; }
+    l = bPick(P(function (i) { return lvlTag(i) === "쉬움"; }), 1, used)
+      .concat(bPick(P(function (i) { return lvlTag(i) === "보통"; }), 4, used))
+      .concat(bPick(P(function (i) { return lvlTag(i) === "어려움"; }), 3, used))
+      .concat(bPick(P(function (i) { return POOL[i][9] === "심화"; }), 2, used));
+    if (l.length < 10) l = l.concat(bPick(P(function () { return true; }), 10 - l.length, used));
+    return l.slice(0, 10);
+  }
+  function startDuo(base) {
+    var list = buildDuo();
+    if (list.length < 10) { toast("문제를 준비하지 못했어 😅"); return; }
+    D = { list: list, base: base || 0, sc: [0, 0], res: [], last: null, names: ["시원이", "엄마"],
+      date: todayStr(), saved: false };
+    view = "duo"; queue = list; qp = 0;
+    closeSheet(); render(); top();
+    toast("👥 같이 풀기 시작! " + D.names[base || 0] + "부터!");
+  }
+
+  function duoTopHtml() {
+    var t = duoTurn(), dots = "", k, cls;
+    for (k = 0; k < 10; k++) {
+      cls = "bdot";
+      if (D.res[k] === 1) cls += " hit";
+      else if (D.res[k] === 0) cls += " miss";
+      if (k === qp) cls += " on";
+      dots += '<span class="' + cls + '"></span>';
+    }
+    return '<div class="bhud">' +
+      '<div class="bside me' + (t === 0 ? " turn" : "") + '"><span class="bav">🧒</span><span class="bnm">' + esc(D.names[0]) + '</span><span class="bpt" id="ptMe">' + D.sc[0] + '</span></div>' +
+      '<div class="bvs">VS</div>' +
+      '<div class="bside foe' + (t === 1 ? " turn" : "") + '"><span class="bav">👩</span><span class="bnm">' + esc(D.names[1]) + '</span><span class="bpt" id="ptFoe">' + D.sc[1] + '</span></div>' +
+      '</div><div class="bdots">' + dots + '</div>' +
+      '<div class="btaunt"><span class="who">' + (t === 0 ? "🧒 " + esc(D.names[0]) : "👩 " + esc(D.names[1])) + '</span><span>' +
+      (t === 0 ? "시원이 차례! 맞히면 +1점" : "엄마 차례! 맞히면 +1점") + '</span></div>';
+  }
+  function paintDuoHud() {
+    var a = document.getElementById("ptMe"), b = document.getElementById("ptFoe");
+    if (a) a.textContent = String(D.sc[0]);
+    if (b) b.textContent = String(D.sc[1]);
+  }
+  function duoMark(ok) {
+    if (!D || view !== "duo") return;
+    var q = qp, t = duoTurn();
+    D.res[q] = ok ? 1 : 0;
+    if (ok) D.sc[t]++;
+    paintDuoHud();
+  }
+  function duoPanel(i, ok) {
+    var p = POOL[i], t = duoTurn(), who = D.names[t], oth = D.names[1 - t];
+    var t2 = p[0];
+    var ansText = (t2 === 0 || t2 === 4 || t2 === 5) ? (LABELS[p[5]] + ". " + p[4][p[5]]) : p[7];
+    var phrase = pickFrom(ok ? "ok" : "no", ok ? REACT_OK : REACT_NO);
+    D.last = { ok: !!ok, phrase: phrase, ans: ansText, who: who };
+    var html = '<div class="answer' + (ok ? "" : " revealed") + '">' +
+      '<div class="bubble ' + (ok ? "good" : "bad") + ' big"><span class="bl">' + esc(who) + (ok ? " 정답! +1" : " 아쉬움") + '</span>' + esc(phrase) + '</div>' +
+      '<div class="a-head"><span class="a-stamp">' + (ok ? "정답" : "정답 공개") + '</span>' +
+      '<span class="a-note">' + esc(ansText) + '</span></div>' +
+      '<div class="rline"><span class="rf">🎽</span><span>다음 문제는 <b>' + esc(oth) + '</b> 차례야.</span></div>' +
+      '<div class="actions"><button class="btn next" id="btnNext" type="button">' + nextLabel() + '</button></div></div>';
+    var box = document.getElementById("answerBox");
+    box.innerHTML = html;
+    document.getElementById("btnNext").addEventListener("click", advance);
+    var n = document.getElementById("btnNext");
+    if (n && n.scrollIntoView) {
+      setTimeout(function () { try { n.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }, 70);
+    }
+    broadcastLive();
+    paintChrome();
+  }
+  function duoMiss(i, k) {
+    var p = POOL[i], ans = p[5], btns = main.querySelectorAll(".opt"), j;
+    if (btns[k]) { btns[k].classList.add("wrong"); btns[k].setAttribute("disabled", "disabled"); }
+    st.answered = true; st.locked = true;
+    if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
+    addWrong(i);
+    if (btns[ans]) { btns[ans].classList.remove("out", "wrong"); btns[ans].classList.add("correct"); }
+    for (j = 0; j < btns.length; j++) btns[j].setAttribute("disabled", "disabled");
+    hideBar();
+    duoMark(false);
+    duoPanel(i, false);
+    paintChrome(); paintFilters();
+  }
+  function duoSkip() {
+    if (st.answered) return;
+    st.answered = true; st.locked = true;
+    if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
+    duoMark(false);
+    advance();
+  }
+  function saveDuo() {
+    var logs = getObjArr(K_D.log);
+    logs.push({ d: D.date, n: D.names, s: D.sc });
+    if (logs.length > 40) logs = logs.slice(-40);
+    setObjArr(K_D.log, logs);
+  }
+  function paintDuoDone() {
+    if (!D) return;
+    if (!D.saved) { saveDuo(); D.saved = true; }
+    var a = D.sc[0], b = D.sc[1], w = a > b ? 0 : (b > a ? 1 : -1);
+    elCat.textContent = "👥 같이 풀기 결과";
+    var face = w === 0 ? "🦸" : (w === 1 ? "👩" : "🤝");
+    var head = w === 0 ? "시원이 승리!" : (w === 1 ? "엄마 승리!" : "무승부!");
+    var phrase = w === 0 ? pickFrom("win", REACT_WIN) : (w === 1 ? pickFrom("lose", REACT_LOSE) : "둘이 똑같이 맞혔어. 다음 판에서 결판내자!");
+    var html = '<section class="card"><div class="done">' +
+      '<div class="big">' + face + '</div><h2>' + head + '</h2>' +
+      '<p style="margin-bottom:10px"><b>' + a + " : " + b + '</b> · 시원이 : 엄마</p>' +
+      '<div class="bubble ' + (w === 0 ? "good" : (w === 1 ? "bad" : "")) + ' big"><span class="bl">🎽 응원 배지</span>' + esc(phrase) + '</div>' +
+      '<div class="done-stats">' +
+        '<div><b>' + a + '</b><span>시원이</span></div>' +
+        '<div><b>' + b + '</b><span>엄마</span></div>' +
+      '</div>' +
+      '<div class="sheet-actions">' +
+      '<button class="btn next" type="button" data-act="duoAgain">한 판 더! 👥</button>' +
+      '<button class="btn plain" type="button" data-act="watch">👀 관전 화면</button>' +
+      '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></div></section>';
+    main.innerHTML = html;
+    bindActs();
+    paintChrome(); paintFilters();
+    sendRoom({ kind: "live", mode: "duo", title: "같이 풀기", who: "결과", q: 10, total: 10,
+      qText: "", qSub: "끝", scores: [{ nm: D.names[0], sc: a }, { nm: D.names[1], sc: b }],
+      last: D.last, done: true });
+    if (w === 0) { sparkle(); playSfx("up"); }
   }
 
   /* ================= empty / done ================= */
@@ -2579,6 +2945,7 @@
   function paintQueueDone() {
     if (view === "challenge") { paintChallengeDone(); return; }
     if (view === "battle") { paintBattleDone(); return; }
+    if (view === "duo") { paintDuoDone(); return; }
     var isRev = view === "review";
     main.innerHTML = '<section class="card"><div class="done"><div class="big">' + (isRev ? "📕" : "⭐") + "</div>" +
       "<h2>" + (isRev ? "오답 정리 끝!" : "꿀잼 문제 끝!") + "</h2>" +
@@ -2599,6 +2966,9 @@
         else if (a === "chalAgain") startChallenge();
         else if (a === "battleAgain") openHintPick(B ? B.r : 0);
         else if (a === "rivals") openRivals();
+        else if (a === "duoAgain") startDuo(0);
+        else if (a === "watch") openWatch();
+        else if (a === "watchwin") openWatchWindow();
         else if (a === "review") startQueue("review");
         else if (a === "all") setFilter("all");
         else if (a === "scopeEasy") setScope("easy");
@@ -2832,6 +3202,17 @@
   document.getElementById("btnMenu").addEventListener("click", openMenu);
   document.getElementById("btnChallenge").addEventListener("click", startChallenge);
   document.getElementById("btnRival").addEventListener("click", openRivals);
+  document.getElementById("btnDuo").addEventListener("click", openDuo);
+  document.getElementById("livePill").addEventListener("click", openWatch);
+  setInterval(function () { if (LIVE) paintLivePill(); }, 8000);
+
+  (function bootRoom() {
+    var qs = "";
+    try { qs = location.search || ""; } catch (e) { qs = ""; }
+    var m = qs.match(/[?&]room=([0-9]{2,6})/);
+    if (m) setRoom(m[1]);
+    if (/[?&]watch=1/.test(qs)) setTimeout(openWatch, 30);
+  })();
 
   if (!N) {
     main.innerHTML = '<section class="card"><div class="done"><div class="big">😵</div><h2>문제를 못 불러왔어</h2><p>잠시 뒤 다시 열어 봐.</p></div></section>';
