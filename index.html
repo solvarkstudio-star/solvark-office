@@ -3547,7 +3547,9 @@ function callBody(e, raw) {
     var re = new RegExp('^' + esc + '(?=\\s|[,·:.!?]|$)');
     if (re.test(body)) {
       var rest = body.replace(re, '').replace(/^[\s,·:.!?]+/, '').trim();
-      body = (rest.length >= 3) ? rest : '';
+      /* 한 단어만 남으면 그 단어가 주제일 수 있으니 그대로 둔다 */
+      if (!rest) body = '';
+      else if (rest.split(' ').length >= 2) body = rest;
       break;
     }
   }
