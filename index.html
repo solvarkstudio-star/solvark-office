@@ -1757,7 +1757,7 @@ var EMP = [
 var TEAMS = [
   {
     id: 'mkt', emoji: '🎬', name: '마케팅·콘텐츠팀', short: '마케팅·콘텐츠', color: '#E11D48',
-    box: { x: 60.0, y: 24.0, w: 38.0, h: 54.0 }, label: [86.2, 24.2]
+    box: { x: 60.0, y: 24.0, w: 38.0, h: 64.0 }, label: [86.2, 24.2]
   },
   {
     id: 'biz', emoji: '📊', name: '사업·공고·재무팀', short: '사업·공고·재무', color: '#1D4ED8',
@@ -2395,7 +2395,7 @@ function paintStage() {
    ============================================================ */
 var sprState = {};
 var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-var DESK = { '01': 1, '02': 1, '06': 1, '08': 1, '11': 1 };
+var DESK = { '01': 1, '02': 1, '06': 1, '08': 1 };
 
 /* 12~18초에 한 번, 한 명만. 우체통 · 탕비실 커피 테이블까지만 다녀온다 */
 var STROLL = { timer: null, busy: false };
