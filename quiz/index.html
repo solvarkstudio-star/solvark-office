@@ -607,6 +607,16 @@
     for (var i = 0; i < N; i++) if (t === "all" || trackOf(i) === t) c++;
     return c;
   }
+  /* 지금 고른 출처·난이도 안에 문항이 하나도 없는 카테고리는 칩을 숨긴다 */
+  function groupTotal(g) {
+    var c = 0;
+    for (var i = 0; i < N; i++) {
+      if (String(POOL[i][1]) !== g) continue;
+      if (!inTrack(i) || !inDiff(i) || !inScope(i)) continue;
+      c++;
+    }
+    return c;
+  }
 
   /* ================= dom ================= */
   var main = document.getElementById("main");
@@ -772,6 +782,7 @@
       var r = GROUPS[i];
       if (r[0] === "all") continue;
       if (track !== "all" && r[2] !== track) continue;
+      if (!groupTotal(r[0])) continue;
       rows.push(r);
     }
     var html = "";
@@ -1571,6 +1582,7 @@
       var r = GROUPS[i];
       if (r[0] === "all") continue;
       if (track !== "all" && r[2] !== track) continue;
+      if (!groupTotal(r[0]) && filter !== r[0]) continue;
       var k = r[0], rem = remaining(k);
       html += '<button class="fitem' + (filter === k ? " on" : "") + '" type="button" data-g="' + k + '">' +
         '<span class="nm">' + r[1] + '</span><span class="st">남은 ' + nf(rem) + "</span></button>";
