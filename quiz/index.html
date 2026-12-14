@@ -4313,7 +4313,7 @@
     if (m) setRoom(m[1]);
     if (/[?&]watch=1/.test(qs)) { setTimeout(openWatch, 30); return; }
     if (/[?&]rival=1/.test(qs) || /[?&]battle=1/.test(qs)) {
-      PICK = ["cut", "retry", "direction"];
+      PICK = ["cut", "retry", "dir"];
       startBattle(lastRival());
       return;
     }
