@@ -6,7 +6,7 @@
 
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23FFC857'/%3E%3Cpath d='M5 4h6v2.5a3 3 0 0 1-6 0z' fill='%23131b34'/%3E%3Cpath d='M5 5H4v1a2 2 0 0 0 2 2M11 5h1v1a2 2 0 0 1-2 2' stroke='%23131b34' stroke-width='1' fill='none'/%3E%3Cpath d='M7.4 9.5h1.2V12h1.4v1H6v-1h1.4z' fill='%23131b34'/%3E%3C/svg%3E">
-<title>시원이 퀴즈월드</title>
+<title>🔥 1% 퀴즈 배틀</title>
 <style>
   :root{
     --bg:#070c1a;
@@ -638,6 +638,18 @@
   .funpop .fp-tx{flex:1 1 auto;min-width:0}
   .funpop .fp-k{display:block;font-family:Galmuri11,monospace;font-size:9px;letter-spacing:.08em;color:#9a6a13;margin-bottom:2px}
   @keyframes funIn{0%{opacity:0;transform:translate(-50%,26px) scale(.9)}70%{opacity:1;transform:translate(-50%,-3px) scale(1.02)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+  /* 몰입 배틀 모드: 스크롤 없이 바로 게임 화면 */
+  body.in-battle .top{padding:8px 14px 6px}
+  body.in-battle .rank,body.in-battle .titles,body.in-battle .challenge,body.in-battle .big3,body.in-battle .meta,body.in-battle .chips,body.in-battle .tracks,body.in-battle .filters{display:none!important}
+  body.in-battle .brand-ico{width:30px;height:30px;font-size:16px}
+  body.in-battle #h1{font-size:15px}
+  body.in-battle #catLabel{font-size:11px}
+  .bav{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(20,30,48,.12);overflow:hidden;flex-shrink:0}
+  .bav svg{width:100%;height:100%;display:block}
+  .combo-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,#ff6b35,#ff9f1c);color:#fff;font-weight:800;font-size:11px;letter-spacing:.03em;box-shadow:0 2px 8px rgba(255,107,53,.35);animation:comboPop .35s ease}
+  @keyframes comboPop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .theme-art{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;flex-shrink:0}
+  .theme-art svg{width:16px;height:16px;display:block}
 </style>
 </head>
 <body>
@@ -645,13 +657,16 @@
   <header class="top">
     <div class="topline">
       <div class="brand">
-        <div class="brand-ico">🏆</div>
+        <div class="brand-ico">🔥</div>
         <div style="min-width:0">
-          <h1 id="h1">시원이 퀴즈월드</h1>
-          <p id="catLabel">과학·추리·애니 3,884문제 · 오늘도 한 판! ⚡</p>
+          <h1 id="h1">1% 퀴즈 배틀</h1>
+          <p id="catLabel">추리·게임·상식 4,759문제 · 오늘도 한 판! ⚡</p>
         </div>
       </div>
-      <button class="icon-btn" id="btnMenu" aria-label="설정 열기">☰</button>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="icon-btn" id="btnBattleExit" aria-label="나가기" title="메인으로 나가기" style="display:none;font-size:14px">🏠</button>
+        <button class="icon-btn" id="btnMenu" aria-label="설정 열기">☰</button>
+      </div>
     </div>
 
     <div class="rank">
@@ -771,7 +786,7 @@
     { id: "hard", nm: "고난도만", ico: "🔥" },
     { id: "easy", nm: "입문만", ico: "🌱" }
   ];
-  var SCOPE_DEFAULT = "midhard";
+  var SCOPE_DEFAULT = "all";
 
   var KEY = {
     order: "siwon_quiz_order",
@@ -1370,9 +1385,9 @@
       '<div class="ans-row"><input id="b3Room" type="text" inputmode="numeric" maxlength="6" value="' + esc(rmVal || roomCode()) + '">' +
       '<input id="b3Name" type="text" maxlength="12" placeholder="내 이름" value="' + esc(nmVal) + '"></div>' +
       '<div class="drow" style="margin-top:7px">' +
-      '<button class="dbtn" type="button" data-name="시원이">🧒 시원이</button>' +
+      '<button class="dbtn" type="button" data-name="도전자">🧒 도전자</button>' +
       '<button class="dbtn" type="button" data-name="엄마">👩 엄마</button>' +
-      '<button class="dbtn" type="button" data-name="삼촌">🧑 도전자</button></div>' +
+      '<button class="dbtn" type="button" data-name="친구">🧑 친구</button></div>' +
       '<div class="sheet-actions" style="margin-top:9px"><button class="btn next" type="button" data-join="1">🚪 방 ' + roomCode() + '에 들어가기</button></div>';
     html += '<p class="sec-title">플레이 방식</p><div class="drow">' +
       '<button class="dbtn' + (mode !== "race" ? " on" : "") + '" type="button" data-cm="turn">🔄 번갈아 풀기</button>' +
@@ -1384,7 +1399,7 @@
     }
     html += '</div><p class="note">라운드가 끝나면 순위가 뜨고, 다음 라운드는 버튼을 눌러 시작해.</p>';
     html += '<div class="sheet-actions">' +
-      '<button class="btn plain" type="button" data-copylink="1">🔗 시원이에게 링크 복사</button>' +
+      '<button class="btn plain" type="button" data-copylink="1">🔗 친구에게 링크 복사</button>' +
       '<p class="note" style="text-align:center;word-break:break-all;user-select:text;-webkit-user-select:text">' + esc(roomLink(false)) + '</p>' +
       '<button class="btn plain" type="button" data-watch="1">👀 관전 화면 열기</button>' +
       '<button class="btn plain" type="button" data-m3="close">닫기</button></div>' +
@@ -1463,7 +1478,7 @@
       var nv = document.getElementById("b3Name");
       if (rv) setRoom(rv.value);
       if (nv && nv.value.trim()) setName(nv.value);
-      if (!MYNAME) { toast("이름을 골라줘! (시원이 · 엄마 · 도전자)"); return; }
+      if (!MYNAME) { toast("이름을 골라줘! (도전자 · 엄마 · 친구)"); return; }
       setRoundLen(roundLen());
       joinRoom(MYNAME);
     });
@@ -1521,6 +1536,10 @@
 
   function render() {
     clearBattleTimer();
+    var inB = (view === "battle" || view === "hint" || view === "duo");
+    document.body.classList.toggle("in-battle", inB);
+    var exBtn = document.getElementById("btnBattleExit");
+    if (exBtn) exBtn.style.display = inB ? "inline-flex" : "none";
     paintChrome();
     paintLevels();
     paintTracks();
@@ -1571,7 +1590,9 @@
         '<span class="bar"><i style="width:' + pc + '%"></i></span>' +
         '<span class="n">' + (qp + 1) + "/" + queue.length + "</span></div>";
     }
-    html += '<div class="case-row"><span class="lv-badge ' + lv3 + '">' + LEVEL3[lv3].ico + " " + LEVEL3[lv3].nm + "</span>" +
+    html += '<div class="case-row">' + themeArtHtml(trackOf(i)) +
+      '<span class="lv-badge ' + lv3 + '">' + LEVEL3[lv3].ico + " " + LEVEL3[lv3].nm + "</span>" +
+      (streak >= 2 ? '<span class="combo-pill">🔥 ' + streak + ' COMBO!</span>' : '') +
       '<span class="case-tag">#' + nf(i + 1) + "</span>" +
       '<span class="cat-chip">' + esc(p[2] || groupName(p[1])) + "</span>" +
       (p[9] ? '<span class="diff-chip sub">' + esc(p[9]) + "</span>" : "") +
@@ -1819,6 +1840,9 @@
 
   function mcCorrect(i) {
     clearBattleTimer();
+    var secEl = document.getElementById("bSec"), rvEl = document.getElementById("bRvStat");
+    if (secEl) { secEl.textContent = "⚡ 선점 성공!"; secEl.classList.remove("urgent"); }
+    if (rvEl && B && RIVALS[B.r]) rvEl.textContent = "💦 " + RIVALS[B.r].nm + "가 놀랐어!";
     st.answered = true; st.locked = true;
     var p = POOL[i], ans = p[5];
     var btns = main.querySelectorAll(".opt");
@@ -2609,6 +2633,58 @@
     return t;
   }
 
+  function avatarSvg(id) {
+    if (id === "me") {
+      return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
+        '<defs><linearGradient id="agMe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>' +
+        '<circle cx="32" cy="32" r="32" fill="url(#agMe)"/>' +
+        '<circle cx="32" cy="36" r="16" fill="#ffe0bd"/>' +
+        '<path d="M16 32c0-11 7-18 16-18s16 7 16 18c-3-4-8-6-16-6s-13 2-16 6z" fill="#1e293b"/>' +
+        '<rect x="15" y="22" width="34" height="7" rx="3.5" fill="#ff6b35"/>' +
+        '<path d="M33 21l-4 5h4l-2 5 6-6h-4l3-4z" fill="#fde047"/>' +
+        '<circle cx="26" cy="37" r="2.6" fill="#1e293b"/><circle cx="38" cy="37" r="2.6" fill="#1e293b"/>' +
+        '<path d="M27 44c2.5 2.5 7.5 2.5 10 0" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>';
+    }
+    var pals = [
+      ["#6366f1","#312e81","#fbbf24"], // 0 루미 탐정
+      ["#0ea5e9","#0c4a6e","#38bdf8"], // 1 도윤 과학
+      ["#ec4899","#831843","#22d3ee"], // 2 지오 게임
+      ["#f59e0b","#78350f","#fde047"], // 3 하린 이야기
+      ["#10b981","#064e3b","#a7f3d0"], // 4 태오 지도
+      ["#f97316","#7c2d12","#fef08a"], // 5 모모 말장난
+      ["#eab308","#713f12","#fb923c"], // 6 준 생존
+      ["#7c3aed","#1e1b4b","#ef4444"]  // 7 보스 그림자
+    ];
+    var p = pals[id] || pals[0];
+    var head = '<circle cx="32" cy="32" r="32" fill="' + p[1] + '"/><circle cx="32" cy="32" r="28" fill="' + p[0] + '" opacity=".35"/>';
+    var face = '<circle cx="32" cy="37" r="15" fill="' + (id === 7 ? "#312e81" : "#ffe0bd") + '"/>';
+    var eyes = id === 7
+      ? '<path d="M23 35l6 2-6 2zm18 0l-6 2 6 2z" fill="#ef4444"/>'
+      : '<circle cx="26" cy="37" r="2.4" fill="#1e293b"/><circle cx="38" cy="37" r="2.4" fill="#1e293b"/>';
+    var gear = "";
+    if (id === 0) gear = '<path d="M14 26h36l-4-11H18z" fill="#1e293b"/><rect x="10" y="25" width="44" height="4" rx="2" fill="#334155"/><circle cx="46" cy="44" r="7" fill="none" stroke="#fbbf24" stroke-width="2.5"/><line x1="51" y1="49" x2="56" y2="54" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>';
+    else if (id === 1) gear = '<rect x="17" y="24" width="13" height="9" rx="4" fill="#38bdf8" stroke="#fff" stroke-width="2"/><rect x="34" y="24" width="13" height="9" rx="4" fill="#38bdf8" stroke="#fff" stroke-width="2"/><path d="M18 20l5-7 6 4 6-6 6 6 5-3v10H18z" fill="#0f172a"/>';
+    else if (id === 2) gear = '<path d="M14 35a18 18 0 0 1 36 0" fill="none" stroke="#22d3ee" stroke-width="4"/><rect x="11" y="31" width="7" height="13" rx="3" fill="#ec4899"/><rect x="46" y="31" width="7" height="13" rx="3" fill="#ec4899"/>';
+    else if (id === 3) gear = '<ellipse cx="32" cy="21" rx="17" ry="8" fill="#f43f5e"/><circle cx="32" cy="13" r="3" fill="#fff"/>';
+    else if (id === 4) gear = '<path d="M15 26c2-9 9-13 17-13s15 4 17 13z" fill="#059669"/><rect x="11" y="25" width="42" height="4" rx="2" fill="#047857"/>';
+    else if (id === 5) gear = '<path d="M18 28c0-8 6-13 14-13s14 5 14 13" fill="#fb923c"/><path d="M26 44c3 3 9 3 12 0" stroke="#9a3412" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    else if (id === 6) gear = '<path d="M15 29c0-10 7-16 17-16s17 6 17 16z" fill="#facc15"/><rect x="12" y="27" width="40" height="4" rx="2" fill="#eab308"/>';
+    else if (id === 7) gear = '<path d="M13 38c0-15 8-25 19-25s19 10 19 25l-5 12H18z" fill="#1e1b4b" opacity=".88"/>';
+    return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' + head + face + eyes + gear + '</svg>';
+  }
+
+  function themeArtHtml(tr) {
+    var map = {
+      game: ["#ede9fe", "#7c3aed", '<path d="M4 9c0-2 1-3 3-3h6c2 0 3 1 3 3l1 4c0 1-1 2-2 2l-2-2H7l-2 2c-1 0-2-1-2-2z" fill="currentColor"/><circle cx="7" cy="9" r="1" fill="#fff"/><circle cx="13" cy="9" r="1" fill="#fff"/>'],
+      det:  ["#e0e7ff", "#4338ca", '<circle cx="9" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="13" y1="13" x2="17" y2="17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'],
+      fun:  ["#fef3c7", "#d97706", '<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12.5" cy="8.5" r="1" fill="currentColor"/><path d="M7 12c1.5 2 4.5 2 6 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>'],
+      sci:  ["#cffafe", "#0891b2", '<path d="M8 3h4v4l4 8c.5 1-.2 2-1.3 2H5.3c-1.1 0-1.8-1-1.3-2l4-8z" fill="none" stroke="currentColor" stroke-width="1.8"/>'],
+      e6:   ["#dcfce7", "#15803d", '<path d="M4 4h6c1.5 0 2 1 2 2v10c-.7-.7-1.5-1-2-1H4zm12 0h-4c-1.5 0-2 1-2 2v10c.7-.7 1.5-1 2-1h4z" fill="none" stroke="currentColor" stroke-width="1.8"/>']
+    };
+    var cfg = map[tr] || map.e6;
+    return '<span class="theme-art" style="background:' + cfg[0] + ';color:' + cfg[1] + '"><svg viewBox="0 0 20 20">' + cfg[2] + '</svg></span>';
+  }
+
   function battleTopHtml() {
     var rv = RIVALS[B.r], q = qp, dots = "", k, cls;
     for (k = 0; k < 10; k++) {
@@ -2619,10 +2695,11 @@
       if (k === 9) cls += " boss";
       dots += '<span class="' + cls + '"></span>';
     }
+    var myNm = MYNAME || "도전자";
     var h = '<div class="bhud">' +
-      '<div class="bside me"><span class="bav">🧒</span><span class="bnm">시원이</span><span class="bpt" id="ptMe">' + B.score + '</span></div>' +
+      '<div class="bside me"><span class="bav">' + avatarSvg("me") + '</span><span class="bnm">' + esc(myNm) + '</span><span class="bpt" id="ptMe">' + B.score + '</span></div>' +
       '<div class="bvs">VS</div>' +
-      '<div class="bside foe" style="--hue:' + rv.hue + '"><span class="bav">' + rv.ico + '</span><span class="bnm">' + esc(rv.nm) + '</span><span class="bpt" id="ptFoe">' + B.rivalScore + '</span></div>' +
+      '<div class="bside foe" style="--hue:' + rv.hue + '"><span class="bav">' + avatarSvg(B.r) + '</span><span class="bnm">' + esc(rv.nm) + '</span><span class="bpt" id="ptFoe">' + B.rivalScore + '</span></div>' +
       '</div><div class="bdots">' + dots + '</div>';
     var tag = "";
     if (q === 7 || q === 8) tag = "🎯 " + rv.nm + "의 특기 문제";
@@ -3171,7 +3248,7 @@
 
   function myIco(nm) {
     nm = String(nm || "");
-    if (nm.indexOf("시원") >= 0) return "🧒";
+    if (nm.indexOf("도전") >= 0) return "🧒";
     if (nm.indexOf("엄마") >= 0 || nm.indexOf("어머니") >= 0) return "👩";
     if (nm.indexOf("아빠") >= 0 || nm.indexOf("삼촌") >= 0 || nm.indexOf("이모") >= 0) return "🧑";
     return "🙂";
@@ -3333,7 +3410,7 @@
     var el = document.getElementById("funnyPop");
     if (!el || !tx) return;
     var who = label || "라이벌";
-    el.innerHTML = '<span class="fp-av">' + (who === "시원이" || who === "엄마" ? myIco(who) : "🗯️") +
+    el.innerHTML = '<span class="fp-av">' + (who === "도전자" || who === "엄마" || who === "친구" ? myIco(who) : "🗯️") +
       '</span><span class="fp-tx"><span class="fp-k">' + esc(who) + " 한마디</span>" + esc(tx) + "</span>";
     el.classList.remove("show");
     void el.offsetWidth;
@@ -4209,9 +4286,25 @@
 
   /* ================= boot ================= */
   document.getElementById("btnMenu").addEventListener("click", openMenu);
+  var btnEx = document.getElementById("btnBattleExit");
+  if (btnEx) btnEx.addEventListener("click", function () {
+    clearBattleTimer();
+    view = "main"; B = null; queue = []; qp = 0;
+    cur = nextIndex();
+    render(); top();
+  });
   document.getElementById("btnChallenge").addEventListener("click", startChallenge);
   document.getElementById("livePill").addEventListener("click", openWatch);
   setInterval(function () { if (LIVE) paintLivePill(); }, 8000);
+
+  if (!N) {
+    main.innerHTML = '<section class="card"><div class="done"><div class="big">😵</div><h2>문제를 못 불러왔어</h2><p>잠시 뒤 다시 열어 봐.</p></div></section>';
+    return;
+  }
+  buildLines();
+  cur = nextIndex();
+  render();
+  paintBig3();
 
   (function bootRoom() {
     var qs = "";
@@ -4220,11 +4313,8 @@
     if (m) setRoom(m[1]);
     if (/[?&]watch=1/.test(qs)) { setTimeout(openWatch, 30); return; }
     if (/[?&]rival=1/.test(qs) || /[?&]battle=1/.test(qs)) {
-      setTimeout(function () {
-        var ri = lastRival();
-        PICK = ["cut", "retry", "direction"];
-        startBattle(ri);
-      }, 100);
+      PICK = ["cut", "retry", "direction"];
+      startBattle(lastRival());
       return;
     }
     if (/[?&]coop=1/.test(qs)) {
@@ -4237,15 +4327,6 @@
       }, 60);
     }
   })();
-
-  if (!N) {
-    main.innerHTML = '<section class="card"><div class="done"><div class="big">😵</div><h2>문제를 못 불러왔어</h2><p>잠시 뒤 다시 열어 봐.</p></div></section>';
-    return;
-  }
-  buildLines();
-  cur = nextIndex();
-  render();
-  paintBig3();
 })();
 </script>
 </body>
