@@ -520,6 +520,15 @@
   .rival-launch.duo{border-color:rgba(61,220,151,.55);
     background:linear-gradient(100deg,rgba(61,220,151,.24),rgba(90,200,250,.18)),var(--card2)}
   .bside.turn{border-color:rgba(255,200,87,.8);box-shadow:0 0 0 2px rgba(255,200,87,.2)}
+  .btimer{margin:0 0 10px;padding:8px 11px;border-radius:12px;background:var(--card3);border:1px solid var(--line)}
+  .btimer-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:5px;gap:6px}
+  .btimer-sec{font-family:Galmuri11,monospace;color:var(--amber);font-size:13px;flex:0 0 auto}
+  .btimer-sec.urgent{color:#ff6b5e;animation:pulseRed .6s infinite alternate}
+  @keyframes pulseRed{from{opacity:1}to{opacity:.45}}
+  .btimer-rv{color:var(--soft);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .btimer-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .btimer-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#3ddc97,#ffc857);transition:width .1s linear}
+  .btimer-fill.warn{background:linear-gradient(90deg,#ffc857,#ff6b5e)}
 
   .livepill{position:fixed;left:50%;transform:translate(-50%,18px);bottom:calc(58px + env(safe-area-inset-bottom));
     z-index:45;display:none;align-items:center;gap:7px;padding:9px 14px;border-radius:99px;
@@ -1510,6 +1519,7 @@
   }
 
   function render() {
+    clearBattleTimer();
     paintChrome();
     paintLevels();
     paintTracks();
@@ -1573,7 +1583,7 @@
       if (t === 0 && ex && ex.svg) html += '<div class="pic svghint">' + ex.svg + "</div>";
       html += '<h2 class="q">' + esc(p[3]) + "</h2>";
       if (t === 0 && ex && ex.speak) html += speakBtnHtml(ex.speak);
-      if (p[7] && t === 0 && view !== "battle" && view !== "duo") html += '<button class="hint-free" type="button" id="btnFreeHint">🔦 힌트 콕!</button><div class="hint" id="freeHint" hidden></div>';
+      if (p[7] && t === 0 && String(p[7]).indexOf("[이미지 자리") < 0 && view !== "battle" && view !== "duo") html += '<button class="hint-free" type="button" id="btnFreeHint">🔦 힌트 콕!</button><div class="hint" id="freeHint" hidden></div>';
       html += '<div class="opts" id="opts">';
       for (var k = 0; k < p[4].length; k++) {
         html += '<button class="opt" type="button" data-i="' + k + '"><span class="badge">' + (LABELS[k] || "?") +
@@ -1635,7 +1645,7 @@
     if (t === 1 || t === 2) { if (view === "battle") paintBattleInput(i); else paintHints(i); }
     if (t === 5 && view !== "battle" && view !== "duo") paintFreeHints(i);
     if (t === 3) paintPlay(i);
-    if (view === "battle" && B) bindCards(i);
+    if (view === "battle" && B) { bindCards(i); startBattleTimer(i); }
     bindSpeak();
     bindRate(i);
     if (view === "battle" || view === "duo") broadcastLive();
@@ -1807,6 +1817,7 @@
   }
 
   function mcCorrect(i) {
+    clearBattleTimer();
     st.answered = true; st.locked = true;
     var p = POOL[i], ans = p[5];
     var btns = main.querySelectorAll(".opt");
@@ -2617,6 +2628,10 @@
     else if (q === 9) tag = "👑 보스 문제";
     if (tag) h += '<div class="case-row" style="margin:0 0 7px"><span class="boss-tag">' + esc(tag) + '</span></div>';
     h += '<div class="btaunt"><span class="who">' + esc(rv.nm) + '</span><span>' + esc(tauntFor(q)) + '</span></div>';
+    h += '<div class="btimer" id="bTimer"><div class="btimer-top">' +
+      '<span class="btimer-rv" id="bRvStat">💭 ' + esc(rv.nm) + '가 문제 읽는 중...</span>' +
+      '<span class="btimer-sec" id="bSec">12.0초</span></div>' +
+      '<div class="btimer-bar"><div class="btimer-fill" id="bFill"></div></div></div>';
     return h;
   }
 
@@ -2716,6 +2731,120 @@
     if (battleTotal() < 3) p -= .1;
     return Math.max(.15, Math.min(.9, p));
   }
+  var BT = { tid: null, left: 12, max: 12, rvAt: 5.5, rvDone: false };
+  function clearBattleTimer() {
+    if (BT.tid) { clearInterval(BT.tid); BT.tid = null; }
+  }
+  function rivalSpeedSec(i, q) {
+    var rv = RIVALS[B.r], base = 6.2 - (rv.acc - 0.5) * 3.0;
+    if ((q === 7 || q === 8) && isSpec(i, B.r)) base -= 1.2;
+    if (rv.boss) base -= 0.8;
+    var jitter = (Math.random() * 1.8) - 0.7;
+    return Math.max(3.2, Math.min(8.5, Math.round((base + jitter) * 10) / 10));
+  }
+  function startBattleTimer(i) {
+    clearBattleTimer();
+    if (!B || view !== "battle") return;
+    var p = POOL[i], t = p[0], isText = (t === 1 || t === 2 || t === 3);
+    BT.max = isText ? 18.0 : 12.0;
+    BT.left = BT.max;
+    BT.rvAt = isText ? Math.min(13.0, rivalSpeedSec(i, qp) + 4.0) : rivalSpeedSec(i, qp);
+    BT.rvDone = false;
+    var secEl = document.getElementById("bSec");
+    var fillEl = document.getElementById("bFill");
+    var rvEl = document.getElementById("bRvStat");
+    if (secEl) secEl.textContent = BT.left.toFixed(1) + "초";
+    if (fillEl) fillEl.style.width = "100%";
+    BT.tid = setInterval(function () {
+      if (!B || view !== "battle" || st.answered) { clearBattleTimer(); return; }
+      BT.left = Math.max(0, Math.round((BT.left - 0.1) * 10) / 10);
+      var elapsed = Math.round((BT.max - BT.left) * 10) / 10;
+      if (secEl) {
+        secEl.textContent = BT.left.toFixed(1) + "초";
+        if (BT.left <= 3.5) secEl.classList.add("urgent");
+      }
+      if (fillEl) {
+        fillEl.style.width = Math.max(0, (BT.left / BT.max) * 100) + "%";
+        if (BT.left <= 4.5) fillEl.classList.add("warn");
+      }
+      if (!BT.rvDone && rvEl && elapsed >= BT.rvAt - 1.5 && elapsed < BT.rvAt) {
+        rvEl.textContent = "⚡ " + RIVALS[B.r].nm + "가 답을 찍으려 해!";
+      }
+      if (!BT.rvDone && elapsed >= BT.rvAt) {
+        BT.rvDone = true;
+        rivalAttempt(i, elapsed);
+      }
+      if (BT.left <= 0) {
+        clearBattleTimer();
+        battleTimeout(i);
+      }
+    }, 100);
+  }
+  function rivalAttempt(i, elapsed) {
+    if (!B || view !== "battle" || st.answered) return;
+    var p = POOL[i], t = p[0], rv = RIVALS[B.r], q = qp;
+    var rvEl = document.getElementById("bRvStat");
+    var hit = Math.random() < rivalChance(i, q);
+    if (hit) {
+      clearBattleTimer();
+      B.rres[q] = 1; B.rivalScore++;
+      B.res[q] = 0; B.miss++;
+      st.answered = true; st.locked = true;
+      if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
+      var btns = main.querySelectorAll(".opt"), ans = p[5], j;
+      if (t === 0 || t === 4 || t === 5) {
+        if (btns[ans]) { btns[ans].classList.remove("out", "wrong"); btns[ans].classList.add("correct"); }
+        for (j = 0; j < btns.length; j++) btns[j].setAttribute("disabled", "disabled");
+      }
+      if (rvEl) rvEl.textContent = "🔥 " + rv.nm + " " + elapsed.toFixed(1) + "초 컷!";
+      var hb = document.getElementById("hintBox");
+      if (hb) { hb.hidden = true; hb.innerHTML = ""; }
+      hideBar();
+      paintHud();
+      battlePanel(i, false, "", "rivalFirst", elapsed);
+      paintChrome(); paintFilters();
+      return;
+    }
+    B.rres[q] = 0;
+    if (t === 0 || t === 4 || t === 5) {
+      var btns2 = main.querySelectorAll(".opt"), ans2 = p[5], cands = [], x;
+      for (x = 0; x < p[4].length; x++) {
+        if (x !== ans2 && !st.eliminated[x]) cands.push(x);
+      }
+      if (cands.length) {
+        var wk = cands[Math.floor(Math.random() * cands.length)];
+        st.eliminated[wk] = 1;
+        if (btns2[wk]) { btns2[wk].classList.add("wrong"); btns2[wk].setAttribute("disabled", "disabled"); }
+        if (rvEl) rvEl.textContent = "💥 " + rv.nm + " 땡! (" + LABELS[wk] + " 오답) 지금이 기회야!";
+        toast("💥 " + rv.nm + "가 " + LABELS[wk] + "번 찍었다가 틀렸어! 얼른 맞혀!");
+        return;
+      }
+    }
+    if (rvEl) rvEl.textContent = "💥 " + rv.nm + "가 헷갈려서 놓쳤어! 지금이야!";
+    toast("💥 " + rv.nm + "가 놓쳤어! 네가 먼저 맞혀!");
+  }
+  function battleTimeout(i) {
+    if (!B || view !== "battle" || st.answered) return;
+    var p = POOL[i], t = p[0], q = qp;
+    st.answered = true; st.locked = true;
+    if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
+    addWrong(i);
+    if (t === 0 || t === 4 || t === 5) {
+      var btns = main.querySelectorAll(".opt"), ans = p[5], j;
+      if (btns[ans]) { btns[ans].classList.remove("out", "wrong"); btns[ans].classList.add("correct"); }
+      for (j = 0; j < btns.length; j++) btns[j].setAttribute("disabled", "disabled");
+    }
+    var rvEl = document.getElementById("bRvStat");
+    if (rvEl) rvEl.textContent = "⏰ 시간 초과! 둘 다 못 맞혔어";
+    var hb = document.getElementById("hintBox");
+    if (hb) { hb.hidden = true; hb.innerHTML = ""; }
+    hideBar();
+    B.res[q] = 0; B.miss++;
+    if (typeof B.rres[q] === "undefined") B.rres[q] = 0;
+    paintHud();
+    battlePanel(i, false, "", "timeout", 0);
+    paintChrome(); paintFilters();
+  }
   function battleTurn(i, ok) {
     if (!B || view !== "battle") return;
     var q = qp;
@@ -2723,10 +2852,15 @@
     if (ok) {
       B.score++;
       if (!st.cardUsed && !st.attempts) B.noHint++;
-    } else B.miss++;
-    var hit = Math.random() < rivalChance(i, q);
-    B.rres[q] = hit ? 1 : 0;
-    if (hit) B.rivalScore++;
+      if (typeof B.rres[q] === "undefined") B.rres[q] = 0;
+    } else {
+      B.miss++;
+      if (typeof B.rres[q] === "undefined") {
+        var hit = Math.random() < rivalChance(i, q);
+        B.rres[q] = hit ? 1 : 0;
+        if (hit) B.rivalScore++;
+      }
+    }
     paintHud();
   }
 
@@ -2741,6 +2875,7 @@
         "한 번 더! 아직 기회는 남아 있어. 남은 보기를 다시 봐 👀");
       return;
     }
+    clearBattleTimer();
     st.answered = true; st.locked = true;
     if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
     addWrong(i);
@@ -2754,22 +2889,29 @@
     paintChrome(); paintFilters();
   }
 
-  function battlePanel(i, ok, typed) {
+  function battlePanel(i, ok, typed, reason, elapsed) {
     var p = POOL[i], rv = RIVALS[B.r], q = qp, t = p[0];
     var ansText = (t === 0 || t === 4 || t === 5) ? (LABELS[p[5]] + ". " + p[4][p[5]]) : p[7];
     var exp = (t === 1 || t === 2 || t === 3) ? p[8] : p[6];
     var flip = !!B.flip[q], rvHit = B.rres[q] === 1;
+    var stamp = ok ? (BT.rvDone ? "🎯 라이벌 실수 틈타 정답!" : "⚡ 스피드 정답!") :
+      (reason === "rivalFirst" ? ("⚡ " + rv.nm + " " + (elapsed ? elapsed.toFixed(1) + "초 " : "") + "선점!") :
+      (reason === "timeout" ? "⏰ 시간 초과" : "정답 공개"));
     var html = '<div class="answer' + (ok ? "" : " revealed") + '">';
     if (flip) {
       html += '<div class="bubble good big"><span class="bl">🔄 역전 카드 발동</span>' + esc(rlLine("reverse")) + '</div>';
+    } else if (reason === "rivalFirst") {
+      html += '<div class="bubble foe big"><span class="bl">⚡ ' + esc(rv.nm) + ' 먼저 풀었음!</span>' + esc(rlLine("provoke")) + '</div>';
     } else {
       html += '<div class="bubble foe big"><span class="bl">' + esc(rv.nm) + '</span>' + esc(rlLine(ok ? "react" : "provoke")) + '</div>';
     }
-    html += '<div class="a-head"><span class="a-stamp">' + (ok ? "정답" : "정답 공개") + '</span>' +
+    html += '<div class="a-head"><span class="a-stamp">' + esc(stamp) + '</span>' +
       '<span class="a-note">' + esc(ansText) + '</span></div>';
     if (typed) html += '<p class="a-verdict">✍️ “' + esc(typed) + '”</p>';
     html += '<div class="rline ' + (rvHit ? "hit" : "miss") + '"><span class="rf">' + rv.ico + '</span><span>' +
-      (rvHit ? esc(rv.nm) + "도 맞혔어. 다음 문제에서 따라잡자!" : esc(rv.nm) + "가 놓쳤어! 여기서 점수 벌자 🔥") + '</span></div>';
+      (reason === "rivalFirst" ? esc(rv.nm) + "가 먼저 답을 채갔어! 다음엔 더 빠르게 누르자 🔥" :
+      (reason === "timeout" ? "시간이 다 지나서 둘 다 0점! ⏰" :
+      (rvHit ? esc(rv.nm) + "도 맞혔어. 다음 문제에서 따라잡자!" : esc(rv.nm) + "가 놓쳤어! 완벽한 승부였어 🔥"))) + '</span></div>';
     html += '<div class="cheer"><span class="ce">🎽</span><span>' + esc(pickFrom(ok ? "ok" : "no", ok ? REACT_OK : REACT_NO)) + '</span></div>';
     if (exp && ok) html += '<div class="a-point"><span class="pl">💎 오늘의 한 줄 포인트</span><p>' + esc(exp) + '</p></div>';
     if (!ok && B.rev > 0 && !flip) {
@@ -3209,7 +3351,7 @@
   function coopMode() {
     var v = "";
     try { v = localStorage.getItem(K_D.mode) || ""; } catch (e) {}
-    return v === "race" ? "race" : "turn";
+    return v === "turn" ? "turn" : "race";
   }
   function setCoopMode(v) {
     try { localStorage.setItem(K_D.mode, v === "race" ? "race" : "turn"); } catch (e) {}
@@ -3502,6 +3644,7 @@
       '<span class="case-tag">#' + nf(qid + 1) + '</span>' +
       '<span class="cat-chip">' + esc(p[2] || groupName(p[1])) + "</span></div>";
 
+    if (p[0] === 4 && p[7]) html += '<div class="pic">' + p[7] + "</div>";
     if (p[11] && p[11].svg) html += '<div class="pic svghint">' + p[11].svg + "</div>";
     html += '<h2 class="q">' + esc(p[3]) + "</h2>";
     if (p[11] && p[11].speak) html += speakBtnHtml(p[11].speak);
