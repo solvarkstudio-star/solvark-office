@@ -693,6 +693,11 @@
     font-size:18px;padding:15px 14px;margin:0 0 4px;
     background:linear-gradient(100deg,#ffd76e,#ff8f6b);color:#2a1500;box-shadow:0 10px 24px rgba(255,143,107,.28)}
   .bragwrap{display:grid;gap:6px;margin:2px 0 13px}
+  .bragbox{padding:10px 12px;border-radius:14px;border:1px dashed rgba(255,200,87,.6);
+    background:rgba(255,200,87,.08);text-align:left}
+  .bragbox .bk{display:block;font-family:Jua,sans-serif;font-size:11px;color:var(--amber);margin-bottom:3px}
+  .bragbox p{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink);word-break:break-all;
+    user-select:text;-webkit-user-select:text}
 
   /* 2·5) 라이벌 준비 화면 */
   .ready{text-align:center;padding:4px 0 0}
@@ -2641,22 +2646,19 @@
     try {
       if (navigator.share) { navigator.share({ title: "1% 퀴즈 배틀", text: txt }).catch(function () {}); return; }
     } catch (e) {}
-    var ta = document.createElement("textarea");
-    ta.value = txt; ta.setAttribute("readonly", "");
-    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "0"; ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    try {
-      ta.select(); ta.setSelectionRange(0, ta.value.length);
-      var ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      toast(ok ? "📋 자랑 문구 복사했어! 친구한테 붙여넣기 해봐" : "자랑 문구를 복사하지 못했어 😅");
-    } catch (e) {
-      if (ta.parentNode) ta.parentNode.removeChild(ta);
-      toast("복사가 안 돼 😅 화면을 길게 눌러 저장해줘");
+    var box = document.getElementById("bragBox"), pt = document.getElementById("bragTxt");
+    if (box && pt) {
+      pt.textContent = txt;
+      box.hidden = false;
+      try { pt.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e2) {}
+      toast("📋 자랑 문구를 길게 눌러 복사해줘");
+      return;
     }
+    toast("자랑 문구를 준비하지 못했어 😅");
   }
   function bragBtnHtml() {
-    return '<div class="bragwrap"><button class="btn brag" type="button" data-act="brag">📣 자랑하기</button></div>';
+    return '<div class="bragwrap"><button class="btn brag" type="button" data-act="brag">📣 자랑하기</button>' +
+      '<div class="bragbox" id="bragBox" hidden><span class="bk">길게 눌러 복사</span><p id="bragTxt"></p></div></div>';
   }
 
 
