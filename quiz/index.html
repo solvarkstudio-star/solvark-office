@@ -4219,6 +4219,14 @@
     var m = qs.match(/[?&]room=([0-9]{2,6})/);
     if (m) setRoom(m[1]);
     if (/[?&]watch=1/.test(qs)) { setTimeout(openWatch, 30); return; }
+    if (/[?&]rival=1/.test(qs) || /[?&]battle=1/.test(qs)) {
+      setTimeout(function () {
+        var ri = lastRival();
+        PICK = ["cut", "retry", "direction"];
+        startBattle(ri);
+      }, 100);
+      return;
+    }
     if (/[?&]coop=1/.test(qs)) {
       setTimeout(function () {
         NET.joined = true;
