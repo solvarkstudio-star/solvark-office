@@ -2630,7 +2630,7 @@
     h += '<div class="btaunt"><span class="who">' + esc(rv.nm) + '</span><span>' + esc(tauntFor(q)) + '</span></div>';
     h += '<div class="btimer" id="bTimer"><div class="btimer-top">' +
       '<span class="btimer-rv" id="bRvStat">💭 ' + esc(rv.nm) + '가 문제 읽는 중...</span>' +
-      '<span class="btimer-sec" id="bSec">12.0초</span></div>' +
+      '<span class="btimer-sec" id="bSec">20.0초</span></div>' +
       '<div class="btimer-bar"><div class="btimer-fill" id="bFill"></div></div></div>';
     return h;
   }
@@ -2731,24 +2731,26 @@
     if (battleTotal() < 3) p -= .1;
     return Math.max(.15, Math.min(.9, p));
   }
-  var BT = { tid: null, left: 12, max: 12, rvAt: 5.5, rvDone: false };
+  var BT = { tid: null, left: 20, max: 20, rvAt: 10.0, rvDone: false };
   function clearBattleTimer() {
     if (BT.tid) { clearInterval(BT.tid); BT.tid = null; }
   }
   function rivalSpeedSec(i, q) {
-    var rv = RIVALS[B.r], base = 6.2 - (rv.acc - 0.5) * 3.0;
-    if ((q === 7 || q === 8) && isSpec(i, B.r)) base -= 1.2;
-    if (rv.boss) base -= 0.8;
-    var jitter = (Math.random() * 1.8) - 0.7;
-    return Math.max(3.2, Math.min(8.5, Math.round((base + jitter) * 10) / 10));
+    var rv = RIVALS[B.r], base = 11.0 - (rv.acc - 0.5) * 3.5;
+    if ((q === 7 || q === 8) && isSpec(i, B.r)) base -= 1.5;
+    if (rv.boss) base -= 1.0;
+    var qLen = String((POOL[i] && POOL[i][3]) || "").length;
+    if (qLen > 35) base += 2.0;
+    var jitter = (Math.random() * 2.5) - 1.0;
+    return Math.max(6.8, Math.min(15.5, Math.round((base + jitter) * 10) / 10));
   }
   function startBattleTimer(i) {
     clearBattleTimer();
     if (!B || view !== "battle") return;
     var p = POOL[i], t = p[0], isText = (t === 1 || t === 2 || t === 3);
-    BT.max = isText ? 18.0 : 12.0;
+    BT.max = isText ? 25.0 : 20.0;
     BT.left = BT.max;
-    BT.rvAt = isText ? Math.min(13.0, rivalSpeedSec(i, qp) + 4.0) : rivalSpeedSec(i, qp);
+    BT.rvAt = isText ? Math.min(19.0, rivalSpeedSec(i, qp) + 4.0) : rivalSpeedSec(i, qp);
     BT.rvDone = false;
     var secEl = document.getElementById("bSec");
     var fillEl = document.getElementById("bFill");
