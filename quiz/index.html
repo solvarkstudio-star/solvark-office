@@ -2189,7 +2189,7 @@
     if (!DANCE.length) return;
     var i = nextDance(), d = DANCE[i];
     var kind = d[4] || "dance", secs = d[5] || 180, isWork = kind === "work";
-    var track = "dance" + (1 + Math.floor(Math.random() * 4)) + ".mp3";
+    var track = "dance" + (1 + Math.floor(Math.random() * 5)) + ".mp3";
     danceWrap.innerHTML = '<div class="dance-card">' +
       '<div class="d-kicker">' + (isWork ? "🚨 깜짝 운동 미션 발동!!" : "🚨 깜짝 댄스 미션 발동!!") + "</div>" +
       "<h2>" + (isWork ? "💪 " : "💃 ") + esc(d[0]) + "</h2>" +
