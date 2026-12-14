@@ -2748,10 +2748,10 @@
     clearBattleTimer();
     if (!B || view !== "battle") return;
     var p = POOL[i], t = p[0], lv3 = levelOf3(i), isText = (t === 1 || t === 2 || t === 3);
-    var timerSec = 18.0;
-    if (lv3 === "easy") timerSec = 12.0;
-    else if (lv3 === "hard") timerSec = 25.0;
-    else timerSec = 18.0;
+    var timerSec = 20.0;
+    if (lv3 === "easy") timerSec = 15.0;
+    else if (lv3 === "hard") timerSec = 30.0;
+    else timerSec = 20.0;
     if (isText) timerSec += 5.0;
 
     BT.max = timerSec;
