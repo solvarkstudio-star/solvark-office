@@ -890,6 +890,8 @@
   .spr.waiting .csvg { filter: drop-shadow(0 2px 2px rgba(15,23,42,.38)); }
   /* 대기 줄에 선 직원은 자리 이름표를 숨긴다 — 이름표가 두 개로 겹쳐 보이던 문제 */
   .pin { z-index: 9; }
+  .pin.q i { display: none; }
+  .pin.q { padding: 1px 7px; box-shadow: 0 2px 7px -3px rgba(15,23,42,.55); }
   .spr.waiting { z-index: 8; }
   .spr.waiting .csvg { filter: drop-shadow(0 2px 2px rgba(15,23,42,.38)); }
 
@@ -4296,7 +4298,7 @@ function waitSpots() {
   if ((p1 - p0) / 100 * w < need) {
     p0 = 5.5;
     p1 = p0 + (need / w) * 100;
-    if (p1 > 44) p1 = 44;
+    if (p1 > 33) p1 = 33;   /* 육아팀 이름표(10·13)와 붙지 않게 33%에서 멈춤 */
   }
   var out = [];
   for (var i = 0; i < 4; i++) {
@@ -4352,6 +4354,7 @@ function syncQueue() {
   Object.keys(waiting).forEach(function (no) {
     if (wantMap[no]) return;
     delete waiting[no];
+    if (pinEl[no]) pinEl[no].classList.remove('q');
     var sp = SPOT[no];
     if (!sp) return;
     var s = SPR[no];
@@ -4372,6 +4375,7 @@ function syncQueue() {
     if (!spot || !SPOT[w.no]) return;
     var s = SPR[w.no];
     waiting[w.no] = i;
+    if (pinEl[w.no]) pinEl[w.no].classList.add('q');
     if (s) { s.classList.add('waiting'); s.classList.remove('typing'); }
     hideSay(w.no);
     var xp = spot.xp, yp = spot.yp;

@@ -670,6 +670,8 @@
 
   /* ---------------- 자율 탭 · 스와이프 (모바일) ---------------- */
   .segtabs { display: none; }
+  .swipe-hint { display: none; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .swipe-hint i { width: 14px; height: 2px; background: var(--line-2); border-radius: 2px; display: block; }
   @media (max-width: 780px) {
     .segtabs {
       display: flex; gap: 6px; position: sticky; top: 53px; z-index: 30;
@@ -689,10 +691,8 @@
     }
     .grid5::-webkit-scrollbar { display: none; }
     .grid5 > * { flex: 0 0 84%; scroll-snap-align: center; }
-    .swipe-hint { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .swipe-hint i { width: 14px; height: 2px; background: var(--line-2); border-radius: 2px; display: block; }
+    .swipe-hint { display: flex; }
   }
-  .swipe-hint { display: none; }
 
   /* 내부 검토용 비활성 버튼 */
   .btn[disabled], .btn.dim2 { opacity: .62; cursor: not-allowed; filter: grayscale(.15); }
