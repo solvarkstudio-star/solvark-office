@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="지독해질 필요 없습니다. 커피 한 잔 값으로 슈퍼우먼·슈퍼대디가 되세요. 솔브아크 오피스 체험판 — 가입 없이 30초, 내 간판을 달고 AI 직원 5명과 1분 만에 첫 결과물. 카드 등록 없음, 자동 결제 없음.">
+<meta name="description" content="지독해질 필요 없습니다. 커피 한 잔 값으로 슈퍼우먼·슈퍼대디가 되세요. 솔브아크 오피스 체험판(내부 검토용) — 가입 없이 30초, 내 간판을 달고 AI 직원 5명과 1분 만에 첫 결과물. 체험 1일·결과물 3개, 카드 등록 없음, 자동 결제 없음.">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23141E30'/%3E%3Crect x='3' y='3' width='4' height='4' rx='1' fill='%23FF5E4D'/%3E%3Crect x='9' y='3' width='4' height='4' rx='1' fill='%232A9D8F'/%3E%3Crect x='3' y='9' width='10' height='4' rx='1' fill='%23FFFFFF'/%3E%3C/svg%3E">
@@ -354,7 +354,10 @@
 
   /* ---------------- 직원 카드 ---------------- */
   .grid5 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
-  @media (max-width: 960px) { .grid5 { grid-template-columns: repeat(2, 1fr); } }
+  /* 핵심 직원은 데스크톱에서 가로 2단 큰 카드 — 누르기 쉽고 읽기 편하게 */
+  #staffGrid { grid-template-columns: repeat(2, 1fr); }
+  #addonGrid { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 960px) { .grid5 { grid-template-columns: repeat(2, 1fr); } #addonGrid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 620px) { .grid5 { grid-template-columns: 1fr; } }
   .emp {
     border: 1px solid var(--line); border-radius: var(--r-m); background: #fff; padding: 15px;
@@ -545,6 +548,157 @@
   .faq .ans { padding: 0 16px 15px; font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
   .faq .ans b { color: var(--ink); }
 
+  /* ---------------- 내부 검토 스트립 ---------------- */
+  .review-strip {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: #FFF4F2; border-bottom: 1px solid #FFD9D2; color: #8A2C20;
+    font-size: 11.5px; font-weight: 700; letter-spacing: -.01em;
+    padding: 7px max(18px, calc(50vw - 546px));
+  }
+  .review-strip b { color: #B42318; }
+  .review-strip span.dot2 { width: 6px; height: 6px; border-radius: 999px; background: #FF5A4E; display: inline-block; }
+  .review-strip .r2 { color: #A55A4E; font-weight: 600; }
+
+  /* ---------------- 3컷 가이드 ---------------- */
+  .guide3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .gcut { border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; background: var(--panel-2); }
+  .gcut figure { margin: 0; aspect-ratio: 4 / 3; background: #F7F8FA; }
+  .gcut svg { display: block; width: 100%; height: 100%; }
+  .gcut figcaption { background: #fff; border-top: 1px solid var(--line); padding: 11px 12px 13px; }
+  .gcut figcaption b { display: block; font-size: 12.5px; letter-spacing: -.01em; }
+  .gcut figcaption span { display: block; margin-top: 3px; font-size: 11px; color: var(--ink-2); line-height: 1.5; }
+  @media (max-width: 560px) {
+    .guide3 { gap: 6px; }
+    .gcut figcaption { padding: 8px 8px 9px; }
+    .gcut figcaption b { font-size: 11px; }
+    .gcut figcaption span { font-size: 9.5px; line-height: 1.4; }
+  }
+
+  /* ---------------- 00 안내데스크 ---------------- */
+  .desk { display: grid; grid-template-columns: 1.04fr .96fr; gap: 22px; margin-top: 20px; align-items: start; }
+  @media (max-width: 880px) { .desk { grid-template-columns: 1fr; gap: 14px; } }
+  .desk-ask {
+    border: 1px solid var(--line); border-radius: var(--r-l); padding: 22px; background: #fff; box-shadow: var(--shadow-m);
+  }
+  .desk-k { font-size: 10px; letter-spacing: .16em; font-weight: 800; color: var(--accent); }
+  .desk-q { margin-top: 7px; font-size: clamp(23px, 3vw, 31px); font-weight: 800; letter-spacing: -.045em; line-height: 1.15; }
+  .desk-q em { font-style: normal; color: var(--coral); }
+  .desk-s { margin-top: 7px; font-size: 12px; color: var(--ink-2); }
+  .desk-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  @media (max-width: 560px) { .desk-btns { grid-template-columns: 1fr; gap: 7px; } }
+  .desk-btn {
+    appearance: none; display: flex; align-items: center; gap: 10px; text-align: left;
+    border: 1px solid var(--line-2); background: #fff; border-radius: 12px;
+    padding: 13px 14px; min-height: 54px; cursor: pointer; font-size: 13px; font-weight: 700; letter-spacing: -.01em;
+    transition: border-color .14s, background .14s, transform .12s;
+  }
+  .desk-btn .em { font-size: 17px; line-height: 1; flex: 0 0 auto; }
+  .desk-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .desk-btn:active { transform: translateY(1px); }
+  .desk-btn.on { border-color: var(--coral); background: #FFF4F2; color: #8A2C20; }
+  .desk-foot { margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+  .desk-foot a { color: var(--accent); font-weight: 700; }
+
+  .desk-card {
+    border: 1px solid var(--accent-line); border-radius: var(--r-l); padding: 20px;
+    background: #fff; box-shadow: var(--shadow-l); min-height: 210px;
+  }
+  .dc-top { display: flex; align-items: center; gap: 12px; }
+  .dc-face { width: 58px; height: 58px; border-radius: 16px; overflow: hidden; background: var(--panel-2); border: 1px solid var(--line); display: grid; place-items: end center; flex: 0 0 auto; }
+  .dc-face svg { width: 100%; height: 100%; display: block; }
+  .dc-no { font-size: 10px; letter-spacing: .12em; font-weight: 800; color: var(--accent); }
+  .dc-name { font-size: 18px; font-weight: 800; letter-spacing: -.03em; margin-top: 2px; }
+  .dc-one { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+  .dc-rows { margin-top: 14px; border-top: 1px solid var(--line); }
+  .dc-row { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; line-height: 1.55; }
+  .dc-row b { flex: 0 0 62px; font-size: 10.5px; letter-spacing: .06em; color: var(--muted); font-weight: 800; padding-top: 2px; }
+  .dc-row span { color: var(--ink); }
+  .dc-price { margin-top: 12px; font-size: 12px; color: var(--ink-2); }
+  .dc-price b { color: var(--accent); }
+  .dc-acts { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .dc-acts .btn { flex: 1 1 140px; }
+  .dc-empty { display: grid; place-items: center; height: 168px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+
+  /* ---------------- 체험 게이지 ---------------- */
+  .trialbar {
+    display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+    border: 1px dashed var(--line-2); border-radius: 12px; background: var(--panel);
+    padding: 10px 12px; margin-top: 14px; font-size: 11.5px; color: var(--ink-2);
+  }
+  .trialbar b { color: var(--accent); font-weight: 800; }
+  .trialdots { display: flex; gap: 4px; }
+  .trialdots i { width: 18px; height: 6px; border-radius: 999px; background: var(--line-2); display: block; }
+  .trialdots i.on { background: var(--coral); }
+  .trialbar .btn { margin-left: auto; }
+  .trialbar.out { border-color: #F5C2BE; background: #FFF7F5; }
+
+  /* ---------------- 하루 시간표 · 사지 마세요 · 시작 4단계 ---------------- */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; align-items: start; }
+  @media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
+  .card2 { border: 1px solid var(--line); border-radius: var(--r-l); background: #fff; padding: 20px; }
+  .card2 .k { font-size: 10px; letter-spacing: .16em; font-weight: 800; color: var(--accent); }
+  .card2 .t { margin-top: 6px; font-size: 19px; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; }
+  .card2 .d { margin-top: 6px; font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
+  .day { margin-top: 14px; border-top: 1px solid var(--line); }
+  .day-row { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .day-time { flex: 0 0 52px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; color: var(--accent); padding-top: 1px; }
+  .day-what { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+  .day-what b { color: var(--ink); font-weight: 800; }
+  .dontbuy { border: 1px solid #F5C2BE; background: #FFF7F5; border-radius: var(--r-l); padding: 20px; }
+  .dontbuy .k { color: #B42318; }
+  .dontbuy ul { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .dontbuy li { position: relative; padding-left: 20px; font-size: 12.5px; color: #7A3A30; line-height: 1.6; }
+  .dontbuy li::before { content: "✕"; position: absolute; left: 0; top: 0; font-size: 11px; font-weight: 800; color: #D92D20; }
+  .dontbuy .closing { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed #F0C8C2; font-size: 12.5px; color: #7A3A30; line-height: 1.65; }
+  .dontbuy .closing b { color: #7A271A; }
+  .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+  @media (max-width: 820px) { .steps4 { grid-template-columns: 1fr 1fr; } }
+  .step4 { border: 1px solid var(--line); border-radius: var(--r-m); padding: 14px; background: #fff; }
+  .step4 b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 11px; }
+  .step4 .st { margin-top: 8px; font-size: 13px; font-weight: 800; letter-spacing: -.01em; }
+  .step4 .sd { margin-top: 4px; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; }
+  .legal { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 860px) { .legal { grid-template-columns: 1fr; } }
+  .legal div { border: 1px solid var(--line); border-radius: var(--r-m); padding: 14px; font-size: 11.5px; color: var(--ink-2); line-height: 1.65; background: var(--panel); }
+  .legal b { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 4px; }
+  .terms { margin-top: 16px; border: 1px solid var(--line-2); border-radius: var(--r-m); background: var(--panel); padding: 16px 18px; }
+  .terms-h { font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; }
+  .terms ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .terms li { position: relative; padding-left: 16px; font-size: 12px; color: var(--ink-2); line-height: 1.62; }
+  .terms li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 2px; background: var(--coral); }
+  .terms b { color: var(--ink); }
+
+  /* ---------------- 자율 탭 · 스와이프 (모바일) ---------------- */
+  .segtabs { display: none; }
+  @media (max-width: 780px) {
+    .segtabs {
+      display: flex; gap: 6px; position: sticky; top: 53px; z-index: 30;
+      background: #fff; padding: 7px 0; margin-top: 12px; border-bottom: 1px solid var(--line);
+    }
+    .seg {
+      appearance: none; flex: 1 1 0; border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+      border-radius: 10px; padding: 10px 8px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .seg[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  }
+  @media (max-width: 620px) {
+    .grid5 {
+      display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 4px 15px 12px; margin-left: -15px; margin-right: -15px; scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .grid5::-webkit-scrollbar { display: none; }
+    .grid5 > * { flex: 0 0 84%; scroll-snap-align: center; }
+    .swipe-hint { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .swipe-hint i { width: 14px; height: 2px; background: var(--line-2); border-radius: 2px; display: block; }
+  }
+  .swipe-hint { display: none; }
+
+  /* 내부 검토용 비활성 버튼 */
+  .btn[disabled], .btn.dim2 { opacity: .62; cursor: not-allowed; filter: grayscale(.15); }
+  .btn[disabled]:hover { border-color: var(--line-2); }
+  .opennote { margin-top: 10px; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
   /* ---------------- 푸터 ---------------- */
   .foot { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--muted); line-height: 1.7; }
   .foot b { color: var(--ink-2); font-weight: 700; }
@@ -665,9 +819,16 @@
         <button type="submit" class="btn primary lg" style="flex:1 1 200px">30초 만에 내 오피스 열기</button>
         <button type="button" class="gate-skip" id="gateSkip">먼저 둘러볼게요</button>
       </div>
-      <p class="gate-small">입력한 이름·업종은 <b>이 브라우저에만</b> 저장됩니다. 실명·연락처·카드 정보는 받지 않습니다. 체험 7일 · 자동 결제 없음 · <a href="#safe" id="gateSafe">해지·환불 기준</a></p>
+      <p class="gate-small">입력한 이름·업종은 <b>이 브라우저에만</b> 저장됩니다. 실명·연락처·카드 정보는 받지 않습니다. 체험 <b>1일 · 결과물 3개</b>(친구 초대하면 +3개) · 자동 결제 없음 · <a href="#safe" id="gateSafe">해지·환불 기준</a></p>
     </form>
   </div>
+</div>
+
+<!-- ============ 내부 검토 스트립 ============ -->
+<div class="review-strip" role="note">
+  <span class="dot2" aria-hidden="true"></span>
+  <b>내부 검토용</b> — 사업자등록·결제선 구축 전입니다. 외부 공개·광고·실제 결제는 열지 않았습니다.
+  <span class="r2">대표님이 직접 눌러 보시는 확인용 화면입니다.</span>
 </div>
 
 <!-- ============ 상단 바 ============ -->
@@ -704,7 +865,7 @@
     <p class="lede">
       <b>혼자 일하지 마세요. AI 직원부터 고용하세요.</b><br>
       가입 없이 30초, 닉네임만 적으면 <b>내 간판</b>이 걸리고 <b>핵심 직원 5명</b>이 출근합니다.
-      첫 결과물은 1분이면 나옵니다.
+      첫 결과물은 1분이면 나옵니다. 남들이 보는 회사가 아니라 <b>나만의 소중한 작은 회사</b>입니다.
     </p>
     <div class="cta-row">
       <button type="button" class="btn primary lg" id="heroCta">30초 만에 내 오피스 열기</button>
@@ -714,7 +875,7 @@
       <span><i>✓</i>가입 없이 30초</span>
       <span><i>✓</i>카드 등록 없음</span>
       <span><i>✓</i>자동 결제 없음</span>
-      <span><i>✓</i>체험 7일</span>
+      <span><i>✓</i>체험 1일 · 결과물 3개</span>
       <span><i>✓</i>지어낸 후기 0건</span>
     </div>
     <div class="stats">
@@ -725,10 +886,119 @@
     </div>
   </section>
 
+  <!-- ============ 3컷 가이드 ============ -->
+  <section class="sec" id="how">
+    <div class="sec-head">
+      <div class="sec-title"><span class="num">00</span>3컷이면 오늘 일이 끝납니다</div>
+      <div class="sec-note">간판 → 직원 → 우체통</div>
+    </div>
+    <div class="guide3">
+      <div class="gcut">
+        <figure>
+          <svg viewBox="0 0 200 150" role="img" aria-label="내 이름을 건 간판">
+            <rect width="200" height="150" fill="#F7F8FA"/>
+            <rect x="24" y="124" width="152" height="6" rx="3" fill="#E4E7EC"/>
+            <rect x="44" y="60" width="112" height="64" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="2"/>
+            <rect x="32" y="36" width="136" height="32" rx="8" fill="#1E222A"/>
+            <rect x="46" y="46" width="66" height="6" rx="3" fill="#FFFFFF" opacity=".9"/>
+            <rect x="46" y="56" width="40" height="4" rx="2" fill="#FF5A4E"/>
+            <circle cx="150" cy="52" r="6" fill="#FF5A4E"/>
+            <rect x="60" y="84" width="26" height="40" rx="3" fill="#EEF1F6" stroke="#D0D5DD" stroke-width="2"/>
+            <circle cx="81" cy="104" r="2" fill="#98A2B3"/>
+            <rect x="100" y="86" width="42" height="26" rx="3" fill="#E9F6F4" stroke="#D0D5DD" stroke-width="2"/>
+            <path d="M112 86v26M130 86v26" stroke="#D0D5DD" stroke-width="2"/>
+            <path d="M36 124c0-11 5-18 10-18s10 7 10 18z" fill="#2A9D8F" opacity=".35"/>
+            <path d="M158 124c0-9 4-15 8-15s8 6 8 15z" fill="#2A9D8F" opacity=".22"/>
+          </svg>
+        </figure>
+        <figcaption><b>1컷 · 간판 달기</b><span>가게 이름과 업종 한 줄. 30초면 내 회사가 생깁니다.</span></figcaption>
+      </div>
+      <div class="gcut">
+        <figure>
+          <svg viewBox="0 0 200 150" role="img" aria-label="직원에게 오늘 일을 맡기는 장면">
+            <rect width="200" height="150" fill="#F7F8FA"/>
+            <ellipse cx="100" cy="126" rx="62" ry="5" fill="#E4E7EC"/>
+            <!-- 책상 -->
+            <rect x="44" y="94" width="112" height="7" rx="3" fill="#1E222A"/>
+            <rect x="52" y="101" width="5" height="23" rx="2" fill="#CBD5E1"/>
+            <rect x="142" y="101" width="5" height="23" rx="2" fill="#CBD5E1"/>
+            <!-- 노트북 -->
+            <rect x="56" y="80" width="34" height="14" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+            <rect x="61" y="84" width="24" height="3" rx="1.5" fill="#98A2B3"/>
+            <rect x="61" y="89" width="15" height="2.5" rx="1.2" fill="#D0D5DD"/>
+            <!-- 직원 -->
+            <path d="M112 94v-26a15 15 0 0 1 30 0v26z" fill="#FF5A4E"/>
+            <rect x="118" y="74" width="18" height="12" rx="2" fill="#FFFFFF" opacity=".7"/>
+            <circle cx="127" cy="52" r="14" fill="#F7D6BD"/>
+            <path d="M113 52a14 14 0 0 1 28 0z" fill="#3B2A22"/>
+            <circle cx="122" cy="53" r="1.4" fill="#3B2A22"/>
+            <circle cx="132" cy="53" r="1.4" fill="#3B2A22"/>
+            <path d="M123 59q4 3 8 0" stroke="#C98F76" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <!-- 말풍선 -->
+            <rect x="42" y="40" width="72" height="34" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="2"/>
+            <rect x="52" y="50" width="48" height="4.5" rx="2.2" fill="#475467"/>
+            <rect x="52" y="59" width="32" height="4.5" rx="2.2" fill="#98A2B3"/>
+            <path d="M76 74l-6 10-3-10z" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="2"/>
+            <path d="M76 74l-6 10-3-10z" fill="#FFFFFF"/>
+            <!-- 화분 -->
+            <path d="M30 124h14l-2-12h-10z" fill="#E4E7EC"/>
+            <path d="M37 112c-6-4-8-9-7-14 5 1 8 5 7 14z" fill="#2A9D8F" opacity=".45"/>
+            <path d="M37 112c6-3 9-8 8-13-5 0-8 4-8 13z" fill="#2A9D8F" opacity=".28"/>
+            <!-- 시계 -->
+            <circle cx="168" cy="44" r="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="2"/>
+            <path d="M168 38v6l4 3" stroke="#1E222A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          </svg>
+        </figure>
+        <figcaption><b>2컷 · 직원에게 맡기기</b><span>"오늘 뭐 급하세요?" 하나만 고르면 맞는 직원이 받습니다.</span></figcaption>
+      </div>
+      <div class="gcut">
+        <figure>
+          <svg viewBox="0 0 200 150" role="img" aria-label="결과물이 우체통에 쌓이는 장면">
+            <rect width="200" height="150" fill="#F7F8FA"/>
+            <rect x="24" y="124" width="152" height="6" rx="3" fill="#E4E7EC"/>
+            <rect x="72" y="66" width="56" height="58" rx="8" fill="#FF5A4E"/>
+            <path d="M72 74a28 28 0 0 1 56 0z" fill="#E0463C"/>
+            <rect x="90" y="50" width="20" height="6" rx="3" fill="#1E222A"/>
+            <rect x="88" y="92" width="24" height="5" rx="2.5" fill="#FFFFFF" opacity=".85"/>
+            <rect x="88" y="102" width="16" height="5" rx="2.5" fill="#FFFFFF" opacity=".6"/>
+            <rect x="40" y="96" width="26" height="28" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="2" transform="rotate(-8 53 110)"/>
+            <rect x="46" y="103" width="14" height="3" rx="1.5" fill="#98A2B3" transform="rotate(-8 53 110)"/>
+            <rect x="136" y="92" width="26" height="32" rx="3" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="2" transform="rotate(9 149 108)"/>
+            <rect x="142" y="100" width="14" height="3" rx="1.5" fill="#2A9D8F" transform="rotate(9 149 108)"/>
+            <rect x="142" y="108" width="10" height="3" rx="1.5" fill="#98A2B3" transform="rotate(9 149 108)"/>
+            <circle cx="100" cy="38" r="4" fill="#2A9D8F"/>
+          </svg>
+        </figure>
+        <figcaption><b>3컷 · 우체통에 쌓기</b><span>결과물은 내 브라우저에만 쌓입니다. 서버로 가지 않습니다.</span></figcaption>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 00 안내데스크 ============ -->
+  <section class="sec" id="desk">
+    <div class="sec-head">
+      <div class="sec-title"><span class="num">01</span>00 안내데스크</div>
+      <div class="sec-note">무료 입구 · 30초 연결</div>
+    </div>
+    <p class="sec-sub">이름을 걸고 들어오면 <b>00번 안내데스크</b>가 먼저 묻습니다. “오늘 뭐 급하세요?” 하나만 고르면 맞는 직원 자리로 데려다줍니다. 남들이 보는 회사가 아니라 <b>나만의 소중한 작은 회사</b>입니다.</p>
+    <div class="desk">
+      <div class="desk-ask">
+        <div class="desk-k">DESK 00 · 첫 문지기</div>
+        <div class="desk-q">오늘 뭐 <em>급하세요?</em></div>
+        <div class="desk-s">가입 없이 바로 시작해요. 카드 등록도 없어요.</div>
+        <div class="desk-btns" id="deskBtns" role="group" aria-label="오늘 급한 일 고르기"></div>
+        <div class="desk-foot">잘 모르겠으면 <a href="#staff">직원 5명부터 보기</a> · <a href="#price">가격 먼저 보기</a></div>
+      </div>
+      <div class="desk-card" id="deskCard">
+        <div class="dc-empty"><div>버튼을 하나 고르면<br>맞는 직원과 <b>첫 결과물 1개</b>를<br>여기서 보여 드립니다.</div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 내 오피스 ============ -->
   <section class="sec office" id="office">
     <div class="sec-head">
-      <div class="sec-title"><span class="num">01</span>내 오피스</div>
+      <div class="sec-title"><span class="num">02</span>내 오피스</div>
       <div class="sec-note">간판 · 직원 5명 · 우체통</div>
     </div>
 
@@ -747,6 +1017,8 @@
             <span>이번 주 결과물 <b id="signInbox">0건</b></span>
             <span>·</span>
             <span id="signTask">오늘 할 일 — 첫 결과물 1개</span>
+            <span>·</span>
+            <span id="signTrial">체험 남은 결과물 3개</span>
           </div>
         </div>
       </div>
@@ -781,7 +1053,7 @@
   <!-- ============ 1분 첫 결과물 ============ -->
   <section class="sec" id="start">
     <div class="sec-head">
-      <div class="sec-title"><span class="num">02</span>1분 첫 결과물</div>
+      <div class="sec-title"><span class="num">03</span>1분 첫 결과물</div>
       <div class="sec-note">복사 → 붙여넣기 → 우체통</div>
     </div>
     <p class="sec-sub">직원이 준 문장을 복사해 <b>무료 ChatGPT·Claude·Gemini</b>에 붙여넣으면 바로 결과물이 나옵니다.
@@ -792,20 +1064,30 @@
       <span class="flowstep"><b>2</b>무료 AI에 붙여넣기</span><span class="flowarrow">→</span>
       <span class="flowstep"><b>3</b>결과를 우체통에 저장</span>
     </div>
+    <div class="trialbar" id="trialBar">
+      <span class="trialdots" id="trialDots" aria-hidden="true"></span>
+      <span id="trialTxt">체험 1일 · 남은 결과물 <b>3개</b></span>
+      <button type="button" class="btn small" id="inviteBtn">친구 초대하고 +3개</button>
+    </div>
   </section>
 
   <!-- ============ 핵심 직원 5명 ============ -->
   <section class="sec" id="staff">
     <div class="sec-head">
-      <div class="sec-title"><span class="num">03</span>핵심 직원 5명</div>
+      <div class="sec-title"><span class="num">04</span>핵심 직원 5명</div>
       <div class="sec-note">무료 체험 · 오늘 바로 출근</div>
     </div>
     <p class="sec-sub">각자 자기 자리에서 일합니다. 카드의 <b>프롬프트 복사</b>를 누르고, 빠른 버튼으로 일을 시키세요.
       돈·예약·환불·개인정보는 직원이 확정하지 않고 초안만 만듭니다. 결정은 사장님이 합니다.</p>
+    <div class="segtabs" role="group" aria-label="직원 보기">
+      <button type="button" class="seg" data-seg="core" aria-pressed="true">핵심 5명</button>
+      <button type="button" class="seg" data-seg="addon" aria-pressed="false">추가 고용 9명</button>
+    </div>
+    <div class="swipe-hint"><i></i>카드를 옆으로 밀어 보세요</div>
     <div class="grid5" id="staffGrid"></div>
     <div id="addonsBlock" style="margin-top:36px;scroll-margin-top:70px">
       <div class="sec-head">
-        <div class="sec-title" style="font-size:20px"><span class="num">03-1</span>추가 고용</div>
+        <div class="sec-title" style="font-size:20px"><span class="num">04-1</span>추가 고용</div>
         <div class="sec-note">필요할 때 1명씩 · 해지하면 그 직원만 빠집니다</div>
       </div>
       <div class="grid5" id="addonGrid"></div>
@@ -816,7 +1098,7 @@
   <section class="sec" id="inbox">
     <div class="sec-head">
       <div class="inbox-head">
-        <div class="sec-title"><span class="num">04</span>우체통 — 결과물 보관함</div>
+        <div class="sec-title"><span class="num">05</span>우체통 — 결과물 보관함</div>
         <span class="inbox-count" id="inboxCount">0건</span>
       </div>
       <div class="sec-note">내 브라우저에만 저장 · 서버로 안 갑니다</div>
@@ -827,7 +1109,7 @@
   <!-- ============ 라운지 ============ -->
   <section class="sec" id="lounge">
     <div class="sec-head">
-      <div class="sec-title"><span class="num">05</span>솔브아크 라운지</div>
+      <div class="sec-title"><span class="num">06</span>솔브아크 라운지</div>
       <div class="sec-note">8~12명 소규모 · 1월 정식 오픈 예정</div>
     </div>
     <div class="lounge">
@@ -856,7 +1138,7 @@
   <!-- ============ 가격표 ============ -->
   <section class="sec" id="price">
     <div class="sec-head">
-      <div class="sec-title"><span class="num">06</span>투명 가격표</div>
+      <div class="sec-title"><span class="num">07</span>투명 가격표</div>
       <div class="sec-note">하루 가격 옆에 월·연 총액을 같이 적습니다</div>
     </div>
     <p class="sec-sub">숨기지 않습니다. 연 구독은 <b>2개월분 할인</b>입니다. 사주·육아·공부 옵션은 가격이 확정된 뒤에 열고, 확정 전 숫자는 쓰지 않습니다.</p>
@@ -878,14 +1160,23 @@
       <div class="price-note">
         <b>선물 39,000원</b>은 핵심 직원 5명 <b>1개월 입주권</b>입니다. 장사형 월 구독과 이름을 나눠 헷갈리지 않게 했습니다.
         추가 직원은 <b>일반 월 9,900원 / 전문 월 19,900원</b>부터. 결제·환불·해지 안내는 <a href="#safe">아래 안전 고지</a>에 먼저 적었습니다.
+        <br><b>내부 검토 기준</b> — 39,000원 기간은 1개월로 두고 검토 중입니다. 결제 오픈 전 최종 확정합니다.
       </div>
+    </div>
+
+    <div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px;border:1px solid var(--line);border-radius:var(--r-m);padding:16px 18px;background:#fff">
+      <div style="min-width:220px;flex:1 1 260px">
+        <div style="font-size:13.5px;font-weight:800">지금은 내부 검토 중입니다</div>
+        <div style="font-size:11.5px;color:var(--ink-2);line-height:1.6;margin-top:3px">사업자등록·결제선 구축 뒤에 엽니다. 지금 버튼을 눌러도 결제되지 않습니다.</div>
+      </div>
+      <button type="button" class="btn lg" disabled>고용하기 · 결제 오픈 전</button>
     </div>
   </section>
 
   <!-- ============ 선물하기 ============ -->
   <section class="sec" id="gift">
     <div class="sec-head">
-      <div class="sec-title"><span class="num">07</span>직원 5명 선물하기</div>
+      <div class="sec-title"><span class="num">08</span>직원 5명 선물하기</div>
       <div class="sec-note">39,000원 · 1개월 입주권</div>
     </div>
     <p class="sec-sub">“혼자 다 하지 말라고, AI 직원 5명 먼저 선물해요.” 받는 사람은 카드 등록 없이 닉네임만 적고 30초에 입장합니다.
@@ -905,6 +1196,7 @@
         <div class="sheet-foot">
           <button type="button" class="btn primary block" id="giftBtn">선물 카드 미리보기</button>
         </div>
+        <button type="button" class="btn block" disabled style="margin-top:6px">선물 결제 · 오픈 전</button>
         <p class="hint" style="margin-top:8px">지금은 미리보기입니다. 결제는 정식 판매를 열 때 크몽·신청 폼으로 받습니다. 지금 누르셔도 결제되지 않습니다.</p>
       </div>
       <div class="gcard" id="giftCard">
@@ -931,10 +1223,57 @@
     </div>
   </section>
 
+  <!-- ============ 이 오피스를 쓰는 하루 ============ -->
+  <section class="sec" id="day">
+    <div class="sec-head">
+      <div class="sec-title"><span class="num">09</span>이 오피스를 쓰는 하루</div>
+      <div class="sec-note">아침 9시부터 밤 11시까지</div>
+    </div>
+    <div class="duo">
+      <div class="card2">
+        <div class="k">09:00 — 23:00</div>
+        <div class="t">사장님은 승인만 누르세요.</div>
+        <div class="d">직원이 알아서 초안을 만들고, 사장님은 보고 올릴지만 정합니다.</div>
+        <div class="day">
+          <div class="day-row"><div class="day-time">09:00</div><div class="day-what"><b>00 안내데스크</b>가 오늘 급한 일 1개를 묻습니다.</div></div>
+          <div class="day-row"><div class="day-time">09:10</div><div class="day-what"><b>01 릴스·카피</b>가 오늘 올릴 첫 1.5초 훅 3안을 냅니다.</div></div>
+          <div class="day-row"><div class="day-time">09:30</div><div class="day-what"><b>03 새사업 응대</b>가 밀린 문의 답장 초안을 만듭니다.</div></div>
+          <div class="day-row"><div class="day-time">12:00</div><div class="day-what"><b>11 이미지·상세</b>가 상세페이지 첫 화면과 썸네일 문구를 잡습니다.</div></div>
+          <div class="day-row"><div class="day-time">17:00</div><div class="day-what"><b>12 98점 심사원</b>이 98점이 안 되면 다시 쓰게 합니다.</div></div>
+          <div class="day-row"><div class="day-time">20:00</div><div class="day-what"><b>05 공고·세무</b>가 이번 달 신고·마감 준비물을 확인합니다.</div></div>
+          <div class="day-row"><div class="day-time">23:00</div><div class="day-what">사장님은 오늘 결과물만 확인하고 <b>퇴근</b>합니다.</div></div>
+        </div>
+      </div>
+      <div class="dontbuy">
+        <div class="k">BUY NOT · 사지 마세요</div>
+        <div class="t">이런 분은 사지 마세요.</div>
+        <ul>
+          <li>직원만 늘리고 매일 10분도 안 열어볼 분</li>
+          <li>후기·매출 보장을 원하는 분</li>
+          <li>내 상품 정보 하나도 안 알려주실 분</li>
+        </ul>
+        <p class="closing">이 오피스는 <b>일하는 시간을 줄이는 도구</b>입니다.<br>줄어든 시간을 돈으로 바꾸는 건 사장님 몫입니다.</p>
+      </div>
+    </div>
+
+    <div class="steps4">
+      <div class="step4"><b>1</b><div class="st">30초 입장</div><div class="sd">링크를 열고 가게 이름과 업종 한 줄만 적습니다.</div></div>
+      <div class="step4"><b>2</b><div class="st">급한 일 1개</div><div class="sd">00 안내데스크에 오늘 제일 급한 것 하나만 말합니다.</div></div>
+      <div class="step4"><b>3</b><div class="st">첫 결과물 1개</div><div class="sd">1분 안에 직원이 초안을 냅니다. 우체통에 남깁니다.</div></div>
+      <div class="step4"><b>4</b><div class="st">직원 1명 더</div><div class="sd">마음에 들면 직원 1명(월 9,900원)부터 추가합니다.</div></div>
+    </div>
+
+    <div class="legal">
+      <div><b>결과물 저작권</b>사장님이 만든 결과물은 사장님 장사에 자유롭게 쓰세요. 재판매는 안 됩니다.</div>
+      <div><b>오피스 자체</b>직원 지침·기준표 원본은 나가지 않습니다. 오피스 재판매·계정 공유는 금지입니다.</div>
+      <div><b>추가 과금</b>무료 AI 계정으로 시작합니다. 모델·사용 한도는 각 AI 서비스 정책을 따릅니다.</div>
+    </div>
+  </section>
+
   <!-- ============ 안전 고지 ============ -->
   <section class="sec" id="safe">
     <div class="sec-head">
-      <div class="sec-title"><span class="num">08</span>결제 전에 먼저 알려 드립니다</div>
+      <div class="sec-title"><span class="num">10</span>결제 전에 먼저 알려 드립니다</div>
       <div class="sec-note">보장하지 않는 것까지 적었습니다</div>
     </div>
     <div class="safe-grid">
@@ -970,6 +1309,17 @@
       </div>
     </div>
 
+    <div class="terms">
+      <div class="terms-h">가입·결제 전에 동의할 약관 (내부 검토용 초안)</div>
+      <ul>
+        <li>전체 데이터·지침 원문의 <b>일괄 추출, 자동 수집, 재판매, 계정 공유</b>는 금지합니다.</li>
+        <li>금지 항목이 확인되면 <b>1차 경고</b>, 같은 일이 반복되면 <b>무환불 영구정지</b>입니다.</li>
+        <li>요청은 한 번에 1건·일일 한도 안에서만 답합니다. “전부 다 보여줘 / 목록 전체 출력” 요청은 차단됩니다.</li>
+        <li>결제 전에 가격·다음 결제일·해지 위치·환불 기준을 모두 보여 드립니다. 안 보이면 결제하지 마세요.</li>
+        <li>직원 지침·기준표 원본은 판매본에 넣지 않습니다. 잠금 내용을 숨기는 것으로 보호하지 않고, <b>정보 자체를 넣지 않습니다</b>.</li>
+      </ul>
+    </div>
+
     <div class="faq" id="faq">
       <details open>
         <summary>직원은 어떻게 일하나요? 설치가 필요한가요?</summary>
@@ -983,9 +1333,17 @@
         <summary>직원이 돈 계산이나 예약 확정을 대신하나요?</summary>
         <div class="ans">아니요. 금액·예약·환불·개인정보는 직원이 확정하지 않고 <b>[확인 필요]</b>로 비워 둡니다. 초안만 만들고 사장님이 확인해 누릅니다.</div>
       </details>
+      <details open>
+        <summary>체험은 며칠이고, 몇 번까지 해볼 수 있나요? 끝나면 자동으로 결제되나요?</summary>
+        <div class="ans">체험은 <b>1일 · 결과물 3개</b>입니다. 친구에게 간판을 보내면 <b>3개가 더</b> 생깁니다(하루 최대 6개). 카드 등록을 받지 않으므로 <b>자동 결제가 되지 않습니다.</b> 체험 중 만든 결과물은 그대로 남습니다.</div>
+      </details>
       <details>
-        <summary>체험은 며칠인가요? 끝나면 자동으로 결제되나요?</summary>
-        <div class="ans">체험 7일입니다. 카드 등록을 받지 않으므로 <b>자동 결제가 되지 않습니다.</b> 마음에 들면 그때 상품을 고르세요. 체험 중 만든 결과물은 구독해도 그대로 이어집니다.</div>
+        <summary>약관을 어기면 어떻게 되나요?</summary>
+        <div class="ans">전체 데이터·지침 원문의 일괄 추출, 자동 수집, 재판매, 계정 공유는 금지입니다. 확인되면 <b>1차 경고</b>, 같은 일이 반복되면 <b>무환불 영구정지</b>입니다. 한 번에 1건·일일 한도 안에서만 답하고, “전부 다 보여줘” 같은 요청은 차단됩니다.</div>
+      </details>
+      <details>
+        <summary>결제는 언제 할 수 있나요?</summary>
+        <div class="ans">아직 <b>내부 검토 중</b>입니다. 사업자등록과 결제선을 갖춘 뒤에 열고, 그때 가격·기간·환불 기준을 한 화면에 모두 보여 드립니다. 지금 이 화면의 결제 버튼은 잠겨 있습니다.</div>
       </details>
       <details>
         <summary>추가 직원은 꼭 다 사야 하나요?</summary>
@@ -999,8 +1357,8 @@
   </section>
 
   <footer class="foot">
-    <div>제작 <b>솔브아크 스튜디오 (Solvark Studio)</b> · AI 오피스 체험판</div>
-    <div>간판 이름은 이 브라우저에만 저장됩니다 · 실명·연락처·카드 정보를 받지 않습니다 · © 2026 Solvark Studio</div>
+    <div>제작 <b>솔브아크 스튜디오 (Solvark Studio)</b> · AI 오피스 체험판 v1 · 2026-12-14 내부 검토용</div>
+    <div>간판 이름은 이 브라우저에만 저장됩니다 · 실명·연락처·카드 정보를 받지 않습니다 · 외부 공개·결제 전 · © 2026 Solvark Studio</div>
   </footer>
 
 </main>
@@ -1065,7 +1423,7 @@
   /* ------------------------------ 상태 ------------------------------ */
   var DEFAULT_STATE = {
     name: '', trade: '', slogan: 0, theme: 'navy',
-    inbox: [], entered: false, firstDone: false
+    inbox: [], entered: false, firstDone: false, trial: null
   };
   var state = load();
   function load() {
@@ -1078,6 +1436,50 @@
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ------------------------------ 체험 1일 · 결과물 3개(+친구 초대 3개) ------------------------------ */
+  function todayK() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function trial() {
+    if (!state.trial || state.trial.day !== todayK()) {
+      state.trial = { day: todayK(), used: 0, bonus: 0, invited: false };
+      save();
+    }
+    return state.trial;
+  }
+  function trialTotal() { return 3 + (trial().bonus || 0); }
+  function trialLeft() { return Math.max(0, trialTotal() - (trial().used || 0)); }
+  function renderTrial() {
+    var n = trialLeft(), total = trialTotal();
+    var dots = '';
+    for (var i = 0; i < total && i < 6; i++) dots += '<i class="' + (i < n ? 'on' : '') + '"></i>';
+    if ($('trialDots')) $('trialDots').innerHTML = dots;
+    if ($('trialTxt')) {
+      $('trialTxt').innerHTML = n > 0
+        ? '체험 1일 · 오늘 남은 결과물 <b>' + n + '개</b> / ' + total + '개'
+        : '오늘 체험 <b>다 썼어요</b> (' + total + '개 다 씀) — 친구에게 간판을 보내면 3개가 더 생깁니다';
+    }
+    var bar = $('trialBar');
+    if (bar) bar.classList.toggle('out', n === 0);
+    var sb = $('signTrial');
+    if (sb) sb.textContent = n > 0 ? '체험 남은 결과물 ' + n + '개' : '오늘 체험 끝 · 초대하면 +3개';
+    var inv = $('inviteBtn');
+    if (inv) {
+      inv.disabled = !!trial().invited;
+      inv.textContent = trial().invited ? '초대 보너스 받음 (+3)' : '친구 초대하고 +3개';
+    }
+  }
+  function grantInvite() {
+    var t = trial();
+    if (t.invited) { toast('오늘은 이미 초대 보너스를 받았습니다.'); return; }
+    t.invited = true;
+    t.bonus = (t.bonus || 0) + 3;
+    save();
+    renderTrial();
+    toast('초대 보너스 +3개. 오늘 ' + trialTotal() + '개까지 됩니다.');
   }
 
   /* ------------------------------ 직원 데이터 ------------------------------ */
@@ -1248,18 +1650,24 @@
   ];
 
   var ADDONS = [
-    { no: '02', name: '사업기획·제안서', price: 9900, spec: '일반', one: '지원사업·제안서 구조와 1페이지 요약',
+    { no: '02', name: '사업기획·제안서', price: 19900, spec: '전문', one: '지원사업·제안서 구조와 1페이지 요약',
       what: ['평가항목 대응표', '1페이지 사업 요약', '3·5·10분 발표 스크립트'], look: '05' },
     { no: '04', name: '사업PPT·압박면접', price: 19900, spec: '전문', one: '심사위원 예상질문과 모의 압박면접',
       what: ['예상질문 15개 + 꼬리질문', '5라운드 모의 면접', '답변 30초 교정'], look: '12' },
     { no: '08', name: '매일대본·스크립트', price: 9900, spec: '일반', one: '매일 30초 숏폼 · 미팅·전화 멘트',
       what: ['매일 1편 30초 대본', '미팅 오프닝·가격 방어 멘트', '소재 없을 때 캐는 3가지'], look: '01' },
-    { no: '10', name: '학습·코딩 선생', price: 9900, spec: '일반', one: '공부 계획 · 문제 해설 · 코딩 과제',
-      what: ['주간 학습 계획표', '틀린 문제 해설 3단계', '엔트리·파이썬 과제 점검'], look: '11' },
+    { no: '10', name: '육아·학습 선생', price: 19900, spec: '전문', one: '아이 일정 · 학습 계획 · 습관 대화',
+      what: ['주간 학습 계획표', '틀린 문제 해설 3단계', '학원·대회 일정과 준비물 정리'], look: '11' },
     { no: '13', name: '아이마음 선생', price: 19900, spec: '전문', one: '아이 대화 멘트 · 생활습관 대사',
       what: ['학년별 대화 문장', '생활습관 대사 스크립트', '부모용 한마디'], look: '03' },
     { no: '14', name: '고객의 소리 VOC', price: 9900, spec: '일반', one: '문의·후기 모아 요청 TOP 3 정리',
-      what: ['요청 TOP 3 / 질문 TOP 5', '불편 TOP 3과 개선안', '주간 공지 문장'], look: '12' }
+      what: ['요청 TOP 3 / 질문 TOP 5', '불편 TOP 3과 개선안', '주간 공지 문장'], look: '12' },
+    { no: '20', name: '마진·숫자 분석가', price: 19900, spec: '전문', one: '순수익·광고비·새는 돈 3개 분석',
+      what: ['매출·원가·광고비·수수료·환불 정리', '순이익률과 주문 1건당 남는 돈', '돈 새는 구멍 3개와 다음 행동 1개'], look: '05' },
+    { no: '21', name: '홈페이지·랜딩 관리자', price: 9900, spec: '일반', one: '깨진 링크·모바일 겹침·상세 동선 점검',
+      what: ['깨진 링크·느린 이미지 점검', '모바일 글자 겹침·버튼 크기 확인', '상세페이지 동선과 보안 노출 점검'], look: '11' },
+    { no: '22', name: '여행·휴가 가이드', price: 9900, spec: '일반', one: '가족 일정·항공/숙소 가성비 비교',
+      what: ['가성비·편한 일정·기억에 남는 일정 3개', '아이·부모 동반 이동 시간 체크', '비용 범위와 확인 날짜 표기'], look: '03' }
   ];
 
   /* ------------------------------ 2.5D 캐릭터 ------------------------------ */
@@ -1543,6 +1951,7 @@
     $('signTask').textContent = n > 0 ? '오늘 할 일 — 다음 결과물 1개' : '오늘 할 일 — 첫 결과물 1개';
     $('postboxHit').classList.toggle('pulse', n === 0);
     document.title = signName() + ' · 솔브아크 오피스 체험판';
+    renderTrial();
   }
 
   /* ------------------------------ 테마 ------------------------------ */
@@ -1683,6 +2092,69 @@
     $('addonGrid').innerHTML = ADDONS.map(addonCard).join('');
   }
 
+  /* ------------------------------ 00 안내데스크 ------------------------------ */
+  var DESK = [
+    { no: '03', em: '💬', label: '손님 답장이 급해요', why: '밀린 문의 답장이 급하다고 했어요.' },
+    { no: '01', em: '🎬', label: '릴스·홍보가 급해요', why: '오늘 올릴 릴스가 필요하다고 했어요.' },
+    { no: '05', em: '🧾', label: '세금·장부가 급해요', why: '신고·장부 일정이 급하다고 했어요.' },
+    { no: '12', em: '🔎', label: '올리기 전 검수가 급해요', why: '그냥 올리기 전에 채점이 필요하다고 했어요.' },
+    { no: '11', em: '🖼️', label: '상세페이지·이미지가 급해요', why: '상세페이지 첫 화면이 급하다고 했어요.' },
+    { no: '20', em: '📊', label: '돈이 왜 안 남는지 모르겠어요', why: '매출은 있는데 남는 돈이 궁금하다고 했어요.' },
+    { no: '13', em: '💜', label: '아이 마음·대화가 급해요', why: '아이와 오늘 저녁 대화가 급하다고 했어요.' }
+  ];
+
+  function renderDesk() {
+    var box = $('deskBtns');
+    if (!box) return;
+    box.innerHTML = DESK.map(function (d) {
+      return '<button type="button" class="desk-btn" data-desk="' + d.no + '">' +
+        '<span class="em" aria-hidden="true">' + d.em + '</span><span>' + esc(d.label) + '</span></button>';
+    }).join('');
+  }
+
+  function deskPerson(no) {
+    var s = staffByNo(no), a = null;
+    if (!s) ADDONS.forEach(function (x) { if (x.no === no) a = x; });
+    return { s: s, a: a, p: s || a };
+  }
+
+  function showDeskCard(no) {
+    var got = deskPerson(no);
+    var p = got.p;
+    if (!p) return;
+    var d = null;
+    DESK.forEach(function (x) { if (x.no === no) d = x; });
+    var core = !!got.s;
+    var firstOut = (p.what && p.what[0]) || p.one;
+    var price = core
+      ? '가격: 핵심 5명에 <b>이미 포함</b> · 선물 39,000원 · 1개월 (내부 검토 기준)'
+      : '가격: 추가 고용 · 월 ' + p.price.toLocaleString('ko-KR') + '원 · <b>결제 오픈 전</b>';
+    $('deskCard').innerHTML =
+      '<div class="dc-top"><div class="dc-face">' + portrait(p.look) + '</div>' +
+        '<div><div class="dc-no">' + p.no + ' · ' + esc(core ? got.s.team : '추가 고용') + '</div>' +
+        '<div class="dc-name">' + esc(p.name) + '</div>' +
+        '<div class="dc-one">' + esc(p.one) + '</div></div></div>' +
+      '<div class="dc-rows">' +
+        '<div class="dc-row"><b>이유</b><span>' + esc(d ? d.why : '') + '</span></div>' +
+        '<div class="dc-row"><b>첫 결과물</b><span>' + esc(firstOut) + '</span></div>' +
+        '<div class="dc-row"><b>걸리는 시간</b><span>약 1분 · 복사 후 무료 AI에 붙여넣기</span></div>' +
+      '</div>' +
+      '<div class="dc-price">' + price + '</div>' +
+      '<div class="dc-acts">' +
+        '<button type="button" class="btn primary" data-deskgo="' + p.no + '">이 직원에게 맡기기</button>' +
+        '<a class="btn ghost" href="#staff">다른 직원 보기</a>' +
+      '</div>';
+    Array.prototype.forEach.call(document.querySelectorAll('.desk-btn'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-desk') === no);
+      b.setAttribute('aria-pressed', b.getAttribute('data-desk') === no ? 'true' : 'false');
+    });
+  }
+
+  function deskGo(no) {
+    if (staffByNo(no)) empSheet(no);
+    else addonSheet(no);
+  }
+
   function empSheet(no) {
     var s = staffByNo(no);
     if (!s) return;
@@ -1795,6 +2267,11 @@
   function saveResult(title, no, text) {
     text = String(text || '').trim();
     if (text.length < 2) { toast('결과물을 붙여넣어 주세요.'); return false; }
+    if (trialLeft() <= 0) {
+      toast('오늘 체험 결과물을 다 썼어요. 아래 ‘친구 초대하고 +3개’를 누르면 3개가 더 생깁니다.');
+      renderTrial();
+      return false;
+    }
     state.inbox.unshift({
       id: 'r' + Date.now(),
       title: title,
@@ -1803,7 +2280,8 @@
       at: new Date().toISOString()
     });
     state.firstDone = true;
-    save(); renderInbox(); renderSign();
+    trial().used = (trial().used || 0) + 1;
+    save(); renderInbox(); renderSign(); renderTrial();
     toast('우체통에 넣었습니다. 첫 결과물 완성!');
     return true;
   }
@@ -1841,8 +2319,8 @@
     { name: '장사형', sub: '월 구독', what: '핵심 5명 + 장사 도구(공고·세무·정산) + 라운지', mon: '39,000원', day: '약 1,300원', year: '390,000원' },
     { name: '공부형', sub: '월 구독', what: '핵심 5명 + 학습·코딩 + 시험 도구', mon: '49,000원', day: '약 1,633원', year: '490,000원' },
     { name: '풀패키지', sub: '월 구독', what: '전 직원 + 라운지 전체 + 세무·정산 확장', mon: '100,000원', day: '약 3,333원', year: '1,000,000원' },
-    { name: '추가 직원 · 일반', sub: '02·08·10·14', what: '1명 추가 · 그만두면 그 직원만 빠짐', mon: '9,900원', day: '약 330원', year: '99,000원' },
-    { name: '추가 직원 · 전문', sub: '04·13', what: '1명 추가 · 심화 지침', mon: '19,900원', day: '약 663원', year: '199,000원' }
+    { name: '추가 직원 · 일반', sub: '07·08·11·14·15·21·22', what: '1명 추가 · 그만두면 그 직원만 빠짐', mon: '9,900원', day: '약 330원', year: '99,000원' },
+    { name: '추가 직원 · 전문', sub: '02·04·05·06·10·12·13·16·17·18·19·20', what: '1명 추가 · 심화 지침', mon: '19,900원', day: '약 663원', year: '199,000원' }
   ];
   function renderPrices() {
     $('priceBody').innerHTML = PRICES.map(function (p) {
@@ -1909,7 +2387,7 @@
             '<div class="gcard-inc"><span>01 릴스·카피</span><span>03 응대</span><span>05 공고·세무</span><span>11 디자인</span><span>12 심사</span></div>' +
           '</div>' +
           '<div class="gcard-bot"><div><div class="mono">' + esc(signTrade()) + '</div>' +
-          '<div class="mono" style="margin-top:2px">이번 주 결과물 ' + state.inbox.length + '건 · 체험 7일</div></div>' +
+          '<div class="mono" style="margin-top:2px">이번 주 결과물 ' + state.inbox.length + '건 · 체험 1일</div></div>' +
           '<div class="gcard-stamp">체험<br>간판</div></div>' +
         '</div>' +
         '<p style="font-size:12px;color:var(--ink-2);line-height:1.7;margin-top:12px">간판 카드는 <b>내가 저장을 누를 때만</b> 이미지로 나갑니다. 자동 공유는 없습니다. 남의 간판·후기·숫자를 가져다 쓰지 않습니다.</p>' +
@@ -1957,7 +2435,7 @@
     });
 
     x.fillStyle = '#475467'; x.font = '600 19px sans-serif';
-    x.fillText('직원 5명 · 이번 주 결과물 ' + state.inbox.length + '건 · 체험 7일', 62, 448);
+    x.fillText('직원 5명 · 이번 주 결과물 ' + state.inbox.length + '건 · 체험 1일', 62, 448);
 
     x.fillStyle = accent; x.fillRect(60, 486, 880, 2);
     x.fillStyle = '#98A2B3'; x.font = '600 16px sans-serif';
@@ -1974,6 +2452,13 @@
   /* ------------------------------ 클릭 처리 ------------------------------ */
   document.addEventListener('click', function (e) {
     var t = e.target;
+
+    var dbtn = t.closest('[data-desk]');
+    if (dbtn) { showDeskCard(dbtn.getAttribute('data-desk')); return; }
+    var dgo = t.closest('[data-deskgo]');
+    if (dgo) { deskGo(dgo.getAttribute('data-deskgo')); return; }
+    var seg = t.closest('[data-seg]');
+    if (seg) { setSeg(seg.getAttribute('data-seg')); return; }
 
     var th = t.closest('[data-set-theme]');
     if (th) { setTheme(th.getAttribute('data-set-theme')); return; }
@@ -2088,18 +2573,50 @@
 
   $('giftTo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('giftBtn').click(); } });
 
+  /* ------------------------------ 모바일 탭 ------------------------------ */
+  function setSeg(which) {
+    if (!window.matchMedia || !window.matchMedia('(max-width: 780px)').matches) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.seg'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-seg') === which ? 'true' : 'false');
+    });
+    var addons = $('addonsBlock'), core = $('staffGrid');
+    if (core) core.hidden = which !== 'core';
+    if (addons) addons.hidden = which !== 'addon';
+  }
+
   /* ------------------------------ 초기화 ------------------------------ */
   function init() {
     var theme = (state.theme === 'mint' || state.theme === 'coral') ? state.theme : 'navy';
     setTheme(theme);
     renderZoneLabels();
     renderSprites();
+    renderDesk();
     renderStaff();
     renderStarts();
     renderInbox();
     renderPrices();
     renderGift();
     renderSign();
+    renderTrial();
+    if (window.matchMedia && window.matchMedia('(max-width: 780px)').matches) setSeg('core');
+
+    var inv = $('inviteBtn');
+    if (inv) inv.addEventListener('click', function () {
+      if (trial().invited) { toast('오늘은 이미 초대 보너스를 받았습니다.'); return; }
+      var msg = '[' + signName() + '] 혼자 다 하지 말고 AI 직원 5명 써 봐.\n' +
+        '· 간판 30초 · 첫 결과물 1분 · 카드 등록 없음\n' +
+        '· 체험 1일 · 결과물 3개\n' + location.href;
+      copyText(msg).then(function (ok) {
+        grantInvite();
+        if (!ok) {
+          openSheet('<div class="sheet-head"><div><div class="sheet-k">INVITE · 초대 문구</div>' +
+            '<div class="sheet-t">아래 문구를 복사해서 보내 주세요</div></div>' +
+            '<button type="button" class="sheet-x" aria-label="닫기">✕</button></div>' +
+            '<div class="sheet-body"><textarea class="prompt-box" readonly style="min-height:150px">' + esc(msg) + '</textarea>' +
+            '<p style="font-size:11.5px;color:var(--ink-2);line-height:1.65;margin-top:8px">복사가 막히면 문구를 길게 눌러 직접 복사해 주세요. 보내면 초대 보너스 +3개가 이미 들어갔습니다.</p></div>');
+        }
+      });
+    });
 
     if (!state.entered) openGate(false);
     else {
