@@ -2747,27 +2747,42 @@
   function startBattleTimer(i) {
     clearBattleTimer();
     if (!B || view !== "battle") return;
-    var p = POOL[i], t = p[0], isText = (t === 1 || t === 2 || t === 3);
-    BT.max = isText ? 25.0 : 20.0;
+    var p = POOL[i], t = p[0], lv3 = levelOf3(i), isText = (t === 1 || t === 2 || t === 3);
+    var timerSec = 18.0;
+    if (lv3 === "easy") timerSec = 12.0;
+    else if (lv3 === "hard") timerSec = 25.0;
+    else timerSec = 18.0;
+    if (isText) timerSec += 5.0;
+
+    BT.max = timerSec;
     BT.left = BT.max;
-    BT.rvAt = isText ? Math.min(19.0, rivalSpeedSec(i, qp) + 4.0) : rivalSpeedSec(i, qp);
+    var rvBase = timerSec * 0.58;
+    var rvJitter = (Math.random() * 2.4) - 1.2;
+    var rvSpeed = Math.max(timerSec * 0.35, Math.min(timerSec * 0.82, Math.round((rvBase + rvJitter) * 10) / 10));
+    BT.rvAt = rvSpeed;
     BT.rvDone = false;
     var secEl = document.getElementById("bSec");
     var fillEl = document.getElementById("bFill");
     var rvEl = document.getElementById("bRvStat");
-    if (secEl) secEl.textContent = BT.left.toFixed(1) + "초";
-    if (fillEl) fillEl.style.width = "100%";
+    if (secEl) {
+      secEl.textContent = BT.left.toFixed(1) + "초";
+      secEl.classList.remove("urgent");
+    }
+    if (fillEl) {
+      fillEl.style.width = "100%";
+      fillEl.classList.remove("warn");
+    }
     BT.tid = setInterval(function () {
       if (!B || view !== "battle" || st.answered) { clearBattleTimer(); return; }
       BT.left = Math.max(0, Math.round((BT.left - 0.1) * 10) / 10);
       var elapsed = Math.round((BT.max - BT.left) * 10) / 10;
       if (secEl) {
         secEl.textContent = BT.left.toFixed(1) + "초";
-        if (BT.left <= 3.5) secEl.classList.add("urgent");
+        if (BT.left <= 4.0) secEl.classList.add("urgent");
       }
       if (fillEl) {
         fillEl.style.width = Math.max(0, (BT.left / BT.max) * 100) + "%";
-        if (BT.left <= 4.5) fillEl.classList.add("warn");
+        if (BT.left <= 5.5) fillEl.classList.add("warn");
       }
       if (!BT.rvDone && rvEl && elapsed >= BT.rvAt - 1.5 && elapsed < BT.rvAt) {
         rvEl.textContent = "⚡ " + RIVALS[B.r].nm + "가 답을 찍으려 해!";
