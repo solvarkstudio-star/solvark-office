@@ -640,7 +640,9 @@
   @keyframes funIn{0%{opacity:0;transform:translate(-50%,26px) scale(.9)}70%{opacity:1;transform:translate(-50%,-3px) scale(1.02)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
   /* 몰입 배틀 모드: 스크롤 없이 바로 게임 화면 */
   body.in-battle .top{padding:8px 14px 6px}
-  body.in-battle .rank,body.in-battle .titles,body.in-battle .challenge,body.in-battle .big3,body.in-battle .meta,body.in-battle .chips,body.in-battle .tracks,body.in-battle .filters{display:none!important}
+  body.in-battle .rank,body.in-battle .titles,body.in-battle .challenge,body.in-battle .courtbtn,body.in-battle .big3,body.in-battle .meta,body.in-battle .chips,body.in-battle .tracks,body.in-battle .filters{display:none!important}
+  /* 결과 화면에서는 자랑하기가 스크롤 없이 바로 보이게 위쪽 군더더기를 접는다 */
+  body.in-done .rank,body.in-done .titles,body.in-done .challenge,body.in-done .courtbtn,body.in-done .big3,body.in-done .meta,body.in-done .chips,body.in-done .tracks,body.in-done .filters{display:none!important}
   body.in-battle .brand-ico{width:30px;height:30px;font-size:16px}
   body.in-battle #h1{font-size:15px}
   body.in-battle #catLabel{font-size:11px}
@@ -650,6 +652,113 @@
   @keyframes comboPop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
   .theme-art{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;flex-shrink:0}
   .theme-art svg{width:16px;height:16px;display:block}
+
+  /* ============ 2026-12-14 · 큰 CTA · 카테고리 이름 · 거짓 재판 ============ */
+  /* 1) 메인 첫 화면 큰 CTA (오늘의 10문제) */
+  .challenge{flex-direction:column;flex-wrap:nowrap;gap:2px;margin:1px 0 3px;padding:15px 12px 13px;
+    border-radius:20px;font-size:clamp(19px,5.6vw,23px);line-height:1.2;letter-spacing:-.02em;
+    background:linear-gradient(100deg,#ffd76e,#ff9f7a 52%,#ff6b5e);
+    box-shadow:0 12px 26px rgba(255,143,107,.3);animation:ctaPulse 2.8s ease-in-out infinite}
+  .challenge .cta-k{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+  .challenge .sub2{font-size:11.5px;font-weight:600;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  @keyframes ctaPulse{0%,100%{box-shadow:0 12px 26px rgba(255,143,107,.28)}50%{box-shadow:0 14px 34px rgba(255,107,94,.5)}}
+  @media (prefers-reduced-motion:reduce){.challenge{animation:none}}
+
+  /* 요약 칩: 숫자와 이름이 두 줄로 나뉘어도 잘리지 않게 */
+  .chip{flex:1 1 56px;flex-wrap:wrap;row-gap:0;overflow:visible;white-space:normal;line-height:1.12;padding:6px 3px 5px}
+  .chip i{flex:1 1 100%;text-align:center}
+  .courtbtn{display:flex;align-items:center;gap:9px;width:100%;margin:0 0 2px;padding:11px 12px 12px;border-radius:15px;
+    border:1.5px solid rgba(255,200,87,.45);background:linear-gradient(150deg,rgba(255,200,87,.15),rgba(139,124,255,.1));
+    color:var(--ink);font-family:Jua,Pretendard,sans-serif;font-size:14.5px;cursor:pointer;text-align:left}
+  .courtbtn:active{transform:scale(.985)}
+  .courtbtn .ci{font-size:19px;flex:0 0 auto}
+  .courtbtn .ct{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+  .courtbtn .ct b{font-weight:400}
+  .courtbtn .ct small{font-family:Pretendard,sans-serif;font-size:10.5px;color:var(--soft);white-space:normal;line-height:1.3}
+  .courtbtn .cv{flex:0 0 auto;font-family:Galmari11,monospace;font-size:10.5px;color:var(--amber);white-space:nowrap}
+
+  /* 3) 카테고리·칩 이름이 잘리지 않게 */
+  .cat-chip{max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.32}
+  .case-row .type-chip{margin-left:auto}
+  .dbtn{white-space:normal;line-height:1.25}
+  .b3 .b3v{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+  /* 출처 트랙은 가로 스크롤로 이름을 끝까지 보여 준다 */
+  .tracks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tracks::-webkit-scrollbar{display:none}
+  .track{flex:0 0 auto;padding:6px 10px}
+  .track .tl{max-width:none;overflow:visible;text-overflow:clip}
+
+  /* 4) 결과 화면 크게 자랑하기 */
+  .btn.brag{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;
+    font-size:18px;padding:15px 14px;margin:0 0 4px;
+    background:linear-gradient(100deg,#ffd76e,#ff8f6b);color:#2a1500;box-shadow:0 10px 24px rgba(255,143,107,.28)}
+  .bragwrap{display:grid;gap:6px;margin:2px 0 13px}
+
+  /* 2·5) 라이벌 준비 화면 */
+  .ready{text-align:center;padding:4px 0 0}
+  .ready .vsrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 9px}
+  .ready .rav{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;overflow:hidden;
+    background:var(--card3);border:1px solid var(--line);font-size:32px}
+  .ready .rav svg{width:100%;height:100%;display:block}
+  .ready .vs{font-family:Jua,sans-serif;color:var(--coral);font-size:19px}
+  .ready .fighter{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;max-width:100px}
+  .ready .rnm{font-family:Jua,sans-serif;font-size:12.5px;color:var(--soft);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ready h2{font-family:Jua,sans-serif;font-weight:400;font-size:22px;margin:8px 0 5px}
+  .ready .note{font-size:12.5px;color:var(--soft);line-height:1.55;margin:0 0 11px;word-break:keep-all}
+  .ready .mycards{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+  .ready .mcard{display:flex;flex-direction:column;align-items:center;gap:0;min-width:66px;padding:7px 9px;border-radius:12px;
+    background:var(--card3);border:1px solid var(--line);font-size:10.5px;color:var(--soft)}
+  .ready .mcard b{font-size:16px;line-height:1.2}
+  .ready .go{width:100%;font-size:19px;padding:16px 14px;border-radius:16px;
+    background:linear-gradient(100deg,#ffd76e,#ff8f6b);color:#2a1500;box-shadow:0 10px 24px rgba(255,143,107,.3)}
+
+  /* ⚖️ 거짓 재판 */
+  .trial-clock{font-family:Galmuri11,monospace;font-size:12px;color:var(--mint)}
+  .trial-clock.urgent{color:var(--coral);animation:glow 1.1s ease-in-out infinite}
+  .bosshp{display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:13px;margin-bottom:10px;
+    background:linear-gradient(180deg,rgba(255,107,94,.16),rgba(255,107,94,.05));border:1px solid rgba(255,107,94,.4);
+    font-size:12px;color:var(--soft)}
+  .bosshp .hpi{letter-spacing:1px;font-size:14px}
+  .bosshp b{color:var(--ink);font-family:Galmuri11,monospace;font-size:12px;margin-left:auto}
+  .ev-card{position:relative;border:1.5px dashed rgba(255,200,87,.55);border-radius:16px;padding:11px 12px 12px;
+    background:linear-gradient(180deg,rgba(255,200,87,.13),rgba(255,200,87,.04));margin:0 0 11px}
+  .ev-card .ek{display:inline-flex;align-items:center;gap:5px;font-family:Jua,sans-serif;font-size:12px;
+    color:#2a1c00;background:var(--amber);padding:2px 9px;border-radius:7px;margin-bottom:6px}
+  .ev-card p{margin:0;font-size:13.5px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .wits{display:grid;gap:8px;margin:0 0 10px}
+  .wit{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border-radius:14px;
+    border:1.5px solid var(--line);background:var(--card3);position:relative}
+  .wit .wl{flex:0 0 26px;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+    font-family:Jua,sans-serif;font-size:13px;background:linear-gradient(180deg,#8b7cff,#6c5ce0);color:#fff}
+  .wit .wt{flex:1 1 auto;min-width:0;font-size:13.5px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  .wit .wt b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:11.5px;color:var(--soft);margin-bottom:1px}
+  .wit.lie{border-color:var(--coral);background:linear-gradient(180deg,rgba(255,107,94,.18),rgba(255,107,94,.05))}
+  .wit.lie .wl{background:var(--coral);color:#fff}
+  .wit .lstamp{flex:0 0 auto;font-family:Jua,sans-serif;font-size:11px;color:var(--coral);
+    border:1.5px solid var(--coral);border-radius:7px;padding:1px 6px;transform:rotate(-4deg);align-self:center}
+  .hintrow{display:grid;gap:6px;margin:0 0 10px}
+  .hintrow .hint-btn{width:100%;text-align:left}
+  .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 2px}
+  .pick{display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 4px 9px;border-radius:15px;
+    border:1.5px solid var(--line);background:linear-gradient(170deg,var(--card3),var(--card2));color:var(--ink);
+    font-family:Jua,Pretendard,sans-serif;cursor:pointer;min-width:0}
+  .pick:active{transform:scale(.97)}
+  .pick .pl{font-size:21px;line-height:1.1;color:var(--amber)}
+  .pick .pn{font-size:11.5px;color:var(--soft)}
+  .pick[disabled]{opacity:.5}
+  .pick.sel{border-color:var(--amber);background:rgba(255,200,87,.14)}
+  .verdict{margin:10px 0 0;padding:12px 13px;border-radius:16px;
+    background:linear-gradient(180deg,rgba(61,220,151,.13),rgba(61,220,151,.03));
+    border:1px solid rgba(61,220,151,.4);animation:slideIn .25s ease}
+  .verdict.bad{background:linear-gradient(180deg,rgba(255,200,87,.13),rgba(255,200,87,.03));border-color:rgba(255,200,87,.45)}
+  .verdict .vh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px}
+  .verdict .vstamp{font-family:Jua,sans-serif;font-size:12px;padding:2px 9px;border-radius:7px;
+    background:var(--mint);color:#04231a;transform:rotate(-2deg)}
+  .verdict.bad .vstamp{background:var(--amber);color:#2a1c00}
+  .verdict .vwho{font-family:Jua,sans-serif;font-size:16px}
+  .verdict p{margin:7px 0 0;font-size:13px;line-height:1.55;color:var(--soft);word-break:keep-all}
+  .verdict .a-ans{font-size:14.5px}
+  .trialnote{margin:8px 0 0;font-size:11.5px;color:var(--dim);line-height:1.5}
 </style>
 </head>
 <body>
@@ -669,6 +778,16 @@
       </div>
     </div>
 
+    <button class="challenge" id="btnChallenge" type="button">
+      <span class="cta-k">⚔️ 오늘의 10문제</span>
+      <span class="sub2">4번 뒤 ⚖️거짓 재판 · 마지막은 보스 재판</span></button>
+
+    <button class="courtbtn" id="btnTrial" type="button">
+      <span class="ci">⚖️</span>
+      <span class="ct"><b>거짓 재판 10사건</b><small>증거 카드 → 증언 3개 → 범인 지목</small></span>
+      <span class="cv" id="trialPend"></span>
+    </button>
+
     <div class="rank">
       <div class="rank-row">
         <span class="rank-badge" id="rankBadge">🔎 Lv.1 탐정 루키</span>
@@ -678,9 +797,6 @@
     </div>
 
     <div class="titles" id="titles"></div>
-
-    <button class="challenge" id="btnChallenge" type="button">⚔️ 오늘의 10문제 챌린지
-      <span class="sub2">쉬움1·어려움5·심화3·보스1</span></button>
 
     <div class="big3" id="big3"></div>
 
@@ -726,6 +842,7 @@
 <script src="funny-lines.js"></script>
 <script src="correct-funny.js"></script>
 <script src="dances.js"></script>
+<script src="lie-trial.js"></script>
 <script>
 (function () {
   "use strict";
@@ -751,6 +868,7 @@
     "23": "엄마랑 같이 상식", "24": "마인크래프트", "25": "발로란트",
     "26": "영어 단어·발음", "27": "속담·사자성어 그림", "28": "암호·도시·진실" };
   var THEME = "";
+  var LIE = window.LIE_CASES || [];       /* ⚖️ 거짓 재판 사건 10개 (lie-trial.js) */
 
   var TRACKS = [
     { id: "all", label: "전체", ico: "🎲" },
@@ -1284,6 +1402,11 @@
       " · 남은 <b>" + nf(remaining(filter)) + "</b>개";
     elNote.textContent = "⭐ 꿀잼 " + S.liked.length + " · 🙂 무난 " + S.neutral.length +
       " · ✅ 마스터 " + S.mastered.length + " (다시 안 나옴)";
+    var elTP = document.getElementById("trialPend");
+    if (elTP) {
+      var pend = liePending().length;
+      elTP.textContent = pend ? "복수전 " + pend + "건" : (lieCleared().length + "/10 해결");
+    }
     paintTitles();
   }
 
@@ -1517,8 +1640,7 @@
   }
   function correctCat(i) {
     var p = POOL[i], g = String(p[1]);
-    var isBoss = (view === "challenge" && queue.length && qp === queue.length - 1) ||
-      (view === "battle" && qp === 9) || (p[2] && String(p[2]).indexOf("보스") >= 0) ||
+    var isBoss = (view === "battle" && qp === 9) || (p[2] && String(p[2]).indexOf("보스") >= 0) ||
       (view === "duo" && D && D.qi === D.len - 1);
     if (isBoss) return "boss";
     if (view === "review" || (view === "battle" && B && B.revUsed)) return "reverse";
@@ -1536,14 +1658,22 @@
 
   function render() {
     clearBattleTimer();
-    var inB = (view === "battle" || view === "hint" || view === "duo");
+    stopTrialTimer();
+    var pj = document.getElementById("padJump");
+    if (pj && pj.parentNode) pj.parentNode.removeChild(pj);
+    var inB = (view === "battle" || view === "hint" || view === "duo" || view === "ready" || view === "trial");
     document.body.classList.toggle("in-battle", inB);
+    var inDone = !inB && !!queue.length && qp >= queue.length;
+    document.body.classList.toggle("in-done", inDone);
     var exBtn = document.getElementById("btnBattleExit");
     if (exBtn) exBtn.style.display = inB ? "inline-flex" : "none";
     paintChrome();
     paintLevels();
     paintTracks();
     paintFilters();
+    if (view === "ready") { paintReady(); return; }
+    if (view === "trial") { paintTrial(); return; }
+    if (view === "trials") { paintTrialList(); return; }
     if (view === "rivals") { paintRivals(); return; }
     if (view === "hint") { paintHintPick(); return; }
     if (view === "duo") { paintCoop(); return; }
@@ -1575,7 +1705,7 @@
     var t = p[0];
     var catLine = p[9] ? String(p[2] || groupName(p[1])) : groupName(p[1]) + " · " + (p[2] || "");
     if (view === "main") elCat.textContent = catLine;
-    else if (view === "challenge") elCat.textContent = "⚔️ 챌린지 " + (qp + 1) + "/" + queue.length + " · " + groupName(p[1]);
+    else if (view === "challenge") elCat.textContent = "⚔️ 챌린지 " + (qp + 1) + "/10 · " + groupName(p[1]);
     else if (view === "battle" && B) elCat.textContent = "⚔️ " + RIVALS[B.r].nm + " · " + (qp + 1) + "/10";
     else if (view === "duo" && D) elCat.textContent = "👥 방 " + roomCode() + " · " + (D.qi + 1) + "/" + D.len;
     else if (view === "theme") elCat.textContent = (THEME || "모아 풀기") + " · " + (qp + 1) + "/" + queue.length;
@@ -1585,10 +1715,10 @@
     var html = '<section class="card" id="card">';
     if (view === "battle" && B) html += battleTopHtml() + cardBarHtml();
     if (view === "challenge" && CH && queue.length) {
-      var pc = Math.round((qp / queue.length) * 100);
+      var pc = Math.round((qp / 10) * 100);
       html += '<div class="ctop"><span class="chal-tag">⚔️ 10문제</span>' +
         '<span class="bar"><i style="width:' + pc + '%"></i></span>' +
-        '<span class="n">' + (qp + 1) + "/" + queue.length + "</span></div>";
+        '<span class="n">' + (qp + 1) + "/10</span></div>";
     }
     html += '<div class="case-row">' + themeArtHtml(trackOf(i)) +
       '<span class="lv-badge ' + lv3 + '">' + LEVEL3[lv3].ico + " " + LEVEL3[lv3].nm + "</span>" +
@@ -1596,7 +1726,7 @@
       '<span class="case-tag">#' + nf(i + 1) + "</span>" +
       '<span class="cat-chip">' + esc(p[2] || groupName(p[1])) + "</span>" +
       (p[9] ? '<span class="diff-chip sub">' + esc(p[9]) + "</span>" : "") +
-      ((view === "challenge" && qp === queue.length - 1) || (view === "battle" && qp === 9) ? '<span class="boss-tag">👑 BOSS</span>' : "") +
+      ((view === "battle" && qp === 9) ? '<span class="boss-tag">👑 BOSS</span>' : "") +
       '<span class="type-chip">' + typeLabel(t) + "</span></div>";
 
     if (t === 0 || t === 4) {
@@ -2117,6 +2247,23 @@
     return "다음 문제로 Go! 🚀";
   }
 
+  function challengeStageStep() {
+    if (view !== "challenge" || !CH) return false;
+    /* 4번 문제 뒤: 거짓 재판 1판 */
+    if (qp === 3 && !CH.midDone) {
+      CH.midDone = true; qp = 4;
+      openTrial(CH.midCase, false);
+      return true;
+    }
+    /* 마지막(10번)은 보스 재판 */
+    if (qp === queue.length - 1 && !CH.bossDone) {
+      CH.bossDone = true; qp = queue.length;
+      openTrial(CH.bossCase, true);
+      return true;
+    }
+    return false;
+  }
+
   function advance(fromMaster) {
     if (view === "main") {
       if (cur >= 0 && !S.doneSet[cur] && !fromMaster) complete(cur);
@@ -2125,6 +2272,7 @@
       maybeDance();
       return;
     }
+    if (challengeStageStep()) return;
     if (view === "battle" && B && qp === 4 && !B.revShown) {
       B.revShown = true; qp = 5; paintReversal(); top(); return;
     }
@@ -2143,11 +2291,374 @@
     if (view === "duo") { coopNext(); return; }
     st.answered = true; st.locked = true;
     if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
-    if (view === "main") { if (cur >= 0) complete(cur); cur = nextIndex(); render(); top(); }
-    else { qp = nextQueue(qp + 1); render(); top(); }
+    if (challengeStageStep()) return;
+    if (view === "main") { if (cur >= 0) complete(cur); cur = nextIndex(); skipNoJump(function () { render(); }); }
+    else {
+      var nx = nextQueue(qp + 1);
+      if (nx >= queue.length) { qp = nx; render(); top(); return; }
+      skipNoJump(function () { qp = nx; render(); });
+    }
   }
 
-  function top() { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); } }
+  function top() {
+    if (NO_TOP) { NO_TOP = false; return; }
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+  }
+  var NO_TOP = false;
+
+  /* 패스·넘기기 뒤에는 문제 카드가 있던 자리를 그대로 지킨다(위로 튀지 않게) */
+  function skipNoJump(fn) {
+    var el = document.getElementById("card");
+    var top0 = el ? el.getBoundingClientRect().top : null;
+    var y0 = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var prev = NO_TOP; NO_TOP = true;
+    fn();
+    NO_TOP = prev;
+    var el2 = document.getElementById("card");
+    if (top0 === null || !el2) return;
+    var top1 = el2.getBoundingClientRect().top;
+    var target = Math.max(0, y0 + (top1 - top0));
+    if (Math.abs(top1 - top0) <= 2) return;
+    /* 새 문제 카드가 짧아서 페이지 끝에 걸리면, 아래에 여백을 잠깐 두어 위치를 지킨다 */
+    var maxY = document.documentElement.scrollHeight - window.innerHeight;
+    if (target > maxY) {
+      var app = document.getElementById("app");
+      var sp = document.createElement("div");
+      sp.id = "padJump";
+      sp.style.height = (target - maxY + 12) + "px";
+      if (app) app.appendChild(sp);
+    }
+    window.scrollTo(0, target);
+  }
+
+  /* ================= ⚖️ 거짓 재판 ================= */
+  var K_L = { clear: "siwon_quiz_lie_clear", rev: "siwon_quiz_lie_revenge", log: "siwon_quiz_lie_log" };
+  var TR = null, TRT = { tid: null };
+  var SHARE_URL = "https://solvarkstudio-star.github.io/solvark-office/quiz/?rival=1";
+
+  function lieGet(k, def) {
+    try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? def : v; } catch (e) { return def; }
+  }
+  function lieSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lieCleared() { var a = lieGet(K_L.clear, []); return Array.isArray(a) ? a : []; }
+  function lieRev() { var a = lieGet(K_L.rev, []); return Array.isArray(a) ? a : []; }
+  function liePending() {
+    var t = todayStr();
+    return lieRev().filter(function (x) { return x && x.id && x.d !== t; });
+  }
+  function lieCase(id) { for (var i = 0; i < LIE.length; i++) if (LIE[i].id === id) return LIE[i]; return null; }
+  function lieIsBossCase(c) { return !!(c && (c.id === 9 || c.id === 10)); }
+
+  /* 사건 고르기: 어제 틀린 복수전 카드가 있으면 그 사건부터 다시 낸다 */
+  function liePick(boss, used) {
+    used = used || {};
+    var i, c, due = liePending();
+    for (i = 0; i < due.length; i++) {
+      c = lieCase(due[i].id);
+      if (!c) continue;
+      if (boss ? lieIsBossCase(c) : !lieIsBossCase(c)) { if (!used[c.id]) { used[c.id] = 1; return c.id; } }
+    }
+    var pool = [], cleared = lieCleared();
+    for (i = 0; i < LIE.length; i++) {
+      c = LIE[i];
+      if (boss ? !lieIsBossCase(c) : lieIsBossCase(c)) continue;
+      if (used[c.id]) continue;
+      pool.push({ id: c.id, seen: cleared.indexOf(c.id) >= 0 });
+    }
+    var fresh = pool.filter(function (x) { return !x.seen; });
+    var arr = fresh.length ? fresh : pool;
+    if (!arr.length) arr = boss ? [{ id: 9 }, { id: 10 }] : LIE.map(function (c2) { return { id: c2.id }; });
+    var one = arr[Math.floor(Math.random() * arr.length)];
+    used[one.id] = 1;
+    return one.id;
+  }
+
+  /* 증언 순서를 섞어서 이름표 A/B/C를 다시 붙인다(정답 번호가 매번 달라짐) */
+  function lieOrder() { var idx = [0, 1, 2]; shuffle(idx); return idx; }
+  function lieLiarSlot(c, order) {
+    for (var k = 0; k < 3; k++) if (order[k] === c.liar) return k;
+    return 2;
+  }
+
+  function openTrial(caseId, boss) {
+    var c = lieCase(caseId) || LIE[0];
+    if (!c) { toast("사건을 못 불러왔습게 😅"); return; }
+    stopTrialTimer();
+    TR = { id: c.id, boss: !!boss, done: false, ok: false, hints: 0, order: lieOrder(), picked: -1, hp: 3, from: view };
+    view = "trial";
+    closeSheet();
+    render(); top();
+  }
+
+  function stopTrialTimer() { if (TRT.tid) { clearInterval(TRT.tid); TRT.tid = null; } }
+
+  function startTrialTimer(secs) {
+    stopTrialTimer();
+    var left = secs, el = document.getElementById("trClock");
+    function paint() {
+      if (!el) return;
+      el.textContent = "⏱ " + fmtTime(left);
+      el.className = "type-chip trial-clock" + (left <= 10 ? " urgent" : "");
+    }
+    paint();
+    TRT.tid = setInterval(function () {
+      if (!TR || view !== "trial" || TR.done) { stopTrialTimer(); return; }
+      left--;
+      paint();
+      if (left <= 0) { stopTrialTimer(); judgeTrial(-1, true); }
+    }, 1000);
+  }
+
+  function trialPickHtml(done, picked) {
+    var h = "", LAB = ["A", "B", "C"];
+    for (var k = 0; k < 3; k++) {
+      h += '<button class="pick' + (done && picked === k ? " sel" : "") + '" type="button" data-pick="' + k + '"' +
+        (done ? " disabled" : "") + '><span class="pl">' + LAB[k] + '</span><span class="pn">지목</span></button>';
+    }
+    return h;
+  }
+  function bindTrialPicks() {
+    var box = document.getElementById("trPicks");
+    if (!box) return;
+    box.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("[data-pick]") : null;
+      if (!b || b.hasAttribute("disabled")) return;
+      judgeTrial(parseInt(b.getAttribute("data-pick"), 10), false);
+    });
+  }
+
+  function paintTrialHints() {
+    var box = document.getElementById("trHints");
+    if (!box || !TR) return;
+    var c = lieCase(TR.id), h = "", k;
+    for (k = 0; k < c.hints.length; k++) {
+      if (k < TR.hints) {
+        h += '<div class="hint"><span class="h-label">힌트 ' + (k + 1) + '</span>' + esc(c.hints[k]) + "</div>";
+      } else if (k === TR.hints && !TR.done) {
+        h += '<button class="hint-btn" type="button" data-thint="' + k + '">🔦 힌트 ' + (k + 1) + ' 보기 <span class="pt">정답·이름은 안 알려줘</span></button>';
+      } else if (!TR.done) {
+        h += '<div class="hint-lock">🔒 힌트 ' + (k + 1) + ' (앞 힌트 먼저)</div>';
+      }
+    }
+    box.innerHTML = h;
+    var b = box.querySelector("[data-thint]");
+    if (b) b.addEventListener("click", function () {
+      if (!TR || TR.done) return;
+      TR.hints = Math.min(c.hints.length, TR.hints + 1);
+      paintTrialHints();
+      playSfx("ok");
+    });
+  }
+
+  function paintTrial() {
+    if (!TR) { view = "main"; render(); return; }
+    var c = lieCase(TR.id), LAB = ["A", "B", "C"], k;
+    if (!c) { view = "main"; render(); return; }
+    elCat.textContent = "⚖️ 거짓 재판 · 사건 " + c.id + "/10" + (TR.boss ? " · 보스전" : "");
+    var html = '<section class="card" id="card">' +
+      '<div class="case-row"><span class="chal-tag">⚖️ 거짓 재판</span>' +
+        '<span class="cat-chip">사건 ' + c.id + " · " + esc(c.diff) + '</span>' +
+        (TR.boss ? '<span class="boss-tag">👑 BOSS</span>' : "") +
+        '<span class="type-chip trial-clock" id="trClock">⏱ ' + fmtTime(c.secs) + "</span></div>";
+    if (TR.boss) {
+      html += '<div class="bosshp"><span>👹 보스 체력</span><span class="hpi" id="hpIcons">❤️❤️❤️</span><b id="hpTxt">3 / 3</b></div>';
+    }
+    html += '<h2 class="q" style="font-size:clamp(19px,5.2vw,24px);margin-bottom:4px">' + esc(c.title) + "</h2>";
+    html += '<p class="trialnote" style="margin:0 0 9px">증거 카드를 읽고 거짓말한 사람을 지목해 ⚖️</p>';
+    html += '<div class="ev-card"><span class="ek">🧾 증거 카드</span><p>' + esc(c.ev) + "</p></div>";
+    html += '<div class="wits" id="wits">';
+    for (k = 0; k < 3; k++) {
+      html += '<div class="wit" data-wslot="' + k + '"><span class="wl">' + LAB[k] + "</span>" +
+        '<span class="wt"><b>증인 ' + LAB[k] + '의 증언</b>' + esc(c.s[TR.order[k]]) + "</span></div>";
+    }
+    html += "</div>";
+    html += '<div class="hintrow" id="trHints"></div>';
+    html += '<div id="trVerdict"></div>';
+    html += '<div class="picks" id="trPicks">' + trialPickHtml(false, -1) + "</div>";
+    html += '<p class="trialnote" id="trNote">힌트 2개까지 · 증언은 이름표가 매판 섞여 · 정답 이름과 해설은 판결 뒤에만 열려.</p>';
+    html += "</section>";
+    main.innerHTML = html;
+    paintTrialHints();
+    bindTrialPicks();
+    if (!TR.done) startTrialTimer(c.secs);
+  }
+
+  function judgeTrial(slot, timeout) {
+    if (!TR || TR.done) return;
+    stopTrialTimer();
+    var c = lieCase(TR.id), LAB = ["A", "B", "C"];
+    var liar = lieLiarSlot(c, TR.order);
+    var ok = (slot === liar);
+    TR.done = true; TR.ok = ok; TR.picked = slot;
+
+    var cleared = lieCleared(), rev = lieRev(), logs = lieGet(K_L.log, []);
+    if (!Array.isArray(logs)) logs = [];
+    if (ok) {
+      if (cleared.indexOf(c.id) < 0) cleared.push(c.id);
+      rev = rev.filter(function (x) { return !x || x.id !== c.id; });
+      addCoins(TR.boss ? 60 : 40);
+    } else {
+      var has = false;
+      for (var i = 0; i < rev.length; i++) if (rev[i] && rev[i].id === c.id) { has = true; break; }
+      if (!has) rev.push({ id: c.id, d: todayStr() });
+    }
+    lieSet(K_L.clear, cleared); lieSet(K_L.rev, rev);
+    logs.push({ d: todayStr(), id: c.id, ok: ok, boss: TR.boss, to: !!timeout });
+    if (logs.length > 120) logs = logs.slice(-120);
+    lieSet(K_L.log, logs);
+
+    if (view === "trial" && CH) {
+      if (ok) { CH.correct++; CH.trialOK = (CH.trialOK || 0) + 1; CH.coins += (TR.boss ? 60 : 40); }
+      if (TR.boss) CH.bossOK = ok;
+    }
+    if (TR.boss) TR.hp = ok ? 0 : 2;
+
+    var wits = main.querySelectorAll("[data-wslot]");
+    for (var w = 0; w < wits.length; w++) {
+      var s = parseInt(wits[w].getAttribute("data-wslot"), 10);
+      if (s === liar) {
+        wits[w].classList.add("lie");
+        var st = document.createElement("span");
+        st.className = "lstamp"; st.textContent = "거짓";
+        wits[w].appendChild(st);
+      }
+    }
+    var picks = document.getElementById("trPicks");
+    if (picks) { picks.innerHTML = ""; picks.style.display = "none"; }
+    var clk = document.getElementById("trClock");
+    if (clk) { clk.textContent = "⏱ 판결"; clk.className = "type-chip trial-clock"; }
+    var hb = document.getElementById("bossHp");
+    if (TR.boss) {
+      var ic = document.getElementById("hpIcons"), tx = document.getElementById("hpTxt");
+      if (ic) ic.textContent = TR.hp === 0 ? "💥💥💥" : (TR.hp === 2 ? "❤️❤️🖤" : "❤️❤️❤️");
+      if (tx) tx.textContent = TR.hp + " / 3" + (TR.hp === 0 ? " · 격파!" : " · 빗나감");
+    }
+    var box = document.getElementById("trVerdict");
+    if (box) {
+      box.innerHTML = '<div class="verdict' + (ok ? "" : " bad") + '">' +
+        '<div class="vh"><span class="vstamp">' + (ok ? "판결 정답" : (timeout ? "시간 초과" : "판결")) + '</span>' +
+        '<span class="vwho">거짓말은 ' + LAB[liar] + '</span></div>' +
+        '<div class="a-ans">' + LAB[liar] + '. ' + esc(c.s[c.liar]) + "</div>" +
+        "<p>" + esc(c.why) + "</p>" +
+        (ok ? '<div class="coin-earn big">🪙 +' + (TR.boss ? 60 : 40) + " 코인" + (TR.boss ? " · 👑 보스 격파" : "") + "</div>"
+            : '<div class="trialnote">📌 복수전 카드에 저장했어. 다음 날 같은 사건 ' + c.id + '이 다시 나와.</div>') +
+        "</div>" +
+        '<div class="actions"><button class="btn next" type="button" id="btnTrNext">' + trialNextLabel() + "</button></div>";
+      document.getElementById("btnTrNext").addEventListener("click", leaveTrial);
+    }
+    paintTrialHints();
+    var note = document.getElementById("trNote");
+    if (note) note.textContent = ok ? "이 사건은 해결 목록에 남았어. 기록과 칭호는 사라지지 않아." : "틀려도 기록·칭호는 그대로야. 복수전 카드만 쌓여.";
+    paintChrome(); paintFilters();
+    if (ok) { playSfx("up"); sparkle(); }
+  }
+
+  function trialNextLabel() {
+    if (TR && TR.boss) return "결과 보기 🏁";
+    if (TR && TR.from === "challenge") return "다음 문제로 Go! 🚀";
+    return "다른 사건 보기 ⚖️";
+  }
+
+  function leaveTrial() {
+    if (!TR) return;
+    stopTrialTimer();
+    var from = TR.from, boss = TR.boss;
+    TR = null;
+    if (from === "challenge" && CH) {
+      if (boss) qp = queue.length;
+      view = "challenge";
+      render(); top();
+      return;
+    }
+    if (from === "trials") { view = "trials"; render(); top(); return; }
+    view = "main"; queue = []; qp = 0; render(); top();
+  }
+
+  /* ---- 사건 목록 ---- */
+  function openTrials() {
+    TR = null; stopTrialTimer(); view = "trials"; queue = []; qp = 0;
+    closeSheet(); render(); top();
+  }
+
+  function paintTrialList() {
+    elCat.textContent = "⚖️ 거짓 재판 10사건";
+    var cleared = lieCleared(), rev = lieRev(), i, c, done, pend;
+    var html = '<section class="card" id="card"><div class="case-row"><span class="chal-tag">⚖️ 거짓 재판</span>' +
+      '<span class="cat-chip">10사건 · 사건당 60~90초</span><span class="type-chip">해결 ' + cleared.length + "/10</span></div>" +
+      '<h2 class="q" style="font-size:20px;margin-bottom:6px">어떤 사건을 열까?</h2>' +
+      '<p style="margin:0 0 11px;font-size:12.5px;color:var(--soft);line-height:1.6;word-break:keep-all">' +
+      "증거 카드 1장, 증언 3개를 읽고 거짓말한 사람 한 명을 지목해. 힌트는 2단계까지, 정답 이름은 판결 뒤에만 열려." +
+      '<div style="display:grid;gap:6px;margin:0 0 11px">' +
+      '<button class="btn next" type="button" id="btnTrRandom">⚖️ 1판 바로 열기</button>' +
+      '<button class="btn plain" type="button" id="btnTrRevenge"' + (liePending().length ? "" : " disabled") +
+        ">📌 복수전 카드 " + liePending().length + "건" + (liePending().length ? "" : " (다음 날 열려)") + "</button></div>" +
+      '<div class="flist">';
+    for (i = 0; i < LIE.length; i++) {
+      c = LIE[i];
+      done = cleared.indexOf(c.id) >= 0;
+      pend = false;
+      for (var k = 0; k < rev.length; k++) if (rev[k] && rev[k].id === c.id) pend = true;
+      html += '<button class="fitem" type="button" data-case="' + c.id + '"><span class="nm">' +
+        (done ? "✅ " : (pend ? "📌 " : "⬜ ")) + "사건 " + c.id + " · " + esc(c.title) + "</span>" +
+        '<span class="st">' + esc(c.diff) + " · " + c.secs + "초</span></button>";
+    }
+    html += '</div><div class="sheet-actions" style="margin-top:12px"><button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div></section>';
+    main.innerHTML = html;
+    bindActs();
+    var rnd = document.getElementById("btnTrRandom");
+    if (rnd) rnd.addEventListener("click", function () { openTrial(liePick(false, {}), false); });
+    var rv2 = document.getElementById("btnTrRevenge");
+    if (rv2) rv2.addEventListener("click", function () {
+      var due = liePending();
+      if (!due.length) { toast("복수전 카드는 다음 날 다시 열려요 📌"); return; }
+      openTrial(due[0].id, lieIsBossCase(lieCase(due[0].id)));
+    });
+    var cs = main.querySelectorAll("[data-case]");
+    for (var c2 = 0; c2 < cs.length; c2++) {
+      cs[c2].addEventListener("click", function (ev) {
+        var id = parseInt(ev.currentTarget.getAttribute("data-case"), 10);
+        openTrial(id, lieIsBossCase(lieCase(id)));
+      });
+    }
+    paintChrome(); paintFilters();
+  }
+
+  /* ================= 자랑하기 ================= */
+  function bragText() {
+    if (view === "challenge" && CH) {
+      var tot = queue.length + 2, pct = Math.round((CH.correct / Math.max(1, tot)) * 100);
+      return "⚔️ 1% 퀴즈 배틀 · 오늘의 10문제 " + CH.correct + "/" + tot + " 정답 (" + pct + "%) · ⚖️재판 " +
+        (CH.trialOK || 0) + "/2 · 🪙 " + nf(coins) + "\n" + SHARE_URL;
+    }
+    if (view === "battle" && B) {
+      return "⚔️ 1% 퀴즈 배틀 · " + RIVALS[B.r].nm + "와 " + B.score + " : " + B.rivalScore +
+        " · 🪙 " + nf(coins) + "\n" + SHARE_URL;
+    }
+    return "⚔️ 1% 퀴즈 배틀 · 오늘 " + nf(correct) + "문제 맞혔어 · 🪙 " + nf(coins) + "\n" + SHARE_URL;
+  }
+  function bragShare() {
+    var txt = bragText();
+    try {
+      if (navigator.share) { navigator.share({ title: "1% 퀴즈 배틀", text: txt }).catch(function () {}); return; }
+    } catch (e) {}
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "0"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    try {
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(ok ? "📋 자랑 문구 복사했어! 친구한테 붙여넣기 해봐" : "자랑 문구를 복사하지 못했어 😅");
+    } catch (e) {
+      if (ta.parentNode) ta.parentNode.removeChild(ta);
+      toast("복사가 안 돼 😅 화면을 길게 눌러 저장해줘");
+    }
+  }
+  function bragBtnHtml() {
+    return '<div class="bragwrap"><button class="btn brag" type="button" data-act="brag">📣 자랑하기</button></div>';
+  }
+
 
   /* ================= dance missions ================= */
   function randDanceGap() { return 6 + Math.floor(Math.random() * 8); }
@@ -2288,17 +2799,18 @@
     if (N < CH_FILL) return;
     var used = {};
     var warm = chalPick(function (i) { return POOL[i][9] === "쉬움" || (!POOL[i][9] && levelOf3(i) === "easy"); }, 1, used);
-    var hard = chalPick(function (i) { return POOL[i][9] === "어려움" || (!POOL[i][9] && levelOf3(i) === "hard"); }, 5, used);
-    var dip = chalPick(function (i) { return POOL[i][9] === "심화"; }, 3, used);
-    var boss = chalPick(function (i) { return POOL[i][9] === "심화" && !!POOL[i][8]; }, 1, used);
-    if (!boss.length) boss = chalPick(function (i) { return POOL[i][9] === "심화"; }, 1, used);
-    var list = warm.concat(hard, dip, boss);
-    if (list.length < CH_FILL) list = list.concat(chalPick(function () { return true; }, CH_FILL - list.length, used));
-    CH = { list: list, start: streak, correct: 0, deep: 0, coins: 0, best: 0, date: todayStr(), saved: false };
+    var hard = chalPick(function (i) { return POOL[i][9] === "어려움" || (!POOL[i][9] && levelOf3(i) === "hard"); }, 4, used);
+    var dip = chalPick(function (i) { return POOL[i][9] === "심화"; }, 4, used);
+    var list = warm.concat(hard, dip);
+    if (list.length < 9) list = list.concat(chalPick(function () { return true; }, 9 - list.length, used));
+    var cu = {};
+    CH = { list: list, start: streak, correct: 0, deep: 0, coins: 0, best: 0, date: todayStr(), saved: false,
+      midCase: liePick(false, cu), bossCase: liePick(true, cu),
+      midDone: false, bossDone: false, trialOK: 0, bossOK: null };
     view = "challenge"; queue = list; qp = 0; qDone = 0;
     closeSheet();
     render(); top();
-    toast("⚔️ 10문제 챌린지 시작! 마지막은 보스 문제 👑");
+    toast("⚔️ 10문제 챌린지 시작! 4번 뒤에 거짓 재판이 나와 ⚖️");
   }
 
   function finishChallenge() {
@@ -2316,19 +2828,22 @@
 
   function paintChallengeDone() {
     finishChallenge();
-    var total = Math.max(1, queue.length), pct = Math.round((CH.correct / total) * 100);
+    var total = Math.max(1, queue.length + 2), pct = Math.round((CH.correct / total) * 100);
     var face = pct >= 80 ? "👑" : (pct >= 50 ? "⚔️" : "🛡️");
     elCat.textContent = "⚔️ 오늘의 10문제 챌린지";
     main.innerHTML = '<section class="card"><div class="done"><div class="big">' + face + "</div>" +
       "<h2>오늘의 챌린지 완료!</h2>" +
-      "<p>" + CH.date + " · " + total + "문제 중 <b>" + CH.correct + "</b>개 정답 (정답률 " + pct + "%)</p>" +
+      "<p>" + CH.date + " · " + total + "판 중 <b>" + CH.correct + "</b>개 정답 (정답률 " + pct + "%)</p>" +
+      bragBtnHtml() +
       '<div class="done-stats">' +
         "<div><b>" + CH.correct + "</b><span>맞힌 개수</span></div>" +
+        "<div><b>" + (CH.trialOK || 0) + "/2</b><span>거짓 재판</span></div>" +
         "<div><b>" + CH.deep + "</b><span>심화 정답</span></div>" +
-        "<div><b>" + CH.best + "</b><span>연속 기록</span></div>" +
         "<div><b>" + nf(CH.coins) + "</b><span>획득 코인</span></div>" +
       "</div>" +
-      '<p class="note" style="margin:-2px 0 14px">틀린 문제는 복수전 목록에 담겼어 · 보유 코인 ' + nf(coins) + " 🪙</p>" +
+      '<p class="note" style="margin:-2px 0 14px">' +
+        (CH.bossOK ? "👑 보스 사건 격파! " : "📌 보스 사건은 복수전 카드로 담겼어. ") +
+        "틀린 문제도 복수전 목록에 담겼어 · 보유 코인 " + nf(coins) + " 🪙</p>" +
       '<div class="sheet-actions">' +
         '<button class="btn next" data-act="chalAgain" type="button">한 판 더! ⚔️</button>' +
         '<button class="btn plain" data-act="menu" type="button">칭호 · 복수전 보기</button>' +
@@ -2615,9 +3130,41 @@
       date: todayStr(), saved: false, taunts: {}, habitShown: false,
       habitAt: (mins >= 21 * 60 + 30 || mins < 6 * 60) ? "half" : (Math.random() < .5 ? "half" : "end") };
     setNum(K_R.bonus, 0);
-    view = "battle"; queue = list; qp = 0; PICK = [];
+    view = "ready"; queue = list; qp = 0; PICK = [];
     closeSheet(); render(); top();
-    toast("⚔️ " + RIVALS[ri].nm + "와의 대결 시작! 마지막은 보스 문제 👑");
+    toast("⚔️ " + RIVALS[ri].nm + "와 대결 준비! 준비 완료를 누르면 시작해 👇");
+  }
+
+  /* ---- 준비 완료 버튼을 눌러야 타이머가 도는 대결 준비 화면 ---- */
+  function paintReady() {
+    if (!B) { view = "main"; render(); return; }
+    var rv = RIVALS[B.r], h = "", k;
+    elCat.textContent = "⚔️ 대결 준비 · " + rv.nm;
+    for (k = 0; k < B.cards.length; k++) {
+      var cd = CARDS[B.cards[k]];
+      h += '<span class="mcard"><b>' + cd.ico + "</b>" + esc(cd.nm) + "</span>";
+    }
+    main.innerHTML = '<section class="card"><div class="ready">' +
+      '<div class="case-row" style="justify-content:center"><span class="chal-tag">🥊 대결 준비</span>' +
+        '<span class="cat-chip">10문제 · ' + esc(rv.strong) + ' 특기</span><span class="type-chip">타이머 대기 중</span></div>' +
+      '<div class="vsrow">' +
+        '<div class="fighter"><span class="rav">' + avatarSvg("me") + '</span><span class="rnm">' + esc(MYNAME || "도전자") + '</span></div>' +
+        '<span class="vs">VS</span>' +
+        '<div class="fighter"><span class="rav">' + avatarSvg(B.r) + '</span><span class="rnm">' + esc(rv.nm) + '</span></div></div>' +
+      '<h2>준비됐어?</h2>' +
+      '<p class="note">아직 타이머는 멈춰 있어. 아래 <b>준비 완료</b> 버튼을 누르면 1번 문제와 타이머가 같이 시작돼.</p>' +
+      '<div class="bubble foe big"><span class="bl">' + esc(rv.nm) + '</span>' + esc(tauntFor(0)) + '</div>' +
+      '<div class="mycards">' + h + '</div>' +
+      '<button class="btn go" type="button" id="btnReadyGo">준비 완료 · 대결 시작 ⚔️</button>' +
+      '<div class="sheet-actions" style="margin-top:8px"><button class="btn plain" type="button" data-act="rivals">상대 다시 고르기 🥊</button>' +
+        '<button class="btn plain" type="button" data-act="back">메인으로 🎲</button></div>' +
+      '</div></section>';
+    bindActs();
+    var go = document.getElementById("btnReadyGo");
+    if (go) go.addEventListener("click", function () {
+      view = "battle"; render(); top();
+    });
+    paintChrome(); paintFilters();
   }
 
   /* ---- 대결 화면 ---- */
@@ -3101,7 +3648,10 @@
     if (streak !== 0) { streak = 0; setNum(KEY.streak, 0); }
     addWrong(queue[qp]);
     battleTurn(queue[qp], false);
-    advance();
+    if (B && qp === 4 && !B.revShown) { advance(); return; }
+    var nx = nextQueue(qp + 1);
+    if (nx >= queue.length) { qp = nx; render(); top(); return; }
+    skipNoJump(function () { qp = nx; render(); });
   }
 
   /* ---- 중간 역전 카드 ---- */
@@ -3146,6 +3696,7 @@
     var html = '<section class="card"><div class="done">' +
       '<div class="big">' + face + '</div><h2>' + head + '</h2>' +
       '<p style="margin-bottom:10px"><b>' + B.score + " : " + B.rivalScore + '</b> · ' + rv.ico + " " + esc(rv.nm) + '</p>' +
+      bragBtnHtml() +
       '<div class="bubble foe big"><span class="bl">' + esc(rv.nm) + '</span>' + esc(pickFrom("fin", pool)) + '</div>' +
       '<div class="bubble ' + (win ? "good" : (draw ? "" : "bad")) + ' big"><span class="bl">🎽 응원 배지</span>' + esc(cheer) + '</div>';
     if (hb) html += '<div class="bubble big"><span class="bl">' + esc(rv.nm) + ' · 승부를 거는 한마디</span>' + esc(hb) + '</div>';
@@ -4033,6 +4584,7 @@
       "<h2>" + (isRev ? "오답 정리 끝!" : "꿀잼 문제 끝!") + "</h2>" +
       "<p>" + queue.length + "문제 중 <b>" + qDone + "</b>개 정리 완료. " +
       (isRev ? "남은 오답 " + S.wrong.length + "개." : "") + "</p>" +
+      bragBtnHtml() +
       '<div class="sheet-actions"><button class="btn next" data-act="back" type="button">랜덤으로 복귀 🎲</button></div>' +
       "</div></section>";
     bindActs();
@@ -4061,6 +4613,8 @@
         else if (a === "scopeMidhard") setScope("midhard");
         else if (a === "trackAll") setTrack("all");
         else if (a === "menu") openMenu();
+        else if (a === "brag") bragShare();
+        else if (a === "trials") openTrials();
         else if (a === "resetMaster") askResetMaster();
       });
     }
@@ -4085,6 +4639,7 @@
       (lastLog ? esc(lastLog.d) + " · 맞힌 " + lastLog.c + "/10 · 심화 " + lastLog.deep + " · 연속 " + lastLog.best + " · 🪙 " + nf(lastLog.coins)
         : "아직 기록이 없어 — 아래 챌린지로 한 판!") + "</span></div>";
     html += '<div class="sheet-actions" style="margin-top:8px"><button class="btn next" type="button" data-m="challenge">⚔️ 오늘의 10문제 챌린지 시작</button></div>';
+    html += '<div class="sheet-actions" style="margin-top:6px"><button class="btn plain" type="button" data-m="trials">⚖️ 거짓 재판 10사건 (해결 ' + lieCleared().length + '/10)</button></div>';
 
     html += '<p class="sec-title">난이도</p><div class="drow" style="margin-bottom:4px">';
     for (var sc = 0; sc < SCOPES.length; sc++) {
@@ -4195,6 +4750,7 @@
       ms[k2].addEventListener("click", function (ev) {
         var a = ev.currentTarget.getAttribute("data-m");
         if (a === "challenge") { closeSheet(); startChallenge(); }
+        else if (a === "trials") { closeSheet(); openTrials(); }
         else if (a === "rivals") { closeSheet(); openRivals(); }
         else if (a === "review") startQueue("review");
         else if (a === "liked") startQueue("liked");
@@ -4289,11 +4845,15 @@
   var btnEx = document.getElementById("btnBattleExit");
   if (btnEx) btnEx.addEventListener("click", function () {
     clearBattleTimer();
+    stopTrialTimer();
+    TR = null;
     view = "main"; B = null; queue = []; qp = 0;
     cur = nextIndex();
     render(); top();
   });
   document.getElementById("btnChallenge").addEventListener("click", startChallenge);
+  var btnTr = document.getElementById("btnTrial");
+  if (btnTr) btnTr.addEventListener("click", openTrials);
   document.getElementById("livePill").addEventListener("click", openWatch);
   setInterval(function () { if (LIVE) paintLivePill(); }, 8000);
 
@@ -4317,6 +4877,9 @@
       startBattle(lastRival());
       return;
     }
+    var tm = qs.match(/[?&]trial=(\d{1,2})/);
+    if (tm) { openTrial(parseInt(tm[1], 10), false); return; }
+    if (/[?&]trials=1/.test(qs)) { openTrials(); return; }
     if (/[?&]coop=1/.test(qs)) {
       setTimeout(function () {
         NET.joined = true;
