@@ -2450,7 +2450,7 @@
       if (k < TR.hints) {
         h += '<div class="hint"><span class="h-label">힌트 ' + (k + 1) + '</span>' + esc(c.hints[k]) + "</div>";
       } else if (k === TR.hints && !TR.done) {
-        h += '<button class="hint-btn" type="button" data-thint="' + k + '">🔦 힌트 ' + (k + 1) + ' 보기 <span class="pt">정답·이름은 안 알려줘</span></button>';
+        h += '<button class="hint-btn" type="button" data-thint="' + k + '">🔦 힌트 ' + (k + 1) + ' 보기 <span class="pt">정답 이름은 숨김</span></button>';
       } else if (!TR.done) {
         h += '<div class="hint-lock">🔒 힌트 ' + (k + 1) + ' (앞 힌트 먼저)</div>';
       }
@@ -2490,7 +2490,7 @@
     html += '<div class="hintrow" id="trHints"></div>';
     html += '<div id="trVerdict"></div>';
     html += '<div class="picks" id="trPicks">' + trialPickHtml(false, -1) + "</div>";
-    html += '<p class="trialnote" id="trNote">힌트 2개까지 · 증언은 이름표가 매판 섞여 · 정답 이름과 해설은 판결 뒤에만 열려.</p>';
+    html += '<p class="trialnote" id="trNote">힌트는 2단계까지 · 정답 이름과 해설은 판결 뒤에만 열려.</p>';
     html += "</section>";
     main.innerHTML = html;
     paintTrialHints();
