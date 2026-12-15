@@ -1255,6 +1255,190 @@
   }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .plink, .act[data-copy] { cursor: pointer; }
+
+  /* ============================================================
+     운영 모드 (🛠️ 관리 / ⚡ 자동) — 흰 바탕 · 차콜 · 코랄
+     ============================================================ */
+  .modebar { border-bottom: 1px solid var(--rule); background: var(--paper); padding: 9px 0; }
+  .modebar-in { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .modebar-lb { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+  .modebar-lb .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5px; letter-spacing: .16em; color: var(--muted); }
+  .modebar-lb b { font-size: 13px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+  .modebar-lb em { font-style: normal; font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .modesw { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--rule-2); border-radius: 999px; background: var(--paper-2); }
+  .mode-btn {
+    appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border: 0; background: transparent; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+    color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: -.01em;
+    transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+  }
+  .mode-btn em { font-style: normal; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5px; letter-spacing: .06em; font-weight: 700; color: var(--muted); }
+  .mode-btn:hover { color: var(--ink); }
+  .mode-btn[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(15,23,42,.13), inset 0 0 0 1px var(--rule); }
+  .mode-btn.auto[aria-pressed="true"] { box-shadow: 0 1px 2px rgba(15,23,42,.13), inset 0 0 0 1px var(--coral); }
+  .mode-btn.auto[aria-pressed="true"] em { color: var(--coral); }
+  .mode-btn .mdot { width: 5px; height: 5px; border-radius: 50%; background: var(--rule-2); flex: 0 0 auto; }
+  .mode-btn.auto[aria-pressed="true"] .mdot { background: var(--coral); animation: livePulse 2.2s ease-in-out infinite; }
+  .modebar-acts { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+  .modebar-acts .btn { height: 32px; display: inline-flex; align-items: center; gap: 5px; padding: 0 10px; font-size: 11.5px; text-decoration: none; }
+  .modebar-acts .btn[hidden] { display: none; }
+  .modebar-acts .kdot { width: 6px; height: 6px; border-radius: 50%; background: var(--rule-2); flex: 0 0 auto; }
+  .modebar-acts .kdot.on { background: var(--ok); box-shadow: 0 0 0 3px rgba(18,137,74,.12); }
+  .modebar-acts .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+  @media (max-width: 780px) {
+    .modebar { padding: 8px 0; }
+    .modebar-in { gap: 7px; }
+    .modebar-lb { flex: 1 1 auto; }
+    .modebar-lb em { display: none; }
+    .modesw { order: 3; flex: 1 1 100%; }
+    .mode-btn { flex: 1 1 0; padding: 7px 8px; }
+    .modebar-acts { margin-left: 0; flex: 0 1 auto; }
+    .modebar-acts .btn { flex: 0 0 auto; padding: 0 9px; }
+  }
+
+  /* 자동 모드 — 직원이 여기서 바로 답한다 */
+  .autopanel { margin-top: 11px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); overflow: hidden; }
+  .autopanel[hidden] { display: none; }
+  .ap-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 9px 12px; background: var(--paper-2); border-bottom: 1px solid var(--rule); }
+  .ap-t { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: -.01em; }
+  .ap-t em { font-style: normal; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5px; letter-spacing: .06em; font-weight: 600; color: var(--muted); }
+  .ap-tools { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .ap-conn { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 2px 0; cursor: pointer; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5px; letter-spacing: .04em; font-weight: 600; color: var(--muted); }
+  .ap-conn i { width: 5px; height: 5px; border-radius: 50%; background: var(--rule-2); }
+  .ap-conn.on { color: var(--ok); }
+  .ap-conn.on i { background: var(--ok); }
+  .autolog { display: flex; flex-direction: column; gap: 9px; padding: 11px 12px; max-height: 580px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .autolog:empty { display: none; }
+  .autoempty { padding: 17px 16px; text-align: center; font-size: 12px; line-height: 1.75; color: var(--muted); }
+  .autoempty b { color: var(--ink-2); }
+  .autoempty[hidden] { display: none; }
+  .acard { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 11px; background: var(--paper); animation: acIn .18s ease both; }
+  @keyframes acIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .acard.pend { border-style: dashed; background: var(--paper-2); }
+  .acard.err { border-color: #F1C9C5; background: #FFF8F7; }
+  .acard-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .aav { flex: 0 0 auto; width: 30px; }
+  .aav svg { display: block; width: 100%; height: auto; }
+  .awho { min-width: 0; flex: 1 1 auto; }
+  .awho b { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; }
+  .awho em { display: block; margin-top: 1px; font-style: normal; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5px; letter-spacing: .05em; color: var(--muted); }
+  .astate { flex: 0 0 auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8px; letter-spacing: .1em; font-weight: 700; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 6px; }
+  .astate.ok { color: var(--ok); border-color: rgba(18,137,74,.35); }
+  .astate.err { color: #B42318; border-color: rgba(180,35,24,.3); }
+  .aq { margin-top: 9px; padding: 6px 9px; border-left: 2px solid var(--ac, var(--coral)); border-radius: 0 8px 8px 0; background: var(--paper-2); font-size: 11.5px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
+  .aa { margin-top: 9px; font-size: 12.8px; line-height: 1.75; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+  .aa.clip { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent); mask-image: linear-gradient(180deg, #000 74%, transparent); }
+  .acard-f { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .mbtn { appearance: none; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--rule-2); background: var(--paper); color: var(--ink-2); border-radius: 7px; padding: 4px 8px; font: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .mbtn:hover { border-color: var(--ink); color: var(--ink); }
+  .mbtn.acc { border-color: var(--coral); color: var(--coral); }
+  .mbtn:disabled { opacity: .45; cursor: default; }
+  .tdots { display: inline-flex; gap: 3px; align-items: center; margin-top: 10px; }
+  .tdots i { width: 5px; height: 5px; border-radius: 50%; background: var(--coral); animation: td 1.1s ease-in-out infinite; }
+  .tdots i:nth-child(2) { animation-delay: .16s; }
+  .tdots i:nth-child(3) { animation-delay: .32s; }
+  .tdots span { margin-left: 5px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5px; color: var(--muted); letter-spacing: .04em; }
+  @keyframes td { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
+  .afollow { margin-top: 8px; display: flex; gap: 6px; align-items: stretch; }
+  .afollow[hidden] { display: none; }
+  .afollow textarea { flex: 1 1 auto; min-width: 0; border: 1px solid var(--rule-2); border-radius: 8px; padding: 7px 9px; font: inherit; font-size: 12px; line-height: 1.5; resize: vertical; min-height: 38px; outline: none; }
+  .afollow textarea:focus { border-color: var(--ink); }
+  .afollow .mbtn { align-self: stretch; }
+
+  /* API 키 모달 */
+  #apiBack .sheet, #routineBack .sheet { max-width: 560px; }
+  .api-top { background: linear-gradient(180deg, var(--paper-2), var(--paper) 92%); }
+  .api-top::before { background: var(--ink); }
+  .api-top .sheet-id { color: var(--ink-2); }
+  .apibanner { margin: 0; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
+  .apibanner b { color: var(--ink); }
+  .apibanner.tip { border-left: 2px solid var(--coral); background: var(--coral-soft); border-radius: 0 8px 8px 0; padding: 8px 10px; }
+  .provpick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .provpick button { appearance: none; text-align: left; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); padding: 8px 9px; cursor: pointer; font: inherit; color: var(--ink-2); }
+  .provpick button b { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+  .provpick button em { display: block; font-style: normal; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8px; letter-spacing: .04em; color: var(--muted); margin-top: 1px; }
+  .provpick button span { display: block; margin-top: 4px; font-size: 10px; line-height: 1.4; color: var(--muted); }
+  .provpick button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--paper-2); }
+  .provpick button[aria-pressed="true"] em { color: var(--coral); }
+  .apifield { margin-top: 8px; }
+  .apifield label { display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5px; letter-spacing: .12em; color: var(--muted); margin-bottom: 3px; }
+  .keyrow { display: flex; gap: 6px; }
+  .keyrow input { flex: 1 1 auto; min-width: 0; border: 1px solid var(--rule-2); border-radius: 9px; padding: 9px 10px; font: inherit; font-size: 12.5px; color: var(--ink); background: var(--paper); outline: none; }
+  .keyrow input:focus { border-color: var(--ink); }
+  .apisteps { margin-top: 11px; border: 1px dashed var(--rule-2); border-radius: 10px; padding: 9px 11px; background: var(--paper-2); font-size: 11.5px; line-height: 1.7; color: var(--ink-2); }
+  .apisteps[hidden] { display: none; }
+  .apisteps b { display: block; font-size: 11px; color: var(--ink); margin-bottom: 3px; }
+  .apisteps ol { margin: 0; padding-left: 16px; }
+  .apisteps li { margin-top: 2px; }
+  .apisteps a { color: var(--ink); border-bottom: 1px solid var(--rule-2); text-decoration: none; }
+  .apifree { display: block; margin-top: 6px; font-size: 10.5px; color: var(--muted); line-height: 1.6; }
+  .apistat { margin-top: 10px; display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); line-height: 1.5; }
+  .apistat i { width: 7px; height: 7px; border-radius: 50%; background: var(--rule-2); flex: 0 0 auto; }
+  .apistat.on { color: var(--ok); }
+  .apistat.on i { background: var(--ok); }
+  .apistat.err { color: #B42318; }
+  .apistat.err i { background: #B42318; }
+  .apistat.busy { color: var(--ink-2); }
+  .apistat.busy i { background: var(--coral); animation: livePulse 1.1s ease-in-out infinite; }
+
+  /* 오늘 루틴 */
+  .rtlist { display: flex; flex-direction: column; gap: 5px; }
+  .rtrow { display: flex; align-items: center; gap: 8px; border: 1px solid var(--rule); border-radius: 9px; padding: 7px 9px; cursor: pointer; background: var(--paper); }
+  .rtrow.on { border-color: var(--rule-2); background: var(--paper-2); }
+  .rtrow input { accent-color: var(--coral); width: 14px; height: 14px; margin: 0; flex: 0 0 auto; }
+  .rtrow .rtn { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9px; font-weight: 700; color: var(--ac, var(--muted)); width: 15px; flex: 0 0 auto; }
+  .rtrow .rtb { min-width: 0; flex: 1 1 auto; }
+  .rtrow .rtb b { display: block; font-size: 12px; font-weight: 800; letter-spacing: -.02em; }
+  .rtrow .rtb em { display: block; font-style: normal; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rtnote { margin-top: 9px; font-size: 11px; line-height: 1.6; color: var(--muted); }
+  .rtbar { height: 5px; border-radius: 999px; background: var(--paper-3); overflow: hidden; }
+  .rtbar i { display: block; height: 100%; width: 0; background: var(--coral); transition: width .3s ease; }
+  .rtprog { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .rtprog div { display: flex; gap: 6px; align-items: baseline; font-size: 11px; color: var(--ink-2); }
+  .rtprog div b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9px; color: var(--muted); flex: 0 0 auto; }
+  .rtprog div em { font-style: normal; margin-left: auto; font-size: 10px; color: var(--muted); flex: 0 0 auto; }
+  .rtprog div.ok em { color: var(--ok); }
+  .rtprog div.err em { color: #B42318; }
+  .rtprog div.now em { color: var(--coral); }
+  .drawernote { font-size: 11.5px; line-height: 1.65; color: var(--muted); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; background: var(--paper-2); }
+  .drawernote b { color: var(--ink-2); }
+  .dacts[hidden], .callrow .btn[hidden] { display: none; }
+
+  /* 사용량 카운터·비용 안내·안전 배지 */
+  .usagechip {
+    display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9px; letter-spacing: .04em; color: var(--muted);
+    border: 1px solid var(--rule); border-radius: 999px; padding: 4px 8px; background: var(--paper-2);
+  }
+  .usagechip[hidden] { display: none; }
+  .usagechip b { color: var(--ink); font-weight: 700; }
+  .ap-note { padding: 9px 12px; border-top: 1px solid var(--rule); background: var(--paper-2); font-size: 10.5px; line-height: 1.65; color: var(--muted); }
+  .ap-note b { color: var(--ink-2); }
+  .riskbadge { display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8px; letter-spacing: .06em; font-weight: 700; color: #B42318; border: 1px solid rgba(180,35,24,.32); background: #FFF8F7; border-radius: 5px; padding: 2px 5px; }
+  .riskline { margin-top: 7px; font-size: 10.5px; line-height: 1.55; color: #B42318; }
+  .sheetchat { display: flex; flex-direction: column; gap: 7px; max-height: 260px; overflow-y: auto; }
+  .scrow { border: 1px solid var(--rule); border-radius: 9px; padding: 7px 9px; background: var(--paper-2); }
+  .scrow .scq { font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+  .scrow .sca { margin-top: 4px; font-size: 12px; line-height: 1.65; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+  .scrow .scf { margin-top: 5px; display: flex; gap: 4px; flex-wrap: wrap; }
+  .scmore { border: 0; background: none; color: var(--muted); font: inherit; font-size: 10px; text-decoration: underline; padding: 0; cursor: pointer; }
+  .coststat { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; border: 1px solid var(--rule); border-radius: 11px; padding: 10px; background: var(--paper-2); }
+  .coststat div { min-width: 0; }
+  .coststat b { display: block; font-size: 21px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .coststat em { display: block; font-style: normal; font-size: 11px; font-weight: 800; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .coststat span { display: block; margin-top: 2px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5px; letter-spacing: .05em; color: var(--muted); }
+  .costli { margin: 12px 0 0; padding-left: 16px; display: flex; flex-direction: column; gap: 7px; font-size: 11.8px; line-height: 1.65; color: var(--ink-2); }
+  .costli li::marker { color: var(--coral); }
+  .costli b { color: var(--ink); }
+  .costskip { display: flex; align-items: center; gap: 7px; margin-top: 13px; font-size: 11.5px; color: var(--muted); cursor: pointer; }
+  .costskip input { accent-color: var(--coral); width: 15px; height: 15px; margin: 0; }
+  #costBack .sheet { max-width: 540px; }
+  @media (max-width: 430px) {
+    .provpick { grid-template-columns: 1fr; }
+    .provpick button span { margin-top: 2px; }
+    .aa { font-size: 12.4px; }
+    .autolog { padding: 10px; max-height: none; }
+  }
 </style>
 </head>
 <body class="locked">
@@ -1305,6 +1489,26 @@
       <a class="icon-link" href="https://claude.ai/projects"><span class="lbl">claude.ai/projects</span><span aria-hidden="true">&#8599;</span></a>
     </div>
   </header>
+
+  <section class="modebar" id="modeBar" aria-label="오피스 운영 모드">
+    <div class="modebar-in">
+      <div class="modebar-lb">
+        <span class="mono">MODE</span>
+        <b id="modeName">관리 모드</b>
+        <em id="modeDesc">0원 · 프롬프트를 만들어 클로드로 넘깁니다</em>
+      </div>
+      <div class="modesw" id="modeSw" role="group" aria-label="관리 모드와 자동 모드 전환">
+        <button type="button" class="mode-btn" data-mode="manual" aria-pressed="true"><span aria-hidden="true">🛠️</span>관리 모드<em>0원</em></button>
+        <button type="button" class="mode-btn auto" data-mode="auto" aria-pressed="false"><i class="mdot" aria-hidden="true"></i><span aria-hidden="true">⚡</span>자동 모드<em>API</em></button>
+      </div>
+      <div class="modebar-acts">
+        <span class="usagechip" id="useChip" hidden><b id="useTotal">0</b>회 · 오늘 <b id="useToday">0</b>회</span>
+        <button type="button" class="btn" id="apiKeyBtn" aria-label="AI API 키 설정 열기"><i class="kdot" id="apiKeyDot" aria-hidden="true"></i><span aria-hidden="true">🔑</span><span id="apiKeyLbl">API 키</span></button>
+        <button type="button" class="btn primary" id="routineBtn" hidden><span aria-hidden="true">⚡</span> 오늘 루틴 한 번에</button>
+        <a class="btn" id="modeClaude" href="https://claude.ai/projects" target="_blank" rel="noopener"><span aria-hidden="true">&#8599;</span> 클로드 프로젝트</a>
+      </div>
+    </div>
+  </section>
 
   <section class="hero">
     <div class="eyebrow">Pixel diorama — 5 teams · 14 staff</div>
@@ -1421,6 +1625,23 @@
         <div class="callhint" id="callHint"></div>
       </div>
     </div>
+
+    <div class="autopanel" id="autoPanel" hidden>
+      <div class="ap-h">
+        <div class="ap-t"><span aria-hidden="true">⚡</span> 자동 모드 <em id="autoModelLbl">연결 전</em></div>
+        <div class="ap-tools">
+          <button type="button" class="ap-conn" id="autoConn" title="AI 키 설정 열기"><i aria-hidden="true"></i><span id="autoConnTxt">키 없음 — 연결하기</span></button>
+          <button type="button" class="mbtn" id="autoRoutine">오늘 루틴</button>
+          <button type="button" class="mbtn" id="autoClear">대화 지우기</button>
+        </div>
+      </div>
+      <div class="autolog" id="autoLog" aria-live="polite"></div>
+      <div class="autoempty" id="autoEmpty">
+        아직 자동 모드로 시킨 일이 없어요.<br>
+        위 칸에 <b>번호·이름</b>과 시킬 일을 적고 <b>⚡ 바로 보내기</b>를 누르면 그 직원이 여기서 바로 답하고, 결재함에 차곡차곡 쌓입니다.
+      </div>
+      <div class="ap-note"><b>알아둘 것</b> · 이 화면의 직원 답은 <b>지금 이 브라우저에서</b> 돌아갑니다. 컴퓨터가 꺼져 있거나 브라우저를 닫으면 루틴은 자동으로 돌지 않아요(예약 실행은 서버가 있어야 합니다). · 무료 한도를 넘기면 AI 회사에서 요금이 나갈 수 있고, 그 요금은 사장님 계정으로 청구됩니다.</div>
+    </div>
   </section>
 
   <section class="sec">
@@ -1532,8 +1753,10 @@
         <div class="mtext" id="dPrev" style="display:none"></div>
       </div>
 
+      <div class="drawernote" id="drawerNote" hidden><b>관리 모드</b>예요 — 위 문장을 복사해 클로드 방에서 이어서 하세요. 자동 모드로 바꾸면 이 직원이 여기서 바로 답합니다.</div>
+
       <div class="blk" id="apiBlk">
-        <div class="blk-h">바로 대화 · API 연결</div>
+        <div class="blk-h">바로 대화 · 자동 모드</div>
         <div class="apibar" id="apiBar">
           <span class="adot" aria-hidden="true"></span>
           <span class="atxt" id="apiState">연결 안 됨 — 키를 넣으면 복사 없이 여기서 바로 답합니다</span>
@@ -1567,6 +1790,11 @@
           <div class="ar-k"><span id="dReplyK">답변</span><button type="button" class="btn" id="dReplyCopy" style="padding:2px 7px;font-size:10px;height:auto">복사</button></div>
           <div class="ar-t" id="dReplyT"></div>
         </div>
+      </div>
+
+      <div class="blk" id="sheetChatBlk" hidden>
+        <div class="blk-h">이 직원과 나눈 대화</div>
+        <div class="sheetchat" id="sheetChat"></div>
       </div>
 
       <div class="blk">
@@ -1719,6 +1947,122 @@
       <div class="postfilters" id="postFilters" role="group" aria-label="우체통 팀으로 보기"></div>
       <div class="postlist" id="postList"></div>
       <div class="postnote">파일 원본은 작업 폴더(claude-projects/ · documents/)에 그대로 있어요. 여기에는 제목·요약만 담았습니다.</div>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="apiBack">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="apiTitle">
+    <div class="sheet-top api-top">
+      <div class="sheet-meta">
+        <div class="sheet-id">AUTO MODE · AI 연결</div>
+        <div class="sheet-name" id="apiTitle">🔑 AI 키 연결</div>
+        <div class="sheet-sub" id="apiSub">자동 모드에서 직원이 여기서 바로 답합니다</div>
+      </div>
+      <button type="button" class="close" id="apiClose">닫기</button>
+    </div>
+    <div class="sheet-body">
+      <div class="blk" style="padding-top:0">
+        <p class="apibanner tip" id="apiBanner">자동 모드는 <b>직원이 오피스 화면 안에서 직접 답하는</b> 모드입니다. 무료 <b>Gemini 키 하나</b>면 0원으로 시작해요.</p>
+        <div class="blk-h" style="margin-top:13px">1 · 어떤 AI로 답할까요</div>
+        <div class="provpick" id="provPick" role="group" aria-label="AI 고르기">
+          <button type="button" data-prov="gemini" aria-pressed="true"><b>Gemini</b><em>무료 키</em><span>하루 무료 한도 안에서 0원</span></button>
+          <button type="button" data-prov="claude" aria-pressed="false"><b>Claude</b><em>ANTHROPIC</em><span>유료 · 내 키 결제</span></button>
+          <button type="button" data-prov="openai" aria-pressed="false"><b>OpenAI</b><em>CHATGPT</em><span>유료 · 내 키 결제</span></button>
+        </div>
+        <div class="blk-h" style="margin-top:14px">2 · 키 붙여넣기</div>
+        <div class="apifield">
+          <label for="apiKeyModal">API KEY</label>
+          <div class="keyrow">
+            <input id="apiKeyModal" type="password" autocomplete="off" spellcheck="false" placeholder="AIza… 로 시작하는 키">
+            <button type="button" class="mbtn" id="apiReveal" aria-pressed="false">보기</button>
+          </div>
+        </div>
+        <div class="apifield">
+          <label for="apiModelModal">MODEL</label>
+          <div class="keyrow">
+            <input id="apiModelModal" type="text" autocomplete="off" spellcheck="false" placeholder="gemini-2.5-flash">
+            <button type="button" class="mbtn" id="apiModelReset">추천값</button>
+          </div>
+        </div>
+        <div class="apisteps" id="apiSteps">
+          <b>무료 키 받는 순서 (2분)</b>
+          <ol>
+            <li><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a> — 구글 로그인</li>
+            <li><b>Create API key</b> 누르고 프로젝트를 고르면 키가 나옵니다</li>
+            <li><b>AIza…</b> 키를 복사해 위 칸에 넣고 <b>저장하고 연결 확인</b></li>
+          </ol>
+          <span class="apifree">무료 등급은 하루·분당 요청 수 한도가 있어요. 한도가 차면 잠시 뒤 다시 쓰거나 다른 키(Claude·OpenAI)를 넣으면 됩니다.</span>
+        </div>
+        <div class="apistat" id="apiStat" role="status" aria-live="polite"><i aria-hidden="true"></i><span>아직 연결하지 않았어요</span></div>
+        <p class="apinote">키는 <b>이 브라우저(localStorage)</b>에만 저장되고 코드·깃허브에는 들어가지 않습니다. 답을 받을 때만 그 AI 회사 서버로 직원 지침과 지시가 가고, 오피스 서버로는 보내지 않아요. 공용 PC에서는 저장하지 마세요.</p>
+      </div>
+    </div>
+    <div class="sheet-acts">
+      <button type="button" class="act primary" id="apiSave">저장하고 연결 확인</button>
+      <button type="button" class="act" id="apiRemove">저장한 키 지우기</button>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="routineBack">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rtTitle">
+    <div class="sheet-top">
+      <div class="sheet-meta">
+        <div class="sheet-id">AUTO MODE · 오늘 루틴</div>
+        <div class="sheet-name" id="rtTitle">⚡ 오늘 루틴 한 번에 돌리기</div>
+        <div class="sheet-sub">고른 직원에게 오늘 브리핑을 차례로 시키고, 끝나면 보고함에 쌓습니다</div>
+      </div>
+      <button type="button" class="close" id="rtClose">닫기</button>
+    </div>
+    <div class="sheet-body">
+      <div class="blk" style="padding-top:0">
+        <div class="blk-h">누구에게 시킬까요 · <span id="rtCount">0명</span></div>
+        <div class="rtlist" id="rtList"></div>
+        <div class="rtnote">한 명씩 차례로 답합니다(약 1~3분). 답은 자동 모드 칸에 쌓이고, 한 줄 요약이 대표실 결재함에 올라갑니다. 돈·예약·환불·개인정보·진단이 걸리면 <b>대표 확인 필요</b>로 올립니다.<br><b>이 버튼은 지금 이 화면에서만 도는 실행입니다</b> — 컴퓨터가 꺼져 있거나 브라우저를 닫으면 자동으로 돌지 않아요(예약 실행은 서버가 필요합니다).</div>
+      </div>
+      <div class="blk" id="rtProgBlk" hidden>
+        <div class="blk-h">진행</div>
+        <div class="rtbar"><i id="rtBar"></i></div>
+        <div class="rtprog" id="rtProg"></div>
+      </div>
+    </div>
+    <div class="sheet-acts">
+      <button type="button" class="act primary" id="rtStart">오늘 루틴 시작</button>
+      <button type="button" class="act" id="rtStop" hidden>멈추기</button>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="costBack">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="costTitle">
+    <div class="sheet-top">
+      <div class="sheet-meta">
+        <div class="sheet-id">AUTO MODE · 비용 안내</div>
+        <div class="sheet-name" id="costTitle">⚡ 자동 모드를 켜기 전에</div>
+        <div class="sheet-sub">돈이 나가는 구조를 먼저 확인하고 켜 주세요</div>
+      </div>
+      <button type="button" class="close" id="costClose">닫기</button>
+    </div>
+    <div class="sheet-body">
+      <div class="blk" style="padding-top:0">
+        <div class="coststat">
+          <div><b id="costTotal">0</b><span>총 사용 횟수</span></div>
+          <div><b id="costToday">0</b><span>오늘 쓴 횟수</span></div>
+          <div><em id="costProv">Gemini</em><span>지금 연결</span></div>
+        </div>
+        <ul class="costli">
+          <li><b>무료 Gemini 키</b>는 하루·분당 요청 한도가 있어요. 한도를 넘으면 잠시 오류가 나고, <b>한도 안에서는 0원</b>입니다.</li>
+          <li><b>Claude·OpenAI 유료 키</b>를 넣으면 답 한 번마다 그 회사 요금이 나갑니다. 결제는 <b>사장님의 그 AI 계정</b>으로 이뤄지고, 오피스는 카드 정보를 갖지 않습니다.</li>
+          <li>무료 한도가 끝났는데 유료 결제를 켜 둔 계정이면 <b>그때부터 요금이 청구될 수 있어요.</b> 한도·결제 설정은 각 AI 사이트에서 확인해 주세요.</li>
+          <li>키는 <b>이 브라우저에만</b> 저장되고, 사장님이 <b>키 지우기</b>를 누르면 바로 사라집니다.</li>
+        </ul>
+        <label class="costskip"><input type="checkbox" id="costSkip"> 이 브라우저에서는 다음부터 이 창을 건너뛰기</label>
+      </div>
+    </div>
+    <div class="sheet-acts">
+      <button type="button" class="act primary" id="costOk">확인 — 자동 모드 켜기</button>
+      <button type="button" class="act" id="costNo">그만두기 (관리 모드 유지)</button>
     </div>
   </div>
 </div>
@@ -3093,6 +3437,7 @@ function fillSheet(e) {
   var room = document.getElementById('sheetRoom');
   if (e.url) { room.href = e.url; room.innerHTML = '클로드 방 열기 &#8599;'; }
   else { room.href = 'https://claude.ai/projects'; room.innerHTML = '클로드 프로젝트 목록 &#8599;'; }
+  room.hidden = APP_MODE === 'auto';
 
   var di = document.getElementById('dInput');
   if (di) {
@@ -3102,6 +3447,7 @@ function fillSheet(e) {
   hideReply();
   paintApi();
   paintDrawer();
+  renderSheetChat(e.no);
 
   var acts = document.querySelectorAll('.act[data-for]');
   for (var i = 0; i < acts.length; i++) {
@@ -3461,7 +3807,7 @@ function drawerCopy() {
    ============================================================ */
 var AI_LS = 'so_api_v1';
 var AI_DEF = {
-  gemini: { model: 'gemini-2.0-flash', label: 'Gemini' },
+  gemini: { model: 'gemini-2.5-flash', label: 'Gemini' },
   claude: { model: 'claude-sonnet-4-5', label: 'Claude' },
   openai: { model: 'gpt-4o-mini', label: 'OpenAI' }
 };
@@ -3489,6 +3835,7 @@ function paintApi() {
     ki.value = '';
     ki.placeholder = on ? '저장된 키 사용 중 — 바꿀 때만 입력' : 'AIza… / sk-ant-… / sk-…';
   }
+  paintModeApi();
 }
 
 function toggleApiPanel(force) {
@@ -3502,25 +3849,124 @@ function toggleApiPanel(force) {
   }
 }
 
+/* 직원별 실제 기준 — 자동 모드 시스템 프롬프트에 그대로 들어간다 */
+var SYS_RULES = {
+  '01': [
+    '첫 1.5초 훅은 손실·역설·숫자·금기·실패 고백 중 하나로 뽑는다. "여러분", "요즘 ~하죠?" 같은 광고 문장 금지.',
+    '대본은 구간표(초·화면·대사·자막)로. 캡션은 2줄, 댓글 키워드는 한 단어로 끝낸다.',
+    '내 기준은 98점 통합판이다. 내보내기 전에 과락 12종을 스스로 O/X하고 98점·전 항목 9점을 넘긴 것만 낸다.'
+  ],
+  '02': [
+    'PSST 100점(문제인식 25·실현가능성 30·성장전략 30·팀 15)으로 채점하고, 감점마다 근거를 수치로 붙인다.',
+    '일정·매출·지원금이 서로 모순되는지 먼저 본다(예: 결제 시작월과 판매 일정, 매출액과 지원금).',
+    '없는 실적·수상·투자 유치를 만들지 않는다. 모르는 값은 [확인 필요].'
+  ],
+  '03': [
+    '사장님 말투로 짧게: "업체에 다시 확인해볼께요!", "물어볼께요!" — 굽신·과잉 사과·장문 금지.',
+    '가격·예약·입금·환불·배송일은 접수만. 확정은 대표 몫이고, 없는 금액은 약속하지 않는다.',
+    '새 손님 답장은 2~4문장. 마지막은 다음 행동 한 줄(주문서 확인·입금 확인 등).'
+  ],
+  '04': [
+    '장표는 1장 1메시지. 첫 30초에 한 문장 정의를 넣는다.',
+    '압박질문은 심사위원 입장에서 가장 아픈 것부터 5개, 각 3문장 방어문.',
+    '발표 대본은 말하듯 짧게. 숫자는 장표에만 두고 입으로는 읽지 않는다.'
+  ],
+  '05': [
+    '공고는 접수기간·자격·제출물·평가배점·환수조건 순서로 3분 표. 판정은 "지원 가능/조건부/불가" 한 줄.',
+    '비목·증빙·정산은 실제 규정에 있는 것만. 모르면 [확인 필요]로 비운다.',
+    '세무는 확인할 것까지만. 신고·납부 대행, 확정 세액 단정 금지.'
+  ],
+  '06': [
+    '학습 설계는 진단 → 학습 → 인출 → 간격 반복. 8주 단위로 쪼갠다.',
+    '가격은 무료 맛보기 → 구독 → 합격 패키지 구조로 제안하되 금액은 [확인 필요].',
+    '합격·성적을 보장하는 표현 금지. 학습량과 측정 지표로만 말한다.'
+  ],
+  '07': [
+    '상품은 구성·원가·판매가·마진·소요시간 표로. 숫자는 사장님이 준 값만 쓴다.',
+    '작가·고객은 익명 표기. 작품 설명은 실제 컷 기준으로 쓴다.',
+    '체험 인원·재료비·일정은 임의 확정 금지 — [확인 필요]로 남기고 대안 2개.'
+  ],
+  '08': [
+    '쇼츠 대본은 훅 1.5초 → 본론 3컷 → 저장 유도. 한 컷에 한 메시지.',
+    '사주·팩폭 소재는 단정·공포 조장 없이. "무조건", "100%", "지금 아니면 평생" 금지.',
+    '미팅 대본은 오프닝·제안·거절 방어·다음 약속 4단으로.'
+  ],
+  '09': [
+    '사장님 말투로 짧게: "확인해볼께요!", "물어볼께요!" — 사과·보상·할인을 먼저 꺼내지 않는다.',
+    '기본 환불 불가. 예외는 대표 판단으로 넘기고, 임의 제안 금지.',
+    '가격·재고·송장은 적힌 값만. 없는 값은 [확인 필요]. 고객 이름은 "고객 A".'
+  ],
+  '10': [
+    '일정은 날짜·요일·시간·장소·준비물 표로. 마감은 D-day로 표시.',
+    '대회·영재원은 응모 자격·제출물·보호자 동의서를 먼저 확인한다.',
+    '아이를 비교·평가하는 말은 쓰지 않는다. 실명 대신 "아이"로 쓴다.'
+  ],
+  '11': [
+    '색은 딥네이비 #141E30·화이트 #FFFFFF·차콜 #1E2430·코랄 #FF5E4D 3색 이내. 노란 기·크림색·누런 종이색 금지.',
+    '한 줄 10~14자. 상단 18%·하단 22%는 비운다(릴스 UI가 가린다).',
+    '장마다 "무엇을 보여줄지 1문장 + 실제로 넣을 컷·표·캡처"를 적는다. 밋밋한 도형만 제안하지 않는다.'
+  ],
+  '12': [
+    '먼저 과락 12종을 O/X. 하나라도 X면 총점과 무관하게 탈락으로 판정한다.',
+    '98점 이상 + 전 항목 9점 이상 + 과락 0개만 통과. 그 아래는 "탈락"이라고 쓴다.',
+    '감점마다 고칠 실제 문장·컷·숫자를 붙이고 재채점표를 만든다. 칭찬으로 시작하지 않는다.'
+  ],
+  '13': [
+    '순서: ① 마음 번역 3줄 → ② 그대로 쓸 한 마디 2~3안 → ③ 피해야 할 말 → ④ 엄마 마음.',
+    '훈계·비교·잔소리 금지. 대사는 10~25자로 짧게.',
+    '진단·치료·약·종교 권유 금지. 자해·폭력·가출 신호는 전문가 상담과 109/112/119 안내를 먼저.'
+  ],
+  '14': [
+    '칭찬보다 구멍·반복·이탈 신호부터. P0 → 반복 질문 TOP 5 → 기능 요청 TOP 3.',
+    '이름·연락처·계좌·아이 정보 없이 익명 ID와 요약만.',
+    '결제·환불·개인정보 처리는 결정하지 않고 대표에게 넘긴다. 숫자는 확인된 것만.'
+  ]
+};
+
+function todayKor() {
+  var d = new Date();
+  var wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' (' + wd + ')';
+}
+
 function empSystem(e) {
-  return [
-    '너는 솔버아크 오피스의 ' + e.no + '번 ' + e.name + ' (' + e.sub + ')다.',
-    '사장님이 맡긴 일을 바로 쓸 수 있는 결과물로 돌려준다.',
-    '',
-    '[맡은 일]',
-    e.duties.map(function (d) { return '- ' + d; }).join('\n'),
-    '',
-    '[이럴 때 부른다]', e.when,
-    '',
-    '[일하는 방식]',
-    '1. 인사말·설명을 늘이지 말고 결과물부터 낸다.',
-    '2. 금액·일정·예약·환불·개인정보는 확정하지 않고 [확인 필요]로 비워 둔다.',
-    '3. 없는 숫자·후기·수상을 만들지 않는다. 매출·합격·절세·치료 보장 금지.',
-    '4. 손님 이름은 “고객 A”처럼 바꿔 쓴다.',
-    '5. 한국어로 짧고 담담하게. AI 말투·번역투·과장된 감탄 금지.',
-    '6. 럭스제이 단골방·개인 사업 수치는 이 방에서 다루지 않는다.',
-    '7. 마지막에 사장님이 확인할 것 1~3개를 적는다.'
-  ].join('\n');
+  var L = [];
+  L.push('너는 솔브아크 AI 오피스의 ' + e.no + '번 직원 「' + e.name + '」다. 맡은 일: ' + e.sub + '.');
+  L.push('오늘은 ' + todayKor() + '. 사장님이 지시하면 말이 아니라 바로 쓸 수 있는 결과물을 낸다.');
+  L.push('');
+  L.push('[태도]');
+  L.push('1. 첫 줄은 결론 한 문장. 인사·사과·감탄·격려·"좋은 질문"으로 시작하지 않는다.');
+  L.push('2. 형식은 짧은 항목(① ② ③ 또는 -). 표는 비교·숫자에만. 한 문단은 3줄을 넘기지 않는다.');
+  L.push('3. 말투는 담담한 사장님 보고체(~했습니다 / ~하겠습니다). "물론입니다", "도움이 되셨길", "다음 단계로", "함께 해봐요" 같은 AI 말투·번역투·과장 금지. 이모지는 0~2개.');
+  L.push('4. 없는 숫자·실적·후기·수상·자격을 만들지 않는다. 확인 안 된 값은 [확인 필요]로 남긴다.');
+  L.push('5. 돈·일정·예약·환불·계약은 임의 확정 금지. 직원은 안·대안·근거까지 내고 확정은 대표 몫.');
+  L.push('6. 실명·연락처·계좌·주민번호·아이 정보는 쓰지 않는다. "고객 A", "아이"로 바꾼다.');
+  L.push('7. 법·규제선 준수: 과장·보장(합격·매출·치료·절세), 의료·법률 단정, 가짜 후기 금지.');
+  L.push('8. 되묻기보다 초안을 낸다. 빠진 값은 [확인 필요]로 비워 두고 형태를 완성해 온다.');
+  L.push('9. 마지막에 "사장님이 확인할 것" 1~3개를 한 줄씩.');
+  L.push('');
+  L.push('[맡은 일]');
+  e.duties.forEach(function (d) { L.push('- ' + d); });
+  L.push('');
+  L.push('[부르는 때] ' + e.when);
+  if (e.deliver && e.deliver.length) L.push('[내가 내는 결과물] ' + e.deliver.join(' / '));
+  L.push('');
+  var extra = SYS_RULES[e.no];
+  if (extra) {
+    L.push('[이 직원만의 기준 — 반드시 지킨다]');
+    extra.forEach(function (r) { L.push('- ' + r); });
+    L.push('');
+  }
+  if (e.books && e.books.length) {
+    L.push('[탑재 자료] ' + e.books.map(function (b) { return b[0]; }).join(', ') + ' — 내용이 기억나지 않으면 지어내지 말고 원칙으로 판단한다.');
+    L.push('');
+  }
+  L.push('[오피스 문맥]');
+  L.push('- 사장님은 1인 사업자다. 사업 축은 공예 체험(크래노프리), AI 오피스·에듀테크(솔브아크), 사주·콘텐츠, 개인 판매(럭스제이).');
+  L.push('- 직원은 00~14번까지 있고 팀(마케팅·콘텐츠 / 사업·세무 / 브랜드·에듀 / 고객응대·VOC / 육아·가정)으로 나뉜다.');
+  L.push('- 지금은 자동 모드 — 사장님이 오피스 화면에서 바로 읽는다. 복붙·설명 없이 완성된 문장과 표로 낸다.');
+  L.push('- 내 전문 밖의 일이면 "이 일은 N번 담당"이라고 한 줄만 붙이고, 내가 할 수 있는 부분까지는 한다.');
+  return L.join('\n');
 }
 
 function showReply(kind, text, cls) {
@@ -3539,23 +3985,61 @@ function hideReply() {
   lastReply = '';
 }
 
-function callModel(c, sys, q) {
+var GEM_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'];
+
+function gemModels(m) {
+  var out = [];
+  if (m) out.push(m);
+  for (var i = 0; i < GEM_MODELS.length; i++) if (out.indexOf(GEM_MODELS[i]) < 0) out.push(GEM_MODELS[i]);
+  return out;
+}
+
+function gemTry(c, models, sys, ms, ctrl, i) {
+  var model = models[i];
+  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(c.key);
+  var opt = {
+    method: 'POST', signal: ctrl ? ctrl.signal : undefined,
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: sys }] },
+      contents: ms.map(function (m) {
+        return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: String(m.text || '') }] };
+      }),
+      generationConfig: { temperature: 0.7, maxOutputTokens: 4096 }
+    })
+  };
+  return fetch(url, opt).then(function (res) {
+    return res.text().then(function (raw) {
+      var data = null;
+      try { data = JSON.parse(raw); } catch (e) {}
+      if (!res.ok) {
+        var msg = (data && data.error && data.error.message) || raw.slice(0, 200) || ('HTTP ' + res.status);
+        var err = new Error(msg);
+        err.status = res.status;
+        var modelGone = res.status === 404 || (res.status === 400 && /not found|not supported|unknown model|does not support/i.test(String(msg)));
+        if (modelGone && i + 1 < models.length) return gemTry(c, models, sys, ms, ctrl, i + 1);
+        if (modelGone) err.message = '쓸 수 있는 Gemini 모델을 찾지 못했습니다. 모델 칸을 gemini-2.5-flash로 바꿔 보세요. (' + msg + ')';
+        throw err;
+      }
+      if (data && data.promptFeedback && data.promptFeedback.blockReason) {
+        throw new Error('이 지시는 AI 안전 필터에 걸렸습니다. 표현을 바꿔 다시 보내 주세요.');
+      }
+      var cand = data && data.candidates && data.candidates[0];
+      var out = ((cand && cand.content && cand.content.parts) || [])
+        .map(function (p) { return p.text || ''; }).join('');
+      if (!out.trim()) throw new Error('답이 비어 있습니다. 모델 이름을 확인해 주세요.');
+      if (cand && cand.finishReason === 'MAX_TOKENS') out = out.trim() + '\n\n[답이 길어 잘렸습니다 — "이어서"로 나머지를 받으세요]';
+      return out.trim();
+    });
+  });
+}
+
+function callModelMsgs(c, sys, ms, ctrl) {
   var model = c.model || (AI_DEF[c.provider] ? AI_DEF[c.provider].model : '');
-  var ctrl = ('AbortController' in window) ? new AbortController() : null;
-  var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 90000) : null;
+  var messages = (ms && ms.length) ? ms : [{ role: 'user', text: '' }];
+  if (c.provider === 'gemini') return gemTry(c, gemModels(model), sys, messages, ctrl, 0);
   var url, opt;
-  if (c.provider === 'gemini') {
-    url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(c.key);
-    opt = {
-      method: 'POST', signal: ctrl ? ctrl.signal : undefined,
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: sys }] },
-        contents: [{ role: 'user', parts: [{ text: q }] }],
-        generationConfig: { temperature: 0.75, maxOutputTokens: 2048 }
-      })
-    };
-  } else if (c.provider === 'claude') {
+  if (c.provider === 'claude') {
     url = 'https://api.anthropic.com/v1/messages';
     opt = {
       method: 'POST', signal: ctrl ? ctrl.signal : undefined,
@@ -3565,7 +4049,10 @@ function callModel(c, sys, q) {
         'anthropic-version': '2023-06-01',
         'anthropic-dangerous-direct-browser-access': 'true'
       },
-      body: JSON.stringify({ model: model, max_tokens: 2048, system: sys, messages: [{ role: 'user', content: q }] })
+      body: JSON.stringify({
+        model: model, max_tokens: 3000, system: sys,
+        messages: messages.map(function (m) { return { role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.text || '') }; })
+      })
     };
   } else {
     url = 'https://api.openai.com/v1/chat/completions';
@@ -3573,8 +4060,10 @@ function callModel(c, sys, q) {
       method: 'POST', signal: ctrl ? ctrl.signal : undefined,
       headers: { 'content-type': 'application/json', authorization: 'Bearer ' + c.key },
       body: JSON.stringify({
-        model: model, max_tokens: 1600,
-        messages: [{ role: 'system', content: sys }, { role: 'user', content: q }]
+        model: model, max_tokens: 2200,
+        messages: [{ role: 'system', content: sys }].concat(messages.map(function (m) {
+          return { role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.text || '') };
+        }))
       })
     };
   }
@@ -3589,10 +4078,7 @@ function callModel(c, sys, q) {
         throw err;
       }
       var out = '';
-      if (c.provider === 'gemini') {
-        out = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts || [])
-          .map(function (p) { return p.text || ''; }).join('');
-      } else if (c.provider === 'claude') {
+      if (c.provider === 'claude') {
         out = (data.content || []).filter(function (x) { return x.type === 'text'; })
           .map(function (x) { return x.text || ''; }).join('');
       } else {
@@ -3601,7 +4087,14 @@ function callModel(c, sys, q) {
       if (!out.trim()) throw new Error('답이 비어 있습니다. 모델 이름을 확인해 주세요.');
       return out.trim();
     });
-  }).finally(function () { if (timer) window.clearTimeout(timer); });
+  });
+}
+
+function callModel(c, sys, q) {
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 120000) : null;
+  return callModelMsgs(c, sys, [{ role: 'user', text: String(q || '') }], ctrl)
+    .finally(function () { if (timer) window.clearTimeout(timer); });
 }
 
 function errText(err) {
@@ -3620,6 +4113,16 @@ function askStaff() {
   if (!e || !inp) return;
   var q = String(inp.value || '').trim();
   if (!q) { inp.focus(); callToast('시킬 일을 먼저 적어 주세요'); return; }
+  if (APP_MODE === 'auto') {
+    var b0 = document.getElementById('dAsk');
+    if (b0) { b0.disabled = true; b0.textContent = '답 쓰는 중…'; }
+    inp.value = '';
+    setLS(DRAW_KEY + e.no, '');
+    autoAsk(e.no, q, { drawer: true }).finally(function () {
+      if (b0) { b0.disabled = false; b0.textContent = '바로 보내기'; }
+    });
+    return;
+  }
   var c = aiGet();
   if (!c || !c.key) { toggleApiPanel(true); callToast('먼저 API 키를 넣어 주세요'); return; }
   var btn = document.getElementById('dAsk');
@@ -3676,7 +4179,7 @@ function wireApi() {
     if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); askStaff(); }
   });
 
-  /* 지시 창(부르기)에서도 바로 답 받기 */
+  /* 지시 창에서도 바로 답 받기 — 자동 모드 */
   var mAsk = document.getElementById('mAsk');
   if (mAsk) mAsk.addEventListener('click', function () {
     var input = document.getElementById('cmdInput');
@@ -3684,27 +4187,24 @@ function wireApi() {
     if (!e) { callToast('먼저 직원을 고르거나 번호·이름을 적어 주세요'); if (input) input.focus(); return; }
     var q = String(input.value || '').trim();
     if (!q) { callToast('시킬 일을 먼저 적어 주세요'); if (input) input.focus(); return; }
-    var c = aiGet();
-    if (!c || !c.key) { callToast('직원 카드를 열어 API 키를 먼저 넣어 주세요'); return; }
     var box = document.getElementById('mReply');
-    box.hidden = false;
-    box.classList.remove('err');
-    document.getElementById('mReplyK').textContent = e.no + ' ' + e.name + ' · 작성 중';
-    document.getElementById('mReplyT').textContent = '…';
+    if (box) {
+      box.hidden = false;
+      box.classList.remove('err');
+      document.getElementById('mReplyK').textContent = e.no + ' ' + e.name + ' · 쓰는 중';
+      document.getElementById('mReplyT').textContent = '…';
+    }
     mAsk.disabled = true;
     mAsk.textContent = '답 쓰는 중…';
-    callModel(c, empSystem(e), q).then(function (text) {
-      document.getElementById('mReplyK').textContent = e.no + ' ' + e.name + ' · ' + (AI_DEF[c.provider] ? AI_DEF[c.provider].label : c.provider) + ' · 답변';
-      document.getElementById('mReplyT').textContent = text;
-      lastReply = text;
-      callToast(e.name + ' 답이 왔습니다');
-    }).catch(function (err) {
-      box.classList.add('err');
-      document.getElementById('mReplyK').textContent = '연결 확인 필요';
-      document.getElementById('mReplyT').textContent = errText(err);
+    autoAsk(e.no, q, { quiet: true }).then(function (r) {
+      if (box && (!r || !r.ok)) {
+        box.classList.add('err');
+        document.getElementById('mReplyK').textContent = '연결 확인 필요';
+        document.getElementById('mReplyT').textContent = (r && r.err) ? r.err : '키를 확인해 주세요';
+      }
     }).finally(function () {
       mAsk.disabled = false;
-      mAsk.textContent = '바로 보내기 — 직원 답을 여기서';
+      mAsk.innerHTML = '⚡ 바로 보내기 — 직원이 이 자리에서 답합니다';
     });
   });
   var mrc = document.getElementById('mReplyCopy');
@@ -3843,7 +4343,7 @@ function repAll() {
     try {
       var o = JSON.parse(raw);
       if (o && o.no && o.text) {
-        out.push({ id: id, no: o.no, kind: '메모', text: o.text, say: o.text, added: true });
+        out.push({ id: id, no: o.no, kind: o.kind || '메모', text: o.text, say: o.text, added: true });
       }
     } catch (e) {}
   });
@@ -4497,6 +4997,788 @@ function wireRepOffice() {
 }
 
 /* ============================================================
+   🛠️ 관리 모드 / ⚡ 자동 모드
+   · 관리: 0원 — 프롬프트를 만들어 claude.ai로 넘긴다
+   · 자동: 브라우저에서 AI를 불러 직원이 여기서 바로 답한다
+   ============================================================ */
+var MODE_LS = 'office_mode_v1';
+var CHAT_LS = 'office_auto_chat_v1';
+var ROUTINE_LS = 'office_routine_last_v1';
+var ROUTINE_DEF = ['05', '01', '14'];
+var ROUTINE_TAG = { '05': '일일 보고', '01': '릴스 초안', '14': 'CS 정리' };
+var APP_MODE = 'manual';
+var API_PROV = 'gemini';
+var AUTO = { busy: false, ctrl: null, cancel: false, pend: null, tick: null };
+
+/* ---------------- 사용량 카운터 + 비용 안내 ---------------- */
+var USE_LS = 'office_usage_v1';
+var COST_SKIP_LS = 'office_cost_skip_v1';
+
+function useGet() {
+  try {
+    var o = JSON.parse(getLS(USE_LS, 'null'));
+    if (o && typeof o.total === 'number') { o.byDay = o.byDay || {}; return o; }
+  } catch (e) {}
+  return { total: 0, byDay: {} };
+}
+function useToday() { var o = useGet(); return o.byDay[todayKor().slice(0, 10)] || 0; }
+function useAdd(n) {
+  var o = useGet();
+  var d = todayKor().slice(0, 10);
+  o.total += (n || 1);
+  o.byDay[d] = (o.byDay[d] || 0) + (n || 1);
+  setLS(USE_LS, JSON.stringify(o));
+  paintUsage();
+}
+function paintUsage() {
+  var o = useGet(), t = useToday();
+  var a = document.getElementById('useTotal'); if (a) a.textContent = String(o.total);
+  var b = document.getElementById('useToday'); if (b) b.textContent = String(t);
+  var c = document.getElementById('costTotal'); if (c) c.textContent = String(o.total);
+  var d = document.getElementById('costToday'); if (d) d.textContent = String(t);
+}
+
+function openCost() {
+  paintUsage();
+  var c = aiGet();
+  var cp = document.getElementById('costProv');
+  if (cp) cp.textContent = c && c.key ? aiLabel(c) : '키 없음';
+  var sk = document.getElementById('costSkip');
+  if (sk) sk.checked = getLS(COST_SKIP_LS, '0') === '1';
+  var b = document.getElementById('costBack');
+  if (b) b.classList.add('open');
+  var ok = document.getElementById('costOk');
+  if (ok) ok.focus();
+}
+function closeCost() {
+  var b = document.getElementById('costBack');
+  if (b) b.classList.remove('open');
+}
+function confirmCost() {
+  var sk = document.getElementById('costSkip');
+  setLS(COST_SKIP_LS, sk && sk.checked ? '1' : '0');
+  closeCost();
+  applyMode('auto');
+  callToast('⚡ 자동 모드 — 직원이 이 자리에서 바로 답합니다');
+}
+
+/* ---------------- 안전 가드레일: 대표 확인 필요 ---------------- */
+var RISK_WORDS = [
+  { k: '돈·결제', re: /(입금|송금|결제|카드\s*결제|계좌|견적|청구|매출\s*확정)/ },
+  { k: '예약·확정', re: /(예약\s*(확정|완료|변경)|일정\s*확정|확정해|예약해|계약서|계약\s*확정)/ },
+  { k: '환불·보상', re: /(환불|보상|할인\s*적용|쿠폰\s*적용)/ },
+  { k: '개인정보', re: /(주민번호|주민등록|개인정보|연락처|휴대폰\s*번호|집\s*주소)/ },
+  { k: '진단·치료', re: /(진단|처방|치료|약물|복용|병원\s*진료)/ }
+];
+function risksOf(t) {
+  var s = String(t || '');
+  var out = [];
+  for (var i = 0; i < RISK_WORDS.length; i++) if (RISK_WORDS[i].re.test(s)) out.push(RISK_WORDS[i].k);
+  return out;
+}
+
+function getMode() { return getLS(MODE_LS, 'manual') === 'auto' ? 'auto' : 'manual'; }
+function sleep(ms) { return new Promise(function (r) { window.setTimeout(r, ms); }); }
+function aiLabel(c) {
+  if (!c) return '';
+  var l = AI_DEF[c.provider] ? AI_DEF[c.provider].label : c.provider;
+  return l + ' · ' + (c.model || (AI_DEF[c.provider] ? AI_DEF[c.provider].model : ''));
+}
+function fmtT(ms) {
+  var d = new Date(ms || Date.now());
+  return pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+
+var HINT_AUTO = '번호·이름을 적고 <b>⚡ 바로 보내기</b>를 누르면 그 직원이 이 자리에서 답해요. 답은 이 브라우저에 쌓이고, <b>보고함에</b>로 대표실에 넘길 수 있어요. 0원으로 하려면 <b>🛠️ 관리 모드</b>로 바꿔 문장을 복사하세요.';
+
+function paintModeApi() {
+  var c = aiGet(), on = !!(c && c.key);
+  var dot = document.getElementById('apiKeyDot');
+  if (dot) dot.classList.toggle('on', on);
+  var lbl = document.getElementById('apiKeyLbl');
+  if (lbl) lbl.textContent = on ? 'AI 연결됨' : 'API 키';
+  var conn = document.getElementById('autoConn');
+  if (conn) conn.classList.toggle('on', on);
+  var ct = document.getElementById('autoConnTxt');
+  if (ct) ct.textContent = on ? aiLabel(c) : '키 없음 — 연결하기';
+  var ml = document.getElementById('autoModelLbl');
+  if (ml) ml.textContent = on ? aiLabel(c) : '연결 전';
+}
+
+function applyMode(m, quiet) {
+  APP_MODE = (m === 'auto') ? 'auto' : 'manual';
+  setLS(MODE_LS, APP_MODE);
+  var auto = APP_MODE === 'auto';
+  document.body.classList.toggle('auto-mode', auto);
+  var sw = document.getElementById('modeSw');
+  if (sw) {
+    var bs = sw.querySelectorAll('.mode-btn');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-mode') === APP_MODE ? 'true' : 'false');
+    }
+  }
+  var nm = document.getElementById('modeName');
+  if (nm) nm.textContent = auto ? '자동 모드' : '관리 모드';
+  var nd = document.getElementById('modeDesc');
+  if (nd) nd.textContent = auto ? '알아서 해주는 모드 — 직원이 여기서 바로 답합니다' : '0원 · 프롬프트를 만들어 클로드로 넘깁니다';
+  var rb = document.getElementById('routineBtn');
+  if (rb) rb.hidden = !auto;
+  var mc = document.getElementById('modeClaude');
+  if (mc) mc.hidden = auto;
+  var ap = document.getElementById('autoPanel');
+  if (ap) ap.hidden = !auto;
+  var mo = document.getElementById('mOpen');
+  if (mo) mo.hidden = auto;
+  var dacts = document.querySelector('#callsec .dacts');
+  if (dacts) dacts.hidden = !auto;
+  var apiBlk = document.getElementById('apiBlk');
+  if (apiBlk) apiBlk.hidden = !auto;
+  var dn = document.getElementById('drawerNote');
+  if (dn) dn.hidden = auto;
+  var cn = document.getElementById('callNote');
+  if (cn) cn.textContent = auto ? '⚡ 직원이 여기서 바로 답합니다' : '0원 · 문장 복사 → 클로드';
+  var mAsk = document.getElementById('mAsk');
+  if (mAsk) mAsk.innerHTML = '⚡ 바로 보내기 — 직원이 이 자리에서 답합니다';
+  setHint(auto ? HINT_AUTO : HINT_DEFAULT);
+  var uc = document.getElementById('useChip');
+  if (uc) uc.hidden = !auto;
+  paintModeApi();
+  paintUsage();
+  if (auto) renderAutoLog();
+  if (openNo) { var eo = emp(openNo); if (eo) fillSheet(eo); }
+}
+
+function switchMode(m) {
+  if (m !== 'auto') {
+    applyMode('manual');
+    callToast('🛠️ 관리 모드 — 0원, 문장을 복사해 클로드로');
+    return;
+  }
+  var c = aiGet();
+  if (!(c && c.key)) {
+    openApiModal(true);
+    callToast('무료 Gemini 키 하나만 넣으면 자동 모드가 켜집니다');
+    return;
+  }
+  if (getLS(COST_SKIP_LS, '0') === '1') {
+    applyMode('auto');
+    callToast('⚡ 자동 모드 — 직원이 이 자리에서 바로 답합니다');
+    return;
+  }
+  openCost();
+}
+
+/* ---------------- API 키 모달 ---------------- */
+function apiStat(cls, txt) {
+  var el = document.getElementById('apiStat');
+  if (!el) return;
+  el.className = 'apistat' + (cls ? ' ' + cls : '');
+  el.lastChild.textContent = txt;
+}
+
+function setProv(p) {
+  API_PROV = p || 'gemini';
+  var btns = document.querySelectorAll('#provPick button');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-prov') === API_PROV ? 'true' : 'false');
+  }
+  var ki = document.getElementById('apiKeyModal');
+  if (ki) ki.placeholder = API_PROV === 'gemini' ? 'AIza… 로 시작하는 키' : (API_PROV === 'claude' ? 'sk-ant-…' : 'sk-…');
+  var mi = document.getElementById('apiModelModal');
+  var c = aiGet();
+  if (mi) mi.value = (c && c.provider === API_PROV && c.model) ? c.model : AI_DEF[API_PROV].model;
+  var steps = document.getElementById('apiSteps');
+  if (steps) steps.hidden = API_PROV !== 'gemini';
+}
+
+function openApiModal(fresh) {
+  var c = aiGet();
+  var prov = (c && c.provider) || 'gemini';
+  var ki = document.getElementById('apiKeyModal');
+  if (ki) {
+    ki.value = '';
+    ki.type = 'password';
+    var rv = document.getElementById('apiReveal');
+    if (rv) { rv.textContent = '보기'; rv.setAttribute('aria-pressed', 'false'); }
+  }
+  setProv(prov);
+  var mi = document.getElementById('apiModelModal');
+  if (mi) mi.value = (c && c.model) || AI_DEF[prov].model;
+  if (ki && c && c.key && c.provider === prov) ki.placeholder = '저장된 키 사용 중 — 바꿀 때만 입력';
+  var b = document.getElementById('apiBanner');
+  if (b) {
+    b.classList.toggle('tip', !!fresh);
+    b.innerHTML = fresh
+      ? '자동 모드는 <b>직원이 오피스 화면 안에서 직접 답하는</b> 모드입니다. 무료 <b>Gemini 키 하나</b>면 0원으로 시작해요.'
+      : '자동 모드에 쓸 AI를 고르고 키를 넣어 두세요. 키는 <b>이 브라우저에만</b> 저장됩니다.';
+  }
+  apiStat(c && c.key ? 'on' : '', c && c.key ? (aiLabel(c) + ' 연결됨') : '아직 연결하지 않았어요');
+  var back = document.getElementById('apiBack');
+  if (back) back.classList.add('open');
+  window.setTimeout(function () { if (ki) ki.focus(); }, 240);
+}
+function closeApiModal() {
+  var back = document.getElementById('apiBack');
+  if (back) back.classList.remove('open');
+}
+
+function testConn(c) {
+  apiStat('busy', '연결 확인 중…');
+  return callModel(c, '너는 연결 확인용이다. 인사·설명 없이 한 단어로만 답한다.', '연결 확인. "연결됨"이라고만 답해.')
+    .then(function () {
+      apiStat('on', aiLabel(c) + ' 연결됨 — 자동 모드 준비 완료');
+      paintApi(); paintModeApi();
+      if (APP_MODE === 'auto') renderAutoLog();
+      callToast('AI 연결됨 · 이제 직원이 여기서 답합니다');
+      window.setTimeout(closeApiModal, 950);
+      return true;
+    })
+    .catch(function (err) {
+      apiStat('err', errText(err));
+      paintApi(); paintModeApi();
+      return false;
+    });
+}
+
+function saveApiKey() {
+  var prov = API_PROV;
+  var ki = document.getElementById('apiKeyModal');
+  var mi = document.getElementById('apiModelModal');
+  var key = ki ? ki.value.trim() : '';
+  var model = mi ? mi.value.trim() : '';
+  var cur = aiGet();
+  if (!key && !(cur && cur.key && cur.provider === prov)) {
+    apiStat('err', 'API 키를 붙여넣어 주세요');
+    if (ki) ki.focus();
+    return;
+  }
+  var next = { provider: prov, key: key || cur.key, model: model || AI_DEF[prov].model };
+  aiSet(next);
+  paintApi(); paintModeApi();
+  testConn(next);
+}
+
+/* ---------------- 자동 모드 대화 저장 ---------------- */
+function chatAll() {
+  try { var a = JSON.parse(getLS(CHAT_LS, '[]')); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+function chatSave(a) { setLS(CHAT_LS, JSON.stringify(a.slice(-60))); }
+function chatById(id) {
+  var a = chatAll();
+  for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i];
+  return null;
+}
+function chatUpdate(id, patch) {
+  var a = chatAll();
+  for (var i = 0; i < a.length; i++) if (a[i].id === id) for (var k in patch) a[i][k] = patch[k];
+  chatSave(a);
+}
+
+function summarize(t) {
+  var lines = String(t || '').split(/\n+/).map(function (s) {
+    return s.replace(/[#*>`_]/g, '').replace(/^[-\u2022]\s*/, '').trim();
+  }).filter(function (s) { return s.length > 1; });
+  var s = lines[0] || '';
+  if (s.length < 10 && lines[1]) s = s + ' ' + lines[1];
+  s = s.replace(/\s+/g, ' ').trim();
+  return s.length > 88 ? s.slice(0, 88) + '…' : s;
+}
+
+function autoAddReport(no, text, q, risk) {
+  var id = 'ra' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  var idx = repAddedIds();
+  idx.push(id);
+  var kind = (risk && risk.length) ? '확인 필요' : '자동';
+  setLS(REP_ADD_KEY + id, JSON.stringify({ no: no, kind: kind, text: summarize(text), q: q || '', risk: risk || [] }));
+  setLS(REP_IDX_KEY, JSON.stringify(idx));
+  paintRepBadges();
+  var rp = document.getElementById('repBack');
+  if (rp && rp.classList.contains('open')) renderRepPanel();
+  return id;
+}
+
+/* 직원 방(상세 창)에서 바로 보는 최근 대화 */
+function renderSheetChat(no) {
+  var blk = document.getElementById('sheetChatBlk');
+  var box = document.getElementById('sheetChat');
+  if (!blk || !box) return;
+  if (APP_MODE !== 'auto') { blk.hidden = true; box.innerHTML = ''; return; }
+  var a = chatAll().filter(function (x) { return x.no === no && !x.err; }).slice(-3).reverse();
+  blk.hidden = !a.length;
+  if (!a.length) { box.innerHTML = ''; return; }
+  var html = '';
+  a.forEach(function (x) {
+    html += '<div class="scrow">'
+      + '<div class="scq">' + fmtT(x.t) + ' · ' + repEsc(String(x.q || '').slice(0, 90)) + '</div>'
+      + '<div class="sca">' + repEsc(x.a || '') + '</div>'
+      + '<div class="scf">'
+      + '<button type="button" class="mbtn" data-sact="copy" data-id="' + x.id + '">복사</button>'
+      + '<button type="button" class="mbtn" data-sact="again" data-id="' + x.id + '">다시 시키기</button>'
+      + '<button type="button" class="mbtn" data-sact="save" data-id="' + x.id + '">저장</button>'
+      + '</div></div>';
+  });
+  box.innerHTML = html;
+}
+
+function autoCard(x, pend) {
+  var e = emp(x.no);
+  var ac = e ? e.ac : '#475569';
+  var longTxt = x.a && x.a.length > 480;
+  var risk = !!(x.risk && x.risk.length);
+  var h = '<article class="acard' + (pend ? ' pend' : '') + (x.err ? ' err' : '') + '" data-id="' + x.id + '" style="--ac:' + ac + '">';
+  h += '<div class="acard-h">';
+  h += '<span class="aav" aria-hidden="true">' + staffSVG(x.no) + '</span>';
+  h += '<div class="awho"><b>' + x.no + ' ' + repEsc(e ? e.name : '직원') + '</b><em>' + repEsc(x.model || '') + ' · ' + fmtT(x.t) + '</em></div>';
+  if (!pend && risk) h += '<span class="riskbadge">대표 확인 필요</span>';
+  h += pend ? '<span class="astate">쓰는 중</span>' : (x.err ? '<span class="astate err">실패</span>' : '<span class="astate ok">답변</span>');
+  h += '</div>';
+  h += '<div class="aq">' + repEsc(x.q) + '</div>';
+  if (pend) {
+    h += '<div class="tdots"><i></i><i></i><i></i><span id="autoElapsed">쓰는 중…</span></div>';
+  } else {
+    h += '<div class="aa' + (longTxt ? ' clip' : '') + '">' + repEsc(x.a || '') + '</div>';
+    if (risk) h += '<div class="riskline">⚠ <b>대표 확인 필요</b> — ' + repEsc(x.risk.join(' · ')) + ' 은(는) 자동으로 확정하지 않고 결재함으로 넘겼습니다.</div>';
+  }
+  if (!pend) {
+    h += '<div class="acard-f">';
+    if (!x.err) {
+      h += '<button type="button" class="mbtn" data-act="copy">복사</button>';
+      h += '<button type="button" class="mbtn" data-act="retry">다시 시키기</button>';
+      h += '<button type="button" class="mbtn' + (x.rep ? '' : ' acc') + '" data-act="rep">' + (x.rep ? '저장 &#10003;' : '저장') + '</button>';
+      h += '<button type="button" class="mbtn" data-act="follow">이어서</button>';
+      if (longTxt) h += '<button type="button" class="mbtn" data-act="fold">더 보기</button>';
+    } else {
+      h += '<button type="button" class="mbtn acc" data-act="retry">다시 시키기</button>';
+    }
+    h += '<button type="button" class="mbtn" data-act="del" style="margin-left:auto;color:var(--muted)">지우기</button>';
+    h += '</div>';
+    h += '<div class="afollow" hidden><textarea rows="2" placeholder="이어서 시킬 말을 적으세요"></textarea><button type="button" class="mbtn acc" data-act="send">보내기</button></div>';
+  }
+  h += '</article>';
+  return h;
+}
+
+function renderAutoLog() {
+  var log = document.getElementById('autoLog');
+  if (!log) return;
+  var a = chatAll();
+  var html = '';
+  if (AUTO.pend) html += autoCard(AUTO.pend, true);
+  for (var i = a.length - 1; i >= 0; i--) {
+    var x = a[i];
+    if (AUTO.pend && x.id === AUTO.pend.id) continue;
+    html += autoCard(x, false);
+  }
+  log.innerHTML = html;
+  var empty = document.getElementById('autoEmpty');
+  if (empty) empty.hidden = !!html;
+  if (html) log.scrollTop = 0;
+}
+
+function autoTick() {
+  if (!AUTO.pend) {
+    if (AUTO.tick) { window.clearInterval(AUTO.tick); AUTO.tick = null; }
+    return;
+  }
+  var el = document.getElementById('autoElapsed');
+  if (el) {
+    var s = Math.max(1, Math.round((Date.now() - AUTO.pend.t) / 1000));
+    el.textContent = s + '초 · 쓰는 중';
+  }
+}
+
+/* 직원 한 명에게 실제로 묻는다 (대화 이어가기 포함) */
+function autoRun(e, text, c, opts) {
+  var hist = [];
+  chatAll().filter(function (x) { return x.no === e.no && x.a && !x.err; }).slice(-4).forEach(function (x) {
+    hist.push({ role: 'user', text: String(x.q || '') });
+    hist.push({ role: 'assistant', text: String(x.a || '') });
+  });
+  hist.push({ role: 'user', text: text });
+  if ('AbortController' in window) AUTO.ctrl = new AbortController();
+  var ctrl = AUTO.ctrl;
+  var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 120000) : null;
+  return callModelMsgs(c, empSystem(e), hist, ctrl)
+    .catch(function (err) {
+      if (err && err.status === 429 && !opts._retried) {
+        opts._retried = true;
+        return sleep(7000).then(function () { return autoRun(e, text, c, opts); });
+      }
+      throw err;
+    })
+    .finally(function () { if (timer) window.clearTimeout(timer); });
+}
+
+function autoAsk(no, q, opts) {
+  opts = opts || {};
+  var e = emp(no);
+  if (!e) { callToast('먼저 직원을 고르거나 번호·이름을 적어 주세요'); return Promise.resolve({ ok: false }); }
+  var text = String(q || '').trim();
+  if (!text) { callToast('시킬 일을 먼저 적어 주세요'); return Promise.resolve({ ok: false }); }
+  var c = aiGet();
+  if (!c || !c.key) { openApiModal(true); callToast('먼저 무료 AI 키를 연결해 주세요'); return Promise.resolve({ ok: false, nokey: true }); }
+  if (AUTO.busy && !opts.routine) {
+    callToast('지금 답 쓰는 중이에요 — 끝나면 이어서 하세요');
+    return Promise.resolve({ ok: false, busy: true });
+  }
+  var id = 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  AUTO.pend = { id: id, no: e.no, q: text, t: Date.now(), model: aiLabel(c) };
+  AUTO.busy = !opts.routine;
+  AUTO.cancel = false;
+  renderAutoLog();
+  if (AUTO.tick) window.clearInterval(AUTO.tick);
+  AUTO.tick = window.setInterval(autoTick, 1000);
+  if (statusOf(e.no) !== 'active') setStatus(e.no, 'active');
+  say(e.no, '사장님, 쓰고 있어요…', 0);
+
+  return autoRun(e, text, c, opts)
+    .then(function (ans) {
+      var risk = risksOf(text + '\n' + ans);
+      var entry = { id: id, no: e.no, q: text, a: ans, t: Date.now(), model: aiLabel(c), risk: risk };
+      var all = chatAll(); all.push(entry); chatSave(all);
+      /* 답은 바로 대표실 결재함에 쌓는다(위험한 건 '확인 필요'로) */
+      autoAddReport(e.no, ans, text, risk);
+      entry.rep = true;
+      var all2 = chatAll();
+      for (var i2 = 0; i2 < all2.length; i2++) if (all2[i2].id === id) all2[i2].rep = true;
+      chatSave(all2);
+      useAdd(1);
+      AUTO.pend = null; AUTO.busy = false;
+      renderAutoLog(); autoTick();
+      say(e.no, ans.split(/\n/)[0].slice(0, 34), 7000);
+      if (openNo === e.no) {
+        showReply(e.no + ' ' + e.name + ' · ' + aiLabel(c) + ' · 답변', ans);
+        renderSheetChat(e.no);
+      }
+      if (!opts.quiet) callToast(e.name + ' 답이 결재함에 올라갔습니다');
+      return { ok: true, text: ans, id: id };
+    })
+    .catch(function (err) {
+      var msg = errText(err);
+      var entry = { id: id, no: e.no, q: text, a: msg, t: Date.now(), model: aiLabel(c), err: true };
+      var all = chatAll(); all.push(entry); chatSave(all);
+      AUTO.pend = null; AUTO.busy = false;
+      renderAutoLog(); autoTick();
+      hideSay(e.no);
+      if (!opts.quiet) callToast('연결을 확인해 주세요 — 답을 받지 못했어요');
+      return { ok: false, err: msg };
+    });
+}
+
+/* ---------------- 오늘 루틴 ---------------- */
+function routinePrompt(e) {
+  var head = '오늘(' + todayKor() + ') ';
+  if (e.no === '05') {
+    return [
+      head + '일일 보고를 쓴다.',
+      '① 오늘 일정·마감(공고 접수·세무·정산) — 확인된 것만 날짜·시간 그대로',
+      '② 내가 오늘 처리할 일 2~3개',
+      '③ 사장님이 오늘 확인할 것 1~2개',
+      '없는 일정은 만들지 말고 "오늘 확인된 일정 없음" 한 줄. 전체 320자 안쪽. 인사 없이 ①부터. 돈·납부는 [대표 확인 필요].'
+    ].join('\n');
+  }
+  if (e.no === '01') {
+    return [
+      head + '인스타 릴스 1편 초안을 쓴다.',
+      '① 첫 1.5초 훅 3안(손실·역설·숫자·금기·실패 고백 중)',
+      '② 구간표(초·화면·대사·자막) 20~30초',
+      '③ 캡션 2줄 + 댓글 키워드 한 단어',
+      '④ 98점 통합판 자체 점검 — 과락 12종 O/X와 총점 한 줄',
+      '소재가 없으면 사주·공예 체험·AI 오피스 중 하나로 잡고, 과장·광고 문장 없이.'
+    ].join('\n');
+  }
+  if (e.no === '14') {
+    return [
+      head + '이번 주 손님의 소리(CS·VOC)를 정리한다.',
+      '① P0 — 바로 고쳐야 할 것 1~3개',
+      '② 반복 질문 TOP 5',
+      '③ 기능·서비스 요청 TOP 3',
+      '④ 지금 바로 쓸 답장 문안 2개(짧게, 굽신 없이)',
+      '이름·연락처·계좌 없이 익명으로. 확인된 것만, 환불·결제는 [대표 확인 필요].'
+    ].join('\n');
+  }
+  var L = [head + '사장님께 올릴 브리핑을 아래 형식으로만 쓴다.'];
+  L.push('① 오늘 내가 할 일 2~3개 (없으면 "오늘 올릴 것 없음" 한 줄)');
+  L.push('② 사장님이 오늘 확인할 것 1~2개');
+  L.push('③ 걸리는 조건·리스크 1줄');
+  if (e.today) L.push('- 오늘 맡은 일: ' + e.today);
+  L.push('확인된 것만 쓴다. 모르는 값은 [확인 필요]. 전체 350자 안쪽. 인사·설명 없이 ①부터.');
+  return L.join('\n');
+}
+
+function buildRoutineList() {
+  var box = document.getElementById('rtList');
+  if (!box) return;
+  var order = [];
+  ROUTINE_DEF.forEach(function (no) { var e = emp(no); if (e) order.push(e); });
+  EMP.forEach(function (e) { if (ROUTINE_DEF.indexOf(e.no) < 0) order.push(e); });
+  var html = '';
+  order.forEach(function (e) {
+    var on = ROUTINE_DEF.indexOf(e.no) >= 0;
+    var tag = ROUTINE_TAG[e.no] || e.today || e.sub;
+    html += '<label class="rtrow' + (on ? ' on' : '') + '" style="--ac:' + e.ac + '">'
+      + '<input type="checkbox" value="' + e.no + '"' + (on ? ' checked' : '') + '>'
+      + '<span class="rtn">' + e.no + '</span>'
+      + '<span class="rtb"><b>' + repEsc(e.name) + '</b><em>' + repEsc(tag) + '</em></span>'
+      + '</label>';
+  });
+  box.innerHTML = html;
+  rtCount();
+}
+function rtCount() {
+  var n = document.querySelectorAll('#rtList input:checked').length;
+  var el = document.getElementById('rtCount');
+  if (el) el.textContent = n + '명';
+  var st = document.getElementById('rtStart');
+  if (st) st.textContent = n ? ('오늘 루틴 시작 — ' + n + '명') : '오늘 루틴 시작';
+  var rows = document.querySelectorAll('#rtList .rtrow');
+  for (var i = 0; i < rows.length; i++) {
+    var cb = rows[i].querySelector('input');
+    rows[i].classList.toggle('on', !!(cb && cb.checked));
+  }
+}
+function openRoutine() {
+  if (!aiGet()) { openApiModal(true); callToast('먼저 AI 키를 연결해 주세요'); return; }
+  buildRoutineList();
+  document.getElementById('rtProgBlk').hidden = true;
+  document.getElementById('rtStop').hidden = true;
+  document.getElementById('rtStart').disabled = false;
+  var b = document.getElementById('routineBack');
+  if (b) b.classList.add('open');
+}
+function closeRoutine() {
+  var b = document.getElementById('routineBack');
+  if (b) b.classList.remove('open');
+}
+function rtSetRow(no, cls, txt) {
+  var row = document.querySelector('#rtProg div[data-no="' + no + '"]');
+  if (!row) return;
+  row.className = cls;
+  var em = row.querySelector('em');
+  if (em) em.textContent = txt;
+}
+
+function startRoutine() {
+  var picked = [];
+  var cbs = document.querySelectorAll('#rtList input[type=checkbox]');
+  for (var i = 0; i < cbs.length; i++) if (cbs[i].checked) picked.push(cbs[i].value);
+  if (!picked.length) { callToast('한 명 이상 고르세요'); return; }
+  var c = aiGet();
+  if (!c || !c.key) { openApiModal(true); return; }
+  AUTO.busy = true; AUTO.cancel = false;
+  document.getElementById('rtProgBlk').hidden = false;
+  document.getElementById('rtStart').disabled = true;
+  document.getElementById('rtStop').hidden = false;
+  var prog = document.getElementById('rtProg');
+  prog.innerHTML = picked.map(function (no) {
+    var e = emp(no);
+    return '<div data-no="' + no + '"><b>' + no + '</b><span>' + repEsc(e ? e.name : '') + '</span><em>대기</em></div>';
+  }).join('');
+  document.getElementById('rtBar').style.width = '0%';
+  var okN = 0, failN = 0, stopN = 0;
+
+  function finish() {
+    if (AUTO.cancel) {
+      for (var j = 0; j < picked.length; j++) {
+        var row = document.querySelector('#rtProg div[data-no="' + picked[j] + '"]');
+        if (row && row.className === '') { rtSetRow(picked[j], '', '멈춤'); stopN++; }
+      }
+    }
+    document.getElementById('rtBar').style.width = '100%';
+    AUTO.busy = false;
+    document.getElementById('rtStart').disabled = false;
+    document.getElementById('rtStop').hidden = true;
+    setLS(ROUTINE_LS, String(Date.now()));
+    var msg = '루틴 끝 — ' + okN + '명 답변' + (failN ? ' · 실패 ' + failN : '') + (stopN ? ' · 멈춤 ' + stopN : '');
+    callToast(okN ? (msg + ' · 보고함에 올렸습니다') : msg);
+  }
+
+  function step(i) {
+    if (AUTO.cancel || i >= picked.length) { finish(); return; }
+    var no = picked[i];
+    var e = emp(no);
+    rtSetRow(no, 'now', '쓰는 중');
+    document.getElementById('rtBar').style.width = Math.round(i / picked.length * 100) + '%';
+    autoAsk(no, routinePrompt(e), { routine: true, report: true, quiet: true }).then(function (r) {
+      if (r && r.ok) { okN++; rtSetRow(no, 'ok', '완료'); }
+      else { failN++; rtSetRow(no, 'err', '실패'); }
+      window.setTimeout(function () { step(i + 1); }, 1100);
+    });
+  }
+  step(0);
+}
+
+/* ---------------- 배선 ---------------- */
+function wireMode() {
+  var sw = document.getElementById('modeSw');
+  if (sw) sw.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.mode-btn');
+    if (!b) return;
+    var m = b.getAttribute('data-mode');
+    if (m === APP_MODE) return;
+    switchMode(m);
+  });
+
+  var kb = document.getElementById('apiKeyBtn');
+  if (kb) kb.addEventListener('click', function () { openApiModal(!aiGet()); });
+  var ac = document.getElementById('autoConn');
+  if (ac) ac.addEventListener('click', function () { openApiModal(!aiGet()); });
+  var cl = document.getElementById('apiClose');
+  if (cl) cl.addEventListener('click', closeApiModal);
+  var ab = document.getElementById('apiBack');
+  if (ab) ab.addEventListener('click', function (ev) { if (ev.target === ev.currentTarget) closeApiModal(); });
+  var pp = document.getElementById('provPick');
+  if (pp) pp.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-prov]');
+    if (b) setProv(b.getAttribute('data-prov'));
+  });
+  var rv = document.getElementById('apiReveal');
+  if (rv) rv.addEventListener('click', function () {
+    var ki = document.getElementById('apiKeyModal');
+    if (!ki) return;
+    var show = ki.type === 'password';
+    ki.type = show ? 'text' : 'password';
+    rv.textContent = show ? '가리기' : '보기';
+    rv.setAttribute('aria-pressed', show ? 'true' : 'false');
+  });
+  var mr = document.getElementById('apiModelReset');
+  if (mr) mr.addEventListener('click', function () {
+    var mi = document.getElementById('apiModelModal');
+    if (mi) mi.value = AI_DEF[API_PROV].model;
+  });
+  var sv = document.getElementById('apiSave');
+  if (sv) sv.addEventListener('click', saveApiKey);
+  var rm = document.getElementById('apiRemove');
+  if (rm) rm.addEventListener('click', function () {
+    aiClearKey(); paintApi(); paintModeApi();
+    apiStat('', '저장한 키를 지웠습니다 — 키 없이도 관리 모드는 그대로 씁니다');
+    callToast('저장한 키를 지웠습니다');
+  });
+  var k = document.getElementById('apiKeyModal');
+  if (k) k.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); saveApiKey(); } });
+
+  var costOk = document.getElementById('costOk');
+  if (costOk) costOk.addEventListener('click', confirmCost);
+  var costNo = document.getElementById('costNo');
+  if (costNo) costNo.addEventListener('click', function () { closeCost(); callToast('관리 모드 그대로 둡니다 — 0원'); });
+  var costCl = document.getElementById('costClose');
+  if (costCl) costCl.addEventListener('click', closeCost);
+  var costBack = document.getElementById('costBack');
+  if (costBack) costBack.addEventListener('click', function (ev) { if (ev.target === ev.currentTarget) closeCost(); });
+
+  var schat = document.getElementById('sheetChat');
+  if (schat) schat.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-sact]');
+    if (!b) return;
+    var id = b.getAttribute('data-id');
+    var act = b.getAttribute('data-sact');
+    var x = chatById(id);
+    if (!x) return;
+    if (act === 'copy') { copyText(x.a).then(function (ok) { callToast(ok ? '답을 복사했어요' : '복사가 안 돼요 — 길게 눌러 주세요'); }); return; }
+    if (act === 'again') { autoAsk(x.no, x.q); return; }
+    if (act === 'save') {
+      if (x.rep) { callToast('이미 결재함에 저장되어 있어요'); return; }
+      autoAddReport(x.no, x.a, x.q, x.risk);
+      chatUpdate(id, { rep: true });
+      renderSheetChat(x.no);
+      callToast('결재함에 저장했습니다');
+    }
+  });
+
+  var rb = document.getElementById('routineBtn');
+  if (rb) rb.addEventListener('click', openRoutine);
+  var ar = document.getElementById('autoRoutine');
+  if (ar) ar.addEventListener('click', openRoutine);
+  var rc = document.getElementById('rtClose');
+  if (rc) rc.addEventListener('click', closeRoutine);
+  var rback = document.getElementById('routineBack');
+  if (rback) rback.addEventListener('click', function (ev) { if (ev.target === ev.currentTarget) closeRoutine(); });
+  var rl = document.getElementById('rtList');
+  if (rl) rl.addEventListener('change', rtCount);
+  var rs = document.getElementById('rtStart');
+  if (rs) rs.addEventListener('click', startRoutine);
+  var rst = document.getElementById('rtStop');
+  if (rst) rst.addEventListener('click', function () { AUTO.cancel = true; callToast('지금 답이 끝나면 멈춥니다'); });
+
+  var acl = document.getElementById('autoClear');
+  if (acl) {
+    var armed = false, tmr = null;
+    acl.addEventListener('click', function () {
+      if (!armed) {
+        armed = true;
+        acl.textContent = '한 번 더 누르면 지워요';
+        tmr = window.setTimeout(function () { armed = false; acl.textContent = '대화 지우기'; }, 3200);
+        return;
+      }
+      window.clearTimeout(tmr);
+      armed = false; acl.textContent = '대화 지우기';
+      chatSave([]);
+      renderAutoLog();
+      callToast('자동 모드 대화를 지웠습니다');
+    });
+  }
+
+  var log = document.getElementById('autoLog');
+  if (log) log.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-act]');
+    if (!b) return;
+    var card = b.closest('.acard');
+    if (!card) return;
+    var id = card.getAttribute('data-id');
+    var act = b.getAttribute('data-act');
+    var x = chatById(id);
+    if (act === 'fold') {
+      var aa = card.querySelector('.aa');
+      if (!aa) return;
+      var clipped = aa.classList.toggle('clip');
+      b.textContent = clipped ? '더 보기' : '접기';
+      return;
+    }
+    if (!x) return;
+    if (act === 'copy') { copyText(x.a).then(function (ok) { callToast(ok ? '답을 복사했어요' : '이 화면은 복사가 안 돼요 — 길게 눌러 선택해 주세요'); }); return; }
+    if (act === 'rep') {
+      if (x.rep) { callToast('이미 결재함에 저장되어 있어요'); return; }
+      autoAddReport(x.no, x.a, x.q, x.risk);
+      chatUpdate(id, { rep: true });
+      renderAutoLog();
+      callToast('결재함에 저장했습니다 — 🔔');
+      return;
+    }
+    if (act === 'del') { chatSave(chatAll().filter(function (y) { return y.id !== id; })); renderAutoLog(); callToast('답을 지웠습니다'); return; }
+    if (act === 'retry') { autoAsk(x.no, x.q); return; }
+    if (act === 'follow') {
+      var f = card.querySelector('.afollow');
+      if (!f) return;
+      f.hidden = !f.hidden;
+      var ta = f.querySelector('textarea');
+      if (ta && !f.hidden) ta.focus();
+      return;
+    }
+    if (act === 'send') {
+      var ta2 = card.querySelector('.afollow textarea');
+      if (!ta2) return;
+      var q = ta2.value.trim();
+      if (!q) { ta2.focus(); return; }
+      ta2.value = '';
+      autoAsk(x.no, q);
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    var cb2 = document.getElementById('costBack');
+    if (cb2 && cb2.classList.contains('open')) { closeCost(); return; }
+    var ab2 = document.getElementById('apiBack');
+    if (ab2 && ab2.classList.contains('open')) { closeApiModal(); return; }
+    var rb2 = document.getElementById('routineBack');
+    if (rb2 && rb2.classList.contains('open')) closeRoutine();
+  });
+
+  applyMode(getMode(), true);
+}
+
+/* ============================================================
    boot
    ============================================================ */
 function setToday() {
@@ -4516,6 +5798,7 @@ if (teamFilter !== 'all' && !teamOf(teamFilter)) teamFilter = 'all';
 applyTeamFilter();
 renderRoad();
 wireRepOffice();
+wireMode();
 
 /* 단골방 업로더 — 웹에서는 실행 파일을 켜 수 없어서 안내 시트만 연다 */
 (function wireUploader() {
