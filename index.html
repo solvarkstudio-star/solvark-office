@@ -5724,22 +5724,11 @@ function wireMode() {
   if (rst) rst.addEventListener('click', function () { AUTO.cancel = true; callToast('지금 답이 끝나면 멈춥니다'); });
 
   var acl = document.getElementById('autoClear');
-  if (acl) {
-    var armed = false, tmr = null;
-    acl.addEventListener('click', function () {
-      if (!armed) {
-        armed = true;
-        acl.textContent = '한 번 더 누르면 지워요';
-        tmr = window.setTimeout(function () { armed = false; acl.textContent = '대화 지우기'; }, 3200);
-        return;
-      }
-      window.clearTimeout(tmr);
-      armed = false; acl.textContent = '대화 지우기';
-      chatSave([]);
-      renderAutoLog();
-      callToast('자동 모드 대화를 지웠습니다');
-    });
-  }
+  if (acl) acl.addEventListener('click', function () {
+    chatSave([]);
+    renderAutoLog();
+    callToast('자동 모드 대화를 지웠습니다 — 결재함에는 그대로 있어요');
+  });
 
   var log = document.getElementById('autoLog');
   if (log) log.addEventListener('click', function (ev) {
