@@ -780,6 +780,7 @@
     font-style: normal; font-weight: 700; font-size: 9px; color: var(--muted);
     border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; margin-left: 5px; vertical-align: 1px;
   }
+  .repname em.warn { color: #B42318; border-color: rgba(180,35,24,.32); background: #FFF8F7; }
   .reptxt { margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--ink-2); word-break: break-word; }
   .reprow.done .reptxt { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ok); text-decoration-thickness: 1.5px; }
   .reprow.done .repno { color: var(--ok); }
@@ -4339,18 +4340,20 @@ function repAddedIds() {
   } catch (e) { return []; }
 }
 function repAll() {
-  var out = REPORTS.slice();
-  repAddedIds().forEach(function (id) {
+  var out = [];
+  var ids = repAddedIds();
+  for (var i = ids.length - 1; i >= 0; i--) {
+    var id = ids[i];
     var raw = getLS(REP_ADD_KEY + id, '');
-    if (!raw) return;
+    if (!raw) continue;
     try {
       var o = JSON.parse(raw);
       if (o && o.no && o.text) {
         out.push({ id: id, no: o.no, kind: o.kind || '메모', text: o.text, say: o.text, added: true });
       }
     } catch (e) {}
-  });
-  return out;
+  }
+  return out.concat(REPORTS);
 }
 function repDone(id) { return getLS(REP_OK_KEY + id, 'false') === 'true'; }
 function repPending() {
@@ -4386,7 +4389,7 @@ function renderRepPanel() {
     html += '<div class="reprow' + (done ? ' done' : '') + '" style="--ac:' + (e ? e.ac : '#475569') + '">'
       + '<span class="repno">' + r.no + '</span>'
       + '<div class="repbody">'
-      +   '<div class="repname">' + (e ? e.name : '직원 ' + r.no) + '<em>' + repEsc(r.kind) + '</em></div>'
+      +   '<div class="repname">' + (e ? e.name : '직원 ' + r.no) + '<em' + (r.kind === '확인 필요' ? ' class="warn"' : '') + '>' + repEsc(r.kind) + '</em></div>'
       +   '<div class="reptxt">' + repEsc(r.text) + '</div>'
       + '</div>'
       + '<div class="repacts">'
@@ -5092,7 +5095,7 @@ function fmtT(ms) {
   return pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
 }
 
-var HINT_AUTO = '번호·이름을 적고 <b>⚡ 바로 보내기</b>를 누르면 그 직원이 이 자리에서 답해요. 답은 이 브라우저에 쌓이고, <b>보고함에</b>로 대표실에 넘길 수 있어요. 0원으로 하려면 <b>🛠️ 관리 모드</b>로 바꿔 문장을 복사하세요.';
+var HINT_AUTO = '번호·이름을 적고 <b>⚡ 바로 보내기</b>를 누르면 그 직원이 이 자리에서 답해요. 답은 이 브라우저에 쌓이고 바로 <b>대표실 결재함</b>에 올라갑니다. 돈·예약·환불·개인정보·진단은 <b>대표 확인 필요</b>로 넘어가요. 0원으로 하려면 <b>🛠️ 관리 모드</b>로 바꿔 문장을 복사하세요.';
 
 function paintModeApi() {
   var c = aiGet(), on = !!(c && c.key);
