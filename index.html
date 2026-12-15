@@ -5585,6 +5585,10 @@ function startRoutine() {
   document.getElementById('rtProgBlk').hidden = false;
   document.getElementById('rtStart').disabled = true;
   document.getElementById('rtStop').hidden = false;
+  window.setTimeout(function () {
+    var pb = document.getElementById('rtProgBlk');
+    if (pb && pb.scrollIntoView) pb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 120);
   var prog = document.getElementById('rtProg');
   prog.innerHTML = picked.map(function (no) {
     var e = emp(no);
@@ -5606,7 +5610,7 @@ function startRoutine() {
     document.getElementById('rtStop').hidden = true;
     setLS(ROUTINE_LS, String(Date.now()));
     var msg = '루틴 끝 — ' + okN + '명 답변' + (failN ? ' · 실패 ' + failN : '') + (stopN ? ' · 멈춤 ' + stopN : '');
-    callToast(okN ? (msg + ' · 보고함에 올렸습니다') : msg);
+    callToast(okN ? (msg + ' · 결재함에 올렸습니다') : msg);
   }
 
   function step(i) {
