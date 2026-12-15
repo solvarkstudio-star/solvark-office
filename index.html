@@ -1403,6 +1403,9 @@
   .drawernote { font-size: 11.5px; line-height: 1.65; color: var(--muted); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; background: var(--paper-2); }
   .drawernote b { color: var(--ink-2); }
   .dacts[hidden], .callrow .btn[hidden] { display: none; }
+  #dAsk[hidden] { display: none; }
+  #apiBack, #routineBack, #costBack { visibility: hidden; transition: opacity .2s ease, visibility 0s linear .22s; }
+  #apiBack.open, #routineBack.open, #costBack.open { visibility: visible; transition: opacity .2s ease; }
 
   /* 사용량 카운터·비용 안내·안전 배지 */
   .usagechip {
@@ -2011,7 +2014,7 @@
       <div class="sheet-meta">
         <div class="sheet-id">AUTO MODE · 오늘 루틴</div>
         <div class="sheet-name" id="rtTitle">⚡ 오늘 루틴 한 번에 돌리기</div>
-        <div class="sheet-sub">고른 직원에게 오늘 브리핑을 차례로 시키고, 끝나면 보고함에 쌓습니다</div>
+        <div class="sheet-sub">고른 직원에게 오늘 일을 차례로 시키고, 결과만 대표실 결재함에 모읍니다</div>
       </div>
       <button type="button" class="close" id="rtClose">닫기</button>
     </div>
@@ -5133,6 +5136,8 @@ function applyMode(m, quiet) {
   if (dacts) dacts.hidden = !auto;
   var apiBlk = document.getElementById('apiBlk');
   if (apiBlk) apiBlk.hidden = !auto;
+  var dAskEl = document.getElementById('dAsk');
+  if (dAskEl) dAskEl.hidden = !auto;
   var dn = document.getElementById('drawerNote');
   if (dn) dn.hidden = auto;
   var cn = document.getElementById('callNote');
