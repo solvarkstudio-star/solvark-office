@@ -152,9 +152,12 @@
   @media (max-width:420px){
     .wrap{padding:0 20px}
     .facts{grid-template-columns:1fr}
-    .fact{border-top:1px solid var(--line);padding:18px 0}
+    .fact{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding:15px 0}
     .fact:first-child{border-top:0}
     .fact:nth-child(3){border-top:1px solid var(--line)}
+    .fact .n{font-size:22px;min-width:56px}
+    .fact .n span{font-size:0.65em}
+    .fact .t{margin-top:0;font-size:13.5px}
   }
   @media (prefers-reduced-motion:reduce){
     .rv{opacity:1;transform:none;transition:none}
