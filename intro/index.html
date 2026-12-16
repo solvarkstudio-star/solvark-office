@@ -134,9 +134,9 @@
   .foot a{text-decoration:none;color:var(--ink-2)}
   .foot a:hover{color:var(--coral)}
 
-  /* reveal */
-  .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
-  .rv.on{opacity:1;transform:none}
+  /* reveal (only when JS is running) */
+  .has-js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+  .has-js .rv.on{opacity:1;transform:none}
 
   @media (max-width:860px){
     body{font-size:16.5px}
@@ -160,11 +160,12 @@
     .fact .t{margin-top:0;font-size:13.5px}
   }
   @media (prefers-reduced-motion:reduce){
-    .rv{opacity:1;transform:none;transition:none}
+    .has-js .rv{opacity:1;transform:none;transition:none}
     .track,.cta .btn{transition:none}
     html{scroll-behavior:auto}
   }
 </style>
+<script>document.documentElement.classList.add('has-js');</script>
 </head>
 <body>
 
