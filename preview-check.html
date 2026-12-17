@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>preview</title>
+<style>
+  html,body{margin:0;padding:0;background:#DDE1E6;font:12px/1.4 system-ui,sans-serif}
+  #stage{display:block;padding:0}
+  iframe{border:0;display:block;background:#fff}
+  #label{position:fixed;right:8px;bottom:6px;background:#111;color:#fff;padding:3px 8px;border-radius:6px;font:11px/1.4 monospace;z-index:9}
+</style>
+</head>
+<body>
+<div id="stage"><iframe id="f" src="https://solvarkstudio-star.github.io/solvark-office/intro/" scrolling="no"></iframe></div>
+<div id="label"></div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var w = parseInt(p.get('w') || '390', 10);
+  var h = parseInt(p.get('h') || '844', 10);
+  var f = document.getElementById('f');
+  f.style.width = w + 'px';
+  f.style.height = h + 'px';
+  var s = Math.min(1, (window.innerWidth - 24) / w);
+  if (s < 1) { f.style.transform = 'scale(' + s + ')'; f.style.transformOrigin = 'top left'; document.getElementById('stage').style.height = (h * s) + 'px'; }
+  document.getElementById('label').textContent = w + '×' + h + ' @' + s.toFixed(2);
+</script>
+</body>
+</html>
