@@ -2012,6 +2012,12 @@
         </div>
         <div class="apistat" id="apiStat" role="status" aria-live="polite"><i aria-hidden="true"></i><span>아직 연결하지 않았어요</span></div>
         <p class="apinote">키는 <b>이 브라우저(localStorage)</b>에만 저장되고 코드·깃허브에는 들어가지 않습니다. 답을 받을 때만 그 AI 회사 서버로 직원 지침과 지시가 가고, 오피스 서버로는 보내지 않아요. 공용 PC에서는 저장하지 마세요.</p>
+        <div class="packrow" id="packRowM">
+          <button type="button" class="btn" id="packLoadBtnM">📦 내부 지침팩 불러오기</button>
+          <button type="button" class="btn" id="packClearBtnM" hidden>지우기</button>
+          <input id="packFileM" type="file" accept=".json,application/json" hidden>
+          <span class="pstate" id="packStateM">지침팩을 안 불러왔어요 — 지금은 직원별 요약으로 답합니다.</span>
+        </div>
       </div>
     </div>
     <div class="sheet-acts">
@@ -3977,19 +3983,51 @@ function packCommon(no, body, p) {
   return c.body;
 }
 function paintPack() {
-  var row = document.getElementById('packRow');
-  var st = document.getElementById('packState');
-  var clr = document.getElementById('packClearBtn');
   var p = packGet();
   var n = packKeys(p).length;
-  if (row) row.classList.toggle('on', n > 0);
-  if (clr) clr.hidden = n === 0;
-  if (st) {
-    var when = (p && p._meta && typeof p._meta.created === 'string') ? p._meta.created : '';
-    st.textContent = n
-      ? '지침팩 연결됨 — ' + n + '명 전문' + (when ? ' · ' + when : '') + ' · 이 브라우저에만 저장'
-      : '지침팩을 안 불러왔어요 — 지금은 직원별 요약으로 답합니다.';
-  }
+  var when = (p && p._meta && typeof p._meta.created === 'string') ? p._meta.created : '';
+  var msg = n
+    ? '지침팩 연결됨 — ' + n + '명 전문' + (when ? ' · ' + when : '') + ' · 이 브라우저에만 저장'
+    : '지침팩을 안 불러왔어요 — 지금은 직원별 요약으로 답합니다.';
+  ['packRow', 'packRowM'].forEach(function (rid) {
+    var row = document.getElementById(rid);
+    if (row) row.classList.toggle('on', n > 0);
+  });
+  ['packClearBtn', 'packClearBtnM'].forEach(function (cid) {
+    var clr = document.getElementById(cid);
+    if (clr) clr.hidden = n === 0;
+  });
+  ['packState', 'packStateM'].forEach(function (sid) {
+    var st = document.getElementById(sid);
+    if (st) st.textContent = msg;
+  });
+}
+
+function bindPackUI(loadId, fileId, clearId) {
+  var btn = document.getElementById(loadId);
+  var inp = document.getElementById(fileId);
+  if (btn && inp) btn.addEventListener('click', function () { inp.value = ''; inp.click(); });
+  if (inp) inp.addEventListener('change', function () {
+    var f = inp.files && inp.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var o = null;
+      try { o = JSON.parse(String(rd.result || '')); } catch (err) { o = null; }
+      if (!o || typeof o !== 'object') { callToast('지침팩 파일이 아닙니다 — JSON 파일을 골라 주세요'); return; }
+      var n = packKeys(o).length;
+      if (!n) { callToast('직원 지침이 들어 있지 않은 파일입니다'); return; }
+      if (!packSet(o)) { callToast('브라우저 저장 공간이 부족해 담지 못했습니다'); return; }
+      paintPack();
+      callToast('지침팩 연결 — ' + n + '명 전문, 이 브라우저에만 저장했습니다');
+    };
+    rd.onerror = function () { callToast('파일을 읽지 못했습니다'); };
+    rd.readAsText(f, 'utf-8');
+  });
+  var clr = document.getElementById(clearId);
+  if (clr) clr.addEventListener('click', function () {
+    packClear(); paintPack(); callToast('지침팩을 지웠습니다 — 다시 요약으로 답합니다');
+  });
 }
 
 function todayKor() {
@@ -4270,31 +4308,9 @@ function wireApi() {
     if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); askStaff(); }
   });
 
-  /* 📦 내부 지침팩 — 고른 파일은 이 브라우저에만 담는다 */
-  var pkb = document.getElementById('packLoadBtn');
-  var pkf = document.getElementById('packFile');
-  if (pkb && pkf) pkb.addEventListener('click', function () { pkf.value = ''; pkf.click(); });
-  if (pkf) pkf.addEventListener('change', function () {
-    var f = pkf.files && pkf.files[0];
-    if (!f) return;
-    var rd = new FileReader();
-    rd.onload = function () {
-      var o = null;
-      try { o = JSON.parse(String(rd.result || '')); } catch (err) { o = null; }
-      if (!o || typeof o !== 'object') { callToast('지침팩 파일이 아닙니다 — JSON 파일을 골라 주세요'); return; }
-      var n = packKeys(o).length;
-      if (!n) { callToast('직원 지침이 들어 있지 않은 파일입니다'); return; }
-      if (!packSet(o)) { callToast('브라우저 저장 공간이 부족해 담지 못했습니다'); return; }
-      paintPack();
-      callToast('지침팩 연결 — ' + n + '명 전문, 이 브라우저에만 저장했습니다');
-    };
-    rd.onerror = function () { callToast('파일을 읽지 못했습니다'); };
-    rd.readAsText(f, 'utf-8');
-  });
-  var pkc = document.getElementById('packClearBtn');
-  if (pkc) pkc.addEventListener('click', function () {
-    packClear(); paintPack(); callToast('지침팩을 지웠습니다 — 다시 요약으로 답합니다');
-  });
+  /* 📦 내부 지침팩 — 고른 파일은 이 브라우저에만 담는다 (패널·모달 두 곳) */
+  bindPackUI('packLoadBtn', 'packFile', 'packClearBtn');
+  bindPackUI('packLoadBtnM', 'packFileM', 'packClearBtnM');
   paintPack();
 
   /* 지시 창에서도 바로 답 받기 — 자동 모드 */
