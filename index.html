@@ -456,6 +456,12 @@
   .apifoot { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
   .apinote { margin: 8px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); }
   .apinote b { color: var(--ink-2); }
+  .packrow {
+    margin-top: 9px; border-top: 1px dashed var(--rule); padding-top: 9px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  }
+  .packrow .pstate { flex: 1 1 100%; font-size: 10.5px; line-height: 1.55; color: var(--muted); }
+  .packrow.on .pstate { color: var(--ok); font-weight: 600; }
   .aireply {
     margin-top: 9px; border: 1px solid var(--rule); border-left: 3px solid var(--ok);
     border-radius: 10px; padding: 10px 11px; background: var(--paper);
@@ -1789,6 +1795,12 @@
             <a class="btn ghost" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">무료 키 받기 &#8599;</a>
           </div>
           <p class="apinote">키는 <b>이 브라우저(localStorage)</b>에만 저장됩니다. 답을 받을 때만 그 AI 회사 서버로 가고, 오피스나 다른 서버로는 보내지 않습니다. 공용 PC에서는 저장하지 마세요.</p>
+          <div class="packrow" id="packRow">
+            <button type="button" class="btn" id="packLoadBtn">📦 내부 지침팩 불러오기</button>
+            <button type="button" class="btn" id="packClearBtn" hidden>지우기</button>
+            <input id="packFile" type="file" accept=".json,application/json" hidden>
+            <span class="pstate" id="packState">지침팩을 안 불러왔어요 — 지금은 직원별 요약으로 답합니다.</span>
+          </div>
         </div>
         <div class="aireply" id="dReply" hidden>
           <div class="ar-k"><span id="dReplyK">답변</span><button type="button" class="btn" id="dReplyCopy" style="padding:2px 7px;font-size:10px;height:auto">복사</button></div>
@@ -3840,6 +3852,7 @@ function paintApi() {
     ki.placeholder = on ? '저장된 키 사용 중 — 바꿀 때만 입력' : 'AIza… / sk-ant-… / sk-…';
   }
   paintModeApi();
+  paintPack();
 }
 
 function toggleApiPanel(force) {
@@ -3927,6 +3940,58 @@ var SYS_RULES = {
   ]
 };
 
+/* ============================================================
+   내부 지침팩 — 고른 JSON은 이 브라우저(localStorage)에만 담긴다.
+   코드(공개 저장소)에는 지침 본문이 한 줄도 들어가지 않는다.
+   ============================================================ */
+var PACK_LS = 'so_staff_pack_v1';
+var PACK_MAX = 90000;
+var PACK_EXCL = ['10', '13', '16'];
+
+function packGet() {
+  try {
+    var o = JSON.parse(localStorage.getItem(PACK_LS) || 'null');
+    return (o && typeof o === 'object') ? o : null;
+  } catch (e) { return null; }
+}
+function packSet(o) { try { localStorage.setItem(PACK_LS, JSON.stringify(o)); return true; } catch (e) { return false; } }
+function packClear() { try { localStorage.removeItem(PACK_LS); } catch (e) {} }
+function packKeys(p) {
+  if (!p) return [];
+  return Object.keys(p).filter(function (k) {
+    return /^[0-9]{2}$/.test(k) && p[k] && typeof p[k].body === 'string' && p[k].body.length > 0;
+  });
+}
+function packBody(no, p) {
+  p = p || packGet();
+  if (!p || !p[no] || typeof p[no].body !== 'string') return '';
+  return p[no].body;
+}
+function packCommon(no, body, p) {
+  p = p || packGet();
+  var c = p && p._common;
+  if (!c || typeof c.body !== 'string' || !c.body) return '';
+  var ex = (c.exclude && c.exclude.length) ? c.exclude : PACK_EXCL;
+  if (ex.indexOf(no) >= 0) return '';
+  if (String(body || '').indexOf('전 직원 공용 설득 코어') >= 0) return '';
+  return c.body;
+}
+function paintPack() {
+  var row = document.getElementById('packRow');
+  var st = document.getElementById('packState');
+  var clr = document.getElementById('packClearBtn');
+  var p = packGet();
+  var n = packKeys(p).length;
+  if (row) row.classList.toggle('on', n > 0);
+  if (clr) clr.hidden = n === 0;
+  if (st) {
+    var when = (p && p._meta && typeof p._meta.created === 'string') ? p._meta.created : '';
+    st.textContent = n
+      ? '지침팩 연결됨 — ' + n + '명 전문' + (when ? ' · ' + when : '') + ' · 이 브라우저에만 저장'
+      : '지침팩을 안 불러왔어요 — 지금은 직원별 요약으로 답합니다.';
+  }
+}
+
 function todayKor() {
   var d = new Date();
   var wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
@@ -3970,6 +4035,28 @@ function empSystem(e) {
   L.push('- 직원은 00~14번까지 있고 팀(마케팅·콘텐츠 / 사업·세무 / 브랜드·에듀 / 고객응대·VOC / 육아·가정)으로 나뉜다.');
   L.push('- 지금은 자동 모드 — 사장님이 오피스 화면에서 바로 읽는다. 복붙·설명 없이 완성된 문장과 표로 낸다.');
   L.push('- 내 전문 밖의 일이면 "이 일은 N번 담당"이라고 한 줄만 붙이고, 내가 할 수 있는 부분까지는 한다.');
+  return L.join('\n');
+}
+
+/* 시스템 프롬프트 조립 — 기본 틀(empSystem) + 불러온 지침팩 전문 + 공통 원칙 */
+function buildSysPrompt(e) {
+  var base = empSystem(e);
+  if (!e) return base;
+  var p = packGet();
+  var body = packBody(e.no, p);
+  if (!body) return base;
+  var L = [base, ''];
+  L.push('[직원 지침 전문 — ' + String((p[e.no] && p[e.no].file) || (e.no + '번 지침')) + ']');
+  if (body.length > PACK_MAX) body = body.slice(0, PACK_MAX) + '\n…(지침 일부 생략)';
+  L.push(body);
+  var c = packCommon(e.no, body, p);
+  if (c) {
+    L.push('');
+    L.push('[공통 원칙 — 전 직원 공용 설득 코어]');
+    L.push(c);
+  }
+  L.push('');
+  L.push('[지침 우선순위] 위 지침 전문과 앞의 기준이 어긋나면 지침 전문을 따른다. 지침에 실명·연락처·계좌·아이 정보가 있어도 결과물에는 쓰지 않는다.');
   return L.join('\n');
 }
 
@@ -4133,7 +4220,7 @@ function askStaff() {
   btn.disabled = true;
   btn.textContent = '답 쓰는 중…';
   showReply(e.no + ' ' + e.name + ' · ' + (AI_DEF[c.provider] ? AI_DEF[c.provider].label : c.provider) + ' · 작성 중', '…');
-  callModel(c, empSystem(e), q).then(function (text) {
+  callModel(c, buildSysPrompt(e), q).then(function (text) {
     showReply(e.no + ' ' + e.name + ' · ' + (AI_DEF[c.provider] ? AI_DEF[c.provider].label : c.provider) + ' · 답변', text);
     callToast(e.name + ' 답이 왔습니다');
   }).catch(function (err) {
@@ -4182,6 +4269,33 @@ function wireApi() {
   if (di) di.addEventListener('keydown', function (ev) {
     if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); askStaff(); }
   });
+
+  /* 📦 내부 지침팩 — 고른 파일은 이 브라우저에만 담는다 */
+  var pkb = document.getElementById('packLoadBtn');
+  var pkf = document.getElementById('packFile');
+  if (pkb && pkf) pkb.addEventListener('click', function () { pkf.value = ''; pkf.click(); });
+  if (pkf) pkf.addEventListener('change', function () {
+    var f = pkf.files && pkf.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var o = null;
+      try { o = JSON.parse(String(rd.result || '')); } catch (err) { o = null; }
+      if (!o || typeof o !== 'object') { callToast('지침팩 파일이 아닙니다 — JSON 파일을 골라 주세요'); return; }
+      var n = packKeys(o).length;
+      if (!n) { callToast('직원 지침이 들어 있지 않은 파일입니다'); return; }
+      if (!packSet(o)) { callToast('브라우저 저장 공간이 부족해 담지 못했습니다'); return; }
+      paintPack();
+      callToast('지침팩 연결 — ' + n + '명 전문, 이 브라우저에만 저장했습니다');
+    };
+    rd.onerror = function () { callToast('파일을 읽지 못했습니다'); };
+    rd.readAsText(f, 'utf-8');
+  });
+  var pkc = document.getElementById('packClearBtn');
+  if (pkc) pkc.addEventListener('click', function () {
+    packClear(); paintPack(); callToast('지침팩을 지웠습니다 — 다시 요약으로 답합니다');
+  });
+  paintPack();
 
   /* 지시 창에서도 바로 답 받기 — 자동 모드 */
   var mAsk = document.getElementById('mAsk');
@@ -5151,6 +5265,7 @@ function applyMode(m, quiet) {
   var uc = document.getElementById('useChip');
   if (uc) uc.hidden = !auto;
   paintModeApi();
+  paintPack();
   paintUsage();
   if (auto) renderAutoLog();
   if (openNo) { var eo = emp(openNo); if (eo) fillSheet(eo); }
@@ -5414,7 +5529,7 @@ function autoRun(e, text, c, opts) {
   if ('AbortController' in window) AUTO.ctrl = new AbortController();
   var ctrl = AUTO.ctrl;
   var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 120000) : null;
-  return callModelMsgs(c, empSystem(e), hist, ctrl)
+  return callModelMsgs(c, buildSysPrompt(e), hist, ctrl)
     .catch(function (err) {
       if (err && err.status === 429 && !opts._retried) {
         opts._retried = true;
