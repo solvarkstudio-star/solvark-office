@@ -3,8 +3,9 @@ VERSION:3.0
 PRODID:-//SOLVARK//Business Card//KO
 N;CHARSET=UTF-8:서;경옥;;;
 FN;CHARSET=UTF-8:서경옥
-ORG;CHARSET=UTF-8:SOLVARK
+ORG;CHARSET=UTF-8:SOLVARK (솔브아크)
 TITLE;CHARSET=UTF-8:Founder & CEO
+TEL;TYPE=CELL:010-7582-8504
 EMAIL;TYPE=WORK:solvark.studio@gmail.com
 URL:https://solvarkstudio-star.github.io/solvark-office/intro/
 NOTE;CHARSET=UTF-8:8년 현장 실무를 AI 시스템으로 연결합니다. SOLVARK AI 오피스 · 에듀테크
