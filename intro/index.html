@@ -190,6 +190,8 @@
   .metric .num{font-family:var(--display);font-size:clamp(46px,4.6vw,66px);font-weight:600;line-height:1;color:var(--ink);letter-spacing:-0.01em}
   .metric .num small{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:0.4em;font-weight:800;letter-spacing:-0.02em;margin-left:0.12em;vertical-align:0.38em}
   .metric .num small.g{color:var(--gold)}
+  .metric .num.money{display:flex;align-items:baseline;white-space:nowrap;font-size:clamp(36px,4.2vw,50px)}
+  .metric .num.money .pre{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:.4em;font-weight:800;letter-spacing:-0.03em;color:var(--muted);margin-right:.34em;flex:none}
   .metric .label{font-size:15px;font-weight:800;letter-spacing:-0.02em;margin-top:16px}
   .metric .sub{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.6}
 
@@ -391,6 +393,7 @@
     .partner-grid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr;gap:16px}
     .metric-grid{grid-template-columns:1fr 1fr}
+    .metric .num.money{font-size:44px}
     .metric{padding:28px 22px 30px}
     .metric:nth-child(odd){border-left:0;padding-left:0}
     .metric:nth-child(n+3){border-top:1px solid var(--line)}
@@ -420,6 +423,7 @@
     .faq-list summary .q{width:26px;font-size:22px}
     .faq-a{padding:0 4px 24px 38px}
     .metric .num{font-size:44px}
+    .metric .num.money{font-size:clamp(25px,9.2vw,40px)}
     .metric .label{font-size:14px}
     .metric .sub{font-size:12.5px}
     .task{padding:11px 12px;gap:10px}
@@ -577,9 +581,9 @@
           <div class="sub">업무 자동화와 학습 기술, 두 개의 트랙</div>
         </div>
         <div class="metric rv">
-          <div class="num">24<small>h</small></div>
-          <div class="label">실무 자동화 체계</div>
-          <div class="sub">사람이 멈춰 있어도 돌아가는 업무 흐름</div>
+          <div class="num money"><span class="pre">월 평균</span>4,000<small>만</small></div>
+          <div class="label">이커머스 직접 운영 매출</div>
+          <div class="sub">8년 현장에서 검증한 실무 역량</div>
         </div>
         <div class="metric rv">
           <div class="num">1<small class="g">호</small></div>
