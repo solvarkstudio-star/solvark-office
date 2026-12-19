@@ -374,8 +374,10 @@ body.locked { overflow: hidden; }
 .ta { resize: vertical; min-height: 92px; line-height: 1.6; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.inline { display: flex; gap: 8px; align-items: stretch; }
+.inline { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
 .inline .in { flex: 1 1 auto; }
+.inline .btn { flex: 0 0 auto; }
+.inline .btn.grow { flex: 1 1 auto; }
 .hintline { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: #7A8798; }
 .hintline b { color: var(--ink-2); }
 .resultbox { margin-top: 12px; border: 1px solid #E2E8F0; border-left: 3px solid var(--coral); border-radius: 10px; background: #FAFBFD; padding: 11px 12px; }
