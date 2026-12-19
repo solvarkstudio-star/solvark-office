@@ -223,6 +223,62 @@ var BUILDINGS = [
 ];
 function byId(id) { for (var i = 0; i < BUILDINGS.length; i++) if (BUILDINGS[i].id === id) return BUILDINGS[i]; return null; }
 
+/* 표시 관 관리 — 본사 대표실은 고정, 나머지 6곳은 켜고 끄기 (localStorage 저장) */
+var BLD_VIS_KEY = 'town_bld_vis_v1';
+var BLD_FIXED = { hq: true };
+function bldVisGet() {
+  var o = lsJson(BLD_VIS_KEY, null), v = {};
+  for (var i = 0; i < BUILDINGS.length; i++) {
+    var id = BUILDINGS[i].id;
+    v[id] = (o && typeof o === 'object' && o[id] === false) ? false : true;
+  }
+  return v;
+}
+function bldIsOn(id, v) { if (BLD_FIXED[id]) return true; v = v || bldVisGet(); return v[id] !== false; }
+function bldVisSet(id, on) {
+  if (BLD_FIXED[id]) return;
+  var v = bldVisGet(); v[id] = !!on; lsSet(BLD_VIS_KEY, JSON.stringify(v));
+}
+function applyBldVis() {
+  var v = bldVisGet(), n = 0;
+  for (var i = 0; i < BUILDINGS.length; i++) {
+    var b = BUILDINGS[i], on = bldIsOn(b.id, v);
+    if (on) n++;
+    var sel = document.querySelectorAll('[data-b="' + b.id + '"].brow, [data-b="' + b.id + '"].hotbox, [data-b="' + b.id + '"].door, [data-b="' + b.id + '"].blabel');
+    for (var j = 0; j < sel.length; j++) sel[j].classList.toggle('b-vis-off', !on);
+  }
+  var cnt = $('townBCount'); if (cnt) cnt.textContent = String(n);
+  if (activeTarget && !bldIsOn(activeTarget, v)) { cancelWalk(); markTarget(null); }
+}
+function openVisSheet() {
+  var v = bldVisGet();
+  var h = '<p class="hintline" style="margin:0 0 8px">지금 쓰는 관만 켜 두세요. 끈 관은 왼쪽 목록과 타운 위 표시에서 숨겨집니다.</p>';
+  for (var i = 0; i < BUILDINGS.length; i++) {
+    var b = BUILDINGS[i], fixed = !!BLD_FIXED[b.id], on = bldIsOn(b.id, v);
+    h += '<label class="checkline" style="padding:9px 0;border-bottom:1px dashed #E6EAF0"><input type="checkbox" data-bvis="' + b.id + '"' + (on ? ' checked' : '') + (fixed ? ' disabled' : '') + '> <b>' + b.no + ' ' + esc(b.name) + '</b>' + (fixed ? ' <span class="pill">고정</span>' : '') + '</label>';
+  }
+  var foot = '<button type="button" class="btn" id="bvisAll">모두 켜기</button><button type="button" class="btn primary grow" id="bvisClose">닫기</button>';
+  showSheet('⚙️ 표시 관 관리 · VISIBLE HALLS', '관 넣기 · 빼기', h, foot);
+  sheetBody.querySelectorAll('[data-bvis]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      var id = el.getAttribute('data-bvis');
+      bldVisSet(id, el.checked);
+      applyBldVis();
+      var bb = byId(id);
+      toast(bb.name + (el.checked ? ' — 표시' : ' — 숨김'));
+    });
+  });
+  var all = $('bvisAll');
+  if (all) all.addEventListener('click', function () {
+    for (var k = 0; k < BUILDINGS.length; k++) bldVisSet(BUILDINGS[k].id, true);
+    applyBldVis();
+    sheetBody.querySelectorAll('[data-bvis]').forEach(function (el) { el.checked = true; });
+    toast('7개 관을 모두 켰어요');
+  });
+  var cl = $('bvisClose');
+  if (cl) cl.addEventListener('click', function () { closeSheet(); });
+}
+
 /* ============================ 3. AVATAR SVG ============================ */
 function avatarSVG(gender, back) {
   var f = gender === 'f';
@@ -556,6 +612,7 @@ function buildTownMap() {
     list += '<button type="button" class="brow" data-b="' + c.id + '"><span class="bn">' + c.no + '</span><span class="bt"><b>' + esc(c.name) + '</b><em>' + esc(c.tag) + '</em></span><span class="bg-count" data-cnt="' + c.id + '" hidden>0</span><span class="ar" aria-hidden="true">→</span></button>';
   }
   $('townBList').innerHTML = list;
+  applyBldVis();
 }
 
 function markTarget(id) {
@@ -905,16 +962,18 @@ WIDGETS.roster = {
   }
 };
 
+var WEEK_GOAL_DEF = '주간 목표: 단골방 업로더 유료 3건 / 사주 웹앱 #902351 첫 결제 / 모두의 창업 3기 12-22 통합공고 확인';
 WIDGETS.numbers = {
   html: function (b, p) {
-    var f = lsJson('town_week_nums_v1', {}) || {};
+    var saved = lsJson('town_week_nums_v1', null);
+    var f = (saved && typeof saved === 'object') ? saved : { goal: WEEK_GOAL_DEF };
     var pend = repPending().length, wk = workingCount(), pn = packKeys(packGet()).length, uw = usageWeek();
     var h = '<div class="kpi-row"><div class="kpi"><b>' + pend + '</b><span>결재 대기</span></div><div class="kpi"><b>' + wk + '<span style="font-size:12px;color:#94A3B8">/24</span></b><span>근무 중</span></div></div>'
       + '<div class="kpi-row"><div class="kpi"><b>' + uw + '</b><span>이번 주 호출 (7일)</span></div><div class="kpi"><b>' + pn + '</b><span>지침팩 연결 인원</span></div></div>'
       + '<div class="sec-lb">이번 주 목표 숫자 (내가 적는 칸)</div>'
       + '<div class="grid2"><div class="field"><label>매출 목표 (원)</label><input class="in" id="wvTarget" inputmode="numeric" placeholder="0" value="' + (f.target ? Number(f.target).toLocaleString('ko-KR') : '') + '"></div>'
       + '<div class="field"><label>지출 한도 (원)</label><input class="in" id="wvLimit" inputmode="numeric" placeholder="0" value="' + (f.limit ? Number(f.limit).toLocaleString('ko-KR') : '') + '"></div></div>'
-      + '<div class="field"><label>이번 주 한 줄 목표</label><input class="in" id="wvGoal" maxlength="60" placeholder="예) 업로더 첫 유료 1건" value="' + esc(f.goal || '') + '"></div>'
+      + '<div class="field"><label>이번 주 한 줄 목표</label><textarea class="ta" id="wvGoal" rows="2" maxlength="120" style="min-height:54px" placeholder="예) 업로더 첫 유료 1건">' + esc(f.goal || '') + '</textarea></div>'
       + '<div class="inline"><button type="button" class="btn primary" id="wvSave">숫자 저장</button><button type="button" class="btn" id="wvCopy">요약 복사</button></div>'
       + '<p class="hintline">실제 매출·지출·남은 돈은 <b>세무·금고관 ① 남은 돈</b>에서 적어요. 여기 숫자는 이 브라우저에만 저장됩니다.</p>';
     return h;
@@ -929,16 +988,24 @@ WIDGETS.numbers = {
     });
     $('wvCopy').addEventListener('click', function () {
       var v = cur();
-      var t = '[이번 주 숫자 · ' + todayKor() + ']\n결재 대기 ' + repPending().length + '건 · 근무 ' + workingCount() + '/24명 · 지침팩 ' + packKeys(packGet()).length + '명 · 이번 주 호출 ' + usageWeek() + '회\n매출 목표 ' + won(v.target) + ' · 지출 한도 ' + won(v.limit) + (v.goal ? '\n이번 주 목표: ' + v.goal : '');
+      var t = '[이번 주 숫자 · ' + todayKor() + ']\n결재 대기 ' + repPending().length + '건 · 근무 ' + workingCount() + '/24명 · 지침팩 ' + packKeys(packGet()).length + '명 · 이번 주 호출 ' + usageWeek() + '회\n매출 목표 ' + won(v.target) + ' · 지출 한도 ' + won(v.limit) + (v.goal ? '\n' + v.goal : '');
       copyText(t, '이번 주 숫자 요약을 복사했습니다');
     });
   }
 };
 
+var MEMO_DEF = [
+  '이번 주 핵심',
+  '□ 12-20 시원이 AI 불씨 마감',
+  '□ 12-21 10:00 구리역 청약',
+  '□ 12-22 14:00 소상공인 AI+ 페스타',
+  '□ 12-23 그랜드살롱 대기 26번'
+].join('\n');
 WIDGETS.memo = {
   html: function () {
-    var v = lsGet('so_memo_v1', '');
-    return '<div class="field"><label for="memoBox">대표 메모 — 2.5D 본사 오피스와 같은 메모장</label><textarea id="memoBox" class="ta" rows="10" placeholder="오늘 대표 메모…">' + esc(v) + '</textarea></div>'
+    var v = lsGet('so_memo_v1', null);
+    if (v === null) { v = MEMO_DEF; lsSet('so_memo_v1', v); }
+    return '<div class="field"><label for="memoBox">대표 메모 — 2.5D 본사 오피스와 같은 메모장</label><textarea id="memoBox" class="ta" rows="8" placeholder="오늘 대표 메모…">' + esc(v) + '</textarea></div>'
       + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="hintline" id="memoState" style="margin:0">바로 저장됩니다</span><button type="button" class="btn sm" id="memoCopy">복사</button></div>';
   },
   bind: function () {
@@ -956,9 +1023,11 @@ WIDGETS.memo = {
 
 /* ---- 9.2 에듀테크관 ---- */
 var EDU_DEFAULT = [
-  { id: 'c1', q: '인출 연습이란?', a: '책을 덮고 기억에서 꺼내 보는 것. 꺼낼 때 기억이 더 오래 남아요.' },
-  { id: 'c2', q: '틀린 문제를 다시 보는 가장 좋은 때는?', a: '다음 날! 하루 자고 다시 풀면 진짜 아는지 알 수 있어요.' },
-  { id: 'c3', q: '확신도 3 이하 문제는 어떻게 하나요?', a: '다시 풀기 목록에 모아 두고, 다음 날 먼저 풀어요.' }
+  { id: 'c1', q: 'Active Recall — 인출이 기억을 오래 남기는 이유는?', a: '책을 덮고 기억에서 꺼낼 때 뇌가 다시 저장해요. 다시 읽기만 하면 ‘안다는 착각’에 머물러요.' },
+  { id: 'c2', q: '메타인지 — 답 보기 전에 왜 확신도부터 찍나요?', a: '확신 4~5인데 틀린 칸이 진짜 구멍이에요. 확신과 정답의 어긋남을 맞추는 게 메타인지 훈련이에요.' },
+  { id: 'c3', q: '《설득의 구조》 편견전환 퍼널 Step 1~6은?', a: '① 첫 문장 → ② 작동 원리 → ③ 구조 탓 → ④ 무너졌던 이야기 → ⑤ 유일한 대안 → ⑥ 결제 장치(보장·마감·CTA).' },
+  { id: 'c4', q: '편도체 — 사람은 이득보다 손실에 몇 배 민감한가요?', a: '약 2배예요. “얻으면”보다 “놓치면”이 먼저 반응해요. 단, 없는 손실·가짜 마감으로 겁주면 안 돼요.' },
+  { id: 'c5', q: '《설득의 구조》 15장 — 낡은 방식 악당화란?', a: '실패를 의지 탓이 아니라 낡은 방식 탓으로 돌리고, 내 방식을 대안으로 세워요. 근거 없는 폄하는 금지예요.' }
 ];
 function eduCards() {
   var c = lsJson('town_edu_cards_v1', null);
@@ -1119,10 +1188,11 @@ WIDGETS.edu_wall = {
 /* ---- 9.3 크래노프리 전통공예관 ---- */
 var CRANOFREE_URL = 'https://cranofree.lovable.app';
 var CRAFT_CAT_DEF = [
-  { id: 'k1', n: '자개 거울', c: '자개', st: '제작 중' },
-  { id: 'k2', n: '한지 조명', c: '한지', st: '촬영 준비' },
-  { id: 'k3', n: '도자 다기 세트', c: '도자', st: '후보' },
-  { id: 'k4', n: '매듭 소품', c: '매듭', st: '후보' }
+  { id: 'k1', n: '자개 스마트톡·키링 원데이', c: '체험', st: '판매 중', p: '45,000원' },
+  { id: 'k2', n: '전통 자개 보석함', c: '자개', st: '제작 중' },
+  { id: 'k3', n: '오행 원석 팔찌', c: '원석', st: '제작 중' },
+  { id: 'k4', n: '자개 사주 굿즈', c: '사주', st: '후보' },
+  { id: 'k5', n: '도자 다기 세트', c: '도자', st: '후보' }
 ];
 var CRAFT_ST = ['후보', '제작 중', '촬영 준비', '판매 중'];
 function craftCat() { var c = lsJson('town_craft_catalog_v1', null); if (!Array.isArray(c) || !c.length) { c = CRAFT_CAT_DEF.slice(); lsSet('town_craft_catalog_v1', JSON.stringify(c)); } return c; }
@@ -1133,12 +1203,12 @@ WIDGETS.craft_catalog = {
     var h = '<div class="inline" style="margin:0 0 12px"><a class="btn primary" id="crHome" href="' + CRANOFREE_URL + '" target="_blank" rel="noopener">🌐 크래노프리 홈페이지 열기</a></div>'
       + '<div class="kpi-row"><div class="kpi"><b>' + list.length + '</b><span>등록 작품</span></div><div class="kpi"><b>' + list.filter(function (x) { return x.st === '판매 중'; }).length + '</b><span>판매 중</span></div></div><div>';
     list.forEach(function (x) {
-      h += '<div class="rowitem"><span class="rn">' + esc(x.c.slice(0, 1)) + '</span><div class="rt"><b>' + esc(x.n) + '</b><div class="sub">' + esc(x.c) + ' · <span class="pill">' + esc(x.st) + '</span></div></div>'
+      h += '<div class="rowitem"><span class="rn">' + esc(x.c.slice(0, 1)) + '</span><div class="rt"><b>' + esc(x.n) + '</b><div class="sub">' + esc(x.c) + (x.p ? ' · ' + esc(x.p) : '') + ' · <span class="pill">' + esc(x.st) + '</span></div></div>'
         + '<div class="ra"><select class="sel" data-cst="' + esc(x.id) + '" aria-label="' + esc(x.n) + ' 상태" style="padding:4px 6px;font-size:11.5px;width:auto">'
         + CRAFT_ST.map(function (s) { return '<option' + (s === x.st ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>'
         + rowDelBtn('data-cdel="' + esc(x.id) + '"') + '</div></div>';
     });
-    h += '</div><div class="sec-lb">작품 추가</div><div class="grid2"><div class="field" style="margin:0"><label>작품 이름</label><input class="in" id="cNewN" placeholder="예) 자개 손거울"></div><div class="field" style="margin:0"><label>재료·분류</label><input class="in" id="cNewC" placeholder="예) 자개"></div></div><div style="margin-top:8px"><button type="button" class="btn primary" id="cAdd">카탈로그에 추가</button></div><p class="hintline">가격은 여기에 적지 않아요 — 확정된 값만 따로 안내합니다.</p>';
+    h += '</div><div class="sec-lb">작품 추가</div><div class="grid2"><div class="field" style="margin:0"><label>작품 이름</label><input class="in" id="cNewN" placeholder="예) 자개 손거울"></div><div class="field" style="margin:0"><label>재료·분류</label><input class="in" id="cNewC" placeholder="예) 자개"></div></div><div style="margin-top:8px"><button type="button" class="btn primary" id="cAdd">카탈로그에 추가</button></div><p class="hintline">가격은 확정된 것만 표시해요 — 바뀌면 카탈로그에서 바로 고칩니다.</p>';
     return h;
   },
   bind: function () {
@@ -1165,38 +1235,41 @@ WIDGETS.craft_catalog = {
   }
 };
 
+var CRAFT_ONEDAY_DEF = { name: '구리 자개 사주 원데이', people: 5, mins: 90, mat: 8000, fee: 45000, pf: 18 };
 WIDGETS.craft_oneday = {
   html: function (b, p) {
-    var f = lsJson('town_craft_oneday_v1', {}) || {};
-    var h = '<div class="field"><label>체험 이름</label><input class="in" id="odName" maxlength="40" placeholder="예) 자개 손거울 원데이" value="' + esc(f.name || '') + '"></div>'
-      + '<div class="grid3"><div class="field"><label>인원 (명)</label><input class="in" id="odPeople" inputmode="numeric" placeholder="4" value="' + esc(f.people || '') + '"></div>'
+    var saved = lsJson('town_craft_oneday_v1', null);
+    var f = (saved && typeof saved === 'object') ? saved : CRAFT_ONEDAY_DEF;
+    var h = '<div class="field"><label>체험 이름</label><input class="in" id="odName" maxlength="40" placeholder="예) 구리 자개 사주 원데이" value="' + esc(f.name || '') + '"></div>'
+      + '<div class="grid3"><div class="field"><label>인원 (명)</label><input class="in" id="odPeople" inputmode="numeric" placeholder="5" value="' + esc(f.people || '') + '"></div>'
       + '<div class="field"><label>소요 (분)</label><input class="in" id="odMins" inputmode="numeric" placeholder="90" value="' + esc(f.mins || '') + '"></div>'
-      + '<div class="field"><label>1인 재료비</label><input class="in" id="odMat" inputmode="numeric" placeholder="15000" value="' + esc(f.mat || '') + '"></div></div>'
-      + '<div class="field"><label>1인 참가비 (원)</label><input class="in" id="odFee" inputmode="numeric" placeholder="39000" value="' + esc(f.fee || '') + '"></div>'
-      + '<div class="kpi-row"><div class="kpi"><b id="odRev">0원</b><span>총 매출</span></div><div class="kpi"><b id="odCost">0원</b><span>재료비 합</span></div><div class="kpi"><b id="odMargin">0원</b><span>예상 마진</span></div></div>'
+      + '<div class="field"><label>1인 재료비</label><input class="in" id="odMat" inputmode="numeric" placeholder="8000" value="' + esc(f.mat || '') + '"></div></div>'
+      + '<div class="grid2"><div class="field"><label>1인 참가비 (원)</label><input class="in" id="odFee" inputmode="numeric" placeholder="45000" value="' + esc(f.fee || '') + '"></div>'
+      + '<div class="field"><label>플랫폼 수수료 (%)</label><input class="in" id="odPf" inputmode="numeric" placeholder="18" value="' + esc(f.pf == null ? 18 : f.pf) + '"></div></div>'
+      + '<div class="kpi-row"><div class="kpi"><b id="odRev">0원</b><span>총 매출</span></div><div class="kpi"><b id="odCost">0원</b><span>재료·수수료</span></div><div class="kpi"><b id="odMargin">0원</b><span>예상 마진</span></div></div>'
       + '<div id="odWarn" class="hintline" style="margin-top:4px"></div>'
       + '<div class="inline" style="margin-top:10px"><button type="button" class="btn primary" id="odCopy">기획안 복사</button><button type="button" class="btn" id="odClear">비우기</button></div>'
-      + '<p class="hintline">계산은 메모용이에요. 확정 가격·재료비는 공급처 확인 후 넣어 주세요.</p>';
+      + '<p class="hintline">수수료 기본 18%(솜씨당 클래스) · 프립은 19.8%. 계산은 메모용이에요.</p>';
     return h;
   },
   bind: function () {
-    function read() { return { name: $('odName').value.trim(), people: num($('odPeople').value), mins: num($('odMins').value), mat: num($('odMat').value), fee: num($('odFee').value) }; }
+    function read() { return { name: $('odName').value.trim(), people: num($('odPeople').value), mins: num($('odMins').value), mat: num($('odMat').value), fee: num($('odFee').value), pf: num($('odPf').value) }; }
     function paint() {
-      var v = read(), rev = v.people * v.fee, cost = v.people * v.mat, mg = rev - cost;
+      var v = read(), rev = v.people * v.fee, mat = v.people * v.mat, pfCost = Math.round(rev * v.pf / 100), cost = mat + pfCost, mg = rev - cost;
       $('odRev').textContent = won(rev); $('odCost').textContent = won(cost); $('odMargin').textContent = won(mg);
       $('odMargin').style.color = mg < 0 ? '#E8484E' : '#161B22';
-      $('odWarn').innerHTML = (v.fee && v.mat && v.fee < v.mat) ? '⚠ 1인 참가비가 재료비보다 낮아요 — 마이너스예요.' : '';
+      $('odWarn').textContent = (v.fee && v.mat && v.fee < v.mat) ? '⚠ 1인 참가비가 재료비보다 낮아요 — 마이너스예요.' : (rev ? '재료 ' + won(mat) + ' + 수수료 ' + v.pf + '% ' + won(pfCost) + ' 차감' : '');
       lsSet('town_craft_oneday_v1', JSON.stringify(v));
     }
-    ['odName', 'odPeople', 'odMins', 'odMat', 'odFee'].forEach(function (id) { $(id).addEventListener('input', paint); });
+    ['odName', 'odPeople', 'odMins', 'odMat', 'odFee', 'odPf'].forEach(function (id) { $(id).addEventListener('input', paint); });
     paint();
     $('odCopy').addEventListener('click', function () {
-      var v = read();
-      var t = '[크래노프리 원데이 체험 기획안]\n체험명: ' + (v.name || '[확인 필요]') + '\n인원: ' + (v.people || '?') + '명 · 소요: ' + (v.mins || '?') + '분\n1인 재료비: ' + won(v.mat) + ' · 1인 참가비: ' + won(v.fee)
-        + '\n총 매출: ' + won(v.people * v.fee) + ' · 재료비 합: ' + won(v.people * v.mat) + ' · 예상 마진: ' + won(v.people * (v.fee - v.mat));
+      var v = read(), rev = v.people * v.fee, mat = v.people * v.mat, pfCost = Math.round(rev * v.pf / 100), cost = mat + pfCost, mg = rev - cost;
+      var t = '[크래노프리 원데이 체험 기획안]\n체험명: ' + (v.name || '[확인 필요]') + '\n인원: ' + (v.people || '?') + '명 · 소요: ' + (v.mins || '?') + '분\n정가: ' + won(v.fee) + ' · 재료비: ' + won(v.mat) + ' · 플랫폼 수수료: ' + v.pf + '%'
+        + '\n총 매출: ' + won(rev) + ' · 비용 합: ' + won(cost) + ' · 예상 마진: ' + won(mg);
       copyText(t, '기획안을 복사했습니다');
     });
-    $('odClear').addEventListener('click', function () { lsDel('town_craft_oneday_v1'); openPin(curPinIdx); toast('비웠습니다'); });
+    $('odClear').addEventListener('click', function () { lsSet('town_craft_oneday_v1', JSON.stringify({ name: '', people: 0, mins: 0, mat: 0, fee: 0, pf: 18 })); openPin(curPinIdx); toast('비웠습니다'); });
   }
 };
 
@@ -1228,12 +1301,14 @@ WIDGETS.craft_copy = {
   }
 };
 
+var CRAFT_NOTES_DEF = '솜씨당 #59452 · 45,000원 · 모집 ON (예약 0)\n프립 194018 · 45,000원 · 12/19 회차 취소, 일단 보류\n크몽 #891423 · 30,000원 · 승인 완료';
 WIDGETS.craft_notes = {
   html: function (b, p) {
-    var v = lsGet('town_craft_notes_v1', '');
+    var v = lsGet('town_craft_notes_v1', null);
+    if (v === null) { v = CRAFT_NOTES_DEF; lsSet('town_craft_notes_v1', v); }
     var chk = lsJson('town_craft_check_v1', {}) || {};
     var items = ['전시 일정 확인', '가격표 갱신', '작품 사진 촬영'];
-    var h = '<div class="field"><label for="cnBox">전시·판매 메모</label><textarea id="cnBox" class="ta" rows="8" placeholder="전시 일정, 거래처, 판매처 메모…">' + esc(v) + '</textarea></div>'
+    var h = '<div class="field"><label for="cnBox">전시·판매 메모</label><textarea id="cnBox" class="ta" rows="5" placeholder="전시 일정, 거래처, 판매처 메모…">' + esc(v) + '</textarea></div>'
       + '<div class="sec-lb">이번 주 체크</div>';
     items.forEach(function (t, i) { h += '<label class="checkline"><input type="checkbox" data-cchk="' + i + '"' + (chk[i] ? ' checked' : '') + '> ' + t + '</label>'; });
     h += '<div class="inline" style="margin-top:10px"><button type="button" class="btn primary" id="cnCopy">메모 복사</button></div>';
@@ -1279,23 +1354,33 @@ var TAROT = [
   ['XXI', '세계', '완성과 마무리', '마무리 점검', '진행 중인 일 하나를 오늘 끝내기']
 ];
 
+var SAJU_PROMPT_DEF = '[직설 팩트 사주 프롬프트]\n생년월일시: {생년월일}\n질문: {질문}\n\n1) 원국·세운의 합·충을 팩트로만 짚어줘.\n2) 일·돈·관계에서 조심할 점 2가지.\n3) 이번 주 당장 할 행동 1가지.\n과장·위로 금지. 의료·투자·법률은 단정하지 마.';
 WIDGETS.saju_fortune = {
   html: function () {
     var f = lsJson('town_saju_last_v1', {}) || {};
+    var tpl = lsGet('town_saju_prompt_v1', null);
+    if (tpl === null) tpl = SAJU_PROMPT_DEF;
     return '<div class="grid2"><div class="field"><label>생년월일</label><input class="in" id="sfBirth" type="date" value="' + esc(f.birth || '') + '"></div>'
       + '<div class="field"><label>태어난 시간 (선택)</label><input class="in" id="sfTime" type="time" value="' + esc(f.time || '') + '"></div></div>'
       + '<div class="field"><label>질문 (선택)</label><input class="in" id="sfQ" maxlength="80" placeholder="예) 2027년 사업운" value="' + esc(f.q || '') + '"></div>'
+      + '<div class="field"><label for="sfTpl">직설 팩트 사주 프롬프트 — 기본 템플릿</label><textarea id="sfTpl" class="ta" rows="9">' + esc(tpl) + '</textarea></div>'
       + '<div class="inline"><button type="button" class="btn primary" id="sfCopy">풀이 프롬프트 복사</button></div>'
-      + '<p class="hintline">재미와 참고용이에요. 의료·투자·법률은 단정하지 않고, 마지막에 오늘 할 행동 1가지로 정리해요. 외부 사주 AI에 붙여 넣어도 되고, <b>16번 어른마음정리</b>에게 맡겨도 돼요.</p>';
+      + '<p class="hintline">재미와 참고용이에요. 의료·투자·법률은 단정하지 않고, 마지막에 오늘 할 행동 1가지로 정리해요.</p>';
   },
   bind: function () {
     function read() { return { birth: $('sfBirth').value, time: $('sfTime').value, q: $('sfQ').value.trim() }; }
     ['sfBirth', 'sfTime', 'sfQ'].forEach(function (id) { $(id).addEventListener('change', function () { lsSet('town_saju_last_v1', JSON.stringify(read())); }); });
+    var tplEl = $('sfTpl'), tplT = null;
+    tplEl.addEventListener('input', function () { clearTimeout(tplT); tplT = setTimeout(function () { lsSet('town_saju_prompt_v1', tplEl.value); }, 350); });
     $('sfCopy').addEventListener('click', function () {
       var v = read(); lsSet('town_saju_last_v1', JSON.stringify(v));
       if (!v.birth) { toast('생년월일을 먼저 넣어 주세요'); return; }
-      var t = '[사주 · 신년운세 풀이 요청 — 재미와 참고용]\n생년월일: ' + v.birth + (v.time ? ' ' + v.time : ' (시간 모름)') + (v.q ? '\n질문: ' + v.q : '')
-        + '\n\n아래 형식으로 짧고 담백하게 답해줘.\n1) 2027 정미년 한 줄 총평\n2) 일·돈·관계에서 조심할 점 2가지\n3) 내가 가진 강점 1가지\n4) 이번 주 당장 할 행동 1가지\n\n※ 재미와 참고용임을 밝히고, 의료·투자·법률은 단정하지 마.';
+      var tpl = (tplEl.value || SAJU_PROMPT_DEF).trim();
+      var bstr = v.birth + (v.time ? ' ' + v.time : ' (시간 모름)');
+      var qstr = v.q || '2027 신년운세';
+      var t = (tpl.indexOf('{생년월일}') >= 0 || tpl.indexOf('{질문}') >= 0)
+        ? tpl.replace('{생년월일}', bstr).replace('{질문}', qstr)
+        : '[생년월일시] ' + bstr + '\n[질문] ' + qstr + '\n\n' + tpl;
       copyText(t, '풀이 프롬프트를 복사했습니다');
     });
   }
@@ -1368,6 +1453,26 @@ WIDGETS.saju_report = {
   }
 };
 
+var SAJU_HOOK_DEF = [
+  ['사주에 신점에 바친 돈만, 오백만. 결국 직접 만들었습니다.',
+   '이직해도 될까… 언제쯤 연락 올까… 2027 정미년에 물어보세요.',
+   '을사년엔 울었고, 병오년엔 탔고, 정미년엔 어떡하죠?',
+   '2027 정미년, 돈이 들어오는 사람은 이 글자 하나가 다릅니다.',
+   '신년운세 비싸게 보기 전에, 3줄 팩트부터 확인하세요.'],
+  ['나도 모르게 갖다 바치는 돈들 — 복채 내다 지갑이 비었습니까.',
+   '올해 신년운세, “돌아간다”는 말만 들으셨나요?',
+   '병오년은 지나갔고 정미년이 옵니다. 내 사주에 미(未)가 있나요?',
+   '을사·병오·정미, 3년 흐름을 한 장으로 정리했습니다.',
+   '질문이 달라지면 운세 정확도도 달라집니다. 프롬프트 1개.']
+];
+var STUDIO_HOOK_DEF = [
+  ['대행사 월 200만 원 주던 일, 이 화면 하나로 끝냅니다.',
+   '도매글 복붙에 매일 2시간? 켜두면 알아서 올라갑니다.',
+   '사주 3초: 2027 정미년, 이 글자 없으면 돈이 안 모입니다.'],
+  ['대행사 없이도 됩니다. 월 200만 원 아끼는 화면, 10초만 보세요.',
+   '도매글 복붙 2시간을 3초로. 이 화면이 다 합니다.',
+   '3초 안에 알려드립니다 — 2027 정미년, 내 사주에 이 글자.']
+];
 WIDGETS.hook = {
   html: function (b, p) {
     var isStudio = current === 'studio';
@@ -1383,8 +1488,10 @@ WIDGETS.hook = {
     var key = isStudio ? 'town_hook_studio_v1' : 'town_hook_saju_v1';
     var seed = 0;
     function build(shift) {
-      var t = $('hkTopic').value.trim() || (isStudio ? '이 화면' : '이 주제');
+      var raw = $('hkTopic').value.trim();
       if (isStudio) {
+        if (!raw || raw === '오피스 화면') return STUDIO_HOOK_DEF[shift % STUDIO_HOOK_DEF.length];
+        var t = raw;
         var A = [
           t + ', 이거 모르면 오늘도 그냥 지나갑니다.',
           '잠깐 멈추세요 — ' + t + ', 10초면 보입니다.',
@@ -1397,6 +1504,8 @@ WIDGETS.hook = {
         ];
         return (shift ? B : A);
       }
+      if (!raw || raw === '2027 신년운세') return SAJU_HOOK_DEF[shift % SAJU_HOOK_DEF.length];
+      var t = raw;
       var S = [
         [t + ', 이거 모르면 올해 돈 새요.', '사주에 "' + t + '" 있다는 말, 어디까지 맞을까요?', '딱 10초만 보세요 — ' + t + ' 이야기.', t + ' 때문에 고생한 사람, 꼭 보세요.', '아무도 안 알려주는 ' + t + ', 세 줄로 정리했습니다.'],
         ['올해 ' + t + ', 좋은 사람은 가까이, 피곤한 사람은 멀리.', '내 사주에 ' + t + '이(가) 있다면? 지금 확인하세요.', t + ' 하나만 바꿨는데 달라진 것들.', '돈이 들어오는 사람들의 ' + t + ' 습관 1가지.', t + ' — 재미로 보는 오늘의 한 줄.']
@@ -1418,10 +1527,17 @@ WIDGETS.hook = {
 };
 
 /* ---- 9.5 쇼츠·릴스 스튜디오관 ---- */
+var SHOTS_DEF = [
+  { v: '단골방 업로더 실행 화면', d: '켜두면 알아서 올라갑니다.', s: '단골방 업로더' },
+  { v: '3D 한옥 타운 투어', d: '우리 오피스, 직접 걸어서 들어가요.', s: '3D 한옥 타운' },
+  { v: '사주 웹앱 36쪽 압축판', d: '생년월일만 넣으면 리포트 완성.', s: '사주 웹앱' }
+];
+function shotsBlank() { return [{ v: '', d: '', s: '' }, { v: '', d: '', s: '' }, { v: '', d: '', s: '' }]; }
+function shotsDefault() { return SHOTS_DEF.map(function (x) { return { v: x.v, d: x.d, s: x.s }; }); }
 WIDGETS.shots = {
   html: function () {
     var rows = lsJson('town_shots_today_v1', null);
-    if (!Array.isArray(rows) || rows.length !== 3) rows = [{ v: '', d: '', s: '' }, { v: '', d: '', s: '' }, { v: '', d: '', s: '' }];
+    if (!Array.isArray(rows) || rows.length !== 3) rows = shotsDefault();
     var h = '<p class="hintline" style="margin:0 0 10px">오늘 찍을 화면 <b>3컷</b>을 적어 두면, 촬영할 때 순서대로 따라가면 돼요.</p>';
     rows.forEach(function (r, i) {
       h += '<div class="sec-lb">컷 ' + pad2(i + 1) + '</div>'
@@ -1433,7 +1549,7 @@ WIDGETS.shots = {
     return h;
   },
   bind: function () {
-    function getRows() { return lsJson('town_shots_today_v1', null) || [{ v: '', d: '', s: '' }, { v: '', d: '', s: '' }, { v: '', d: '', s: '' }]; }
+    function getRows() { var r = lsJson('town_shots_today_v1', null); return (Array.isArray(r) && r.length === 3) ? r : shotsDefault(); }
     function save() {
       var rows = getRows();
       rows.forEach(function (r, i) {
@@ -1448,31 +1564,43 @@ WIDGETS.shots = {
       var t = '[오늘 찍을 화면 · ' + todayKor() + ']\n' + rows.map(function (r, i) { return '컷 ' + (i + 1) + ' · 화면: ' + (r.v || '-') + ' / 대사: ' + (r.d || '-') + ' / 자막: ' + (r.s || '-'); }).join('\n');
       copyText(t, '촬영표를 복사했습니다');
     });
-    $('shClear').addEventListener('click', function () { lsDel('town_shots_today_v1'); openPin(curPinIdx); toast('오늘 칸을 비웠어요'); });
+    $('shClear').addEventListener('click', function () { lsSet('town_shots_today_v1', JSON.stringify(shotsBlank())); openPin(curPinIdx); toast('오늘 칸을 비웠어요'); });
   }
 };
 
+var KEYWORD_DEF = ['직원', '자동화', '사주', '릴스'];
 WIDGETS.keyword = {
   html: function () {
-    var kw = lsGet('town_keyword_v1', '오피스');
-    return '<div class="field"><label for="kwIn">오늘의 댓글 키워드 (한 단어)</label><input class="in" id="kwIn" maxlength="12" style="font-size:18px;font-weight:800;text-align:center" value="' + esc(kw) + '"></div>'
+    var kw = lsGet('town_keyword_v1', KEYWORD_DEF[0]);
+    return '<div class="sec-lb">매니챗 기본 키워드</div><div class="inline" style="margin-bottom:10px">'
+      + KEYWORD_DEF.map(function (k) { return '<button type="button" class="btn sm' + (k === kw ? ' coral' : '') + '" data-kw="' + esc(k) + '">' + esc(k) + '</button>'; }).join('')
+      + '</div><div class="field"><label for="kwIn">오늘의 댓글 키워드 (한 단어)</label><input class="in" id="kwIn" maxlength="12" style="font-size:18px;font-weight:800;text-align:center" value="' + esc(kw) + '"></div>'
       + '<div class="resultbox"><div class="rk"><span>미리보기</span></div><div class="rv big" id="kwPrev" style="text-align:center">' + esc(kw) + '</div></div>'
       + '<div class="inline" style="margin-top:10px"><button type="button" class="btn primary" id="kwCopy">키워드 복사</button></div>'
       + '<p class="hintline">릴스 캡션 마지막 줄에 <b>' + esc(kw) + '</b>를 넣고, 댓글에 그 단어를 남긴 사람에게 DM·링크를 보내요.</p>';
   },
   bind: function () {
     var inp = $('kwIn');
-    inp.addEventListener('input', function () {
+    function paintKw() {
       var v = inp.value.trim(); lsSet('town_keyword_v1', v);
       $('kwPrev').textContent = v || '—';
+      sheetBody.querySelectorAll('[data-kw]').forEach(function (el) { el.classList.toggle('coral', el.getAttribute('data-kw') === v); });
+    }
+    inp.addEventListener('input', paintKw);
+    sheetBody.querySelectorAll('[data-kw]').forEach(function (el) {
+      el.addEventListener('click', function () { inp.value = el.getAttribute('data-kw'); paintKw(); });
     });
     $('kwCopy').addEventListener('click', function () { var v = inp.value.trim(); if (!v) { toast('키워드를 먼저 적어 주세요'); return; } copyText(v, '키워드를 복사했습니다'); });
   }
 };
 
+var NEXT_POST_DEF = {
+  text: '@solvark.studio 정기 루틴: 월·수·금·일 10:00\n다음 편: 프리랜서 3.3% 원천징수 5년치 환급\n댓글 키워드 → DM으로 링크 안내'
+};
 WIDGETS.nextpost = {
   html: function () {
-    var f = lsJson('town_next_post_v1', {}) || {};
+    var saved = lsJson('town_next_post_v1', null);
+    var f = (saved && typeof saved === 'object') ? saved : NEXT_POST_DEF;
     return '<div class="field"><label>올릴 날짜</label><input class="in" id="npDate" type="date" value="' + esc(f.date || '') + '"></div>'
       + '<div class="field"><label for="npText">내일 올릴 글 — 주제·훅·캡션 메모</label><textarea id="npText" class="ta" rows="7" placeholder="주제: 오피스 첫 공개&#10;훅: 이 화면, 10초면 보입니다&#10;캡션: …">' + esc(f.text || '') + '</textarea></div>'
       + '<div class="inline"><button type="button" class="btn primary" id="npCopy">메모 복사</button></div>'
@@ -1535,13 +1663,24 @@ WIDGETS.ledger = {
   }
 };
 
+var ORDER_REF_DEF = [
+  { n: '사주 웹앱 #902351', m: '55,000 + 옵션 33,000', p: '88,000원' },
+  { n: '사주 #891423', m: '50P 리포트 + 오행 키링', p: '30,000원' },
+  { n: '단골방 업로더', m: '월 · 소개 특가 / 정가', p: '39,000 / 49,000원' },
+  { n: '솜씨당 #59452', m: '90분 원데이 · 정원 5명', p: '45,000원' }
+];
 var ORDER_ST = ['입금대기', '입금완료', '발송완료'];
 WIDGETS.orders = {
   html: function () {
     var list = lsJson('town_orders_v1', []); if (!Array.isArray(list)) list = [];
     var sum = 0; list.forEach(function (o) { sum += Number(o.a) || 0; });
-    var h = '<div class="kpi-row"><div class="kpi"><b>' + list.length + '</b><span>주문</span></div><div class="kpi"><b>' + won(sum) + '</b><span>주문 합계</span></div></div>';
+    var h = '<div class="sec-lb" style="margin-top:0">상품 기준표</div><div>';
+    ORDER_REF_DEF.forEach(function (x) {
+      h += '<div class="rowitem"><span class="rn" style="background:#475569">₩</span><div class="rt"><b>' + esc(x.n) + '</b><div class="sub">' + esc(x.m) + '</div></div><div class="ra"><b style="font-size:12.5px;white-space:nowrap">' + esc(x.p) + '</b></div></div>';
+    });
+    h += '</div><div class="sec-lb">내 주문</div>';
     if (list.length) {
+      h += '<div class="kpi-row"><div class="kpi"><b>' + list.length + '</b><span>주문</span></div><div class="kpi"><b>' + won(sum) + '</b><span>주문 합계</span></div></div>';
       h += '<div><div style="display:grid;grid-template-columns:56px 1fr 86px 76px 24px;gap:6px;font-family:\'JetBrains Mono\',monospace;font-size:8.5px;letter-spacing:.1em;color:#8A97A8;padding:0 0 4px;border-bottom:1px solid #E5EAF0"><span>날짜</span><span>이름</span><span style="text-align:right">금액</span><span style="text-align:center">상태</span><span></span></div>';
       list.slice().reverse().forEach(function (o) {
         var st = ORDER_ST[Number(o.st) || 0] || ORDER_ST[0];
@@ -1554,7 +1693,7 @@ WIDGETS.orders = {
       });
       h += '</div>';
     } else {
-      h += '<div class="empty"><div class="empty-ic">🧾</div><b>아직 주문이 없어요</b><p>아래에 주문을 적으면 상태(<b>입금대기 → 입금완료 → 발송완료</b>)를 눌러 넘길 수 있어요.</p></div>';
+      h += '<p class="hintline" style="margin:0 0 4px">아직 주문이 없어요 — 아래에 적으면 <b>입금대기 → 입금완료 → 발송완료</b>로 넘길 수 있어요.</p>';
     }
     h += '<div class="sec-lb">주문 추가</div><div class="grid2"><div class="field" style="margin:0"><label>이름 (닉네임)</label><input class="in" id="orName" maxlength="24" placeholder="예) 단골 A"></div><div class="field" style="margin:0"><label>금액 (원)</label><input class="in" id="orAmt" inputmode="numeric" placeholder="0"></div></div>'
       + '<div class="inline" style="margin-top:8px"><input class="in" id="orDate" type="date" value="' + todayISO() + '" style="max-width:160px"><button type="button" class="btn primary grow" id="orAdd">주문 추가</button></div>';
@@ -1585,9 +1724,17 @@ WIDGETS.orders = {
   }
 };
 
+var GRANT_DEF = [
+  { id: 'g1', n: 'AI 불씨 마감', due: '2026-12-20' },
+  { id: 'g2', n: '2027 창업지원사업 통합공고', due: '2026-12-22' },
+  { id: 'g3', n: '한국벤처투자 AI 영상 공모전', due: '2026-12-29' },
+  { id: 'g4', n: '배움사이버 신청 마감', due: '2026-12-30' },
+  { id: 'g5', n: '모두의 창업 3기 예상', due: '2027-01-15' }
+];
 WIDGETS.grants = {
   html: function () {
-    var list = lsJson('town_grants_v1', []); if (!Array.isArray(list)) list = [];
+    var list = lsJson('town_grants_v1', null);
+    if (!Array.isArray(list)) { list = GRANT_DEF.slice(); lsSet('town_grants_v1', JSON.stringify(list)); }
     list = list.slice().sort(function (a, b) { return String(a.due || '').localeCompare(String(b.due || '')); });
     var h = '<p class="hintline" style="margin:0 0 10px">지원사업·공모전 마감을 적어 두면 <b>D-day</b>가 자동으로 매겨져요. 마감 3일 전부터 빨갛게 표시돼요.</p>';
     if (list.length) {
@@ -1600,7 +1747,7 @@ WIDGETS.grants = {
     } else {
       h += '<div class="empty"><div class="empty-ic">📅</div><b>등록된 공고가 없어요</b><p>마감일이 정해진 공고·공모전을 아래에 적어 두세요.<br>공고는 <b>첫날</b> 알리고 서류는 전날까지 챙기는 걸 원칙으로 해요.</p></div>';
     }
-    h += '<div class="sec-lb">공고 추가</div><div class="field"><label>공고 이름</label><input class="in" id="grName" maxlength="50" placeholder="예) 2027 예비창업패키지"></div>'
+    h += '<div class="sec-lb">공고 추가</div><div class="field"><label>공고 이름</label><input class="in" id="grName" maxlength="50" placeholder="예) 모두의 창업 3기"></div>'
       + '<div class="inline"><input class="in" id="grDue" type="date" style="max-width:170px"><button type="button" class="btn primary grow" id="grAdd">일정 추가</button></div>';
     return h;
   },
@@ -1708,7 +1855,15 @@ var FORTUNE_LINES = [
   '오늘은 말보다 손이 빠른 날. 답장은 짧게, 일은 하나만.',
   '어제의 걱정은 오늘 보니 밥값도 안 되는 경우가 많아요. 내려놓기.',
   '투자운: 푸드코트 불고기 세트 1개. 여력이 되면 사드세요.',
-  '오늘 누군가 내 이름을 부르면 "할 일"일 확률이 높아요. 웃으며 대답하기.'
+  '오늘 누군가 내 이름을 부르면 "할 일"일 확률이 높아요. 웃으며 대답하기.',
+  '오늘의 귀인: 택배 기사님. 문 앞에서 얼른 받으세요.',
+  '무한 새로고침 대신 한 번만 확인하는 게 오늘의 재물운에 좋아요.',
+  '점심 메뉴를 3분 안에 못 정하면 오늘 운은 이미 결정됐습니다.',
+  '복채는 마음으로. 0원 내고도 덕담은 받아 갑니다.',
+  '오늘 자는 시간이 곧 성실함입니다. 휴대폰은 베개 말고 멀리.',
+  '오늘은 "아까워서"가 아니라 "다음에"라고 말해도 되는 날.',
+  '행운 색: 누런 종이색은 피하고 차콜·코랄. 지갑도 같은 색으로.',
+  '하루에 하나만 끝내도 이번 주는 이깁니다. 오늘은 그 하나.'
 ];
 var LANTERN_SVG = '<svg viewBox="0 0 96 120" aria-hidden="true"><g class="glow"><circle cx="48" cy="58" r="36" fill="rgba(255,150,120,.38)"/></g><line x1="48" y1="6" x2="48" y2="22" stroke="#94A3B8" stroke-width="2"/><rect x="34" y="20" width="28" height="6" rx="2" fill="#2A3038"/><rect class="body" x="26" y="26" width="44" height="56" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/><path d="M26 42 h44 M26 58 h44" stroke="rgba(0,0,0,.08)" stroke-width="1.5"/><rect x="34" y="82" width="28" height="6" rx="2" fill="#2A3038"/><path d="M40 92 q8 14 16 0" stroke="#FF5A5F" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
 
@@ -1781,9 +1936,10 @@ WIDGETS.tea = {
   stop: function () { tea.run = false; if (tea.t) clearTimeout(tea.t); tea.t = null; }
 };
 
+var TOMORROW_DEF = '가장 큰 1가지 끝내고 가기';
 WIDGETS.tomorrow = {
   html: function () {
-    var f = lsJson('town_tomorrow_one_v1', null) || { text: '', d: '' };
+    var f = lsJson('town_tomorrow_one_v1', null) || { text: TOMORROW_DEF, d: '' };
     return '<p class="hintline" style="margin:0 0 10px">내일 딱 <b>한 가지</b>만 정해요. 욕심내지 않고 하나만.</p>'
       + '<div class="field"><label for="tmText">내일 한 가지</label><input class="in" id="tmText" maxlength="60" style="font-size:15px;font-weight:700" placeholder="예) 업로더 안내문 1차 마무리" value="' + esc(f.text || '') + '"></div>'
       + '<div class="inline"><button type="button" class="btn primary grow" id="tmSave">저장</button></div>'
@@ -1825,6 +1981,7 @@ function boot() {
   $('townBList').addEventListener('click', function (e) { var btn = e.target.closest('[data-b]'); if (btn) walkToBuilding(btn.getAttribute('data-b')); });
   document.querySelectorAll('.avbtn').forEach(function (btn) { btn.addEventListener('click', function () { setGender(btn.getAttribute('data-gender')); }); });
   $('intPins').addEventListener('click', function (e) { var btn = e.target.closest('.ipin'); if (btn) openPin(Number(btn.getAttribute('data-i'))); });
+  var vb = $('townVisBtn'); if (vb) vb.addEventListener('click', openVisSheet);
   $('ipSteps').addEventListener('click', function (e) { var btn = e.target.closest('.step'); if (btn) openPin(Number(btn.getAttribute('data-i'))); });
   $('exitBtn').addEventListener('click', exitInterior);
   $('ipBackBtn').addEventListener('click', exitInterior);
