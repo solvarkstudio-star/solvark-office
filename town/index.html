@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="솔브아크 3D 한옥 타운 오피스 — 전주 한옥마을 감성의 3D 캠퍼스에서 AI 정예병 24인과 일하는 오피스.">
+<meta name="theme-color" content="#16191D">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23FF5A5F'/%3E%3C/svg%3E">
+<title>솔브아크 3D 한옥 타운 · SOLVARK HANOK TOWN</title>
+<link rel="preload" as="image" href="assets/town-hanok.webp">
+<link rel="stylesheet" href="town.css">
+</head>
+<body class="locked">
+
+<!-- ================= PIN LOCK (2.5D 본사 오피스와 같은 잠금·같은 열쇠) ================= -->
+<div id="lock">
+  <div class="lockwrap" id="lockWrap">
+    <div class="lockmark"></div>
+    <div class="lockbrand">SOLVARK <span>/ HANOK TOWN</span></div>
+    <h2 class="locktitle">입장 비밀번호</h2>
+    <p class="lockhint">4자리를 누르면 열립니다.<br>이 기기에서는 30일 동안 다시 묻지 않아요.</p>
+    <div class="dots" id="dots" aria-hidden="true">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="lockerr" id="lockErr">비밀번호가 달라요</div>
+    <div class="pad" id="pad">
+      <button type="button" class="key" data-k="1">1</button>
+      <button type="button" class="key" data-k="2">2</button>
+      <button type="button" class="key" data-k="3">3</button>
+      <button type="button" class="key" data-k="4">4</button>
+      <button type="button" class="key" data-k="5">5</button>
+      <button type="button" class="key" data-k="6">6</button>
+      <button type="button" class="key" data-k="7">7</button>
+      <button type="button" class="key" data-k="8">8</button>
+      <button type="button" class="key" data-k="9">9</button>
+      <button type="button" class="key blank" tabindex="-1">&nbsp;</button>
+      <button type="button" class="key" data-k="0">0</button>
+      <button type="button" class="key fn" id="delKey">지우기</button>
+    </div>
+    <div class="lockfoot">번호를 잊으면 와플에게 물어봐 주세요.</div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" aria-hidden="true">
+
+  <!-- ---------- TOWN VIEW ---------- -->
+  <section id="townView" class="view view-town on" aria-label="솔브아크 3D 한옥 타운">
+    <header class="town-top">
+      <span class="chip brand-chip"><i class="mark"></i><span>SOLVARK <em>/ HANOK TOWN</em></span></span>
+      <div class="town-top-r">
+        <span class="chip date-chip" id="todayChip">—</span>
+        <span class="chip pack-chip" id="townPackChip"><i></i><span>지침팩 미연결</span></span>
+        <a class="chip btn-chip office-link" href="../index.html">2.5D 본사 오피스 ↗</a>
+        <button type="button" class="chip btn-chip" id="townLockBtn">잠그기</button>
+      </div>
+    </header>
+
+    <div class="stage town-stage" id="townStage" aria-label="한옥 타운 지도. 건물이나 돌담길을 누르세요.">
+      <div class="canvas" id="townCanvas">
+        <img class="bg" id="townBg" src="assets/town-hanok.webp" width="1344" height="756" decoding="async" fetchpriority="high"
+          alt="전주 한옥마을 감성의 3D 한옥 타운 — 가운데 2층 본사, 연못 정자, 공예관, 에듀테크관, 스튜디오, 돌담 세무·금고관, 명상 정자" draggable="false">
+        <div class="hot" id="townHot"></div>
+        <div class="labels" id="townLabels"></div>
+        <div class="av" id="townAv" aria-hidden="true"></div>
+        <div class="enterfx" id="enterFx" aria-hidden="true"></div>
+      </div>
+      <div class="stage-hint"><span>건물 문이나 <b>돌담길</b>을 누르면 대표 아바타가 걸어갑니다</span></div>
+    </div>
+
+    <aside class="glass town-panel" id="townPanel" aria-label="타운 메뉴">
+      <div class="tp-head">
+        <div class="tp-kicker"><b>SOLVARK</b> · 3D HANOK TOWN</div>
+        <h1 class="tp-title">솔브아크 <em>3D 한옥 타운</em></h1>
+        <p class="tp-sub">AI 정예병 24인이 일하는 한옥 캠퍼스. 건물 문을 눌러 들어가 보세요.</p>
+      </div>
+      <div class="tp-block">
+        <div class="tp-lb">대표 아바타 <span>AVATAR</span></div>
+        <div class="avpick" role="group" aria-label="대표 아바타 선택">
+          <button type="button" class="avbtn" data-gender="f" aria-pressed="false"><span class="avmini" data-mini="f" aria-hidden="true"></span><span><b>여자 대표</b><em>FEMALE</em></span></button>
+          <button type="button" class="avbtn" data-gender="m" aria-pressed="false"><span class="avmini" data-mini="m" aria-hidden="true"></span><span><b>남자 대표</b><em>MALE</em></span></button>
+        </div>
+      </div>
+      <div class="tp-block tp-buildings">
+        <div class="tp-lb">건물 <span>7곳 · BUILDINGS</span></div>
+        <div class="blist" id="townBList"></div>
+      </div>
+      <div class="tp-foot">
+        <div class="packline" id="packLine"><i aria-hidden="true"></i><span id="packLineTxt">📦 지침팩 미연결</span><button type="button" class="linkbtn" id="packLoadTown">불러오기</button><button type="button" class="linkbtn" id="packClearTown" hidden>지우기</button><input type="file" id="packFileTown" accept=".json,application/json" hidden></div>
+        <div class="tp-footrow"><a class="ghostlink" href="../index.html">← 2.5D 본사 오피스</a><button type="button" class="ghostlink" id="lockBtn">잠그기</button></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ---------- INTERIOR VIEW ---------- -->
+  <section id="interiorView" class="view view-int" aria-label="건물 실내" hidden>
+    <div class="stage int-stage" id="intStage">
+      <div class="canvas" id="intCanvas">
+        <img class="bg" id="intBg" src="assets/interior-hq.webp" width="1344" height="756" alt="" draggable="false">
+        <div class="pins" id="intPins"></div>
+        <div class="avback" id="intAv" aria-hidden="true"></div>
+      </div>
+      <div class="stage-hint"><span><b>번호 핀</b>을 눌러 살펴보기 · 왼쪽 단계를 눌러도 열립니다</span></div>
+      <button type="button" class="exitbtn" id="exitBtn"><span aria-hidden="true">←</span> 타운으로 나가기</button>
+      <div class="int-badge" id="intBadge"><b id="intBadgeNo">01</b><span id="intBadgeName">본사 대표실</span></div>
+    </div>
+    <aside class="glass int-panel" id="intPanel" aria-label="실내 메뉴">
+      <div class="ip-head">
+        <div class="ip-kicker"><b id="ipNo">01</b> · HANOK TOWN <span id="ipTag">HQ</span></div>
+        <h2 class="ip-title" id="ipName">본사 대표실</h2>
+        <p class="ip-welcome" id="ipWelcome"></p>
+      </div>
+      <div class="ip-steps" id="ipSteps"></div>
+      <div class="ip-foot">
+        <button type="button" class="btn coral" id="ipCallBtn">🎖️ 정예병 호출</button>
+        <div class="packline" id="packLine2"><i aria-hidden="true"></i><span id="packLineTxt2">📦 지침팩 미연결</span><button type="button" class="linkbtn" id="packLoadTown2">불러오기</button><button type="button" class="linkbtn" id="packClearTown2" hidden>지우기</button><input type="file" id="packFileTown2" accept=".json,application/json" hidden></div>
+        <div class="tp-footrow"><button type="button" class="ghostlink" id="ipBackBtn">← 타운으로</button><button type="button" class="ghostlink" id="lockBtn2">잠그기</button></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ---------- SHEET (pin detail / call) ---------- -->
+  <div id="sheetBack" class="sheet-back" hidden></div>
+  <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-head">
+      <div class="sheet-kick" id="sheetKick">STEP 01</div>
+      <h2 class="sheet-title" id="sheetTitle">—</h2>
+      <button type="button" class="sheet-x" id="sheetX" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-foot" id="sheetFoot"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="town.js"></script>
+</body>
+</html>
