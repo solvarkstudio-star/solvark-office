@@ -1117,6 +1117,7 @@ WIDGETS.edu_wall = {
 };
 
 /* ---- 9.3 크래노프리 전통공예관 ---- */
+var CRANOFREE_URL = 'https://cranofree.lovable.app';
 var CRAFT_CAT_DEF = [
   { id: 'k1', n: '자개 거울', c: '자개', st: '제작 중' },
   { id: 'k2', n: '한지 조명', c: '한지', st: '촬영 준비' },
@@ -1129,7 +1130,8 @@ function craftCat() { var c = lsJson('town_craft_catalog_v1', null); if (!Array.
 WIDGETS.craft_catalog = {
   html: function (b, p) {
     var list = craftCat();
-    var h = '<div class="kpi-row"><div class="kpi"><b>' + list.length + '</b><span>등록 작품</span></div><div class="kpi"><b>' + list.filter(function (x) { return x.st === '판매 중'; }).length + '</b><span>판매 중</span></div></div><div>';
+    var h = '<div class="inline" style="margin:0 0 12px"><a class="btn primary" id="crHome" href="' + CRANOFREE_URL + '" target="_blank" rel="noopener">🌐 크래노프리 홈페이지 열기</a></div>'
+      + '<div class="kpi-row"><div class="kpi"><b>' + list.length + '</b><span>등록 작품</span></div><div class="kpi"><b>' + list.filter(function (x) { return x.st === '판매 중'; }).length + '</b><span>판매 중</span></div></div><div>';
     list.forEach(function (x) {
       h += '<div class="rowitem"><span class="rn">' + esc(x.c.slice(0, 1)) + '</span><div class="rt"><b>' + esc(x.n) + '</b><div class="sub">' + esc(x.c) + ' · <span class="pill">' + esc(x.st) + '</span></div></div>'
         + '<div class="ra"><select class="sel" data-cst="' + esc(x.id) + '" aria-label="' + esc(x.n) + ' 상태" style="padding:4px 6px;font-size:11.5px;width:auto">'
@@ -1334,26 +1336,34 @@ WIDGETS.tarot = {
   }
 };
 
+var SAJU_REPORT_BASE = 'https://solvarkstudio-star.github.io/saju-report-web/';
+var SAJU_REPORT_DELUXE = SAJU_REPORT_BASE + 'deluxe.html';
+
 WIDGETS.saju_report = {
   html: function () {
     var url = lsGet('town_saju_report_url_v1', '');
-    return '<p class="hintline" style="margin:0 0 10px">사주 웹앱·유료 리포트 주소를 여기 걸어 두면 이 자리에서 바로 열려요. 지금은 <b>연동 자리</b>만 만들어 둔 상태예요.</p>'
+    if (!url) { url = SAJU_REPORT_DELUXE; lsSet('town_saju_report_url_v1', url); }
+    return '<p class="hintline" style="margin:0 0 10px">유료 리포트가 <b>기본 연결</b>돼 있어요. 아래 버튼으로 새 탭에서 바로 열거나, 다른 주소로 바꿔 저장할 수 있어요.</p>'
       + '<div class="field"><label for="srUrl">유료 리포트 주소 (URL)</label><input class="in" id="srUrl" type="url" inputmode="url" placeholder="https://…" value="' + esc(url) + '"></div>'
-      + '<div class="inline"><button type="button" class="btn primary" id="srSave">주소 저장</button><a class="btn' + (url ? '' : ' ghost') + '" id="srOpen" href="' + esc(url || '#') + '" target="_blank" rel="noopener">리포트 열기 ↗</a></div>'
+      + '<div class="inline"><button type="button" class="btn" id="srSave">주소 저장</button><a class="btn primary" id="srOpen" href="' + esc(url) + '" target="_blank" rel="noopener">유료 리포트 열기 ↗</a></div>'
+      + '<div class="inline" style="margin-top:8px"><a class="btn" id="srBasic" href="' + SAJU_REPORT_BASE + '" target="_blank" rel="noopener">기본 요약 리포트 열기 ↗</a></div>'
       + '<div class="sec-lb">리포트 구성 메모</div>'
-      + '<div class="resultbox"><div class="rk"><span>연동 준비</span></div><div class="rv">① 무료 한 줄 운세 → ② 유료 리포트(사주·신년운세·궁합) → ③ 결제 후 대화가 꼬리에 꼬리를 무는 구조. 확정된 가격과 결제 수단만 안내에 써요.</div></div>';
+      + '<div class="resultbox"><div class="rk"><span>연동 상태</span></div><div class="rv">① 무료 한 줄 운세 → ② 유료 리포트(사주·신년운세·궁합) → ③ 결제 후 대화가 꼬리에 꼬리를 무는 구조. 확정된 가격과 결제 수단만 안내에 써요.</div></div>';
   },
   bind: function () {
     $('srSave').addEventListener('click', function () {
-      var u = $('srUrl').value.trim();
-      if (u && !/^https?:\/\//i.test(u)) { toast('http:// 또는 https://로 시작하는 주소를 넣어 주세요'); return; }
+      var u = $('srUrl').value.trim() || SAJU_REPORT_DELUXE;
+      if (!/^https?:\/\//i.test(u)) { toast('http:// 또는 https://로 시작하는 주소를 넣어 주세요'); return; }
       lsSet('town_saju_report_url_v1', u);
-      var a = $('srOpen'); a.href = u || '#'; a.classList.toggle('ghost', !u);
-      toast(u ? '유료 리포트 주소를 저장했습니다' : '주소를 비웠습니다');
+      $('srUrl').value = u;
+      $('srOpen').href = u;
+      toast(u === SAJU_REPORT_DELUXE ? '기본 유료 리포트 주소로 저장했습니다' : '유료 리포트 주소를 저장했습니다');
     });
     $('srOpen').addEventListener('click', function (e) {
       var u = $('srUrl').value.trim();
-      if (!/^https?:\/\//i.test(u)) { e.preventDefault(); toast('먼저 리포트 주소를 저장해 주세요 — 아직 연동된 주소가 없어요'); }
+      if (!/^https?:\/\//i.test(u)) { e.preventDefault(); toast('http:// 또는 https://로 시작하는 주소를 넣어 주세요'); return; }
+      $('srOpen').href = u;
+      lsSet('town_saju_report_url_v1', u);
     });
   }
 };
