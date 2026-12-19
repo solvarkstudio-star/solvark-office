@@ -540,6 +540,23 @@ body.locked { overflow: hidden; }
   .grid3 { grid-template-columns: 1fr 1fr; }
 }
 
+
+/* 터치 기기: 탭 후 hover가 남아 선택된 것처럼 보이지 않게 */
+@media (hover: none) {
+  .step:not(.on):hover { border-color: rgba(255, 255, 255, .11); background: rgba(255, 255, 255, .045); }
+  .step:not(.on):hover .sn { background: rgba(255, 255, 255, .14); }
+  .ipin:not(.on):hover { border-color: rgba(255, 255, 255, .24); background: rgba(16, 19, 23, .86); transform: translate(-50%, -50%); }
+  .ipin:not(.on):hover .n { background: #fff; color: var(--ink); }
+  .blabel:not(.act):hover { border-color: rgba(255, 255, 255, .22); transform: translate(-50%, -50%); }
+  .door:hover { transform: translate(-50%, -50%); background: rgba(16, 19, 23, .8); border-color: rgba(255, 255, 255, .62); }
+  .hotbox:hover { background: transparent; box-shadow: none; }
+  .brow:not(.act):hover { background: transparent; border-color: transparent; }
+  .brow:not(.act):hover .bn { background: rgba(255, 255, 255, .10); color: #DDE4EC; }
+  .btn:hover { filter: none; }
+  .btn.coral:hover { background: var(--coral); }
+  .sheet-x:hover { border-color: var(--line); color: var(--ink-2); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .door::after, .ipin.attn::before, .av.walking .bob, .av.walking .leg-l, .av.walking .leg-r, .av.walking .arm-l, .av.walking .arm-r { animation: none !important; }
 }
