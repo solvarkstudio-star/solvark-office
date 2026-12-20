@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SOLVARK 솔브아크 — 흩어진 업무를 실행 구조로 연결하는 AI 업무 오피스</title>
-<meta name="description" content="9년 이커머스 현장 실무를 AI 실행 구조로 연결합니다. SOLVARK AI Office · Saju Report Web · Commerce Auto Uploader · RecallPass Lab. 솔브아크 서경옥 대표(Founder &amp; CEO).">
+<title>SOLVARK 솔브아크 — AI 업무 자동화 · 에이전트 오피스 개발</title>
+<meta name="description" content="9년 이커머스 현장 실무를 바탕으로 AI 업무 오피스, 커머스·채널 운영 자동화 S/W, 에듀테크 학습 플랫폼을 직접 기획·개발합니다. SOLVARK 솔브아크 서경옥 대표(Founder &amp; CEO).">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://solvarkstudio-star.github.io/solvark-office/intro/">
 <meta property="og:url" content="https://solvarkstudio-star.github.io/solvark-office/intro/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SOLVARK 솔브아크 — 흩어진 업무를 실행 구조로 연결하는 AI 업무 오피스">
-<meta property="og:description" content="9년 이커머스 현장 실무를 AI 실행 구조로 연결합니다. SOLVARK AI Office · Saju Report Web · Commerce Auto Uploader · RecallPass Lab. 서경옥 대표 · Founder &amp; CEO.">
+<meta property="og:title" content="SOLVARK 솔브아크 — AI 업무 자동화 · 에이전트 오피스 개발">
+<meta property="og:description" content="9년 이커머스 현장 실무를 바탕으로 AI 업무 오피스, 커머스·채널 운영 자동화 S/W, 에듀테크 학습 플랫폼을 직접 기획·개발합니다. 서경옥 대표 · Founder &amp; CEO.">
 <meta property="og:site_name" content="SOLVARK">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://solvarkstudio-star.github.io/solvark-office/intro/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SOLVARK 솔브아크 — 흩어진 업무를 실행 구조로 연결하는 AI 업무 오피스">
+<meta property="og:image:alt" content="SOLVARK 솔브아크 — AI 업무 자동화 · 에이전트 오피스 개발">
 <meta name="twitter:image" content="https://solvarkstudio-star.github.io/solvark-office/intro/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181B'/%3E%3Cpath d='M32 8C33 20 44 31 56 32C44 33 33 44 32 56C31 44 20 33 8 32C20 31 31 20 32 8Z' fill='%23FF5A4E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -206,6 +206,15 @@
   /* ── products ── */
   .prod-grid{margin-top:clamp(36px,4.6vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
     border:1px solid var(--line);border-radius:24px;overflow:hidden}
+  .prod-grid-3{grid-template-columns:repeat(3,1fr)}
+  .also{margin-top:20px;border:1px solid var(--line);border-radius:24px;background:var(--off);padding:clamp(20px,2.4vw,28px) clamp(22px,3vw,36px)}
+  .also-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .also-note{font-size:13px;font-weight:600;color:var(--muted)}
+  .also-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:14px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .also-list li{background:#fff;padding:16px 18px}
+  .also-list b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-0.02em}
+  .also-list span{display:block;font-size:13.5px;color:var(--body);line-height:1.65;margin-top:4px}
+  .also-list a{color:var(--ink);font-weight:700;border-bottom:1px solid var(--coral)}
   .prod{position:relative;background:#fff;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;min-height:310px;transition:background .3s}
   .prod:hover{background:#FCFCFD}
   .prod-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -263,7 +272,6 @@
   .partner-card .plink{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font-size:14.5px;font-weight:800;letter-spacing:-0.01em}
   .partner-card .plink svg{width:14px;height:14px;transition:transform .25s}
   .partner-card .plink:hover svg{transform:translate(3px,-3px)}
-  .partner-card.cranofree .pdeco{position:absolute;right:-4%;bottom:-10%;width:52%;height:74%;pointer-events:none;opacity:.85}
   .partner-card.next{border:1.5px dashed #C8C8CE;background:transparent;justify-content:center}
   .partner-card.next .pbadge{color:var(--ink-2);border-color:var(--line);background:#fff}
   .partner-card.next h3{font-size:clamp(22px,2.2vw,28px);margin-top:22px}
@@ -335,6 +343,7 @@
     .how-index{justify-content:flex-start}
     .prod-grid{grid-template-columns:1fr}
     .prod{min-height:0}
+    .also-list{grid-template-columns:1fr}
     .roles-grid{grid-template-columns:repeat(2,1fr)}
     .role:last-child{grid-column:1 / -1}
     .founder-grid{grid-template-columns:1fr;gap:28px}
@@ -449,9 +458,9 @@
   <section class="hero" aria-label="인트로">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow rv"><span class="dot" aria-hidden="true"></span><b>SOLVARK</b> · AI WORK OFFICE</div>
+        <div class="eyebrow rv"><span class="dot" aria-hidden="true"></span><b>SOLVARK</b> · AI 업무 자동화 · 에이전트 오피스</div>
         <h1 class="rv">흩어진 업무를<br><span class="accent">실행 구조</span>로 연결하는<br>AI 업무 오피스</h1>
-        <p class="lead rv">1인 기업·커머스의 카톡·메일·도매·주문 정보를 제자리에 두고, 대표의 말투와 마진, 응대 기준을 연결합니다. <strong>9년 현장에서 직접 돌린 업무 순서</strong>를 그대로 옮긴 SOLVARK AI 업무 오피스가 초안부터 실행까지 맡습니다.</p>
+        <p class="lead rv">1인 기업·커머스의 카톡·메일·도매·주문 정보를 제자리에 두고, 대표의 말투와 마진, 응대 기준을 연결합니다. <strong>9년 이커머스 현장에서 다져온 업무 순서</strong>를 그대로 옮긴 AI 업무 오피스와 커머스 자동화 S/W, 에듀테크 학습 플랫폼을 직접 기획·개발합니다.</p>
 
         <div class="hero-actions rv">
           <a class="btn btn-primary" href="mailto:solvark.studio@gmail.com?subject=%5BSOLVARK%5D%20%EB%8F%84%EC%9E%85%20%C2%B7%20%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20SOLVARK%20%EC%84%9C%EA%B2%BD%EC%98%A5%20%EB%8C%80%ED%91%9C%EB%8B%98.%0A%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%20%0A%ED%9A%8C%EC%82%AC%C2%B7%EC%86%8C%EC%86%8D%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A">
@@ -469,7 +478,7 @@
             <div class="mono" aria-hidden="true">서</div>
             <div>
               <b>서경옥 <em>Founder &amp; CEO</em></b>
-              <span>SOLVARK · 9년 이커머스 현장</span>
+              <span>SOLVARK · 이커머스 9년 · CS 5,000+</span>
               <span class="hm-role">동국대×씨엔티테크 투자심사역</span>
             </div>
           </div>
@@ -524,7 +533,7 @@
         <div class="metric rv">
           <div class="mnum">9<small>년+</small></div>
           <div class="label">이커머스 현장 경력</div>
-          <div class="sub">직접 사업을 이끌며 쌓은 실행력</div>
+          <div class="sub">이커머스 직접 운영으로 쌓은 현장 경험</div>
         </div>
         <div class="metric rv">
           <div class="mnum">5,000<small>+</small></div>
@@ -537,9 +546,9 @@
           <div class="sub">SOLVARK AI 오피스 아키텍처</div>
         </div>
         <div class="metric rv">
-          <div class="mnum">1<small>호</small></div>
-          <div class="label">실증 파트너 · 크래노프리</div>
-          <div class="sub">현장에 먼저 적용한 AI 자동화</div>
+          <div class="mnum">3<small>개</small></div>
+          <div class="label">직접 개발한 시스템 트랙</div>
+          <div class="sub">AI 업무 오피스 · 커머스 자동화 · 에듀테크</div>
         </div>
       </div>
     </div>
@@ -601,40 +610,50 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <span class="kicker rv">PRODUCTS</span>
-          <h2 class="sec-title rv" id="t-products">현장에서 돌아가는<br>네 개의 제품</h2>
+          <span class="kicker rv">WHAT WE BUILD</span>
+          <h2 class="sec-title rv" id="t-products">직접 기획하고<br>개발한 세 가지 시스템</h2>
         </div>
-        <p class="sec-desc rv">서로 다른 문제를 풀지만 만드는 방식은 같습니다. 업무 흐름과 현장 데이터를 구조화하고, AI가 실제로 실행하게 만듭니다.</p>
+        <p class="sec-desc rv">AI 업무 오피스, 그 위에서 돌아가는 커머스·채널 운영 자동화 S/W, 에듀테크 학습 플랫폼을 직접 만듭니다. 업무 흐름과 현장 데이터를 구조화하고, AI가 실제로 실행하게 개발합니다.</p>
       </div>
 
-      <div class="prod-grid">
+      <div class="prod-grid prod-grid-3">
         <article class="prod rv">
-          <div class="prod-top"><span class="prod-no">01</span><span class="prod-cat">AI OFFICE</span></div>
-          <h3>SOLVARK AI Office<span class="prod-sub">1인 기업 AI 업무 오피스</span></h3>
-          <p>상품 등록, 고객 응대, 콘텐츠 운영, 재고·정산 확인까지. 역할별 AI 에이전트가 매일 반복되는 실무를 나눠 맡고, 필요한 자동화 S/W는 직접 기획해 개발합니다.</p>
-          <div class="prod-tags"><span>실무 자동화</span><span>고객 응대</span><span>콘텐츠 운영</span><span>자동화 S/W</span></div>
+          <div class="prod-top"><span class="prod-no">01</span><span class="prod-cat">AI WORK OFFICE</span></div>
+          <h3>AI 업무 오피스 시스템<span class="prod-sub">SOLVARK AI Office · 에이전트 오피스</span></h3>
+          <p>상품 등록, 고객 응대, 콘텐츠 운영, 재고·정산 확인까지. 역할별 AI 에이전트가 매일 반복되는 실무를 나눠 맡고, 대표는 판단과 승인에 집중하도록 설계한 업무 오피스입니다.</p>
+          <div class="prod-tags"><span>AI 에이전트</span><span>업무 자동화</span><span>고객 응대</span></div>
         </article>
 
         <article class="prod rv">
-          <div class="prod-top"><span class="prod-no">02</span><span class="prod-cat">WEB REPORT</span></div>
-          <h3>Saju Report Web<span class="prod-sub">만세력 기반 프리미엄 웹 리포트</span></h3>
-          <p>만세력 기준의 사주 풀이를 프리미엄 웹 리포트로 완성하는 콘텐츠 제품입니다. 표지부터 본문, 부록까지 웹에서 바로 읽고 저장합니다.</p>
-          <div class="prod-tags"><span>만세력</span><span>웹 리포트</span><span>콘텐츠</span></div>
-        </article>
-
-        <article class="prod rv">
-          <div class="prod-top"><span class="prod-no">03</span><span class="prod-cat">COMMERCE AUTOMATION</span></div>
-          <h3>Commerce Auto Uploader<span class="prod-sub">도매·커머스 자동 업로드 솔루션</span></h3>
-          <p>도매·밴드의 상품 정보를 이미지 매칭과 마진 규칙에 맞춰 정리하고, 판매 채널에 일괄 업로드하는 데스크톱 솔루션입니다.</p>
+          <div class="prod-top"><span class="prod-no">02</span><span class="prod-cat">COMMERCE AUTOMATION</span></div>
+          <h3>커머스·채널 운영 자동화 S/W<span class="prod-sub">Commerce Auto Uploader</span></h3>
+          <p>도매·밴드의 상품 정보를 이미지 매칭과 마진 규칙에 맞춰 정리하고, 판매 채널에 일괄 업로드하는 데스크톱 솔루션입니다. 반복되는 상품 등록과 채널 운영을 프로그램으로 줄입니다.</p>
           <div class="prod-tags"><span>이미지 매칭</span><span>마진 계산</span><span>일괄 업로드</span></div>
         </article>
 
         <article class="prod is-rnd rv">
-          <div class="prod-top"><span class="prod-no">04</span><span class="prod-cat">EDUTECH R&amp;D</span></div>
-          <h3>RecallPass Lab<span class="prod-sub">에듀테크 R&amp;D</span></h3>
-          <p>솔브아크의 에듀테크 R&amp;D 트랙입니다. 학습 구조를 연구하고, 실제 학습 도구로 실험합니다.</p>
-          <div class="prod-tags"><span>에듀테크</span><span>R&amp;D</span></div>
+          <div class="prod-top"><span class="prod-no">03</span><span class="prod-cat">EDUTECH</span></div>
+          <h3>에듀테크 학습 플랫폼<span class="prod-sub">Recall-based Learning Platform</span></h3>
+          <p>기억 인출(Recall)을 기준으로 학습한 것을 다시 꺼내 보게 하는 에듀테크 학습 플랫폼입니다. 확신도 기반 오답 추출과 반복 회독으로 학습 진입장벽을 낮춥니다.</p>
+          <div class="prod-tags"><span>기억 인출</span><span>오답 추출</span><span>학습 진단</span></div>
         </article>
+      </div>
+
+      <div class="also rv" aria-label="그 외 직접 개발한 프로젝트">
+        <div class="also-head">
+          <span class="kicker">ALSO BUILT</span>
+          <span class="also-note">그 외에 직접 개발한 프로젝트</span>
+        </div>
+        <ul class="also-list">
+          <li>
+            <b>사주 리포트 웹</b>
+            <span>만세력 기준 사주 풀이를 단독 실행 HTML 리포트로 만든 웹 콘텐츠 프로젝트</span>
+          </li>
+          <li>
+            <b>크래노프리 온라인 스토어</b>
+            <span>전통공예 작품·공예 체험을 소개하는 브랜드 사이트 (<a href="https://cranofree.lovable.app" target="_blank" rel="noopener noreferrer">cranofree.lovable.app</a>)</span>
+          </li>
+        </ul>
       </div>
 
       <!-- roles inside AI Office -->
@@ -696,12 +715,13 @@
         </div>
       </div>
       <div class="rv">
-        <p class="f-quote" id="t-founder">9년 이커머스 현장에서 직접 사업을 이끌었습니다. 그 현장의 업무 순서와 판단 기준을 <em>AI 시스템</em>으로 옮기고 있습니다.</p>
+        <p class="f-quote" id="t-founder">9년 이커머스 현장에서 직접 사업을 이끌었습니다. 그 현장의 업무 순서와 판단 기준을 <em>AI 시스템</em>으로 옮기고 직접 개발합니다.</p>
         <ul class="cv" aria-label="주요 이력">
           <li>동국대×씨엔티테크 투자심사역</li>
-          <li>SOLVARK AI Office</li>
-          <li>RecallPass Lab</li>
-          <li>CRANOFREE</li>
+          <li>이커머스 9년 · CS 5,000+</li>
+          <li>AI 업무 오피스 개발</li>
+          <li>커머스 자동화 S/W 개발</li>
+          <li>에듀테크 학습 플랫폼 개발</li>
         </ul>
       </div>
     </div>
@@ -712,27 +732,21 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <span class="kicker rv">PARTNERS &amp; PILOT</span>
+          <span class="kicker rv">PILOT PARTNER</span>
           <h2 class="sec-title rv" id="t-partners">현장에서 먼저 실증하고,<br>확인된 것만 남깁니다</h2>
         </div>
-        <p class="sec-desc rv">실제로 함께 돌려 볼 파일럿 파트너를 모으고 있습니다. 첫 번째 파트너는 전통공예 커머스·체험 브랜드 크래노프리입니다.</p>
+        <p class="sec-desc rv">실제 업무에 AI 오피스와 자동화 S/W를 함께 써 볼 파일럿 파트너를 모시고 있습니다. 검증된 결과만 제품에 남깁니다.</p>
       </div>
 
       <div class="partner-grid">
-        <article class="partner-card cranofree rv">
+        <article class="partner-card rv">
           <div class="ptop">
-            <span class="pbadge">PARTNER 01</span>
-            <span class="pkind">실증 파트너</span>
+            <span class="pbadge">PILOT PROGRAM</span>
+            <span class="pkind">파일럿 안내</span>
           </div>
-          <h3>크래노프리 <small>CRANOFREE</small></h3>
-          <p>전통공예 커머스·체험 브랜드. 솔브아크 AI 자동화 1호 도입 파트너로, 전통공예를 온라인에서 만나고 체험할 수 있게 합니다.</p>
-          <div class="ptags"><span>전통공예 커머스</span><span>공예 체험</span><span>AI 자동화 1호</span></div>
-          <a class="plink" href="https://cranofree.lovable.app" target="_blank" rel="noopener noreferrer">cranofree.lovable.app <svg aria-hidden="true"><use href="#i-diag"/></svg></a>
-          <svg class="pdeco" viewBox="0 0 320 240" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M20 240 C 120 236 214 180 320 10" fill="none" stroke="#FF5A4E" stroke-width="1.4" opacity=".4"/>
-            <path d="M74 240 C 156 232 238 172 320 46" fill="none" stroke="#FF5A4E" stroke-width="1.1" opacity=".26"/>
-            <path d="M134 240 C 200 226 258 172 320 92" fill="none" stroke="#18181B" stroke-width=".9" opacity=".14"/>
-          </svg>
+          <h3>파일럿 프로그램 <small>AI OFFICE · AUTOMATION · EDUTECH</small></h3>
+          <p>실제 업무 내용을 한 줄 적어 보내 주시면, 업무 흐름에 맞는 AI 오피스 구성을 함께 잡고 직접 개발한 자동화 S/W로 반복 업무를 줄여 드립니다.</p>
+          <div class="ptags"><span>AI 업무 오피스</span><span>커머스 자동화</span><span>에듀테크 베타</span></div>
         </article>
 
         <article class="partner-card next rv">
@@ -741,7 +755,7 @@
             <span class="pkind">자리 준비 중</span>
           </div>
           <h3>다음 파트너 자리</h3>
-          <p>AI 오피스를 실제 업무에 먼저 써 볼 소상공인·1인 기업, 에듀테크 베타에 함께할 파트너를 기다립니다. 제휴사와 프로젝트는 이 자리에 하나씩 추가됩니다.</p>
+          <p>AI 오피스를 실제 업무에 먼저 써 볼 소상공인·1인 기업, 커머스 자동화가 필요한 운영자, 에듀테크 학습 플랫폼 베타에 함께할 파트너를 기다립니다. 제휴사와 프로젝트는 이 자리에 하나씩 추가됩니다.</p>
           <a class="plink" href="mailto:solvark.studio@gmail.com?subject=%5BSOLVARK%5D%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EB%AC%B8%EC%9D%98&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20SOLVARK%20%EC%84%9C%EA%B2%BD%EC%98%A5%20%EB%8C%80%ED%91%9C%EB%8B%98.%0A%0A%ED%95%A8%EA%BB%98%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%82%B4%EC%9A%A9%3A%20%0A%ED%9A%8C%EC%82%AC%C2%B7%EC%86%8C%EC%86%8D%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A">파트너 문의하기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
       </div>
@@ -763,7 +777,7 @@
       <div class="faq-list rv">
         <details name="faq" open>
           <summary><span class="q">Q1</span>솔브아크는 어떤 회사인가요?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-a">솔브아크(SOLVARK)는 9년 이커머스 현장 실무를 바탕으로, 1인 기업·소상공인의 흩어진 업무를 AI가 실행할 수 있는 구조로 바꾸는 AI 스튜디오입니다. 서경옥 대표(Founder &amp; CEO)가 직접 설계하고 운영합니다.</div>
+          <div class="faq-a">솔브아크(SOLVARK)는 9년 이커머스 현장 실무를 바탕으로 AI 업무 자동화와 에이전트 오피스를 직접 기획·개발하는 AI 스튜디오입니다. 서경옥 대표(Founder &amp; CEO)가 직접 설계하고 개발을 이끕니다.</div>
         </details>
         <details name="faq">
           <summary><span class="q">Q2</span>SOLVARK AI Office는 무엇을 하나요?<span class="plus" aria-hidden="true"></span></summary>
@@ -774,7 +788,11 @@
           <div class="faq-a">질문에 답하는 데서 멈추지 않습니다. 일의 순서(Workflow), 정보가 있어야 할 자리(Data), 대표가 판단하던 기준(Context)을 먼저 연결한 뒤, AI가 초안을 만들고 다음 단계까지 실행(Execution)하도록 설계합니다.</div>
         </details>
         <details name="faq">
-          <summary><span class="q">Q4</span>파일럿 테스트나 제휴는 어떻게 문의하나요?<span class="plus" aria-hidden="true"></span></summary>
+          <summary><span class="q">Q4</span>지금까지 무엇을 개발했나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a">① AI 업무 오피스(SOLVARK AI Office), ② 커머스·채널 운영 자동화 S/W(Commerce Auto Uploader), ③ 에듀테크 학습 플랫폼을 직접 기획하고 개발했습니다. 그 외에 사주 리포트 웹과 전통공예 온라인 스토어 크래노프리 사이트도 직접 개발했습니다.</div>
+        </details>
+        <details name="faq">
+          <summary><span class="q">Q5</span>파일럿 테스트나 제휴는 어떻게 문의하나요?<span class="plus" aria-hidden="true"></span></summary>
           <div class="faq-a"><a href="mailto:solvark.studio@gmail.com">solvark.studio@gmail.com</a> 으로 회사·업무 내용과 원하는 협업 형태를 한 줄 적어 보내 주세요. 확인하는 대로 답장 드립니다.</div>
         </details>
       </div>
