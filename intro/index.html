@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SOLVARK 솔브아크 — AI 업무 자동화 · 에이전트 오피스 개발</title>
-<meta name="description" content="9년 이커머스 현장 실무를 바탕으로 AI 업무 오피스, 커머스·채널 운영 자동화 S/W, 에듀테크 학습 플랫폼을 직접 기획·개발합니다. SOLVARK 솔브아크 서경옥 대표(Founder &amp; CEO).">
+<meta name="description" content="9년 이커머스 현장 실무와 누적 CS 10,000+ 응대 경험을 바탕으로 AI 업무 오피스, 커머스·채널 운영 자동화 S/W, 에듀테크 학습 플랫폼을 직접 기획·개발합니다. SOLVARK 솔브아크 서경옥 대표(Founder &amp; CEO).">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://solvarkstudio-star.github.io/solvark-office/intro/">
 <meta property="og:url" content="https://solvarkstudio-star.github.io/solvark-office/intro/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SOLVARK 솔브아크 — AI 업무 자동화 · 에이전트 오피스 개발">
-<meta property="og:description" content="9년 이커머스 현장 실무를 바탕으로 AI 업무 오피스, 커머스·채널 운영 자동화 S/W, 에듀테크 학습 플랫폼을 직접 기획·개발합니다. 서경옥 대표 · Founder &amp; CEO.">
+<meta property="og:description" content="9년 이커머스 현장 실무와 누적 CS 10,000+ 응대 경험을 바탕으로 AI 업무 오피스, 커머스·채널 운영 자동화 S/W, 에듀테크 학습 플랫폼을 직접 기획·개발합니다. 서경옥 대표 · Founder &amp; CEO.">
 <meta property="og:site_name" content="SOLVARK">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -207,14 +207,6 @@
   .prod-grid{margin-top:clamp(36px,4.6vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
     border:1px solid var(--line);border-radius:24px;overflow:hidden}
   .prod-grid-3{grid-template-columns:repeat(3,1fr)}
-  .also{margin-top:20px;border:1px solid var(--line);border-radius:24px;background:var(--off);padding:clamp(20px,2.4vw,28px) clamp(22px,3vw,36px)}
-  .also-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
-  .also-note{font-size:13px;font-weight:600;color:var(--muted)}
-  .also-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:14px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .also-list li{background:#fff;padding:16px 18px}
-  .also-list b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-0.02em}
-  .also-list span{display:block;font-size:13.5px;color:var(--body);line-height:1.65;margin-top:4px}
-  .also-list a{color:var(--ink);font-weight:700;border-bottom:1px solid var(--coral)}
   .prod{position:relative;background:#fff;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;min-height:310px;transition:background .3s}
   .prod:hover{background:#FCFCFD}
   .prod-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -322,6 +314,43 @@
   .site-footer .to-top{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#D4D4D8}
   .site-footer .to-top:hover{color:#fff}
 
+  /* ── inquiry modal ── */
+  body.modal-open{overflow:hidden}
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+  .modal[hidden]{display:none}
+  .modal.is-open{opacity:1;visibility:visible}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(24,24,27,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .modal-card{position:relative;width:min(100%,530px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:24px;padding:30px clamp(22px,3vw,34px) 26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.5);transform:translateY(14px);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .modal.is-open .modal-card{transform:none}
+  .modal-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink-2);transition:border-color .2s,color .2s}
+  .modal-close:hover{border-color:var(--ink);color:var(--ink)}
+  .modal-close svg{width:14px;height:14px}
+  .modal-card h3{font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.04em;line-height:1.3;margin-top:12px}
+  .modal-desc{font-size:14.5px;color:var(--body);line-height:1.7;margin-top:8px}
+  .inq-form{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+  .inq-field{display:flex;flex-direction:column;gap:6px}
+  .inq-field label{font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2)}
+  .inq-field label em{font-style:normal;color:var(--coral);margin-left:2px}
+  .inq-field input,.inq-field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #D4D4D8;border-radius:12px;padding:12px 14px;line-height:1.5;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+  .inq-field textarea{min-height:112px;resize:vertical}
+  .inq-field input:focus,.inq-field textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(24,24,27,.08)}
+  .inq-field input::placeholder,.inq-field textarea::placeholder{color:var(--faint)}
+  .inq-honey{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+  .inq-submit{width:100%;margin-top:4px}
+  .inq-submit[disabled]{opacity:.6;cursor:default;transform:none}
+  .inq-status{display:none;margin-top:14px;border-radius:14px;padding:12px 14px;font-size:13.5px;font-weight:700;line-height:1.6}
+  .inq-status.show{display:block}
+  .inq-status.ok{background:#F0FDF4;border:1px solid #BBF7D0;color:#166534}
+  .inq-status.err{background:var(--coral-tint);border:1px solid rgba(255,90,78,.4);color:var(--coral-dark)}
+  .inq-fallback{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.55}
+  .inq-fallback > span{flex:1 1 180px}
+  .inq-fallback strong{color:var(--ink);font-weight:800;word-break:break-all}
+  .inq-copy{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px solid #D4D4D8;border-radius:100px;font-size:12.5px;font-weight:800;color:var(--ink);background:#fff;white-space:nowrap;transition:border-color .2s}
+  .inq-copy:hover{border-color:var(--ink)}
+  .inq-copy svg{width:13px;height:13px}
+  .inq-copy-note{display:block;height:18px;margin-top:8px;text-align:right;font-size:12px;font-weight:700;color:var(--coral-dark);opacity:0;transition:opacity .2s}
+  .inq-copy-note.show{opacity:1}
+
   /* reveal */
   .has-js .rv{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
   .has-js .rv.on{opacity:1;transform:none}
@@ -343,7 +372,6 @@
     .how-index{justify-content:flex-start}
     .prod-grid{grid-template-columns:1fr}
     .prod{min-height:0}
-    .also-list{grid-template-columns:1fr}
     .roles-grid{grid-template-columns:repeat(2,1fr)}
     .role:last-child{grid-column:1 / -1}
     .founder-grid{grid-template-columns:1fr;gap:28px}
@@ -387,6 +415,9 @@
     .faq-a{padding:0 4px 24px 38px}
     .partner-card{padding:24px 22px}
     .contact-cta .btn{width:100%}
+    .metric .mnum{font-size:clamp(33px,9.4vw,42px)}
+    .modal{padding:12px}
+    .modal-card{padding:24px 20px 22px;border-radius:20px}
   }
   @media (max-width:380px){
     .pipe-state{display:none}
@@ -435,7 +466,7 @@
         <svg aria-hidden="true"><use href="#i-card"/></svg>
         <span>연락처 저장</span>
       </a>
-      <a class="btn btn-primary btn-sm" href="#contact">
+      <a class="btn btn-primary btn-sm" href="#contact" data-inquiry data-topic="도입 문의">
         <span>도입 문의</span>
         <svg aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
@@ -448,7 +479,7 @@
     <a href="#partners">파트너 <span>→</span></a>
     <a href="#faq">FAQ <span>→</span></a>
     <a href="solvark.vcf" download="SOLVARK_서경옥.vcf">연락처 저장 (.vcf) <span>↓</span></a>
-    <a href="#contact">도입 문의 <span>→</span></a>
+    <a href="#contact" data-inquiry data-topic="도입 문의">도입 문의 <span>→</span></a>
   </nav>
 </header>
 
@@ -463,7 +494,7 @@
         <p class="lead rv">1인 기업·커머스의 카톡·메일·도매·주문 정보를 제자리에 두고, 대표의 말투와 마진, 응대 기준을 연결합니다. <strong>9년 이커머스 현장에서 다져온 업무 순서</strong>를 그대로 옮긴 AI 업무 오피스와 커머스 자동화 S/W, 에듀테크 학습 플랫폼을 직접 기획·개발합니다.</p>
 
         <div class="hero-actions rv">
-          <a class="btn btn-primary" href="mailto:solvark.studio@gmail.com?subject=%5BSOLVARK%5D%20%EB%8F%84%EC%9E%85%20%C2%B7%20%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20SOLVARK%20%EC%84%9C%EA%B2%BD%EC%98%A5%20%EB%8C%80%ED%91%9C%EB%8B%98.%0A%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%20%0A%ED%9A%8C%EC%82%AC%C2%B7%EC%86%8C%EC%86%8D%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A">
+          <a class="btn btn-primary" href="mailto:solvark.studio@gmail.com?subject=%5BSOLVARK%5D%20%EB%8F%84%EC%9E%85%20%C2%B7%20%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20SOLVARK%20%EC%84%9C%EA%B2%BD%EC%98%A5%20%EB%8C%80%ED%91%9C%EB%8B%98.%0A%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%20%0A%ED%9A%8C%EC%82%AC%C2%B7%EC%86%8C%EC%86%8D%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A" data-inquiry data-topic="도입 문의">
             도입 문의하기
             <svg aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
@@ -478,7 +509,7 @@
             <div class="mono" aria-hidden="true">서</div>
             <div>
               <b>서경옥 <em>Founder &amp; CEO</em></b>
-              <span>SOLVARK · 이커머스 9년 · CS 5,000+</span>
+              <span>SOLVARK · 이커머스 9년 · CS 10,000+</span>
               <span class="hm-role">동국대×씨엔티테크 투자심사역</span>
             </div>
           </div>
@@ -536,7 +567,7 @@
           <div class="sub">이커머스 직접 운영으로 쌓은 현장 경험</div>
         </div>
         <div class="metric rv">
-          <div class="mnum">5,000<small>+</small></div>
+          <div class="mnum">10,000<small>+</small></div>
           <div class="label">누적 고객 · CS 실전 데이터</div>
           <div class="sub">실제 응대·운영에서 나온 기준</div>
         </div>
@@ -620,8 +651,8 @@
         <article class="prod rv">
           <div class="prod-top"><span class="prod-no">01</span><span class="prod-cat">AI WORK OFFICE</span></div>
           <h3>AI 업무 오피스 시스템<span class="prod-sub">SOLVARK AI Office · 에이전트 오피스</span></h3>
-          <p>상품 등록, 고객 응대, 콘텐츠 운영, 재고·정산 확인까지. 역할별 AI 에이전트가 매일 반복되는 실무를 나눠 맡고, 대표는 판단과 승인에 집중하도록 설계한 업무 오피스입니다.</p>
-          <div class="prod-tags"><span>AI 에이전트</span><span>업무 자동화</span><span>고객 응대</span></div>
+          <p>상품 등록, 콘텐츠 운영, 재고·정산 확인, 카카오 플러스친구 자동응답 · CS 응대 초안 및 알림 정리까지. 역할별 AI 에이전트가 매일 반복되는 실무를 나눠 맡고, 대표는 판단과 승인에 집중하도록 설계한 업무 오피스입니다.</p>
+          <div class="prod-tags"><span>AI 에이전트</span><span>업무 자동화</span><span>플친 자동응답</span><span>CS 응대 초안</span></div>
         </article>
 
         <article class="prod rv">
@@ -637,23 +668,6 @@
           <p>기억 인출(Recall)을 기준으로 학습한 것을 다시 꺼내 보게 하는 에듀테크 학습 플랫폼입니다. 확신도 기반 오답 추출과 반복 회독으로 학습 진입장벽을 낮춥니다.</p>
           <div class="prod-tags"><span>기억 인출</span><span>오답 추출</span><span>학습 진단</span></div>
         </article>
-      </div>
-
-      <div class="also rv" aria-label="그 외 직접 개발한 프로젝트">
-        <div class="also-head">
-          <span class="kicker">ALSO BUILT</span>
-          <span class="also-note">그 외에 직접 개발한 프로젝트</span>
-        </div>
-        <ul class="also-list">
-          <li>
-            <b>사주 리포트 웹</b>
-            <span>만세력 기준 사주 풀이를 단독 실행 HTML 리포트로 만든 웹 콘텐츠 프로젝트</span>
-          </li>
-          <li>
-            <b>크래노프리 온라인 스토어</b>
-            <span>전통공예 작품·공예 체험을 소개하는 브랜드 사이트 (<a href="https://cranofree.lovable.app" target="_blank" rel="noopener noreferrer">cranofree.lovable.app</a>)</span>
-          </li>
-        </ul>
       </div>
 
       <!-- roles inside AI Office -->
@@ -676,7 +690,7 @@
             <span class="ricon" aria-hidden="true"><svg><use href="#i-chat"/></svg></span>
             <span class="rno">02</span>
             <b>고객 응대 (CS)</b>
-            <span>쏟아지는 문의를 분류하고, 답변 초안을 준비합니다.</span>
+            <span>카카오 플러스친구 자동응답과 문의 분류, CS 응대 초안·알림 정리를 맡습니다.</span>
           </div>
           <div class="role">
             <span class="ricon" aria-hidden="true"><svg><use href="#i-pen"/></svg></span>
@@ -718,7 +732,9 @@
         <p class="f-quote" id="t-founder">9년 이커머스 현장에서 직접 사업을 이끌었습니다. 그 현장의 업무 순서와 판단 기준을 <em>AI 시스템</em>으로 옮기고 직접 개발합니다.</p>
         <ul class="cv" aria-label="주요 이력">
           <li>동국대×씨엔티테크 투자심사역</li>
-          <li>이커머스 9년 · CS 5,000+</li>
+          <li>공예협회 자문위원</li>
+          <li>CRANOFREE</li>
+          <li>이커머스 9년 · CS 10,000+</li>
           <li>AI 업무 오피스 개발</li>
           <li>커머스 자동화 S/W 개발</li>
           <li>에듀테크 학습 플랫폼 개발</li>
@@ -756,7 +772,7 @@
           </div>
           <h3>다음 파트너 자리</h3>
           <p>AI 오피스를 실제 업무에 먼저 써 볼 소상공인·1인 기업, 커머스 자동화가 필요한 운영자, 에듀테크 학습 플랫폼 베타에 함께할 파트너를 기다립니다. 제휴사와 프로젝트는 이 자리에 하나씩 추가됩니다.</p>
-          <a class="plink" href="mailto:solvark.studio@gmail.com?subject=%5BSOLVARK%5D%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EB%AC%B8%EC%9D%98&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20SOLVARK%20%EC%84%9C%EA%B2%BD%EC%98%A5%20%EB%8C%80%ED%91%9C%EB%8B%98.%0A%0A%ED%95%A8%EA%BB%98%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%82%B4%EC%9A%A9%3A%20%0A%ED%9A%8C%EC%82%AC%C2%B7%EC%86%8C%EC%86%8D%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A">파트너 문의하기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="plink" href="mailto:solvark.studio@gmail.com?subject=%5BSOLVARK%5D%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EB%AC%B8%EC%9D%98&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20SOLVARK%20%EC%84%9C%EA%B2%BD%EC%98%A5%20%EB%8C%80%ED%91%9C%EB%8B%98.%0A%0A%ED%95%A8%EA%BB%98%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%82%B4%EC%9A%A9%3A%20%0A%ED%9A%8C%EC%82%AC%C2%B7%EC%86%8C%EC%86%8D%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A" data-inquiry data-topic="파트너 문의">파트너 문의하기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
       </div>
 
@@ -781,7 +797,7 @@
         </details>
         <details name="faq">
           <summary><span class="q">Q2</span>SOLVARK AI Office는 무엇을 하나요?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-a">상품 등록, 고객 응대(CS), 콘텐츠 운영, 재고·정산 확인처럼 매일 반복되는 실무를 역할별 AI 에이전트가 나눠 맡습니다. 이미지 매칭·상품 등록·데이터 수집 같은 자동화 S/W는 직접 기획하고 개발합니다. 1인 기업·소상공인이 혼자서도 팀 단위의 속도를 낼 수 있도록 설계했습니다.</div>
+          <div class="faq-a">상품 등록, 콘텐츠 운영, 재고·정산 확인, 카카오 플러스친구 자동응답 · CS 응대 초안 및 알림 정리처럼 매일 반복되는 실무를 역할별 AI 에이전트가 나눠 맡습니다. 이미지 매칭·상품 등록·데이터 수집 같은 자동화 S/W는 직접 기획하고 개발합니다. 1인 기업·소상공인이 혼자서도 팀 단위의 속도를 낼 수 있도록 설계했습니다.</div>
         </details>
         <details name="faq">
           <summary><span class="q">Q3</span>다른 AI 챗봇과 무엇이 다른가요?<span class="plus" aria-hidden="true"></span></summary>
@@ -789,11 +805,11 @@
         </details>
         <details name="faq">
           <summary><span class="q">Q4</span>지금까지 무엇을 개발했나요?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-a">① AI 업무 오피스(SOLVARK AI Office), ② 커머스·채널 운영 자동화 S/W(Commerce Auto Uploader), ③ 에듀테크 학습 플랫폼을 직접 기획하고 개발했습니다. 그 외에 사주 리포트 웹과 전통공예 온라인 스토어 크래노프리 사이트도 직접 개발했습니다.</div>
+          <div class="faq-a">① AI 업무 오피스(SOLVARK AI Office), ② 커머스·채널 운영 자동화 S/W(Commerce Auto Uploader), ③ 에듀테크 학습 플랫폼을 직접 기획하고 개발했습니다.</div>
         </details>
         <details name="faq">
           <summary><span class="q">Q5</span>파일럿 테스트나 제휴는 어떻게 문의하나요?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq-a"><a href="mailto:solvark.studio@gmail.com">solvark.studio@gmail.com</a> 으로 회사·업무 내용과 원하는 협업 형태를 한 줄 적어 보내 주세요. 확인하는 대로 답장 드립니다.</div>
+          <div class="faq-a"><a href="mailto:solvark.studio@gmail.com" data-inquiry data-topic="도입 문의">solvark.studio@gmail.com</a> 으로 회사·업무 내용과 원하는 협업 형태를 한 줄 적어 보내 주세요. 확인하는 대로 답장 드립니다.</div>
         </details>
       </div>
     </div>
@@ -808,7 +824,7 @@
       <a class="mail-echo rv" href="mailto:solvark.studio@gmail.com">solvark.studio@gmail.com</a>
 
       <div class="contact-cta rv">
-        <a class="btn btn-light" href="mailto:solvark.studio@gmail.com?subject=%5BSOLVARK%5D%20%EB%8F%84%EC%9E%85%20%C2%B7%20%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20SOLVARK%20%EC%84%9C%EA%B2%BD%EC%98%A5%20%EB%8C%80%ED%91%9C%EB%8B%98.%0A%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%20%0A%ED%9A%8C%EC%82%AC%C2%B7%EC%86%8C%EC%86%8D%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A">
+        <a class="btn btn-light" href="mailto:solvark.studio@gmail.com?subject=%5BSOLVARK%5D%20%EB%8F%84%EC%9E%85%20%C2%B7%20%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20SOLVARK%20%EC%84%9C%EA%B2%BD%EC%98%A5%20%EB%8C%80%ED%91%9C%EB%8B%98.%0A%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%20%0A%ED%9A%8C%EC%82%AC%C2%B7%EC%86%8C%EC%86%8D%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A" data-inquiry data-topic="도입 문의">
           <svg aria-hidden="true"><use href="#i-mail"/></svg>
           빠른 문의 보내기
         </a>
@@ -836,6 +852,47 @@
   </section>
 
 </main>
+
+<!-- ═══ INQUIRY MODAL ═══ -->
+<div class="modal" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle" aria-describedby="inquiryDesc" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-card" role="document">
+    <button class="modal-close" type="button" aria-label="문의 창 닫기" data-modal-close>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <span class="kicker">INQUIRY</span>
+    <h3 id="inquiryTitle">도입 문의</h3>
+    <p class="modal-desc" id="inquiryDesc">성함/소속과 연락처, 문의 내용을 남겨 주시면 확인하는 대로 답장 드립니다.</p>
+    <form class="inq-form" id="inquiryForm" novalidate>
+      <div class="inq-field">
+        <label for="inqName">성함 / 소속 <em aria-hidden="true">*</em></label>
+        <input id="inqName" name="name" type="text" autocomplete="name" placeholder="예) 홍길동 · OO커머스" required maxlength="80">
+      </div>
+      <div class="inq-field">
+        <label for="inqContact">연락처 (이메일 또는 전화번호) <em aria-hidden="true">*</em></label>
+        <input id="inqContact" name="contact" type="text" autocomplete="email" inputmode="email" placeholder="예) 이메일 또는 전화번호" required maxlength="120">
+      </div>
+      <div class="inq-field">
+        <label for="inqMessage">문의 내용 <em aria-hidden="true">*</em></label>
+        <textarea id="inqMessage" name="message" rows="4" placeholder="자동화하고 싶은 업무나 궁금한 점을 적어 주세요." required maxlength="2000"></textarea>
+      </div>
+      <input class="inq-honey" id="inqHoney" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-primary inq-submit" type="submit" id="inqSubmit">
+        <span id="inqSubmitLabel">문의 보내기</span>
+        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+    </form>
+    <div class="inq-status" id="inqStatus" role="status" aria-live="polite"></div>
+    <div class="inq-fallback">
+      <span>전송이 안 되면 이메일로 보내 주세요.<br><strong>solvark.studio@gmail.com</strong></span>
+      <button class="inq-copy" type="button" id="inqCopy">
+        <svg aria-hidden="true"><use href="#i-copy"/></svg>
+        <span>이메일 복사</span>
+      </button>
+    </div>
+    <span class="inq-copy-note" id="inqCopyNote" role="status" aria-live="polite">이메일 주소가 복사되었습니다</span>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -866,7 +923,23 @@
     });
   });
 
-  // copy email
+  // copy email (shared helper — works on https and in-app browsers)
+  var copyEmail = function(email, done){
+    var fallback = function(){
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+      done();
+    };
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(email).then(done, fallback);
+    } else { fallback(); }
+  };
+
+  // copy email (contact section)
   var copyBtn = document.getElementById('copyBtn');
   var note = document.getElementById('copyNote');
   if(copyBtn && note){
@@ -876,20 +949,140 @@
       window.__copyT = setTimeout(function(){ note.classList.remove('show'); }, 2400);
     };
     copyBtn.addEventListener('click', function(){
-      var email = 'solvark.studio@gmail.com';
-      var fallback = function(){
-        var ta = document.createElement('textarea');
-        ta.value = email; ta.setAttribute('readonly','');
-        ta.style.position = 'fixed'; ta.style.top = '-1000px';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch(e){}
-        document.body.removeChild(ta);
-        showNote();
-      };
-      if(navigator.clipboard && window.isSecureContext){
-        navigator.clipboard.writeText(email).then(showNote, fallback);
-      } else { fallback(); }
+      copyEmail('solvark.studio@gmail.com', showNote);
     });
+  }
+
+  // inquiry modal — in-page form (FormSubmit AJAX) with email-copy fallback
+  var modal = document.getElementById('inquiryModal');
+  if(modal){
+    var EMAIL = 'solvark.studio@gmail.com';
+    var ENDPOINT = 'https://formsubmit.co/ajax/solvark.studio@gmail.com';
+    var form = document.getElementById('inquiryForm');
+    var statusBox = document.getElementById('inqStatus');
+    var submitBtn = document.getElementById('inqSubmit');
+    var submitLabel = document.getElementById('inqSubmitLabel');
+    var titleEl = document.getElementById('inquiryTitle');
+    var descEl = document.getElementById('inquiryDesc');
+    var nameEl = document.getElementById('inqName');
+    var contactEl = document.getElementById('inqContact');
+    var messageEl = document.getElementById('inqMessage');
+    var honeyEl = document.getElementById('inqHoney');
+    var inqCopyNote = document.getElementById('inqCopyNote');
+    var inqCopyBtn = document.getElementById('inqCopy');
+    var lastFocus = null;
+    var currentTopic = '도입 문의';
+    var hideTimer = null;
+    var descDefault = '성함/소속과 연락처, 문의 내용을 남겨 주시면 확인하는 대로 답장 드립니다.';
+    var descPartner = '파트너십·파일럿 제안 내용을 남겨 주시면 확인하는 대로 답장 드립니다.';
+
+    var setStatus = function(type, msg){
+      statusBox.className = 'inq-status show ' + type;
+      statusBox.textContent = msg;
+    };
+    var clearStatus = function(){
+      statusBox.className = 'inq-status';
+      statusBox.textContent = '';
+    };
+    var openModal = function(topic, opener){
+      if(hideTimer){ clearTimeout(hideTimer); hideTimer = null; }
+      currentTopic = topic || '도입 문의';
+      var isPartner = currentTopic.indexOf('파트너') !== -1;
+      titleEl.textContent = currentTopic;
+      descEl.textContent = isPartner ? descPartner : descDefault;
+      lastFocus = opener || document.activeElement;
+      clearStatus();
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      requestAnimationFrame(function(){ modal.classList.add('is-open'); });
+      window.setTimeout(function(){ nameEl.focus(); }, 90);
+    };
+    var closeModal = function(){
+      modal.classList.remove('is-open');
+      document.body.classList.remove('modal-open');
+      hideTimer = window.setTimeout(function(){ modal.hidden = true; hideTimer = null; }, 250);
+      if(lastFocus && typeof lastFocus.focus === 'function'){ lastFocus.focus(); }
+    };
+
+    document.querySelectorAll('[data-inquiry]').forEach(function(trigger){
+      trigger.addEventListener('click', function(e){
+        e.preventDefault();
+        openModal(trigger.getAttribute('data-topic') || '도입 문의', trigger);
+      });
+    });
+    modal.addEventListener('click', function(e){
+      if(e.target.closest('[data-modal-close]')) closeModal();
+    });
+    document.addEventListener('keydown', function(e){
+      if(modal.hidden) return;
+      if(e.key === 'Escape'){ closeModal(); return; }
+      if(e.key === 'Tab'){
+        var f = modal.querySelectorAll('button:not([disabled]), input:not(.inq-honey), textarea');
+        if(!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+
+    if(inqCopyBtn){
+      inqCopyBtn.addEventListener('click', function(){
+        copyEmail(EMAIL, function(){
+          inqCopyNote.classList.add('show');
+          clearTimeout(window.__inqCopyT);
+          window.__inqCopyT = setTimeout(function(){ inqCopyNote.classList.remove('show'); }, 2200);
+        });
+      });
+    }
+
+    if(form){
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        clearStatus();
+        var name = nameEl.value.trim();
+        var contact = contactEl.value.trim();
+        var message = messageEl.value.trim();
+        if(!name){ setStatus('err', '성함/소속을 입력해 주세요.'); nameEl.focus(); return; }
+        if(!contact){ setStatus('err', '연락처(이메일 또는 전화번호)를 입력해 주세요.'); contactEl.focus(); return; }
+        if(!message){ setStatus('err', '문의 내용을 입력해 주세요.'); messageEl.focus(); return; }
+        if(honeyEl && honeyEl.value){ setStatus('ok', '문의가 접수되었습니다. 확인하는 대로 답장 드립니다.'); return; }
+
+        submitBtn.disabled = true;
+        submitLabel.textContent = '보내는 중…';
+        var payload = {
+          name: name,
+          contact: contact,
+          message: message,
+          topic: currentTopic,
+          _subject: '[SOLVARK] ' + currentTopic + ' — ' + name,
+          _template: 'table',
+          _captcha: 'false'
+        };
+        if(contact.indexOf('@') !== -1) payload._replyto = contact;
+
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function(res){
+          return res.text().then(function(text){
+            var data = {};
+            try { data = text ? JSON.parse(text) : {}; } catch(err){ data = {}; }
+            if(!res.ok) throw new Error((data && data.message) || ('HTTP ' + res.status));
+            if(data && (data.success === false || data.success === 'false')) throw new Error(data.message || '전송 실패');
+            return data;
+          });
+        }).then(function(){
+          form.reset();
+          setStatus('ok', '문의가 접수되었습니다. 확인하는 대로 답장 드립니다.');
+        }).catch(function(){
+          setStatus('err', '전송에 실패했습니다. 잠시 후 다시 시도하시거나, 아래 이메일로 직접 보내 주세요 — solvark.studio@gmail.com');
+        }).then(function(){
+          submitBtn.disabled = false;
+          submitLabel.textContent = '문의 보내기';
+        });
+      });
+    }
   }
 
   // reveal on scroll
