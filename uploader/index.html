@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>단골방·네이버 밴드 자동 업로더 — 누르면 한 번에 | SOLVARK</title>
+<meta name="description" content="거래처 글 복사부터 판매가 계산·해시태그·단골방·밴드 동시 업로드까지. 추가 월 비용 없이 딱 월 55,000원. 330여 개 브랜드 자동 가리기, 160개+ 해시태그, 업로드와 동시에 사진 색인 자동 저장. 100% 내 PC 안에서만 작동합니다.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://solvarkstudio-star.github.io/solvark-office/uploader/">
+<meta property="og:url" content="https://solvarkstudio-star.github.io/solvark-office/uploader/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="단골방·네이버 밴드 자동 업로더 — 누르면 한 번에 | SOLVARK">
+<meta property="og:description" content="추가 월 비용 없이 딱 월 55,000원. 330여 개 브랜드 자동 가리기, 160개+ 해시태그, 사진 색인 자동 저장. 100% 내 PC 안에서만 작동합니다.">
+<meta property="og:site_name" content="SOLVARK">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://solvarkstudio-star.github.io/solvark-office/intro/og.png">
+<meta name="twitter:image" content="https://solvarkstudio-star.github.io/solvark-office/intro/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F242B'/%3E%3Cpath d='M32 8C33 20 44 31 56 32C44 33 33 44 32 56C31 44 20 33 8 32C20 31 31 20 32 8Z' fill='%23FF5A5F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --soft:#F5F7F9;
+    --soft-2:#EEF1F4;
+    --ink:#1F242B;
+    --ink-2:#2C343E;
+    --body:#4D5865;
+    --muted:#76818F;
+    --faint:#A3ADB9;
+    --line:#E3E8ED;
+    --line-soft:#EDF1F4;
+    --coral:#FF5A5F;
+    --coral-dark:#E24147;
+    --coral-tint:#FFF0F0;
+    --coral-line:#FFD3D5;
+    --max:1200px;
+    --pad:clamp(20px,4vw,40px);
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    --num:"Pretendard Variable",Pretendard,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    background:var(--white);color:var(--ink);
+    font-family:var(--font);font-size:17.5px;line-height:1.72;letter-spacing:-0.012em;word-break:keep-all;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ol,ul{list-style:none}
+  .container{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+  section[id]{scroll-margin-top:80px}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  .coral{color:var(--coral)}
+
+  /* ── type ── */
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:0.16em;color:var(--muted);text-transform:uppercase}
+  .kicker::before{content:"";width:24px;height:2px;background:var(--coral);border-radius:2px}
+  .kicker.coral{color:var(--coral)}
+  .sec-title{font-size:clamp(30px,3.7vw,52px);line-height:1.14;letter-spacing:-0.045em;font-weight:800;margin-top:14px}
+  .sec-desc{font-size:clamp(16px,1.25vw,18.5px);color:var(--body);line-height:1.8;max-width:34em;margin-top:16px}
+  .sec-head{margin-bottom:clamp(34px,4.4vw,56px)}
+  .sec{padding:clamp(72px,8.6vw,124px) 0}
+
+  /* ── buttons ── */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:-0.015em;
+    padding:0 26px;height:54px;border-radius:100px;white-space:nowrap;
+    transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s,background .22s,border-color .22s,color .22s}
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 16px 30px -18px rgba(255,90,95,.65)}
+  .btn-primary:hover{transform:translateY(-2px);background:var(--coral-dark);box-shadow:0 22px 34px -18px rgba(255,90,95,.7)}
+  .btn-dark{background:var(--ink);color:#fff;box-shadow:0 16px 30px -20px rgba(31,36,43,.7)}
+  .btn-dark:hover{transform:translateY(-2px);background:#0E1115}
+  .btn-outline{background:#fff;color:var(--ink);border:1.5px solid #D2D9E0}
+  .btn-outline:hover{transform:translateY(-2px);border-color:var(--ink)}
+  .btn-white{background:#fff;color:var(--ink)}
+  .btn-white:hover{transform:translateY(-2px);box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+  .btn-ghost-light{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+  .btn-ghost-light:hover{background:rgba(255,255,255,.12);border-color:#fff;transform:translateY(-2px)}
+  .btn-sm{height:44px;padding:0 20px;font-size:14.5px}
+  .btn-sm svg{width:15px;height:15px}
+  .btn-block{width:100%}
+
+  /* ── header ── */
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.88);
+    backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+    border-bottom:1px solid transparent;transition:box-shadow .3s,border-color .3s,background .3s}
+  .site-header.scrolled{background:rgba(255,255,255,.96);border-bottom-color:var(--line);box-shadow:0 10px 30px -26px rgba(31,36,43,.4)}
+  .nav-bar{height:68px;display:flex;align-items:center;gap:22px}
+  .brand{display:inline-flex;align-items:center;gap:10px;flex:none}
+  .brand .b-mark{width:19px;height:19px;color:var(--coral);flex:none}
+  .brand .b-word{font-size:18px;font-weight:800;letter-spacing:-0.01em;line-height:1.05;color:var(--ink)}
+  .brand .b-sub{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-top:2px}
+  .nav-links{display:flex;align-items:center;gap:28px;margin-left:auto}
+  .nav-links a{position:relative;font-size:14.5px;font-weight:600;color:var(--body);padding:6px 0;transition:color .2s;white-space:nowrap}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-actions{display:flex;align-items:center;gap:8px}
+  .menu-toggle{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);align-items:center;justify-content:center}
+  .menu-toggle span{display:block;width:16px;height:1.5px;background:var(--ink);position:relative}
+  .menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--ink);transition:transform .25s}
+  .menu-toggle span::before{top:-5px}.menu-toggle span::after{top:5px}
+  .menu-toggle[aria-expanded="true"] span{background:transparent}
+  .menu-toggle[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+  .menu-toggle[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+  .mobile-nav{display:none;position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 30px 50px -30px rgba(31,36,43,.3);padding:8px var(--pad) 20px}
+  .mobile-nav.open{display:block}
+  .mobile-nav a{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--line-soft);font-size:16px;font-weight:700}
+  .mobile-nav a:last-child{border-bottom:0}
+  .mobile-nav a span{color:var(--coral);font-size:13px}
+
+  /* ── hero ── */
+  .hero{position:relative;padding:calc(68px + clamp(44px,6vw,84px)) 0 clamp(56px,6.5vw,96px);overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(to right,rgba(31,36,43,.045) 1px,transparent 1px),
+                     linear-gradient(to bottom,rgba(31,36,43,.045) 1px,transparent 1px);
+    background-size:76px 76px;
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.25) 62%,transparent 92%);
+            mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.25) 62%,transparent 92%)}
+  .hero::after{content:"";position:absolute;right:-10%;top:-18%;width:62vw;height:62vw;max-width:780px;max-height:780px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,90,95,.13) 0%,rgba(255,90,95,.04) 42%,transparent 68%)}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(28px,4vw,60px);align-items:center}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:100px;background:var(--coral-tint);border:1px solid var(--coral-line);
+    color:var(--coral-dark);font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--coral);display:block}
+  h1{font-size:clamp(38px,5.2vw,72px);line-height:1.08;letter-spacing:-0.055em;font-weight:800;margin-top:22px}
+  h1 .line{display:block}
+  .hero-lead{margin-top:22px;font-size:clamp(16.5px,1.4vw,19.5px);line-height:1.78;color:var(--body);max-width:31em}
+  .hero-lead b{color:var(--ink);font-weight:800}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .hero-note{margin-top:18px;font-size:13.5px;color:var(--muted);font-weight:600;line-height:1.6}
+  .hero-note b{color:var(--ink)}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+  .hero-stats li{padding:0 14px;border-left:1px solid var(--line-soft)}
+  .hero-stats li:first-child{padding-left:0;border-left:0}
+  .hero-stats b{display:block;font-size:clamp(20px,1.8vw,27px);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:var(--ink)}
+  .hero-stats b em{font-style:normal;color:var(--coral)}
+  .hero-stats span{display:block;margin-top:6px;font-size:12.5px;line-height:1.45;color:var(--muted);font-weight:600;letter-spacing:-.01em}
+
+  /* hero app mock */
+  .app-mock{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 44px 80px -44px rgba(31,36,43,.42),0 4px 14px -8px rgba(31,36,43,.12);padding:16px 16px 14px;max-width:520px;margin-left:auto}
+  .app-top{display:flex;align-items:center;gap:10px;padding:2px 4px 12px}
+  .app-top .dots{display:inline-flex;gap:5px}
+  .app-top .dots i{width:8px;height:8px;border-radius:50%;background:#D7DEE5;display:block}
+  .app-top b{font-size:13.5px;letter-spacing:-.01em}
+  .app-pill{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--coral-dark);background:var(--coral-tint);border:1px solid var(--coral-line);border-radius:100px;padding:4px 9px;white-space:nowrap}
+  .app-tabs{display:flex;gap:4px;background:var(--soft);border-radius:11px;padding:4px}
+  .app-tabs span{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:7px 4px;border-radius:8px;white-space:nowrap}
+  .app-tabs .on{background:#fff;color:var(--ink);box-shadow:0 2px 6px -3px rgba(31,36,43,.28)}
+  .app-raw{margin-top:12px;background:var(--soft);border:1px solid var(--line-soft);border-radius:13px;padding:12px 14px}
+  .raw-lb{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+  .app-raw p{margin-top:5px;font-size:12.5px;line-height:1.55;color:var(--body)}
+  .app-raw p b{color:var(--ink)}
+  .app-raw .raw-cost{display:inline-block;margin-top:5px;background:#FFE1E2;color:var(--coral-dark);font-weight:800;border-radius:6px;padding:1px 7px;font-size:12px}
+  .app-arrow{display:flex;align-items:center;gap:8px;margin:8px 2px;font-size:11px;font-weight:800;color:var(--coral-dark);letter-spacing:-.01em}
+  .app-arrow::before,.app-arrow::after{content:"";height:1px;flex:1;background:var(--coral-line)}
+  .app-result{border:1.5px solid var(--coral-line);border-radius:14px;padding:13px 14px 12px;background:#fff}
+  .ar-top{display:flex;align-items:flex-start;gap:10px}
+  .ar-top b{font-size:13.5px;line-height:1.35;letter-spacing:-.02em}
+  .ar-top .price{margin-left:auto;font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--coral);white-space:nowrap}
+  .app-result p{margin-top:3px;font-size:12px;color:var(--muted);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .tags span{font-size:10.5px;font-weight:700;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:100px;padding:3px 8px}
+  .ar-checks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .ar-checks span{font-size:10.5px;font-weight:800;color:var(--ink-2);background:var(--soft);border-radius:7px;padding:3px 7px}
+  .ar-checks .ok{margin-left:auto;background:#EAF7EF;color:#1C7A46}
+  .app-btn{margin-top:12px;background:var(--coral);color:#fff;text-align:center;font-size:13px;font-weight:800;letter-spacing:-.02em;border-radius:11px;padding:12px 10px;box-shadow:0 14px 24px -16px rgba(255,90,95,.8)}
+  .app-foot{margin-top:9px;text-align:center;font-size:10.5px;color:var(--muted);font-weight:600}
+  .mock-caption{margin-top:12px;text-align:right;font-size:11.5px;color:var(--faint);font-weight:600}
+
+  /* ── pain section ── */
+  .pain{background:var(--soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .pain-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .pain-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 22px 22px}
+  .pain-card .no{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--coral)}
+  .pain-card h3{font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.35;margin-top:10px}
+  .pain-card p{margin-top:9px;font-size:14px;line-height:1.65;color:var(--body)}
+  .pain-line{margin-top:30px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:clamp(19px,2vw,26px);font-weight:800;letter-spacing:-.04em}
+  .pain-line .arrow{color:var(--coral);font-weight:800}
+  .pain-line small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+
+  /* ── before / after tabs ── */
+  .tabs{margin-top:6px}
+  .tablist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .tab{display:flex;align-items:center;gap:10px;padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:left;
+    font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--body);transition:border-color .2s,color .2s,background .2s,box-shadow .2s}
+  .tab .n{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:8px;background:var(--soft-2);color:var(--muted);font-size:11.5px;font-weight:800;flex:none}
+  .tab:hover{border-color:#C7D0D9;color:var(--ink)}
+  .tab[aria-selected="true"]{border-color:var(--ink);color:var(--ink);background:var(--ink);box-shadow:0 16px 28px -22px rgba(31,36,43,.7)}
+  .tab[aria-selected="true"] .n{background:var(--coral);color:#fff}
+  .panels{margin-top:14px;border:1px solid var(--line);border-radius:22px;background:#fff;padding:clamp(16px,2.2vw,30px);box-shadow:0 30px 60px -46px rgba(31,36,43,.3)}
+  .panel[hidden]{display:none}
+  .ba-stage{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);align-items:stretch;gap:0}
+  .ba-col{position:relative;border-radius:16px;padding:18px 18px 16px;min-height:264px;display:flex;flex-direction:column}
+  .ba-col.before{background:var(--soft);border:1px solid var(--line-soft)}
+  .ba-col.after{background:#fff;border:1.5px solid var(--coral-line);box-shadow:0 22px 40px -32px rgba(255,90,95,.5)}
+  .ba-lb{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+  .ba-lb i{width:6px;height:6px;border-radius:50%;background:var(--faint);display:block}
+  .after .ba-lb{color:var(--coral-dark)}
+  .after .ba-lb i{background:var(--coral)}
+  .ba-mid{display:flex;align-items:center;justify-content:center;color:var(--coral)}
+  .ba-mid svg{width:20px;height:20px}
+  .ba-body{margin-top:12px;flex:1;display:flex;flex-direction:column;gap:8px}
+  .ba-foot{margin-top:12px;font-size:13px;line-height:1.55;color:var(--body);font-weight:600}
+  .ba-foot b{color:var(--ink);font-weight:800}
+
+  /* before/after content bits */
+  .post{font-size:14px;line-height:1.62;color:var(--ink);font-weight:600}
+  .post .ttl{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:2px}
+  .post .ln{display:block;color:var(--body)}
+  .cost-chip{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:#FFE3E4;color:var(--coral-dark);border-radius:8px;padding:4px 9px;font-size:13px;font-weight:800;margin-top:2px}
+  .cost-chip span{font-weight:600;font-size:11px}
+  .price-tag{display:inline-flex;align-items:baseline;gap:5px;font-size:26px;font-weight:800;letter-spacing:-.045em;color:var(--coral);line-height:1.1}
+  .price-tag small{font-size:13px;font-weight:700;color:var(--coral-dark);letter-spacing:0}
+  .code-line{font-family:"Pretendard Variable",Pretendard,ui-monospace,monospace;font-size:16px;font-weight:800;letter-spacing:.02em;background:var(--ink);color:#fff;border-radius:9px;padding:7px 11px;align-self:flex-start}
+  .code-line em{font-style:normal;color:var(--coral)}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px}
+  .tagrow span{font-size:12px;font-weight:700;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:100px;padding:4px 10px}
+  .tagrow.coral span{background:var(--coral-tint);border-color:var(--coral-line);color:var(--coral-dark)}
+  .maskrow{display:flex;flex-direction:column;gap:7px}
+  .maskrow .mr{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
+  .maskrow .from{color:var(--body)}
+  .maskrow .to{color:var(--ink);font-weight:800;letter-spacing:-.01em}
+  .maskrow .ar{color:var(--coral);font-weight:800;font-size:12px}
+  .dest-row{display:flex;flex-direction:column;gap:9px}
+  .dest{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .dest .ico{width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--muted);flex:none}
+  .dest b{font-size:13.5px;letter-spacing:-.01em}
+  .dest small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+  .dest .st{margin-left:auto;font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .dest .st.ok{color:#1C7A46;background:#EAF7EF;border-radius:7px;padding:3px 7px}
+  .dest .st.warn{color:var(--coral-dark);background:var(--coral-tint);border-radius:7px;padding:3px 7px}
+  .big-btn-mock{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--coral);color:#fff;font-weight:800;font-size:14.5px;letter-spacing:-.02em;border-radius:12px;padding:13px 12px;margin-top:2px;box-shadow:0 16px 26px -18px rgba(255,90,95,.8)}
+  .result-strip{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+  .result-strip span{font-size:11.5px;font-weight:800;background:var(--soft);border-radius:8px;padding:5px 8px;color:var(--ink-2)}
+  .result-strip .ok{background:#EAF7EF;color:#1C7A46}
+
+  /* after reveal + cover */
+  .ba-after-wrap{position:relative;flex:1;display:flex}
+  .ba-after-inner{flex:1;display:flex;flex-direction:column;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s}
+  .ba-stage[data-on="true"] .ba-after-inner{visibility:visible;opacity:1;transform:none}
+  .ba-cover{position:absolute;inset:0;border-radius:12px;background:rgba(255,255,255,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px;transition:opacity .3s ease,visibility .3s}
+  .ba-stage[data-on="true"] .ba-cover{opacity:0;visibility:hidden;pointer-events:none}
+  .ba-cover p{font-size:13.5px;font-weight:700;color:var(--body);line-height:1.5}
+  .ba-cover .demo-btn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;font-weight:800;font-size:15px;letter-spacing:-.02em;border-radius:100px;padding:12px 22px;box-shadow:0 16px 26px -16px rgba(255,90,95,.8);transition:transform .2s,background .2s}
+  .ba-cover .demo-btn:hover{transform:translateY(-2px);background:var(--coral-dark)}
+  .ba-cover .demo-btn svg{width:15px;height:15px}
+  .ba-reset{display:none;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  .ba-stage[data-on="true"] + .ba-reset{display:inline-block}
+  .ba-note{margin-top:16px;font-size:14.5px;line-height:1.65;color:var(--body);font-weight:600}
+  .ba-note b{color:var(--ink)}
+
+  /* ── calculator ── */
+  .calc{background:var(--soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(18px,2.6vw,34px);align-items:stretch}
+  .calc-inputs{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:24px}
+  .field-lb{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .field-lb output{font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--coral)}
+  .rng{width:100%;margin-top:12px;height:28px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+  .rng::-webkit-slider-runnable-track{height:6px;border-radius:100px;background:linear-gradient(to right,var(--coral) 0%,var(--coral) var(--fill,50%),#DCE2E8 var(--fill,50%),#DCE2E8 100%)}
+  .rng::-moz-range-track{height:6px;border-radius:100px;background:#DCE2E8}
+  .rng::-moz-range-progress{height:6px;border-radius:100px;background:var(--coral)}
+  .rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--coral);margin-top:-9px;box-shadow:0 4px 10px -4px rgba(255,90,95,.6)}
+  .rng::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--coral);box-shadow:0 4px 10px -4px rgba(255,90,95,.6)}
+  .rng:focus-visible{outline:2px solid var(--coral);outline-offset:4px;border-radius:8px}
+  .field-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);font-weight:600;margin-top:2px}
+  .wage-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .wage-row input[type="number"]{width:130px;height:46px;border:1.5px solid var(--line);border-radius:11px;padding:0 12px;font:inherit;font-weight:800;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .wage-row input[type="number"]:focus{outline:none;border-color:var(--coral)}
+  .wage-row span{font-size:13px;color:var(--muted);font-weight:600}
+  .calc-result{background:var(--ink);color:#fff;border-radius:22px;padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column}
+  .calc-result .kicker{color:#B8C2CE}
+  .calc-result .kicker::before{background:var(--coral)}
+  .cr-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14.5px}
+  .cr-row span{color:#B8C2CE;font-weight:600}
+  .cr-row b{font-size:17px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .cr-row b.hot{color:#FF8A8E}
+  .cr-save{margin-top:18px;padding-top:4px}
+  .cr-save small{display:block;font-size:12.5px;font-weight:700;color:#B8C2CE;letter-spacing:.02em}
+  .cr-save strong{display:block;font-size:clamp(30px,3.5vw,46px);line-height:1.12;letter-spacing:-.05em;font-weight:800;margin-top:6px}
+  .cr-save strong em{font-style:normal;color:var(--coral)}
+  .cr-year{margin-top:10px;font-size:14.5px;font-weight:700;color:#D9E0E7}
+  .cr-foot{margin-top:auto;padding-top:18px;font-size:12.5px;line-height:1.6;color:#9BA7B5;font-weight:600;border-top:1px solid rgba(255,255,255,.12);margin-top:18px}
+  .cr-foot b{color:#fff}
+
+  /* ── features ── */
+  .feat-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .feat-big{border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,38px);background:#fff;position:relative;overflow:hidden}
+  .feat-big.coral-top{border-top:4px solid var(--coral)}
+  .feat-big .fb-no{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--coral)}
+  .feat-big h3{font-size:clamp(23px,2.4vw,32px);line-height:1.25;letter-spacing:-.04em;font-weight:800;margin-top:12px}
+  .feat-big p{margin-top:12px;font-size:15.5px;line-height:1.72;color:var(--body);max-width:30em}
+  .feat-big p b{color:var(--ink);font-weight:800}
+  .fb-demo{margin-top:20px;background:var(--soft);border:1px solid var(--line-soft);border-radius:14px;padding:14px 15px}
+  .fb-demo .lb{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+  .fb-demo .tagrow{margin-top:9px}
+  .fb-demo .idxline{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .fb-demo .idxline i{width:8px;height:8px;border-radius:50%;background:#2AA864;display:block;flex:none}
+  .fb-demo .idxline small{margin-left:auto;color:var(--muted);font-weight:600;font-size:11.5px}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+  .feat{border:1px solid var(--line);border-radius:20px;padding:26px 24px;background:#fff}
+  .feat .f-ico{width:44px;height:44px;border-radius:13px;background:var(--coral-tint);border:1px solid var(--coral-line);display:grid;place-items:center;color:var(--coral-dark)}
+  .feat .f-ico svg{width:22px;height:22px}
+  .feat h3{font-size:19.5px;font-weight:800;letter-spacing:-.035em;margin-top:18px}
+  .feat p{margin-top:8px;font-size:14.5px;line-height:1.68;color:var(--body)}
+  .feat p b{color:var(--ink);font-weight:800}
+  .chips-title{margin-top:34px;font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chips span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:100px;padding:8px 14px}
+  .chips span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--coral);display:block}
+
+  /* ── pricing ── */
+  .price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+  .pcard{position:relative;border:1px solid var(--line);border-radius:22px;padding:28px 24px 24px;background:#fff;display:flex;flex-direction:column}
+  .pcard.best{border:2px solid var(--coral);box-shadow:0 30px 60px -40px rgba(255,90,95,.55)}
+  .pcard .best-tag{position:absolute;top:-13px;left:24px;background:var(--coral);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.04em;border-radius:100px;padding:5px 11px}
+  .pcard .pl{font-size:14px;font-weight:800;letter-spacing:.02em;color:var(--muted)}
+  .pcard .pnow{display:flex;align-items:baseline;gap:6px;margin-top:10px}
+  .pcard .pnow b{font-size:clamp(32px,3.4vw,44px);line-height:1.05;letter-spacing:-.05em;font-weight:800}
+  .pcard .pnow span{font-size:13.5px;font-weight:700;color:var(--muted)}
+  .pcard .pbadge{display:inline-flex;align-self:flex-start;margin-top:12px;font-size:12px;font-weight:800;border-radius:100px;padding:5px 10px;background:var(--soft);color:var(--ink-2);border:1px solid var(--line)}
+  .pcard.best .pbadge{background:var(--coral-tint);color:var(--coral-dark);border-color:var(--coral-line)}
+  .pcard .pnote{margin-top:auto;padding-top:18px;font-size:13.5px;line-height:1.6;color:var(--body);font-weight:600}
+  .pcard .pnote b{color:var(--ink)}
+  .price-zero{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border:1px solid var(--line);border-radius:16px;padding:16px 20px;background:var(--soft)}
+  .price-zero b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .price-zero b em{font-style:normal;color:var(--coral)}
+  .price-zero span{font-size:13.5px;color:var(--body);font-weight:600}
+  .price-cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .price-cta small{font-size:12.5px;color:var(--muted);font-weight:600;margin-left:4px}
+
+  /* ── FAQ ── */
+  .faq{background:var(--soft);border-top:1px solid var(--line-soft)}
+  .faq-list{margin-top:4px;border-top:1px solid var(--line)}
+  .faq-list details{border-bottom:1px solid var(--line)}
+  .faq-list summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:14px;padding:22px 4px;font-size:clamp(16.5px,1.5vw,19px);font-weight:800;letter-spacing:-.025em;line-height:1.45}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary .q{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;margin-top:1px}
+  .faq-list summary .plus{margin-left:auto;flex:none;width:24px;height:24px;position:relative;margin-top:3px}
+  .faq-list summary .plus::before,.faq-list summary .plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);border-radius:2px;transform:translate(-50%,-50%);transition:transform .25s}
+  .faq-list summary .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+  .faq-list details[open] summary .plus::after{transform:translate(-50%,-50%) rotate(0deg)}
+  .faq-a{padding:0 4px 24px 42px;font-size:15.5px;line-height:1.8;color:var(--body);max-width:60em}
+  .faq-a b{color:var(--ink);font-weight:800}
+  .faq-a .hl{display:inline-block;background:var(--coral-tint);color:var(--coral-dark);font-weight:800;border-radius:6px;padding:1px 7px}
+
+  /* ── bottom CTA ── */
+  .cta-band{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+  .cta-band::before{content:"";position:absolute;right:-8%;top:-40%;width:52vw;height:52vw;max-width:620px;max-height:620px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,95,.35),rgba(255,90,95,.06) 45%,transparent 68%)}
+  .cta-inner{position:relative;padding:clamp(60px,7vw,100px) 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:center}
+  .cta-inner h2{font-size:clamp(30px,3.8vw,54px);line-height:1.13;letter-spacing:-.05em;font-weight:800}
+  .cta-inner h2 em{font-style:normal;color:var(--coral)}
+  .cta-inner p{margin-top:14px;font-size:16px;line-height:1.7;color:#B8C2CE;max-width:30em}
+  .cta-inner p b{color:#fff}
+  .cta-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+  .cta-actions .btn{width:100%}
+  .cta-link{margin-top:6px;text-align:center;font-size:13px;font-weight:700;color:#B8C2CE;letter-spacing:.01em}
+
+  /* ── footer ── */
+  .site-footer{padding:34px 0 40px}
+  .foot-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;color:var(--muted);font-size:13px;font-weight:600}
+  .foot-row b{color:var(--ink);font-weight:800}
+  .foot-row a{color:var(--muted)}
+  .foot-row a:hover{color:var(--ink)}
+  .foot-row .sp{margin-left:auto}
+  .foot-note{margin-top:14px;font-size:12px;line-height:1.7;color:var(--faint)}
+
+  /* ── inquiry modal ── */
+  body.modal-open{overflow:hidden}
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+  .modal[hidden]{display:none}
+  .modal.is-open{opacity:1;visibility:visible}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(20,24,30,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .modal-card{position:relative;width:min(100%,540px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:24px;padding:30px clamp(22px,3vw,36px) 26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.5);transform:translateY(14px);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .modal.is-open .modal-card{transform:none}
+  .modal-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink-2);transition:border-color .2s,color .2s}
+  .modal-close:hover{border-color:var(--ink);color:var(--ink)}
+  .modal-close svg{width:14px;height:14px}
+  .modal-card h3{font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.04em;line-height:1.3;margin-top:12px}
+  .modal-desc{font-size:14.5px;color:var(--body);line-height:1.7;margin-top:8px}
+  .inq-form{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+  .inq-field{display:flex;flex-direction:column;gap:6px}
+  .inq-field label{font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+  .inq-field label em{font-style:normal;color:var(--coral)}
+  .inq-field input,.inq-field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;font:inherit;font-size:15px;color:var(--ink);letter-spacing:-.01em;transition:border-color .2s,box-shadow .2s}
+  .inq-field input::placeholder,.inq-field textarea::placeholder{color:var(--faint)}
+  .inq-field input:focus,.inq-field textarea:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,90,95,.12)}
+  .inq-field textarea{resize:vertical;min-height:110px;line-height:1.6}
+  .inq-honey{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .inq-submit{width:100%;margin-top:2px}
+  .inq-status{display:none;margin-top:12px;border-radius:11px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.55}
+  .inq-status.show{display:block}
+  .inq-status.ok{background:#EAF7EF;color:#1C7A46}
+  .inq-status.err{background:var(--coral-tint);color:var(--coral-dark)}
+  .inq-fallback{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .inq-fallback strong{color:var(--ink);font-weight:800;word-break:break-all}
+  .inq-copy{display:inline-flex;align-items:center;gap:6px;flex:none;border:1px solid var(--line);border-radius:100px;padding:8px 13px;font-size:12px;font-weight:800;color:var(--ink-2);background:#fff}
+  .inq-copy:hover{border-color:var(--ink)}
+  .inq-copy svg{width:13px;height:13px}
+  .inq-copy-note{display:block;margin-top:8px;font-size:11.5px;font-weight:700;color:#1C7A46;opacity:0;transition:opacity .2s}
+  .inq-copy-note.show{opacity:1}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.on{opacity:1;transform:none}
+
+  /* ── responsive ── */
+  @media (max-width:1060px){
+    .nav-links{display:none}
+    .menu-toggle{display:inline-flex;margin-left:auto}
+    .nav-actions{margin-left:0}
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .app-mock{margin:0 auto}
+    .pain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .calc-grid{grid-template-columns:1fr}
+    .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cta-inner{grid-template-columns:1fr;gap:24px}
+    .cta-actions{max-width:420px}
+  }
+  @media (max-width:820px){
+    .tablist{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ba-stage{grid-template-columns:1fr;gap:0}
+    .ba-mid{padding:8px 0;transform:rotate(90deg)}
+    .ba-col{min-height:0}
+    .price-grid{grid-template-columns:1fr;gap:12px}
+    .pcard.best{order:-1}
+    .feat-hero{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}
+    .hero-stats li:nth-child(3){padding-left:0;border-left:0}
+  }
+  @media (max-width:620px){
+    body{font-size:16.5px}
+    .sec{padding:64px 0}
+    h1{font-size:clamp(34px,9.6vw,46px)}
+    .hero{padding-top:calc(68px + 36px)}
+    .hero-cta .btn{flex:1 1 100%}
+    .pain-grid{grid-template-columns:1fr}
+    .feat-grid{grid-template-columns:1fr}
+    .tab{padding:12px 12px;font-size:13px}
+    .tab .n{width:22px;height:22px;font-size:10.5px}
+    .faq-a{padding-left:4px}
+    .nav-actions .btn-sm{display:none}
+    .cta-inner{padding:56px 0}
+    .app-mock{padding:12px 12px 12px;border-radius:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important;animation-duration:.01ms !important;scroll-behavior:auto !important}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+<noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.4c-.5.4-1.3.1-1.3-.6V6.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12.5h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v9A2.5 2.5 0 0 0 6.5 18H8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2c.5 0 .9-.2 1.2-.6l.8-1c.3-.4.7-.6 1.2-.6h2.2c.5 0 .9.2 1.2.6l.8 1c.3.4.7.6 1.2.6h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12.5" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2.2-1.5-2.1 1.5-2.2-1.5L9.3 20.5 7.1 19 5 20.3V4.5c0-.6.4-1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-bar">
+    <a class="brand" href="#top" aria-label="솔브아크 단골방 업로더 홈으로">
+      <svg class="b-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.6 5 5 9.4 10 10-5 .6-9.4 5-10 10-.6-5-5-9.4-10-10 5-.6 9.4-5 10-10Z" fill="currentColor"/></svg>
+      <span class="b-word">SOLVARK<span class="b-sub">단골방 · 밴드 자동 업로더</span></span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#before-after">누르면 이렇게</a>
+      <a href="#calculator">인건비 비교</a>
+      <a href="#features">기능</a>
+      <a href="#pricing">요금</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm btn-dark" href="http://pf.kakao.com/_fpdxeX" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-chat"/></svg>카톡 문의
+      </a>
+      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav"><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+    <a href="#before-after">누르면 이렇게 <span>→</span></a>
+    <a href="#calculator">인건비 비교 <span>→</span></a>
+    <a href="#features">기능 <span>→</span></a>
+    <a href="#pricing">요금 <span>→</span></a>
+    <a href="#faq">자주 묻는 질문 <span>→</span></a>
+    <a href="http://pf.kakao.com/_fpdxeX" target="_blank" rel="noopener">카카오톡 채널 문의 <span>↗</span></a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge"><i></i>단골방 · 네이버 밴드 자동 업로더</span>
+        <h1 id="heroTitle">
+          <span class="line">누르면, 끝.</span>
+          <span class="line">단골방과 밴드에</span>
+          <span class="line"><span class="coral">한 번에</span> 올라갑니다.</span>
+        </h1>
+        <p class="hero-lead">
+          거래처 글 복사 → 원가 지우기 → 판매가 계산 → 브랜드 가리기 → 해시태그 → 두 군데 올리기.
+          매일 하던 일을 <b>버튼 한 번</b>으로 줄였습니다.
+          고가 구축비 없이, 추가 월 비용도 없이 <b>딱 월 55,000원</b>.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="http://pf.kakao.com/_fpdxeX" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널 문의하기
+          </a>
+          <button class="btn btn-outline" type="button" data-inquiry data-topic="업로더 무료 체험 · 문의">
+            무료 체험 신청하기 <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+        <p class="hero-note">오늘 설치해서 오늘 바로 씁니다. <b>1개월 55,000원 · 5개월 220,000원 · 1년 390,000원</b> · 추가 비용 0원</p>
+        <ul class="hero-stats" aria-label="핵심 숫자">
+          <li><b><em>330</em>여 개</b><span>브랜드 자동 가리기</span></li>
+          <li><b><em>160</em>개+</b><span>세부 품목 해시태그</span></li>
+          <li><b><em>0</em>원</b><span>추가 월 비용</span></li>
+          <li><b><em>100</em>%</b><span>내 PC 안에서만</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="app-mock" role="img" aria-label="단골방 업로더 화면 예시: 거래처 글의 원가가 판매가 29,000원으로 바뀌고, 브랜드가 별표로 가려지고, 해시태그가 붙어 단골방과 네이버 밴드에 한 번에 올라간 화면">
+          <div class="app-top">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <b>단골방 업로더</b>
+            <span class="app-pill">내 PC에서 실행 중</span>
+          </div>
+          <div class="app-tabs">
+            <span class="on">미리보기</span><span>사진으로 찾기</span><span>주문서 복사</span>
+          </div>
+          <div class="app-raw">
+            <span class="raw-lb">거래처에서 가져온 글</span>
+            <p><b>#1024 구스 다운 패딩</b><br>톰브라운 · 100 · 블랙<br><span class="raw-cost">17.0 (원가)</span></p>
+          </div>
+          <div class="app-arrow">누르면 이렇게</div>
+          <div class="app-result">
+            <div class="ar-top">
+              <b>#1024 구스 다운 패딩</b>
+              <span class="price">29,000원</span>
+            </div>
+            <p>톰*** · 100 · 블랙</p>
+            <div class="tags"><span>#패딩</span><span>#숏패딩</span><span>#겨울</span><span>#남성</span></div>
+            <div class="ar-checks"><span>✓ 단골방</span><span>✓ 네이버 밴드</span><span class="ok">올림 1 · 실패 0</span></div>
+          </div>
+          <div class="app-btn">단골방 + 밴드 동시 업로드</div>
+          <div class="app-foot">원가 숨김 · #RA 코드 보관 · 사진 색인 자동 저장</div>
+        </div>
+        <p class="mock-caption">화면 예시입니다. 가격·해시태그·올리는 곳은 설정에서 바꿉니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PAIN ═══════════ -->
+  <section class="sec pain" aria-labelledby="painTitle">
+    <div class="container">
+      <div class="sec-head rv">
+        <span class="kicker">매일 하던 일</span>
+        <h2 class="sec-title" id="painTitle">아직도 이렇게<br>하고 계신가요?</h2>
+        <p class="sec-desc">상품 하나 올리는 데 드는 일을 세어 보면, 올리는 시간보다 <b>옮기고 계산하는 시간</b>이 더 깁니다.</p>
+      </div>
+      <div class="pain-grid">
+        <article class="pain-card rv">
+          <span class="no">01</span>
+          <h3>복사 → 붙여넣기</h3>
+          <p>거래처 글을 열어 내 글로 다시 옮겨 적습니다. 하루에 몇십 개면 손이 먼저 아픕니다.</p>
+        </article>
+        <article class="pain-card rv">
+          <span class="no">02</span>
+          <h3>원가 지우고 계산기 두드리기</h3>
+          <p>원가를 지우고, 마진을 얹고, 끝자리를 맞춥니다. 한 번 잘못 치면 그 상품은 손해입니다.</p>
+        </article>
+        <article class="pain-card rv">
+          <span class="no">03</span>
+          <h3>브랜드 이름 일일이 별표 치기</h3>
+          <p>브랜드가 들어가면 지워야 하고, 지우다 상품명까지 망가집니다.</p>
+        </article>
+        <article class="pain-card rv">
+          <span class="no">04</span>
+          <h3>단골방에 올리고, 밴드에 또 올리기</h3>
+          <p>같은 글을 두 번 올리고 두 번 확인합니다. 빠뜨리거나 두 번 올라가기도 합니다.</p>
+        </article>
+      </div>
+      <p class="pain-line rv">이제는 <span class="arrow">→</span> 버튼 한 번이면 됩니다. <small>고가 구축비도, 추가 월 비용도 없이.</small></p>
+    </div>
+  </section>
+
+  <!-- ═══════════ BEFORE / AFTER ═══════════ -->
+  <section class="sec" id="before-after" aria-labelledby="baTitle">
+    <div class="container">
+      <div class="sec-head rv">
+        <span class="kicker coral">누르면 이렇게 됩니다</span>
+        <h2 class="sec-title" id="baTitle">말보다 화면.<br>직접 눌러 보세요.</h2>
+        <p class="sec-desc">탭 네 개를 차례로 눌러 보고, <b>‘눌러 보기’</b>를 누르면 올리기 전과 뒤가 그대로 바뀝니다.</p>
+      </div>
+
+      <div class="tabs rv">
+        <div class="tablist" role="tablist" aria-label="누르면 이렇게 되는 예시 4가지">
+          <button class="tab" type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" tabindex="0"><span class="n">01</span>원가 → 판매가 자동 계산</button>
+          <button class="tab" type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1"><span class="n">02</span><span>#RA</span> 원가 비밀코드</button>
+          <button class="tab" type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1"><span class="n">03</span>330여 개 브랜드 별표 가리기</button>
+          <button class="tab" type="button" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" tabindex="-1"><span class="n">04</span>단골방 + 네이버 밴드 동시 업로드</button>
+        </div>
+
+        <div class="panels">
+
+          <!-- TAB 1 -->
+          <div class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+            <div class="ba-stage" data-on="false">
+              <div class="ba-col before">
+                <span class="ba-lb"><i></i>BEFORE · 올리기 전</span>
+                <div class="ba-body">
+                  <div class="post">
+                    <span class="ttl">#1024 구스 다운 패딩</span>
+                    <span class="ln">톰브라운 · 100 · 블랙</span>
+                    <span class="ln">배송 3,000원</span>
+                  </div>
+                  <span class="cost-chip">원가 17,000원 <span>손님에게 그대로 보임</span></span>
+                  <p class="ba-foot">원가를 지우고, 판매가를 계산기로 두드리고, 끝자리를 맞춥니다.</p>
+                </div>
+              </div>
+              <div class="ba-mid" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+              <div class="ba-col after">
+                <span class="ba-lb"><i></i>AFTER · 누른 뒤</span>
+                <div class="ba-after-wrap">
+                  <div class="ba-after-inner">
+                    <div class="ba-body">
+                      <div class="post">
+                        <span class="ttl">#1024 구스 다운 패딩</span>
+                        <span class="ln">100 · 블랙</span>
+                      </div>
+                      <span class="price-tag">29,000<small>원</small></span>
+                      <p class="ba-foot"><b>원가는 사라지고</b> 판매가만 남습니다. 가격 규칙은 설정에서 바꿉니다.</p>
+                    </div>
+                  </div>
+                  <div class="ba-cover">
+                    <p>버튼을 누르면<br>판매가가 이렇게 바뀝니다.</p>
+                    <button class="demo-btn" type="button" data-demo><svg aria-hidden="true"><use href="#i-play"/></svg>눌러 보기</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="ba-reset" type="button" data-demo-reset>처음 상태로 되돌리기</button>
+            <p class="ba-note"><b>누르면 이렇게 됩니다 —</b> 거래처 원문의 원가를 읽어 내, 정해 둔 규칙대로 판매가를 붙이고 원가는 지웁니다.</p>
+          </div>
+
+          <!-- TAB 2 -->
+          <div class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+            <div class="ba-stage" data-on="false">
+              <div class="ba-col before">
+                <span class="ba-lb"><i></i>BEFORE · 올리기 전</span>
+                <div class="ba-body">
+                  <div class="post">
+                    <span class="ttl">#2088 캐시미어 코트</span>
+                    <span class="ln">버버리 · 90 · 베이지</span>
+                  </div>
+                  <span class="cost-chip">원가 170,000원 <span>그대로 올리면 손님에게 보임</span></span>
+                  <p class="ba-foot">원가를 지우면 나중에 내가 얼마에 들인 건지 알 수 없습니다.</p>
+                </div>
+              </div>
+              <div class="ba-mid" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+              <div class="ba-col after">
+                <span class="ba-lb"><i></i>AFTER · 누른 뒤</span>
+                <div class="ba-after-wrap">
+                  <div class="ba-after-inner">
+                    <div class="ba-body">
+                      <div class="post">
+                        <span class="ttl">#2088 캐시미어 코트</span>
+                        <span class="ln">바**** · 90 · 베이지</span>
+                      </div>
+                      <span class="code-line">#RA<em>1701272</em></span>
+                      <p class="ba-foot"><b>#RA 코드를 넣으면 원가 170,000원이 그대로 복원됩니다.</b> 손님에게는 원가가 보이지 않고, 나만 아는 코드만 남습니다.</p>
+                    </div>
+                  </div>
+                  <div class="ba-cover">
+                    <p>버튼을 누르면<br>원가가 비밀코드로 바뀝니다.</p>
+                    <button class="demo-btn" type="button" data-demo><svg aria-hidden="true"><use href="#i-play"/></svg>눌러 보기</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="ba-reset" type="button" data-demo-reset>처음 상태로 되돌리기</button>
+            <p class="ba-note"><b>누르면 이렇게 됩니다 —</b> 손님 글에는 원가 대신 <b>#RA</b>로 시작하는 코드만 붙고, 프로그램에 넣으면 원가가 그대로 되살아납니다.</p>
+          </div>
+
+          <!-- TAB 3 -->
+          <div class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+            <div class="ba-stage" data-on="false">
+              <div class="ba-col before">
+                <span class="ba-lb"><i></i>BEFORE · 올리기 전</span>
+                <div class="ba-body">
+                  <div class="maskrow">
+                    <div class="mr"><span class="from">톰브라운</span></div>
+                    <div class="mr"><span class="from">발렌시아가</span></div>
+                    <div class="mr"><span class="from">BURBERRY</span></div>
+                    <div class="mr"><span class="from">나이키</span></div>
+                  </div>
+                  <p class="ba-foot">브랜드가 글에 그대로 들어가 있습니다. 하나하나 찾아서 지웁니다.</p>
+                </div>
+              </div>
+              <div class="ba-mid" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+              <div class="ba-col after">
+                <span class="ba-lb"><i></i>AFTER · 누른 뒤</span>
+                <div class="ba-after-wrap">
+                  <div class="ba-after-inner">
+                    <div class="ba-body">
+                      <div class="maskrow">
+                        <div class="mr"><span class="to">톰***</span><span class="ar">←</span><span class="to" style="color:var(--muted);font-weight:600">톰브라운</span></div>
+                        <div class="mr"><span class="to">발*****</span><span class="ar">←</span><span class="to" style="color:var(--muted);font-weight:600">발렌시아가</span></div>
+                        <div class="mr"><span class="to">B*******</span><span class="ar">←</span><span class="to" style="color:var(--muted);font-weight:600">BURBERRY</span></div>
+                        <div class="mr"><span class="to">나***</span><span class="ar">←</span><span class="to" style="color:var(--muted);font-weight:600">나이키</span></div>
+                      </div>
+                      <p class="ba-foot"><b>330여 개 브랜드</b>를 여기서 다 알아서 가립니다. 첫 글자만 남기고 별표로. 직접 추가한 단어도 가려집니다.</p>
+                    </div>
+                  </div>
+                  <div class="ba-cover">
+                    <p>버튼을 누르면<br>브랜드 이름이 별표로 바뀝니다.</p>
+                    <button class="demo-btn" type="button" data-demo><svg aria-hidden="true"><use href="#i-play"/></svg>눌러 보기</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="ba-reset" type="button" data-demo-reset>처음 상태로 되돌리기</button>
+            <p class="ba-note"><b>누르면 이렇게 됩니다 —</b> 브랜드는 지우지 않고 첫 글자만 남겨 별표로 가립니다. 주소 안의 글자와 해시태그에는 새지 않습니다.</p>
+          </div>
+
+          <!-- TAB 4 -->
+          <div class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+            <div class="ba-stage" data-on="false">
+              <div class="ba-col before">
+                <span class="ba-lb"><i></i>BEFORE · 올리기 전</span>
+                <div class="ba-body">
+                  <div class="dest-row">
+                    <div class="dest"><span class="ico">단골</span><div><b>단골방</b><small>복사 → 붙여넣기 → 사진 → 확인 → 올리기</small></div><span class="st warn">1번째</span></div>
+                    <div class="dest"><span class="ico">밴드</span><div><b>네이버 밴드</b><small>또 복사 → 또 붙여넣기 → 또 확인 → 또 올리기</small></div><span class="st warn">2번째</span></div>
+                  </div>
+                  <p class="ba-foot">같은 글을 두 번 올리고 두 번 확인합니다. 한쪽만 올리고 끝나기도 합니다.</p>
+                </div>
+              </div>
+              <div class="ba-mid" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+              <div class="ba-col after">
+                <span class="ba-lb"><i></i>AFTER · 누른 뒤</span>
+                <div class="ba-after-wrap">
+                  <div class="ba-after-inner">
+                    <div class="ba-body">
+                      <div class="big-btn-mock"><svg width="15" height="15" aria-hidden="true"><use href="#i-check"/></svg>단골방 + 밴드 동시 업로드</div>
+                      <div class="dest-row">
+                        <div class="dest"><span class="ico">단골</span><div><b>단골방</b><small>같은 글로 올라감</small></div><span class="st ok">✓ 올림</span></div>
+                        <div class="dest"><span class="ico">밴드</span><div><b>네이버 밴드</b><small>같은 글로 올라감</small></div><span class="st ok">✓ 올림</span></div>
+                      </div>
+                      <div class="result-strip"><span class="ok">올림 1</span><span class="ok">실패 0</span><span class="ok">중복 0</span></div>
+                    </div>
+                  </div>
+                  <div class="ba-cover">
+                    <p>버튼을 누르면<br>두 곳에 한 번에 올라갑니다.</p>
+                    <button class="demo-btn" type="button" data-demo><svg aria-hidden="true"><use href="#i-play"/></svg>눌러 보기</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="ba-reset" type="button" data-demo-reset>처음 상태로 되돌리기</button>
+            <p class="ba-note"><b>누르면 이렇게 됩니다 —</b> 한 번 누르면 <b>단골방과 네이버 밴드에 동시에</b> 올라가고, 올린 개수·실패·중복까지 바로 보여 줍니다. 단골방만, 또는 밴드만 골라 올릴 수도 있습니다.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CALCULATOR ═══════════ -->
+  <section class="sec calc" id="calculator" aria-labelledby="calcTitle">
+    <div class="container">
+      <div class="sec-head rv">
+        <span class="kicker">인건비 비교</span>
+        <h2 class="sec-title" id="calcTitle">알바 써서 올리는 게<br>더 싼가요?</h2>
+        <p class="sec-desc">하루에 쓰던 시간을 그대로 넣어 보세요. 알바에게 맡기는 돈과 월 55,000원을 바로 비교해 드립니다.</p>
+      </div>
+
+      <div class="calc-grid rv">
+        <div class="calc-inputs">
+          <div>
+            <div class="field-lb"><label for="calHours">하루 작업 시간</label><output id="calHoursOut" for="calHours">2.5시간</output></div>
+            <input class="rng" type="range" id="calHours" min="0.5" max="8" step="0.5" value="2.5" aria-label="하루 작업 시간">
+            <div class="field-scale"><span>0.5시간</span><span>8시간</span></div>
+          </div>
+          <div>
+            <div class="field-lb"><label for="calDays">한 달 작업일</label><output id="calDaysOut" for="calDays">26일</output></div>
+            <input class="rng" type="range" id="calDays" min="10" max="31" step="1" value="26" aria-label="한 달 작업일">
+            <div class="field-scale"><span>10일</span><span>31일</span></div>
+          </div>
+          <div>
+            <div class="field-lb"><label for="calWage">시급 (알바 기준)</label><output id="calWageOut" for="calWage">10,320원</output></div>
+            <input class="rng" type="range" id="calWage" min="9000" max="30000" step="10" value="10320" aria-label="시급">
+            <div class="wage-row">
+              <input type="number" id="calWageNum" min="9000" max="30000" step="10" value="10320" inputmode="numeric" aria-label="시급 직접 입력">
+              <span>원 · 기본값은 2026년 최저시급 10,320원입니다.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result" aria-live="polite">
+          <span class="kicker">한 달에 이만큼</span>
+          <div class="cr-row"><span>한 달에 쓰는 시간</span><b id="calHoursTotal">65시간</b></div>
+          <div class="cr-row"><span>알바에게 맡기면</span><b id="calLabor">월 670,800원</b></div>
+          <div class="cr-row"><span>단골방 업로더</span><b class="hot">월 55,000원</b></div>
+          <div class="cr-save">
+            <small>월 55,000원으로 아끼는 돈</small>
+            <strong><span id="calSave">615,800</span><em>원</em></strong>
+            <div class="cr-year">1년이면 <b id="calYear">7,389,600원</b> · 하루 약 <b id="calPerDay">1,833원</b></div>
+          </div>
+          <p class="cr-foot"><b>고가 구축비 0원 · 추가 월 비용 0원.</b> 내 PC에서 내가 누르니까 인건비가 들지 않습니다. 주휴수당·4대보험은 빼고 단순 계산했습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FEATURES ═══════════ -->
+  <section class="sec" id="features" aria-labelledby="featTitle">
+    <div class="container">
+      <div class="sec-head rv">
+        <span class="kicker coral">필요한 기능</span>
+        <h2 class="sec-title" id="featTitle">하나도 빠지지 않고<br>다 들어 있습니다.</h2>
+        <p class="sec-desc">올리는 일만 해 주는 게 아닙니다. 올리면서 쌓이는 사진으로 손님 문의까지 받고, 주문서까지 바로 뽑습니다.</p>
+      </div>
+
+      <div class="feat-hero">
+        <article class="feat-big coral-top rv">
+          <span class="fb-no">01 · HASHTAG</span>
+          <h3>160개+ 세부 품목<br><span class="coral">#해시태그</span> 자동 부착</h3>
+          <p>상품명과 내용을 읽고 <b>163개 품목 사전</b>에서 가장 잘 맞는 태그를 최대 5개까지 골라 붙입니다. 브랜드 이름은 태그로 새지 않습니다.</p>
+          <div class="fb-demo">
+            <span class="lb">본문 아래에 이렇게 붙습니다</span>
+            <div class="tagrow coral"><span>#패딩</span><span>#숏패딩</span><span>#겨울</span><span>#여성</span><span>#다운재킷</span></div>
+          </div>
+        </article>
+
+        <article class="feat-big coral-top rv">
+          <span class="fb-no">02 · PHOTO INDEX</span>
+          <h3>업로드와 동시에<br><span class="coral">사진 색인</span> 자동 저장</h3>
+          <p>올리는 순간 사진·제목·본문이 <b>사진으로 찾기 목록</b>에 차곡차곡 쌓입니다. 따로 저장하거나 모아 둘 필요가 없습니다.</p>
+          <div class="fb-demo">
+            <span class="lb">올린 상품이 색인에 쌓입니다</span>
+            <div class="idxline"><i></i>사진 3장 저장됨 <small>다음에 손님 사진으로 바로 찾기</small></div>
+            <div class="idxline"><i></i>제목 · 본문 · 가격 저장됨 <small>중복 상품 자동 건너뛰기</small></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="feat-grid">
+        <article class="feat rv">
+          <span class="f-ico"><svg aria-hidden="true"><use href="#i-camera"/></svg></span>
+          <h3>사진으로 도매처 찾기</h3>
+          <p>손님이 보낸 사진을 넣으면, 색인해 둔 거래처 글 중 <b>가장 비슷한 상품</b>을 바로 찾아 줍니다. 상품명으로 찾아도 됩니다.</p>
+        </article>
+        <article class="feat rv">
+          <span class="f-ico"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span>
+          <h3>주문서 복사</h3>
+          <p>손님 카톡 문장을 붙여넣으면 도매처에 보낼 <b>주문서가 바로</b> 나옵니다. 복사해서 보내기만 하면 끝입니다.</p>
+        </article>
+        <article class="feat rv">
+          <span class="f-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <h3>폰 원격 실행</h3>
+          <p>집 PC가 켜져 있으면 밖에서도 폰으로 접속해 <b>사진 찾기와 업로드</b>를 합니다. QR을 찍고 <b>4자리 PIN</b>만 넣으면 열립니다.</p>
+        </article>
+      </div>
+
+      <p class="chips-title rv">그리고 이런 것도 다 됩니다</p>
+      <div class="chips rv">
+        <span>원가 → 판매가 자동 계산</span>
+        <span>#RA 원가 비밀코드</span>
+        <span>330여 개 브랜드 별표 가리기</span>
+        <span>단골방 + 네이버 밴드 동시 업로드</span>
+        <span>단골방만 · 밴드만 골라 올리기</span>
+        <span>이미 올린 상품 자동 건너뛰기</span>
+        <span>중간에 멈췄다 이어서 하기</span>
+        <span>올린 개수 · 실패 · 중복 자동 확인</span>
+        <span>1PC 고정 라이선스</span>
+        <span>100% 내 PC 안에서만 작동</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PRICING ═══════════ -->
+  <section class="sec" id="pricing" aria-labelledby="priceTitle" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head rv">
+        <span class="kicker">요금</span>
+        <h2 class="sec-title" id="priceTitle">딱 이게 다입니다.</h2>
+        <p class="sec-desc">고가 구축비 없음 · 추가 월 비용 0원. <b>정가 외에 아무것도 없습니다.</b> 오늘 설치해서 오늘 바로 씁니다.</p>
+      </div>
+
+      <div class="price-grid rv">
+        <article class="pcard">
+          <span class="pl">1개월</span>
+          <div class="pnow"><b class="num">55,000</b><span>원 / 월</span></div>
+          <span class="pbadge">기본 정가</span>
+          <p class="pnote">가장 가볍게 시작하는 <b>1개월 이용권</b>. 먼저 써 보고 결정하셔도 됩니다.</p>
+        </article>
+        <article class="pcard best">
+          <span class="best-tag">가장 많이 고르는 기간</span>
+          <span class="pl">5개월</span>
+          <div class="pnow"><b class="num">220,000</b><span>원 / 5개월</span></div>
+          <span class="pbadge">정가 대비 55,000원 할인</span>
+          <p class="pnote"><b>한 달 약 44,000원 꼴.</b> 5개월 동안 마음 놓고 쓰는 장기 이용권입니다.</p>
+        </article>
+        <article class="pcard">
+          <span class="pl">1년</span>
+          <div class="pnow"><b class="num">390,000</b><span>원 / 12개월</span></div>
+          <span class="pbadge">정가 대비 270,000원 할인</span>
+          <p class="pnote"><b>한 달 32,500원 꼴.</b> 사계절 내내 쓰는 12개월 이용권입니다.</p>
+        </article>
+      </div>
+
+      <div class="price-zero rv">
+        <b>추가 비용 <em>0원</em></b>
+        <span>구축비 0원 · 추가 월 구독료 0원 · 수수료 0원</span>
+        <span>1PC 전용 · 먼저 24시간 무료 체험</span>
+      </div>
+
+      <div class="price-cta rv">
+        <a class="btn btn-primary" href="http://pf.kakao.com/_fpdxeX" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널 문의하기
+        </a>
+        <button class="btn btn-outline" type="button" data-inquiry data-topic="업로더 무료 체험 · 문의">
+          무료 체험 신청하기 <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+        <small>1개월 55,000원 · 5개월 220,000원 · 1년 390,000원 (추가 비용 0원)</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FAQ ═══════════ -->
+  <section class="sec faq" id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="sec-head rv">
+        <span class="kicker">자주 묻는 질문</span>
+        <h2 class="sec-title" id="faqTitle">궁금한 점, 미리 답해 드립니다</h2>
+      </div>
+
+      <div class="faq-list rv">
+        <details name="faq" open>
+          <summary><span class="q">Q</span>프로그램이 내 컴퓨터 밖으로 정보를 보내나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><b>아니요. 100% 내 컴퓨터 안에서만 작동합니다. 로그인·거래처 정보 외부 전송 0.</b> 모든 화면은 내 PC(127.0.0.1)에서 열리고, 사진과 기록도 내 PC에만 쌓입니다. <span class="hl">밖으로 나가는 것은 아무것도 없습니다.</span></div>
+        </details>
+        <details name="faq">
+          <summary><span class="q">Q</span>정말 추가로 내는 돈이 없나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a">네. <b>1개월 55,000원 · 5개월 220,000원 · 1년 390,000원</b>이 전부입니다. 고가 구축비도, 추가 월 비용도, 수수료도 없습니다. 고른 기간만큼만 내고 쓰시면 됩니다.</div>
+        </details>
+        <details name="faq">
+          <summary><span class="q">Q</span>라이선스는 어떻게 쓰나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><b>1PC 고정 라이선스</b>입니다. 프로그램에 표시되는 내 PC 코드(<b>PC-XXXX-XXXX</b>)를 확인해, 그 PC에서만 열리는 키를 받아 등록합니다. 받은 키는 다른 PC에서는 열리지 않습니다.</div>
+        </details>
+        <details name="faq">
+          <summary><span class="q">Q</span>24시간 무료 체험은 어떻게 하나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a">카카오톡 채널(<b>pf.kakao.com/_fpdxeX</b>)에 <b>“무료 체험”</b>이라고 남겨 주세요. 프로그램에 표시된 <b>PC 코드(PC-XXXX-XXXX)</b>를 확인한 뒤 그 PC에서만 열리는 체험 키를 보내드립니다. 24시간 직접 써 보고 결정하시면 됩니다.</div>
+        </details>
+        <details name="faq">
+          <summary><span class="q">Q</span>설치가 어렵지 않나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a">어렵지 않습니다. <b>받은 파일 실행 → 화면에 나온 PC 코드 확인 → 받은 키 입력.</b> 끝입니다. 막히면 카카오톡 채널로 하나씩 안내해 드립니다.</div>
+        </details>
+        <details name="faq">
+          <summary><span class="q">Q</span>컴퓨터를 계속 켜 둬야 하나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a">누를 때 PC가 켜져 있으면 됩니다. 집 PC가 켜져 있으면 <b>폰 원격 실행</b>으로 밖에서도 사진 찾기와 업로드를 할 수 있습니다.</div>
+        </details>
+        <details name="faq">
+          <summary><span class="q">Q</span>가격 규칙이나 해시태그를 바꿀 수 있나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a">네. <b>설정에서 직접 바꿀 수 있습니다.</b> 해시태그 자동 부착과 브랜드 별표 가리기, 사진 색인 자동 저장은 켜고 끌 수 있고, 브랜드 가리기에 내 단어를 추가할 수도 있습니다.</div>
+        </details>
+        <details name="faq">
+          <summary><span class="q">Q</span>윈도우에서만 되나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a">네. <b>윈도우 PC</b>에서 실행하는 프로그램입니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ BOTTOM CTA ═══════════ -->
+  <section class="cta-band" aria-labelledby="ctaTitle">
+    <div class="container cta-inner">
+      <div>
+        <h2 id="ctaTitle">오늘 설치하고,<br>오늘 바로 <em>쓰세요.</em></h2>
+        <p>고가 구축비 0원. 추가 월 비용 0원. <b>딱 월 55,000원.</b> 먼저 24시간 무료로 써 보고 결정하세요.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-white" href="http://pf.kakao.com/_fpdxeX" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널 열기
+        </a>
+        <button class="btn btn-ghost-light" type="button" data-inquiry data-topic="업로더 무료 체험 · 문의">
+          무료 체험 신청하기 <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+        <a class="cta-link" href="http://pf.kakao.com/_fpdxeX" target="_blank" rel="noopener">pf.kakao.com/_fpdxeX</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-row">
+      <b>SOLVARK 솔브아크</b>
+      <span>단골방 · 네이버 밴드 자동 업로더</span>
+      <a href="http://pf.kakao.com/_fpdxeX" target="_blank" rel="noopener">카카오톡 채널</a>
+      <a href="mailto:solvark.studio@gmail.com">solvark.studio@gmail.com</a>
+      <span class="sp">© 2026 SOLVARK</span>
+    </div>
+    <p class="foot-note">화면 예시의 상품명·가격은 설명을 위한 예시입니다. 실제 가격·해시태그·올리는 곳은 설정에 따라 달라집니다.</p>
+  </div>
+</footer>
+
+<!-- ═══════════ INQUIRY MODAL ═══════════ -->
+<div class="modal" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle" aria-describedby="inquiryDesc" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-card" role="document">
+    <button class="modal-close" type="button" aria-label="문의 창 닫기" data-modal-close>
+      <svg aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <span class="kicker coral">FREE TRIAL · INQUIRY</span>
+    <h3 id="inquiryTitle">업로더 무료 체험 · 문의</h3>
+    <p class="modal-desc" id="inquiryDesc">성함/소속과 연락처, 문의 내용을 남겨 주시면 확인하는 대로 답장 드립니다. 무료 체험을 원하시면 “무료 체험”이라고 적어 주세요.</p>
+    <form class="inq-form" id="inquiryForm" novalidate>
+      <div class="inq-field">
+        <label for="inqName">성함 / 소속 <em aria-hidden="true">*</em></label>
+        <input id="inqName" name="name" type="text" autocomplete="name" placeholder="예) 홍길동 · OO커머스" required maxlength="80">
+      </div>
+      <div class="inq-field">
+        <label for="inqContact">연락처 (이메일 또는 전화번호) <em aria-hidden="true">*</em></label>
+        <input id="inqContact" name="contact" type="text" autocomplete="email" inputmode="email" placeholder="예) 이메일 또는 전화번호" required maxlength="120">
+      </div>
+      <div class="inq-field">
+        <label for="inqReferral">추천 코드 (선택)</label>
+        <input id="inqReferral" name="referral_code" type="text" autocomplete="off" placeholder="지인·파트너 코드가 있다면 입력 (예: SPEED)" maxlength="40">
+      </div>
+      <div class="inq-field">
+        <label for="inqMessage">문의 내용 <em aria-hidden="true">*</em></label>
+        <textarea id="inqMessage" name="message" rows="4" placeholder="예) 무료 체험 신청합니다. 내 PC 코드는 PC-XXXX-XXXX 입니다." required maxlength="2000"></textarea>
+      </div>
+      <input class="inq-honey" id="inqHoney" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-primary inq-submit" type="submit" id="inqSubmit">
+        <span id="inqSubmitLabel">문의 보내기</span>
+        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+    </form>
+    <div class="inq-status" id="inqStatus" role="status" aria-live="polite"></div>
+    <div class="inq-fallback">
+      <span>전송이 안 되면 이메일로 보내 주세요.<br><strong>solvark.studio@gmail.com</strong></span>
+      <button class="inq-copy" type="button" id="inqCopy">
+        <svg aria-hidden="true"><use href="#i-copy"/></svg>
+        <span>이메일 복사</span>
+      </button>
+    </div>
+    <span class="inq-copy-note" id="inqCopyNote" role="status" aria-live="polite">이메일 주소가 복사되었습니다</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* header shadow */
+  var header = document.querySelector('.site-header');
+  var onScroll = function(){ if(header) header.classList.toggle('scrolled', window.scrollY > 8); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* mobile menu */
+  var toggle = document.querySelector('.menu-toggle');
+  var mnav = document.getElementById('mobileNav');
+  if(toggle && mnav){
+    toggle.addEventListener('click', function(){
+      var open = mnav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mnav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ mnav.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); });
+    });
+  }
+
+  /* FAQ — one open at a time (fallback) */
+  var dets = document.querySelectorAll('.faq-list details');
+  dets.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if(d.open){ dets.forEach(function(o){ if(o !== d) o.open = false; }); }
+    });
+  });
+
+  /* ── before/after tabs ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  function resetStage(panel){
+    var st = panel.querySelector('.ba-stage');
+    if(st) st.setAttribute('data-on', 'false');
+  }
+  function selectTab(tab, focus){
+    tabs.forEach(function(t){
+      var on = (t === tab);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      var p = document.getElementById(t.getAttribute('aria-controls'));
+      if(p){ if(on){ p.hidden = false; } else { p.hidden = true; resetStage(p); } }
+    });
+    if(focus) tab.focus();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ selectTab(tab, false); });
+    tab.addEventListener('keydown', function(e){
+      var k = e.key, next = null;
+      if(k === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if(k === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if(k === 'Home') next = tabs[0];
+      else if(k === 'End') next = tabs[tabs.length - 1];
+      if(next){ e.preventDefault(); selectTab(next, true); }
+    });
+  });
+
+  /* demo toggle (눌러 보기 / 되돌리기) */
+  document.querySelectorAll('[data-demo]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = btn.closest('.panel');
+      var st = panel && panel.querySelector('.ba-stage');
+      if(st) st.setAttribute('data-on', 'true');
+    });
+  });
+  document.querySelectorAll('[data-demo-reset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = btn.closest('.panel');
+      var st = panel && panel.querySelector('.ba-stage');
+      if(st) st.setAttribute('data-on', 'false');
+    });
+  });
+
+  /* ── calculator ── */
+  var hrs = document.getElementById('calHours');
+  var days = document.getElementById('calDays');
+  var wage = document.getElementById('calWage');
+  var wageNum = document.getElementById('calWageNum');
+  var hrsOut = document.getElementById('calHoursOut');
+  var daysOut = document.getElementById('calDaysOut');
+  var wageOut = document.getElementById('calWageOut');
+  var hoursTotal = document.getElementById('calHoursTotal');
+  var laborEl = document.getElementById('calLabor');
+  var saveEl = document.getElementById('calSave');
+  var yearEl = document.getElementById('calYear');
+  var perDayEl = document.getElementById('calPerDay');
+  var PRICE = 55000;
+  var won = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
+  function paintRange(el){
+    if(!el) return;
+    var min = Number(el.min), max = Number(el.max), v = Number(el.value);
+    var pct = max > min ? ((v - min) / (max - min)) * 100 : 0;
+    el.style.setProperty('--fill', pct + '%');
+  }
+  function calc(){
+    if(!hrs || !days || !wage) return;
+    var h = parseFloat(hrs.value) || 0;
+    var d = parseInt(days.value, 10) || 0;
+    var w = Number(wage.value) || 0;
+    if(hrsOut) hrsOut.textContent = (h % 1 === 0 ? h.toFixed(0) : h.toFixed(1)) + '시간';
+    if(daysOut) daysOut.textContent = d + '일';
+    if(wageOut) wageOut.textContent = won(w) + '원';
+    var total = h * d;
+    var labor = total * w;
+    hoursTotal.textContent = (total % 1 === 0 ? total.toFixed(0) : total.toFixed(1)) + '시간';
+    laborEl.textContent = '월 ' + won(labor) + '원';
+    var save = Math.max(0, labor - PRICE);
+    saveEl.textContent = won(save);
+    yearEl.textContent = won(save * 12) + '원';
+    perDayEl.textContent = won(PRICE / 30) + '원';
+    [hrs, days, wage].forEach(paintRange);
+  }
+  function syncWage(src){
+    if(src === 'num'){
+      var v = Number(String(wageNum.value).replace(/[^0-9]/g, ''));
+      if(!v) return;
+      v = Math.max(Number(wage.min), Math.min(Number(wage.max), v));
+      wage.value = v;
+    } else {
+      wageNum.value = wage.value;
+    }
+    calc();
+  }
+  if(hrs && days && wage){
+    hrs.addEventListener('input', calc);
+    days.addEventListener('input', calc);
+    wage.addEventListener('input', function(){ syncWage('rng'); });
+    if(wageNum){
+      wageNum.addEventListener('input', function(){ syncWage('num'); });
+      wageNum.addEventListener('blur', function(){
+        var v = Math.max(Number(wage.min), Math.min(Number(wage.max), Number(String(wageNum.value).replace(/[^0-9]/g,'')) || Number(wage.value)));
+        wageNum.value = v; wage.value = v; calc();
+      });
+    }
+    calc();
+  }
+
+  /* copy email helper */
+  var copyEmail = function(email, done){
+    var fallback = function(){
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+      done();
+    };
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(email).then(done, fallback);
+    } else { fallback(); }
+  };
+
+  /* ── inquiry modal ── */
+  var modal = document.getElementById('inquiryModal');
+  if(modal){
+    var EMAIL = 'solvark.studio@gmail.com';
+    var ENDPOINT = 'https://formsubmit.co/ajax/solvark.studio@gmail.com';
+    var form = document.getElementById('inquiryForm');
+    var statusBox = document.getElementById('inqStatus');
+    var submitBtn = document.getElementById('inqSubmit');
+    var submitLabel = document.getElementById('inqSubmitLabel');
+    var titleEl = document.getElementById('inquiryTitle');
+    var descEl = document.getElementById('inquiryDesc');
+    var nameEl = document.getElementById('inqName');
+    var contactEl = document.getElementById('inqContact');
+    var messageEl = document.getElementById('inqMessage');
+    var referralEl = document.getElementById('inqReferral');
+    var honeyEl = document.getElementById('inqHoney');
+    var inqCopyNote = document.getElementById('inqCopyNote');
+    var inqCopyBtn = document.getElementById('inqCopy');
+    var lastFocus = null;
+    var currentTopic = '업로더 무료 체험 · 문의';
+    var hideTimer = null;
+    var descDefault = '성함/소속과 연락처, 문의 내용을 남겨 주시면 확인하는 대로 답장 드립니다. 무료 체험을 원하시면 “무료 체험”이라고 적어 주세요.';
+
+    var setStatus = function(type, msg){
+      statusBox.className = 'inq-status show ' + type;
+      statusBox.textContent = msg;
+    };
+    var clearStatus = function(){ statusBox.className = 'inq-status'; statusBox.textContent = ''; };
+    var openModal = function(topic, opener){
+      if(hideTimer){ clearTimeout(hideTimer); hideTimer = null; }
+      currentTopic = topic || '업로더 무료 체험 · 문의';
+      titleEl.textContent = currentTopic;
+      descEl.textContent = descDefault;
+      lastFocus = opener || document.activeElement;
+      clearStatus();
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      requestAnimationFrame(function(){ modal.classList.add('is-open'); });
+      window.setTimeout(function(){ nameEl.focus(); }, 90);
+    };
+    var closeModal = function(){
+      modal.classList.remove('is-open');
+      document.body.classList.remove('modal-open');
+      hideTimer = window.setTimeout(function(){ modal.hidden = true; hideTimer = null; }, 250);
+      if(lastFocus && typeof lastFocus.focus === 'function'){ lastFocus.focus(); }
+    };
+
+    document.querySelectorAll('[data-inquiry]').forEach(function(trigger){
+      trigger.addEventListener('click', function(e){
+        e.preventDefault();
+        openModal(trigger.getAttribute('data-topic') || '업로더 무료 체험 · 문의', trigger);
+      });
+    });
+    modal.addEventListener('click', function(e){
+      if(e.target.closest('[data-modal-close]')) closeModal();
+    });
+    document.addEventListener('keydown', function(e){
+      if(modal.hidden) return;
+      if(e.key === 'Escape'){ closeModal(); return; }
+      if(e.key === 'Tab'){
+        var f = modal.querySelectorAll('button:not([disabled]), input:not(.inq-honey), textarea');
+        if(!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+
+    if(inqCopyBtn){
+      inqCopyBtn.addEventListener('click', function(){
+        copyEmail(EMAIL, function(){
+          inqCopyNote.classList.add('show');
+          clearTimeout(window.__inqCopyT);
+          window.__inqCopyT = setTimeout(function(){ inqCopyNote.classList.remove('show'); }, 2200);
+        });
+      });
+    }
+
+    if(form){
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        clearStatus();
+        var name = nameEl.value.trim();
+        var contact = contactEl.value.trim();
+        var message = messageEl.value.trim();
+        var referral = referralEl ? referralEl.value.trim() : '';
+        if(!name){ setStatus('err', '성함/소속을 입력해 주세요.'); nameEl.focus(); return; }
+        if(!contact){ setStatus('err', '연락처(이메일 또는 전화번호)를 입력해 주세요.'); contactEl.focus(); return; }
+        if(!message){ setStatus('err', '문의 내용을 입력해 주세요.'); messageEl.focus(); return; }
+        if(honeyEl && honeyEl.value){ setStatus('ok', '문의가 접수되었습니다. 확인하는 대로 답장 드립니다.'); return; }
+
+        submitBtn.disabled = true;
+        submitLabel.textContent = '보내는 중…';
+        var payload = {
+          name: name,
+          contact: contact,
+          message: message,
+          topic: currentTopic,
+          _subject: '[SOLVARK] ' + currentTopic + ' — ' + name,
+          _template: 'table',
+          _captcha: 'false'
+        };
+        if(referral) payload.referral_code = referral;
+        if(contact.indexOf('@') !== -1) payload._replyto = contact;
+
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function(res){
+          return res.text().then(function(text){
+            var data = {};
+            try { data = text ? JSON.parse(text) : {}; } catch(err){ data = {}; }
+            if(!res.ok) throw new Error((data && data.message) || ('HTTP ' + res.status));
+            if(data && (data.success === false || data.success === 'false')) throw new Error(data.message || '전송 실패');
+            return data;
+          });
+        }).then(function(){
+          form.reset();
+          setStatus('ok', '문의가 접수되었습니다. 확인하는 대로 답장 드립니다.');
+        }).catch(function(){
+          setStatus('err', '전송에 실패했습니다. 잠시 후 다시 시도하시거나, 아래 이메일로 직접 보내 주세요 — solvark.studio@gmail.com');
+        }).then(function(){
+          submitBtn.disabled = false;
+          submitLabel.textContent = '문의 보내기';
+        });
+      });
+    }
+  }
+
+  /* reveal on scroll */
+  var els = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(el){ el.classList.add('on'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -6% 0px', threshold:0.06});
+    els.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
