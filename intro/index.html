@@ -941,6 +941,10 @@
         <input id="inqContact" name="contact" type="text" autocomplete="email" inputmode="email" placeholder="예) 이메일 또는 전화번호" required maxlength="120">
       </div>
       <div class="inq-field">
+        <label for="inqReferral">추천 코드 (선택)</label>
+        <input id="inqReferral" name="referral_code" type="text" autocomplete="off" placeholder="지인·파트너 코드가 있다면 입력 (예: SPEED)" maxlength="40">
+      </div>
+      <div class="inq-field">
         <label for="inqMessage">문의 내용 <em aria-hidden="true">*</em></label>
         <textarea id="inqMessage" name="message" rows="4" placeholder="자동화하고 싶은 업무나 궁금한 점을 적어 주세요." required maxlength="2000"></textarea>
       </div>
@@ -1035,6 +1039,7 @@
     var nameEl = document.getElementById('inqName');
     var contactEl = document.getElementById('inqContact');
     var messageEl = document.getElementById('inqMessage');
+    var referralEl = document.getElementById('inqReferral');
     var honeyEl = document.getElementById('inqHoney');
     var inqCopyNote = document.getElementById('inqCopyNote');
     var inqCopyBtn = document.getElementById('inqCopy');
@@ -1110,6 +1115,7 @@
         var name = nameEl.value.trim();
         var contact = contactEl.value.trim();
         var message = messageEl.value.trim();
+        var referral = referralEl ? referralEl.value.trim() : '';
         if(!name){ setStatus('err', '성함/소속을 입력해 주세요.'); nameEl.focus(); return; }
         if(!contact){ setStatus('err', '연락처(이메일 또는 전화번호)를 입력해 주세요.'); contactEl.focus(); return; }
         if(!message){ setStatus('err', '문의 내용을 입력해 주세요.'); messageEl.focus(); return; }
@@ -1126,6 +1132,7 @@
           _template: 'table',
           _captcha: 'false'
         };
+        if(referral) payload.referral_code = referral;
         if(contact.indexOf('@') !== -1) payload._replyto = contact;
 
         fetch(ENDPOINT, {
