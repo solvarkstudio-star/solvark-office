@@ -222,6 +222,34 @@
   .prod.is-rnd .prod-cat{color:var(--coral-dark);border-color:rgba(255,90,78,.34);background:var(--coral-tint)}
   .prod.is-rnd .prod-tags span{background:#fff}
 
+  /* uploader pricing */
+  .price-panel{margin-top:20px;border:1px solid var(--line);border-radius:24px;background:#fff;overflow:hidden}
+  .price-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 28px;padding:clamp(24px,3vw,34px) clamp(22px,3vw,36px);border-bottom:1px solid var(--line)}
+  .price-head h3{font-size:clamp(21px,2.3vw,29px);font-weight:800;letter-spacing:-.04em;line-height:1.25;margin-top:10px}
+  .price-head h3 small{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-top:6px;letter-spacing:-.01em}
+  .price-head .pdesc{font-size:14px;color:var(--body);line-height:1.7;max-width:27em}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+  .pcard{background:#fff;padding:26px 24px 28px;display:flex;flex-direction:column;min-height:236px}
+  .pcard .pl{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+  .pcard .pold{display:block;margin-top:12px;font-size:15px;font-weight:700;color:var(--faint);text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:2px;line-height:1.4}
+  .pcard .pnow{display:flex;align-items:baseline;gap:4px;margin-top:2px;line-height:1.05}
+  .pcard .pnow b{font-size:clamp(32px,3.3vw,44px);font-weight:800;letter-spacing:-.05em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .pcard .pnow span{font-size:13.5px;font-weight:700;color:var(--body)}
+  .pcard .pbadge{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;margin-top:14px;background:var(--coral);color:#fff;font-size:12.5px;font-weight:800;border-radius:100px;padding:5px 12px;letter-spacing:-.01em;white-space:nowrap}
+  .pcard .pbadge.soft{background:var(--coral-tint);color:var(--coral-dark)}
+  .pcard .pnote{margin-top:12px;font-size:13px;color:var(--body);line-height:1.7}
+  .pcard .pnote b{color:var(--ink);font-weight:800}
+  .pcard.is-partner{background:var(--coral-tint)}
+  .pcard.is-partner .pnow b{color:var(--coral-dark)}
+  .pcard.is-partner .pold{text-decoration-color:var(--coral-dark)}
+  .price-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 22px;padding:16px clamp(22px,3vw,36px);border-top:1px solid var(--line);background:var(--off);font-size:13px;color:var(--body)}
+  .price-foot .pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .price-foot .pmeta span{white-space:nowrap}
+  .price-foot .pmeta b{color:var(--ink);font-weight:800}
+  .price-foot .plink{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .price-foot .plink svg{width:13px;height:13px;transition:transform .25s}
+  .price-foot .plink:hover svg{transform:translate(3px,-3px)}
+
   /* roles */
   .roles{margin-top:20px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff}
   .roles-head{padding:clamp(24px,3vw,34px) clamp(22px,3vw,36px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
@@ -372,6 +400,8 @@
     .how-index{justify-content:flex-start}
     .prod-grid{grid-template-columns:1fr}
     .prod{min-height:0}
+    .price-grid{grid-template-columns:1fr}
+    .pcard{min-height:0}
     .roles-grid{grid-template-columns:repeat(2,1fr)}
     .role:last-child{grid-column:1 / -1}
     .founder-grid{grid-template-columns:1fr;gap:28px}
@@ -668,6 +698,49 @@
           <p>기억 인출(Recall)을 기준으로 학습한 것을 다시 꺼내 보게 하는 에듀테크 학습 플랫폼입니다. 확신도 기반 오답 추출과 반복 회독으로 학습 진입장벽을 낮춥니다.</p>
           <div class="prod-tags"><span>기억 인출</span><span>오답 추출</span><span>학습 진단</span></div>
         </article>
+      </div>
+
+      <!-- uploader pricing -->
+      <div class="price-panel rv" id="uploader-price" aria-labelledby="t-uploader-price">
+        <div class="price-head">
+          <div>
+            <span class="kicker coral">UPLOADER PRICING</span>
+            <h3 id="t-uploader-price">단골방 · 밴드 자동 업로더 요금<small>Commerce Auto Uploader · 1PC 전용 · 월 구독</small></h3>
+          </div>
+          <p class="pdesc">정가 월 55,000원. 지인 소개로 오시면 45,000원, 소개해 주시는 파트너 사장님은 39,000원에 소개 1건당 5,000원 리워드까지 드립니다.</p>
+        </div>
+        <div class="price-grid">
+          <div class="pcard">
+            <span class="pl">일반 정가</span>
+            <span class="pold" aria-hidden="true" style="visibility:hidden">정가 월 55,000원</span>
+            <div class="pnow"><b>55,000</b><span>원 / 월</span></div>
+            <span class="pbadge soft">기본 판매가</span>
+            <p class="pnote">추가 조건 없는 기본 월 이용료</p>
+          </div>
+          <div class="pcard">
+            <span class="pl">지인 소개 손님</span>
+            <span class="pold">정가 월 55,000원</span>
+            <div class="pnow"><b>45,000</b><span>원 / 월</span></div>
+            <span class="pbadge">10,000원 할인</span>
+            <p class="pnote">소개로 오신 손님께 드리는 <b>지인 소개 특가</b></p>
+          </div>
+          <div class="pcard is-partner">
+            <span class="pl">소개해 주시는 파트너 사장님</span>
+            <span class="pold">정가 월 55,000원</span>
+            <div class="pnow"><b>39,000</b><span>원 / 월</span></div>
+            <span class="pbadge">16,000원 할인 + 건당 5,000원 리워드</span>
+            <p class="pnote">소개 1건당 <b>5,000원</b> 리워드<br><b>8명 소개 시 본인 이용료 사실상 무료</b></p>
+          </div>
+        </div>
+        <div class="price-foot">
+          <div class="pmeta">
+            <span><b>1PC 전용</b></span>
+            <span>5개월 <b>195,000원</b> (월 39,000원)</span>
+            <span>1년 <b>390,000원</b> (월 32,500원)</span>
+            <span>먼저 24시간 무료 체험</span>
+          </div>
+          <a class="plink" href="mailto:solvark.studio@gmail.com?subject=%5BSOLVARK%5D%20%EC%97%85%EB%A1%9C%EB%8D%94%20%EB%AC%B8%EC%9D%98&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20SOLVARK%20%EC%84%9C%EA%B2%BD%EC%98%A5%20%EB%8C%80%ED%91%9C%EB%8B%98.%0A%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%20%0A" data-inquiry data-topic="업로더 문의">업로더 문의하기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
 
       <!-- roles inside AI Office -->
