@@ -147,7 +147,7 @@ var BUILDINGS = [
     id: 'hq', no: '01', name: '본사 대표실', short: '본사 대표실', tag: 'HQ · CEO · MEETING', img: 'assets/interior-hq.webp',
     axis: '경영 본사',
     staff: '00', welcome: '사장님, 오늘 결재할 것만 추려놨어요. 확인만 눌러 주세요. 유리 회의실에는 핵심 직원 4인이 기다리고 있어요.',
-    label: [27.6, 38.6], hot: [16.4, 33.6, 23.6, 20.8], door: [30.5, 54.9],
+    label: [27.6, 38.6], mshort: '본사 대표실', glow: [20.4, 42.6, 16.8, 10.2], light: [19.4, 41.4, 18.6, 12.2], hot: [16.4, 33.6, 23.6, 20.8], door: [30.5, 54.9],
     pins: [
       { t: '오늘 결재함', kind: 'report', x: 34, y: 44, staff: '00' },
       { t: '정예병 24인 출근판', kind: 'roster', x: 50, y: 31, staff: '00' },
@@ -158,7 +158,7 @@ var BUILDINGS = [
   {
     id: 'edu', no: '02', name: '에듀테크관', short: '에듀테크관', tag: 'EDTECH · LEARNING', img: 'assets/interior-edu.webp',
     staff: '06', welcome: '외운 척 말고, 안 보고 떠올리는 연습부터 해요. 틀린 건 내일 다시 만나요.',
-    label: [84.2, 29.2], hot: [75.8, 24.0, 17.2, 13.6], door: [84.1, 37.4],
+    label: [84.2, 29.2], mshort: '에듀테크관', glow: [78.6, 31, 11.6, 6.2], light: [77.6, 30.0, 13.4, 8.2], hot: [75.8, 24.0, 17.2, 13.6], door: [84.1, 37.4],
     pins: [
       { t: '오늘 인출 카드', kind: 'edu_card', x: 36, y: 62, staff: '06' },
       { t: '확신도 체크', kind: 'edu_conf', x: 50, y: 38, staff: '06' },
@@ -170,7 +170,7 @@ var BUILDINGS = [
     id: 'craft', no: '03', name: '크래노프리 공예관', short: '크래노프리 공예관', tag: 'GALLERY · CRAFT', img: 'assets/interior-craft.webp',
     axis: '갤러리',
     staff: '07', welcome: '천천히 둘러보세요. 오늘 전시된 작품과 체험 안내를 갤러리처럼 정리해 뒀어요.',
-    label: [27.8, 25.0], hot: [19.6, 21.4, 17.6, 14.6], door: [37.1, 35.7],
+    label: [27.8, 25.0], mshort: '크래노프리', glow: [23, 30, 11.5, 6.5], light: [21.8, 28.8, 13.8, 8.6], hot: [19.6, 21.4, 17.6, 14.6], door: [37.1, 35.7],
     pins: [
       { t: '작품·공예 카탈로그', kind: 'craft_catalog', x: 36, y: 58, staff: '07' },
       { t: '원데이 체험 기획', kind: 'craft_oneday', x: 54, y: 46, staff: '07' },
@@ -181,7 +181,7 @@ var BUILDINGS = [
   {
     id: 'saju', no: '04', name: '사주·타로관', short: '사주·타로관', tag: 'SAJU · TAROT', img: 'assets/interior-saju.webp',
     staff: '16', welcome: '오늘의 기운부터 가볍게 볼까요? 재미로 보는 한 장이면 충분해요.',
-    label: [48.5, 27.4], hot: [40.3, 22.4, 16.2, 14.6], door: [48.7, 38.2],
+    label: [48.5, 27.4], mshort: '사주·타로관', glow: [43.5, 31, 12, 6.2], light: [42.6, 29.8, 13.8, 8.4], hot: [40.3, 22.4, 16.2, 14.6], door: [48.7, 38.2],
     pins: [
       { t: '신년운세·사주 풀이', kind: 'saju_fortune', x: 38, y: 42, staff: '16' },
       { t: '오늘의 타로 1장', kind: 'tarot', x: 52, y: 68, staff: '16' },
@@ -192,7 +192,7 @@ var BUILDINGS = [
   {
     id: 'studio', no: '05', name: '쇼츠·릴스 스튜디오관', short: '쇼츠·릴스 스튜디오', tag: 'STUDIO · SHORTS', img: 'assets/interior-studio.webp',
     staff: '01', welcome: '오늘은 실제 오피스 화면부터 크게 찍어요. 댓글 키워드까지 준비됐어요.',
-    label: [14.2, 50.2], hot: [2.6, 44.8, 24.6, 27.4], door: [15.2, 70.4],
+    label: [14.2, 50.2], mshort: '쇼츠·릴스', glow: [7.2, 57.4, 16.4, 10.8], light: [6.2, 56.2, 18.2, 12.8], hot: [2.6, 44.8, 24.6, 27.4], door: [15.2, 70.4],
     pins: [
       { t: '오늘 찍을 화면', kind: 'shots', x: 38, y: 52, staff: '08' },
       { t: '첫 1.5초 훅', kind: 'hook', x: 54, y: 38, staff: '01' },
@@ -204,7 +204,7 @@ var BUILDINGS = [
     id: 'tax', no: '06', name: '세무·금고관', short: '세무·금고관', tag: 'TAX · VAULT', img: 'assets/interior-tax.webp',
     axis: '경영 본사',
     staff: '05', welcome: '남은 돈부터 크게 보여드릴게요. 추정 숫자는 확정처럼 말 안 해요.',
-    label: [78.8, 60.4], hot: [67.0, 54.6, 24.0, 32.4], door: [75.2, 87.6],
+    label: [78.8, 60.4], mshort: '세무·금고관', glow: [71.4, 73.4, 13.2, 10.4], light: [70.5, 73.0, 14.9, 11.8], hot: [67.0, 54.6, 24.0, 32.4], door: [75.2, 87.6],
     pins: [
       { t: '남은 돈', kind: 'ledger', x: 36, y: 46, staff: '20' },
       { t: '주문 한눈표', kind: 'orders', x: 52, y: 68, staff: '20' },
@@ -215,7 +215,7 @@ var BUILDINGS = [
   {
     id: 'meditation', no: '07', name: '명상 정자', short: '명상 정자', tag: 'MEDITATION · REST', img: 'assets/interior-meditation.webp',
     staff: '15', welcome: '여기선 일 얘기 잠깐 내려놔요. 차 한 잔 하고 내일 한 가지만 정해요.',
-    label: [82.0, 44.2], hot: [72.0, 37.6, 20.4, 21.2], door: [81.2, 56.9],
+    label: [82.0, 44.2], mshort: '명상 정자', glow: [75.2, 47, 12.4, 9.4], light: [74.0, 45.8, 14.4, 11.8], hot: [72.0, 37.6, 20.4, 21.2], door: [81.2, 56.9],
     pins: [
       { t: '숨 고르기', kind: 'breath', x: 38, y: 55, staff: '15' },
       { t: '복채 넣기', kind: 'lantern', x: 60, y: 66, staff: '16' },
@@ -228,9 +228,9 @@ function byId(id) { for (var i = 0; i < BUILDINGS.length; i++) if (BUILDINGS[i].
 
 /* 수변 스팟 — 유리 회의실(본사 통창 안) · 수변 라운지(데크) · 명함 교환 데스크 */
 var SPOTS = [
-  { id: 'meet', label: '유리 회의실', tag: 'MEETING ROOM', box: [23.0, 42.8, 14.4, 10.8], lb: [23.2, 57.0], aria: '유리 회의실 열기' },
-  { id: 'lounge', label: '수변 라운지', tag: 'LOUNGE', box: [51.3, 61.6, 13.2, 15.8], lb: [56.6, 80.6], aria: '수변 라운지 열기' },
-  { id: 'desk', label: '명함 교환 데스크', tag: 'CARD DESK', box: [49.9, 75.4, 4.8, 7.2], lb: [52.0, 86.6], aria: '명함 교환 데스크 열기' }
+  { id: 'meet', label: '유리 회의실 · 4인', mlabel: '회의실 · 4인', tag: 'MEETING ROOM', box: [25.2, 43.4, 12.2, 9.4], lb: [23.4, 56.4], aria: '유리 회의실 열기' },
+  { id: 'lounge', label: '수변 라운지', mlabel: '수변 라운지', tag: 'LOUNGE', box: [51.3, 62.4, 14.0, 15.2], lb: [57.4, 80.2], aria: '수변 라운지 열기' },
+  { id: 'desk', label: '명함 교환', mlabel: '명함 교환', tag: 'CARD DESK', box: [49.9, 75.4, 4.8, 7.2], lb: [52.6, 86.2], aria: '명함 교환 데스크 열기' }
 ];
 
 /* 표시 관 관리 — 본사 대표실은 고정, 나머지 6곳은 켜고 끄기 (localStorage 저장) */
@@ -259,16 +259,58 @@ function applyBldVis() {
   }
   var cnt = $('townBCount'); if (cnt) cnt.textContent = String(n);
   if (activeTarget && !bldIsOn(activeTarget, v)) { cancelWalk(); markTarget(null); }
+  clampTownLabels();
 }
-function openVisSheet() {
-  var v = bldVisGet();
-  var h = '<p class="hintline" style="margin:0 0 8px">지금 쓰는 관만 켜 두세요. 끈 관은 왼쪽 목록과 타운 위 표시에서 숨겨집니다.</p>';
+/* 밤 조명 — 관별 창문 실내 불 켜기/끄기 (localStorage 저장, 밤 모드에서만 보임) */
+var BLD_LIGHT_KEY = 'town_bld_light_v1';
+function bldLightGet() {
+  var o = lsJson(BLD_LIGHT_KEY, null), v = {};
   for (var i = 0; i < BUILDINGS.length; i++) {
-    var b = BUILDINGS[i], fixed = !!BLD_FIXED[b.id], on = bldIsOn(b.id, v);
-    h += '<label class="checkline" style="padding:9px 0;border-bottom:1px dashed #E6EAF0"><input type="checkbox" data-bvis="' + b.id + '"' + (on ? ' checked' : '') + (fixed ? ' disabled' : '') + '> <b>' + b.no + ' ' + esc(b.name) + '</b>' + (fixed ? ' <span class="pill">고정</span>' : '') + '</label>';
+    var id = BUILDINGS[i].id;
+    v[id] = (o && typeof o === 'object' && o[id] === false) ? false : true;
   }
-  var foot = '<button type="button" class="btn" id="bvisAll">모두 켜기</button><button type="button" class="btn primary grow" id="bvisClose">닫기</button>';
-  showSheet('⚙️ 표시 관 관리 · VISIBLE HALLS', '관 넣기 · 빼기', h, foot);
+  return v;
+}
+function bldLightOn(id, v) { v = v || bldLightGet(); return v[id] !== false; }
+function bldLightSet(id, on) { var v = bldLightGet(); v[id] = !!on; lsSet(BLD_LIGHT_KEY, JSON.stringify(v)); }
+function bldLightCount(v) { v = v || bldLightGet(); var n = 0; for (var i = 0; i < BUILDINGS.length; i++) if (v[BUILDINGS[i].id] !== false) n++; return n; }
+function buildTownLights() {
+  var gl = '', vl = '', dl = [0, 1.3, .6, 1.9, 2.4, .9, 1.6];
+  for (var i = 0; i < BUILDINGS.length; i++) {
+    var b = BUILDINGS[i];
+    if (b.glow) gl += '<i data-gl="' + b.id + '" style="left:' + b.glow[0] + '%;top:' + b.glow[1] + '%;width:' + b.glow[2] + '%;height:' + b.glow[3] + '%;--dl:' + (dl[i] || 0) + 's"></i>';
+    if (b.light) vl += '<i data-vl="' + b.id + '" style="left:' + b.light[0] + '%;top:' + b.light[1] + '%;width:' + b.light[2] + '%;height:' + b.light[3] + '%"></i>';
+  }
+  var g = $('townGlow'), q = $('townVeil');
+  if (g) g.innerHTML = gl;
+  if (q) q.innerHTML = vl;
+  applyBldLights();
+}
+function applyBldLights() {
+  var v = bldLightGet();
+  var g = document.querySelectorAll('#townGlow [data-gl]');
+  for (var i = 0; i < g.length; i++) g[i].classList.toggle('off', v[g[i].getAttribute('data-gl')] === false);
+  var q = document.querySelectorAll('#townVeil [data-vl]');
+  for (var j = 0; j < q.length; j++) q[j].classList.toggle('off', v[q[j].getAttribute('data-vl')] === false);
+  var cnt = $('townLightCount'); if (cnt) cnt.textContent = String(bldLightCount(v));
+  var all = $('lightAllBtn'); if (all) all.textContent = bldLightCount(v) === BUILDINGS.length ? '밤 조명 모두 끄기' : '밤 조명 모두 켜기';
+}
+
+function openVisSheet() {
+  var v = bldVisGet(), lt = bldLightGet();
+  var h = '<p class="hintline" style="margin:0 0 10px">지금 쓰는 관만 켜 두세요. 끈 관은 왼쪽 목록과 타운 위 표시에서 숨겨집니다.</p>';
+  h += '<div class="vsec"><span>관 표시 · VISIBLE</span><span class="vsec-l"><i aria-hidden="true"></i>밤 조명 <b id="townLightCount">' + bldLightCount(lt) + '</b> / ' + BUILDINGS.length + '</span></div>';
+  for (var i = 0; i < BUILDINGS.length; i++) {
+    var b = BUILDINGS[i], fixed = !!BLD_FIXED[b.id], on = bldIsOn(b.id, v), li = lt[b.id] !== false;
+    h += '<div class="vrow">'
+      + '<label class="checkline"><input type="checkbox" data-bvis="' + b.id + '"' + (on ? ' checked' : '') + (fixed ? ' disabled' : '') + '> <b>' + b.no + ' ' + esc(b.name) + '</b>' + (fixed ? ' <span class="pill">고정</span>' : '') + '</label>'
+      + '<button type="button" class="lightsw' + (li ? ' on' : '') + '" data-blight="' + b.id + '" aria-pressed="' + (li ? 'true' : 'false') + '" aria-label="' + esc(b.name) + ' 밤 조명 ' + (li ? '끄기' : '켜기') + '" title="밤 모드에서 이 관의 창문 실내 불을 켜고 끕니다"><i aria-hidden="true"></i><span>조명</span></button>'
+      + '</div>';
+  }
+  h += '<p class="hintline">🌙 <b>밤 모드</b>에서 <b>조명</b>을 끈 관은 창문 실내 불이 꺼져 차분하게 가라앉고, 켜 둔 관만 따뜻한 황금빛으로 빛납니다. 선택은 이 기기에 저장돼요.</p>';
+  var allOn = bldLightCount(lt) === BUILDINGS.length;
+  var foot = '<button type="button" class="btn" id="lightAllBtn">' + (allOn ? '밤 조명 모두 끄기' : '밤 조명 모두 켜기') + '</button><button type="button" class="btn" id="bvisAll">모두 표시</button><button type="button" class="btn primary grow" id="bvisClose">닫기</button>';
+  showSheet('⚙️ 표시 관 관리 · VISIBLE HALLS', '관 넣기 · 빼기 · 밤 조명', h, foot);
   sheetBody.querySelectorAll('[data-bvis]').forEach(function (el) {
     el.addEventListener('change', function () {
       var id = el.getAttribute('data-bvis');
@@ -278,6 +320,19 @@ function openVisSheet() {
       toast(bb.name + (el.checked ? ' — 표시' : ' — 숨김'));
     });
   });
+  sheetBody.querySelectorAll('[data-blight]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var id = el.getAttribute('data-blight');
+      var on = !bldLightOn(id);
+      bldLightSet(id, on);
+      applyBldLights();
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      el.setAttribute('aria-label', byId(id).name + ' 밤 조명 ' + (on ? '끄기' : '켜기'));
+      var bb = byId(id);
+      toast(bb.name + (on ? ' — 밤 조명 켬' : ' — 밤 조명 끔') + (townMode === 'night' ? '' : ' · 🌙 밤 모드에서 보여요'));
+    });
+  });
   var all = $('bvisAll');
   if (all) all.addEventListener('click', function () {
     for (var k = 0; k < BUILDINGS.length; k++) bldVisSet(BUILDINGS[k].id, true);
@@ -285,59 +340,101 @@ function openVisSheet() {
     sheetBody.querySelectorAll('[data-bvis]').forEach(function (el) { el.checked = true; });
     toast('7개 관을 모두 켰어요');
   });
+  var la = $('lightAllBtn');
+  if (la) la.addEventListener('click', function () {
+    var on = !(bldLightCount() === BUILDINGS.length);
+    for (var k = 0; k < BUILDINGS.length; k++) bldLightSet(BUILDINGS[k].id, on);
+    applyBldLights();
+    sheetBody.querySelectorAll('[data-blight]').forEach(function (el) {
+      el.classList.toggle('on', on); el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var bb = byId(el.getAttribute('data-blight')); if (bb) el.setAttribute('aria-label', bb.name + ' 밤 조명 ' + (on ? '끄기' : '켜기'));
+    });
+    toast(on ? '7개 관 밤 조명을 모두 켰어요' : '7개 관 밤 조명을 모두 껐어요');
+  });
   var cl = $('bvisClose');
   if (cl) cl.addEventListener('click', function () { closeSheet(); });
 }
 
 /* ============================ 3. AVATAR SVG ============================ */
-/* 깔끔한 미니멀 사람 피규어 — 네이비·차콜·화이트 + 코랄 포인트, 성인 비즈니스 캐주얼 비율(약 7.5등신) */
+/* 건축 투시도(Archviz)풍 미니멀 스케일 피규어 — 부드러운 그라데이션 실루엣, 이목구비 생략, 바닥 접촉 그림자.
+   남/여 대표를 어깨·코트·실루엣 비율로 구분하고, 왼쪽 아바타 썸네일·실내 뒷모습에도 같은 도안을 쓴다. */
+var AV_UID = 0;
 function avatarSVG(gender, back) {
   var f = gender === 'f';
-  var skin = f ? '#F1D2B8' : '#EBC9AB', skinD = f ? '#DDB394' : '#D4AC8C';
-  var hair = f ? '#2E2320' : '#23272D', hairL = f ? '#45332C' : '#343B44';
-  var jacket = f ? '#252B34' : '#2B323C', lapel = f ? '#353E4A' : '#3B4450';
-  var shirt = '#F7F9FB', pants = f ? '#1E232B' : '#1D2229', shoe = '#12151A', coral = '#FF5A5F';
+  var k = f ? 'f' : 'm';
+  var coral = '#FF5A5F';
+  var avu = 'av' + (++AV_UID) + '-';
+  var ids = { sh: avu + 'sh', coat: avu + 'coat', arm: avu + 'arm', pant: avu + 'pant', hair: avu + 'hair', skin: avu + 'skin' };
   var g = '';
   g += '<svg viewBox="0 0 44 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">';
-  g += '<ellipse class="av-shadow" cx="22" cy="100.2" rx="9.6" ry="2.7" fill="rgba(6,9,13,.30)"/>';
+  g += '<defs>';
+  g += '<radialGradient id="' + ids.sh + '" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#05070B" stop-opacity=".6"/><stop offset=".55" stop-color="#05070B" stop-opacity=".32"/><stop offset="1" stop-color="#05070B" stop-opacity="0"/></radialGradient>';
+  g += '<linearGradient id="' + ids.coat + '" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="' + (f ? '#55627A' : '#4A5869') + '"/><stop offset=".42" stop-color="' + (f ? '#2E3744' : '#2A323D') + '"/><stop offset="1" stop-color="#181D25"/></linearGradient>';
+  g += '<linearGradient id="' + ids.arm + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + (f ? '#414D5F' : '#394656') + '"/><stop offset="1" stop-color="#1E242D"/></linearGradient>';
+  g += '<linearGradient id="' + ids.pant + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A323D"/><stop offset="1" stop-color="#141920"/></linearGradient>';
+  g += '<linearGradient id="' + ids.hair + '" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="' + (f ? '#4D3629' : '#40454C') + '"/><stop offset="1" stop-color="' + (f ? '#241814' : '#1D2126') + '"/></linearGradient>';
+  g += '<linearGradient id="' + ids.skin + '" x1=".25" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="' + (f ? '#F8E3D0' : '#F0D4BA') + '"/><stop offset="1" stop-color="' + (f ? '#D6AE92' : '#C9A184') + '"/></linearGradient>';
+  g += '</defs>';
+  /* soft contact shadow */
+  g += '<ellipse cx="22" cy="98.6" rx="' + (f ? 10.4 : 11.2) + '" ry="3" fill="url(#' + ids.sh + ')"/>';
   g += '<g class="bodyg">';
-  /* legs */
   if (f) {
-    g += '<g class="leg-l"><path d="M18.1 77.4 h3.3 l-.5 15.8 h-2.7 z" fill="' + pants + '"/><path d="M16.2 93.2 h5.2 v3.1 q0 1.9 -1.9 1.9 h-1.4 q-1.9 0 -1.9 -1.9 z" fill="' + shoe + '"/></g>';
-    g += '<g class="leg-r"><path d="M22.6 77.4 h3.3 l.2 15.8 h-2.7 z" fill="' + pants + '"/><path d="M22.6 93.2 h5.2 v3.1 q0 1.9 -1.9 1.9 h-1.4 q-1.9 0 -1.9 -1.9 z" fill="' + shoe + '"/></g>';
-    g += '<path d="M16.3 57.6 h11.4 l2 20.4 q-7.7 1.9 -15.4 0 z" fill="' + pants + '"/>';
+    /* female — tailored long coat, slim trousers */
+    g += '<g class="leg-l"><path d="M17.2 67.5 h4 l-.6 24.6 h-2.8 z" fill="url(#' + ids.pant + ')"/><path d="M17.5 91.4 h3.6 q1.3 0 1.4 1.7 l0 .7 q0 1.2 -1.4 1.2 h-3.7 q-1.2 0 -1.2 -1.2 l.2 -1 q.2 -1.4 1.1 -1.4 z" fill="#12161C"/></g>';
+    g += '<g class="leg-r"><path d="M22.8 67.5 h4 l.4 24.6 h-2.8 z" fill="url(#' + ids.pant + ')"/><path d="M23.3 91.4 h3.6 q1.1 0 1.3 1.4 l.2 1 q0 1.2 -1.2 1.2 h-4.7 q-1.4 0 -1.4 -1.2 l0 -.7 q0 -1.7 1.4 -1.7 z" fill="#12161C"/></g>';
   } else {
-    g += '<g class="leg-l"><path d="M16.2 58.5 h4 l-.5 35 h-3.6 z" fill="' + pants + '"/><path d="M14.9 93.2 h5.2 v3.1 q0 1.9 -1.9 1.9 h-1.4 q-1.9 0 -1.9 -1.9 z" fill="' + shoe + '"/></g>';
-    g += '<g class="leg-r"><path d="M23.8 58.5 h4 l.1 35 h-3.6 z" fill="' + pants + '"/><path d="M23.9 93.2 h5.2 v3.1 q0 1.9 -1.9 1.9 h-1.4 q-1.9 0 -1.9 -1.9 z" fill="' + shoe + '"/></g>';
+    /* male — straight tailored trousers */
+    g += '<g class="leg-l"><path d="M16.8 60 h4.6 l-.5 32.6 h-3.3 z" fill="url(#' + ids.pant + ')"/><path d="M17.7 91.8 h3.1 q1.7 0 1.7 1.9 l0 .7 q0 1.3 -1.6 1.3 h-3.6 q-1.3 0 -1.3 -1.3 l.2 -.9 q.2 -1.7 1.5 -1.7 z" fill="#11151B"/></g>';
+    g += '<g class="leg-r"><path d="M22.6 60 h4.6 l.3 32.6 h-3.3 z" fill="url(#' + ids.pant + ')"/><path d="M23.6 91.8 h3.1 q1.4 0 1.6 1.7 l.2 .9 q0 1.3 -1.3 1.3 h-3.5 q-1.6 0 -1.6 -1.3 l0 -.7 q0 -1.9 1.5 -1.9 z" fill="#11151B"/></g>';
   }
-  /* female hair (back layer) */
-  if (f) g += '<path d="M14.7 17.4 q-.5 -11 7.3 -11 q7.8 0 7.3 11 l.4 13.2 q-2.6 1.7 -4.5 -.6 l.1 -10.6 q-1.5 2.9 -3.3 2.9 q-1.8 0 -3.3 -2.9 l.1 10.6 q-1.9 2.3 -4.5 .6 z" fill="' + hair + '"/>';
-  /* torso */
-  if (f) g += '<path d="M15.3 30.4 q6.7 -4.9 13.4 0 q.9 9.4 -.1 16.4 q1.3 9 .1 14.8 h-13.4 q-1.2 -5.8 .1 -14.8 q-1 -7 -.1 -16.4 z" fill="' + jacket + '"/>';
-  else g += '<path d="M14.7 30.5 q7.3 -5 14.6 0 l.9 19.5 q.3 8.7 -2 11.6 h-12.4 q-2.3 -2.9 -2 -11.6 z" fill="' + jacket + '"/>';
-  /* shirt + lapel + coral accent */
-  g += '<path d="M18.9 27.9 L22 39.8 L25.1 27.9 Q22 26.3 18.9 27.9 Z" fill="' + shirt + '"/>';
-  g += '<path d="M18.9 27.9 L22 39.8 L19.7 40.9 L17.1 30.5 Z" fill="' + lapel + '"/><path d="M25.1 27.9 L22 39.8 L24.3 40.9 L26.9 30.5 Z" fill="' + lapel + '"/>';
-  if (f) g += '<path d="M18.5 27.4 L22 31.2 L25.5 27.4 L23.7 33.5 L22 32.3 L20.3 33.5 Z" fill="' + coral + '"/>';
-  else g += '<path d="M21.2 30.4 h1.6 l1.2 8.6 L22 41.2 l-2 -2.2 z" fill="' + coral + '"/>';
-  /* arms */
-  g += '<g class="arm-l"><path d="M15.4 31.5 q-3 1.8 -3.4 8.4 l-.8 21.4 q0 2.6 2.4 2.8 q2.3 .2 2.5 -2.4 l.9 -21.2 z" fill="' + lapel + '"/><circle cx="13.4" cy="66.4" r="2" fill="' + skin + '"/></g>';
-  g += '<g class="arm-r"><path d="M28.6 31.5 q3 1.8 3.4 8.4 l.8 21.4 q0 2.6 -2.4 2.8 q-2.3 .2 -2.5 -2.4 l-.9 -21.2 z" fill="' + lapel + '"/><circle cx="30.6" cy="66.4" r="2" fill="' + skin + '"/></g>';
+  /* hair behind neck (female) */
+  if (f) g += '<path d="M15.7 15.8 q-1.3 9 .2 16 l12.2 0 q1.5 -7 .2 -16 z" fill="url(#' + ids.hair + ')"/>';
   /* neck */
-  g += '<rect x="20.2" y="22.2" width="3.6" height="5.4" rx="1.4" fill="' + skinD + '"/>';
-  if (back) {
-    g += '<ellipse cx="22" cy="16.2" rx="6.1" ry="7.2" fill="' + hair + '"/>';
-    if (f) g += '<path d="M15 16.8 q-.4 -10.4 7 -10.4 q7.4 0 7 10.4 l0 12.4 q-3.2 3 -7 3 q-3.8 0 -7 -3 z" fill="' + hair + '"/><path d="M17.4 9.4 q4.8 -2.2 9.4 0" stroke="' + hairL + '" stroke-width="1" fill="none" opacity=".7"/>';
-    else g += '<path d="M15.7 16.2 q.4 -8 6.3 -8 q5.9 0 6.3 8 q-3.2 -3 -6.3 -3 q-3.1 0 -6.3 3 z" fill="' + hairL + '"/>';
-    g += '<path d="M18.6 27.6 q3.4 2 6.8 0 l-.9 2.2 h-5 z" fill="' + shirt + '" opacity=".9"/>';
+  g += '<rect x="' + (f ? 20.3 : 20.0) + '" y="21.6" width="' + (f ? 3.4 : 4.0) + '" height="6.4" rx="1.5" fill="' + (f ? '#C99F84' : '#BE9578') + '"/>';
+  /* coat / jacket */
+  if (f) {
+    g += '<path d="M22 26.4 C19.1 26.4 16.2 27.8 15.3 31.3 C14.5 36.6 14.4 42.4 13.8 48.6 L12.2 69.4 C15.3 71.5 18.6 72.5 22 72.5 C25.4 72.5 28.7 71.5 31.8 69.4 L30.2 48.6 C29.6 42.4 29.5 36.6 28.7 31.3 C27.8 27.8 24.9 26.4 22 26.4 Z" fill="url(#' + ids.coat + ')"/>';
+    g += '<path d="M16.2 31.6 C15.5 37 15.4 42.6 14.9 48.6 L13.5 68.6" stroke="#9FB2CC" stroke-width=".8" opacity=".22" fill="none"/>';
+    g += '<path d="M22 35.6 L22 71.6" stroke="#141920" stroke-width=".7" opacity=".45"/>';
+    g += '<path d="M14.5 45.4 h15 l.2 2.1 h-15.4 z" fill="#171C24" opacity=".7"/>';
+    g += '<rect x="20.7" y="45.4" width="2.6" height="2.1" rx=".5" fill="' + coral + '" opacity=".9"/>';
   } else {
-    g += '<circle cx="15.9" cy="17.1" r="1.1" fill="' + skinD + '"/><circle cx="28.1" cy="17.1" r="1.1" fill="' + skinD + '"/>';
-    g += '<ellipse cx="22" cy="16.2" rx="6.1" ry="7.2" fill="' + skin + '"/>';
-    if (f) g += '<path d="M15.4 17 q-.6 -9.8 6.6 -9.8 q7.2 0 6.6 9.8 l-.3 2.6 q-1.4 -.7 -1.5 -2.6 q-2.3 -2 -4.8 -2 q-2.5 0 -4.8 2 q-.1 1.9 -1.5 2.6 z" fill="' + hair + '"/>';
-    else g += '<path d="M15.6 16.4 q.2 -9.2 6.4 -9.2 q6.2 0 6.4 9.2 q-2.6 -4.2 -6.4 -4.2 q-3.8 0 -6.4 4.2 z" fill="' + hair + '"/>';
-    g += '<circle cx="19.5" cy="16.9" r=".78" fill="#2A211D"/><circle cx="24.5" cy="16.9" r=".78" fill="#2A211D"/>';
-    g += '<path d="M20.4 19.9 q1.6 .9 3.2 0" stroke="#B98A72" stroke-width=".7" fill="none" stroke-linecap="round"/>';
-    if (f) g += '<path d="M17.7 15.1 h2.5 M23.8 15.1 h2.5" stroke="' + hair + '" stroke-width=".55" opacity=".7"/>';
+    g += '<path d="M22 26.3 C18.5 26.3 15.3 27.8 14.5 31.4 C13.9 37 13.8 42.6 14.0 47.4 L14.2 62.4 C16.9 63.9 19.3 64.4 22 64.4 C24.7 64.4 27.1 63.9 29.8 62.4 L30.0 47.4 C30.2 42.6 30.1 37 29.5 31.4 C28.7 27.8 25.5 26.3 22 26.3 Z" fill="url(#' + ids.coat + ')"/>';
+    g += '<path d="M15.5 31.8 C14.9 37.4 14.8 42.6 15 47.4 L15.2 61.8" stroke="#A7B8CF" stroke-width=".8" opacity=".2" fill="none"/>';
+    g += '<path d="M22 39.2 L22 63.8" stroke="#12161C" stroke-width=".6" opacity=".5"/>';
+  }
+  /* shirt V + lapels + coral accent — 정면 전용. 뒷모습(실내)에는 뒷깃 자락만 */
+  if (!back) {
+    g += '<path d="M' + (f ? '19.3 27.1' : '19.2 27.0') + ' L22 ' + (f ? '34.4' : '36.4') + ' L' + (f ? '24.7 27.1' : '24.8 27.0') + ' Q22 ' + (f ? '26.1' : '26.0') + ' ' + (f ? '19.3 27.1' : '19.2 27.0') + ' Z" fill="#F4F6F9"/>';
+    g += '<path d="M19.2 27.0 L22 36.4 L20.2 37.6 L17.4 29.8 Z" fill="' + (f ? '#3C4757' : '#394453') + '"/><path d="M24.8 27.0 L22 36.4 L23.8 37.6 L26.6 29.8 Z" fill="' + (f ? '#313B49' : '#2F3946') + '"/>';
+    if (f) g += '<path d="M18.8 26.8 L22 30.6 L25.2 26.8 L23.5 32.4 L22 31.4 L20.5 32.4 Z" fill="' + coral + '"/>';
+    else g += '<path d="M21.2 30.2 h1.6 l1.1 8.2 L22 40.4 l-1.9 -2 z" fill="' + coral + '"/>';
+  } else {
+    g += '<path d="M18.7 27.0 q3.3 2.3 6.6 0 l-.7 2.2 q-2.6 -1.6 -5.2 0 z" fill="#F4F6F9" opacity=".95"/>';
+  }
+  /* arms */
+  if (f) {
+    g += '<g class="arm-l"><path d="M15.4 30.8 C13.8 32.6 13.2 36.6 12.9 41.2 L11.9 59.2 C11.8 61.8 13.3 63.2 14.9 63.0 C16.4 62.8 17.3 61.6 17.4 59.4 L17.7 40.4 Z" fill="url(#' + ids.arm + ')"/><ellipse cx="14.2" cy="64.2" rx="1.55" ry="2.0" fill="#E3BFA4"/></g>';
+    g += '<g class="arm-r"><path d="M28.6 30.8 C30.2 32.6 30.8 36.6 31.1 41.2 L32.1 59.2 C32.2 61.8 30.7 63.2 29.1 63.0 C27.6 62.8 26.7 61.6 26.6 59.4 L26.3 40.4 Z" fill="url(#' + ids.arm + ')"/><ellipse cx="29.8" cy="64.2" rx="1.55" ry="2.0" fill="#E3BFA4"/></g>';
+  } else {
+    g += '<g class="arm-l"><path d="M15.1 30.9 C13.5 32.8 12.8 36.8 12.5 41.4 L11.5 59.8 C11.4 62.4 12.9 63.8 14.5 63.6 C16.0 63.4 16.9 62.2 17.0 60.0 L17.4 40.6 Z" fill="url(#' + ids.arm + ')"/><ellipse cx="13.8" cy="64.8" rx="1.65" ry="2.1" fill="#DDB99C"/></g>';
+    g += '<g class="arm-r"><path d="M28.9 30.9 C30.5 32.8 31.2 36.8 31.5 41.4 L32.5 59.8 C32.6 62.4 31.1 63.8 29.5 63.6 C28.0 63.4 27.1 62.2 27.0 60.0 L26.6 40.6 Z" fill="url(#' + ids.arm + ')"/><ellipse cx="30.2" cy="64.8" rx="1.65" ry="2.1" fill="#DDB99C"/></g>';
+  }
+  /* head */
+  if (back) {
+    if (f) {
+      g += '<path d="M16.1 17.8 C15.2 10.4 18.3 8.1 22 8.1 C25.7 8.1 28.8 10.4 27.9 17.8 C28.3 21.6 28.1 26.0 27.5 30.4 L16.5 30.4 C15.9 26.0 15.7 21.6 16.1 17.8 Z" fill="url(#' + ids.hair + ')"/>';
+      g += '<path d="M18.3 9.4 C20.6 11.0 23.4 11.0 25.7 9.4" stroke="#6E4E3C" stroke-width=".8" fill="none" opacity=".55" stroke-linecap="round"/>';
+    } else {
+      g += '<ellipse cx="22" cy="16.6" rx="5.45" ry="6.5" fill="url(#' + ids.hair + ')"/>';
+      g += '<path d="M18.5 12.6 C19.7 9.4 24.3 9.4 25.5 12.6 C24.2 11.4 19.8 11.4 18.5 12.6 Z" fill="#535A63" opacity=".75"/>';
+      g += '<path d="M19.4 21.4 q2.6 1.6 5.2 0" stroke="#2B3037" stroke-width=".7" fill="none" opacity=".6"/>';
+    }
+  } else {
+    if (!f) g += '<ellipse cx="16.6" cy="17.2" rx=".9" ry="1.4" fill="#D3AC90"/><ellipse cx="27.4" cy="17.2" rx=".9" ry="1.4" fill="#D3AC90"/>';
+    g += '<ellipse cx="22" cy="16.3" rx="' + (f ? 5.1 : 5.4) + '" ry="' + (f ? 6.3 : 6.6) + '" fill="url(#' + ids.skin + ')"/>';
+    if (f) g += '<path d="M16.3 18.6 C15.4 11.4 18.3 8.4 22 8.4 C25.7 8.4 28.6 11.4 27.7 18.6 C27.3 15.4 26.2 13.4 24.6 12.6 C22.6 14.0 19.2 14.2 17.4 12.8 C16.8 14.4 16.5 16.4 16.3 18.6 Z" fill="url(#' + ids.hair + ')"/>';
+    else g += '<path d="M16.2 18 C15.4 11.2 18.3 8.2 22.2 8.2 C26.2 8.2 28.7 11.2 27.9 18 C27.3 15 26.3 13.2 24.7 12.4 C22.5 13.8 19.1 13.6 17.4 12.6 C16.9 14.2 16.5 15.8 16.2 18 Z" fill="url(#' + ids.hair + ')"/>';
   }
   g += '</g></svg>';
   return g;
@@ -566,6 +663,50 @@ function applyPan(which) {
   var L = layouts[which], c = which === 'town' ? townCanvas : intCanvas;
   c.style.transform = L.narrow ? ('translateX(' + (-L.pan).toFixed(1) + 'px)') : 'none';
   c.style.setProperty('--pan', L.pan);
+  if (which === 'town') clampTownLabels();
+}
+/* 모바일(좁은 화면) 전용 — 건물·수변 스팟 라벨을 화면 안쪽으로 클램프하고 서로 겹치면 아래로 밀어낸다 */
+function clampTownLabels() {
+  var L = layouts.town, stage = $('townStage');
+  if (!L || !stage) return;
+  var els = document.querySelectorAll('#townLabels .blabel, #townLabels .spotlb');
+  if (!L.narrow) {
+    if (L.lblClamped) { for (var r = 0; r < els.length; r++) { els[r].style.marginLeft = ''; els[r].style.marginTop = ''; } L.lblClamped = false; }
+    return;
+  }
+  L.lblClamped = true;
+  var sw = stage.clientWidth, sh = stage.clientHeight, pad = 6, gap = 3, pan = L.pan;
+  var items = [];
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    el.style.marginLeft = '0px'; el.style.marginTop = '0px';
+    if (!el.offsetWidth) continue;
+    var w = el.offsetWidth, h = el.offsetHeight;
+    var cx = el.offsetLeft - pan, cy = el.offsetTop;
+    var left = clamp(cx - w / 2, pad, Math.max(pad, sw - w - pad));
+    var top = clamp(cy - h / 2, 30, Math.max(30, sh - h - 24));
+    items.push({ el: el, w: w, h: h, left: left, top: top, cx: cx, cy: cy });
+  }
+  items.sort(function (a, b) { return (a.top - b.top) || (a.cx - b.cx); });
+  var placed = [];
+  for (var k = 0; k < items.length; k++) {
+    var it = items[k];
+    for (var t = 0; t < 8; t++) {
+      var hit = null;
+      for (var q = 0; q < placed.length; q++) {
+        var p = placed[q];
+        var ox = Math.min(it.left + it.w, p.left + p.w) - Math.max(it.left, p.left);
+        var oy = Math.min(it.top + it.h, p.top + p.h) - Math.max(it.top, p.top);
+        if (ox > 1 && oy > -gap) { hit = p; break; }
+      }
+      if (!hit) break;
+      it.top = hit.top + hit.h + gap;
+    }
+    if (it.top + it.h > sh - 22) it.top = Math.max(30, sh - 22 - it.h);
+    placed.push({ left: it.left, top: it.top, w: it.w, h: it.h });
+    it.el.style.marginLeft = (it.left + it.w / 2 - it.cx).toFixed(1) + 'px';
+    it.el.style.marginTop = (it.top + it.h / 2 - it.cy).toFixed(1) + 'px';
+  }
 }
 function panLoop(which) {
   if (panRAF[which]) return;
@@ -629,12 +770,12 @@ function buildTownMap() {
     var b = BUILDINGS[i];
     hot += '<button type="button" class="hotbox" data-b="' + b.id + '" style="left:' + b.hot[0] + '%;top:' + b.hot[1] + '%;width:' + b.hot[2] + '%;height:' + b.hot[3] + '%" aria-label="' + esc(b.name) + ' 둘러보기"></button>';
     hot += '<button type="button" class="door" data-b="' + b.id + '" style="left:' + b.door[0] + '%;top:' + b.door[1] + '%" aria-label="' + esc(b.name) + ' 문 열고 입장" title="' + esc(b.name) + ' 입장">' + DOOR_SVG + '</button>';
-    labels += '<button type="button" class="blabel" data-b="' + b.id + '" style="left:' + b.label[0] + '%;top:' + b.label[1] + '%"><span class="bn">' + b.no + '</span><span class="bt">' + esc(b.short) + '<em>' + esc(b.tag) + '</em></span><span class="bg-count" data-cnt="' + b.id + '" hidden>0</span></button>';
+    labels += '<button type="button" class="blabel" data-b="' + b.id + '" style="left:' + b.label[0] + '%;top:' + b.label[1] + '%"><span class="bn">' + b.no + '</span><span class="bt"><span class="btf">' + esc(b.short) + '</span><span class="btm">' + esc(b.mshort || b.short) + '</span><em>' + esc(b.tag) + '</em></span><span class="bg-count" data-cnt="' + b.id + '" hidden>0</span></button>';
   }
   for (var s = 0; s < SPOTS.length; s++) {
     var sp = SPOTS[s];
     spots += '<button type="button" class="spot spot-' + sp.id + '" data-spot="' + sp.id + '" style="left:' + sp.box[0] + '%;top:' + sp.box[1] + '%;width:' + sp.box[2] + '%;height:' + sp.box[3] + '%" aria-label="' + esc(sp.aria) + '"></button>';
-    slb += '<button type="button" class="spotlb spotlb-' + sp.id + '" data-spot="' + sp.id + '" style="left:' + sp.lb[0] + '%;top:' + sp.lb[1] + '%"><span class="sd" aria-hidden="true"></span>' + esc(sp.label) + '<em>' + esc(sp.tag) + '</em></button>';
+    slb += '<button type="button" class="spotlb spotlb-' + sp.id + '" data-spot="' + sp.id + '" style="left:' + sp.lb[0] + '%;top:' + sp.lb[1] + '%"><span class="sd" aria-hidden="true"></span><span class="stf">' + esc(sp.label) + '</span><span class="stm">' + esc(sp.mlabel || sp.label) + '</span><em>' + esc(sp.tag) + '</em></button>';
   }
   $('townHot').innerHTML = hot;
   $('townSpots').innerHTML = spots;
@@ -2281,6 +2422,7 @@ function boot() {
   townView = $('townView'); interiorView = $('interiorView');
 
   buildTownMap();
+  buildTownLights();
   refreshAvatars(); setAvPos(AV.pos[0], AV.pos[1]);
   $('todayChip').textContent = todayKor();
   applyMode(townMode, true);

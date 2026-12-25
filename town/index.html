@@ -68,117 +68,13 @@
           alt="모던 한옥 7개관과 현대 도시 스카이라인이 어우러진 수변 타운 — 중앙 수로와 보행자 다리, 수변 라운지 데크, 유리 회의실이 있는 본사" draggable="false">
         <img class="bg bg-night" id="townBgNight" data-src="assets/town-night.webp" width="1344" height="756" decoding="async" alt="" aria-hidden="true" draggable="false">
         <div class="water-fx" aria-hidden="true"><i></i><i></i></div>
-        <div class="night-glow" id="townGlow" aria-hidden="true">
-          <i style="left:23%;top:44%;width:17%;height:11%;--dl:0s"></i>
-          <i style="left:25%;top:28.5%;width:11%;height:7%;--dl:1.3s"></i>
-          <i style="left:42%;top:29%;width:13%;height:7%;--dl:.6s"></i>
-          <i style="left:77%;top:28.5%;width:14%;height:7%;--dl:1.9s"></i>
-          <i style="left:12%;top:54%;width:12%;height:12%;--dl:2.4s"></i>
-          <i style="left:70.5%;top:72%;width:13%;height:12%;--dl:.9s"></i>
-          <i style="left:73.5%;top:43%;width:14%;height:9%;--dl:1.6s"></i>
-        </div>
+        <div class="night-glow" id="townGlow" aria-hidden="true"></div>
+        <div class="light-veil" id="townVeil" aria-hidden="true"></div>
         <svg class="fx" id="townFx" viewBox="0 0 1344 756" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="gRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0D8" stop-opacity=".96"/><stop offset="1" stop-color="#FFCB90" stop-opacity=".84"/></linearGradient>
-            <radialGradient id="gLamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE3B4" stop-opacity=".95"/><stop offset=".42" stop-color="#FFC67E" stop-opacity=".36"/><stop offset="1" stop-color="#FFC67E" stop-opacity="0"/></radialGradient>
-            <clipPath id="cMeet"><polygon points="312,359 486,335 486,372 312,396"/></clipPath>
-          </defs>
           <g class="willow wl1"><path d="M671 296 q-5 20 -1 36 M679 289 q-3 26 1 46 M688 287 q-1 26 4 44 M697 290 q1 22 6 38 M706 296 q3 18 7 30"/></g>
           <g class="willow wl2"><path d="M886 334 q-4 22 0 42 M895 330 q-2 26 3 48 M905 332 q0 24 5 44 M915 338 q2 20 7 36"/></g>
           <g class="willow wl3"><path d="M420 616 q-6 28 -2 52 M432 608 q-4 34 1 62 M446 604 q-1 36 4 60 M460 608 q2 30 7 54 M474 614 q4 24 8 42"/></g>
           <g class="willow wl4"><path d="M856 226 q-4 18 0 34 M865 222 q-2 22 3 40 M875 224 q0 20 4 36 M884 230 q2 16 5 28"/></g>
-          <g id="fxMeet" clip-path="url(#cMeet)">
-            <g transform="rotate(-7.86 399 384)">
-              <rect class="room-wash" x="312" y="347" width="174" height="37" fill="url(#gRoom)"/>
-              <rect x="344" y="349.6" width="37" height="14" rx="1.4" fill="#FFFFFF" opacity=".93"/>
-              <rect x="347.6" y="356" width="2.4" height="5" fill="#F3A6A8"/>
-              <rect x="351.4" y="354.2" width="2.4" height="6.8" fill="#FF8286"/>
-              <rect x="355.2" y="352.5" width="2.4" height="8.5" fill="#FF5A5F"/>
-              <rect x="360.6" y="352.8" width="16.4" height="1.5" rx=".75" fill="#C9D2DC"/>
-              <rect x="360.6" y="356.2" width="11.4" height="1.2" rx=".6" fill="#DCE3EA"/>
-              <rect x="360.6" y="359" width="13.6" height="1.2" rx=".6" fill="#DCE3EA"/>
-              <g>
-                <path d="M338.6 374 q0 -6.4 5.4 -6.4 q5.4 0 5.4 6.4 l0 4 h-10.8 z" fill="#232830"/><path d="M341.9 367.8 l2.1 3.2 l2.1 -3.2 z" fill="#F5F7FA"/><circle cx="344" cy="362.1" r="3" fill="#F0CEB2"/><path d="M341 361.3 q.4 -3 3 -3 q2.6 0 3 3 q-3 -1.6 -6 0 z" fill="#262A30"/>
-              </g>
-              <g>
-                <path d="M374.9 374 q0 -6.4 5.4 -6.4 q5.4 0 5.4 6.4 l0 4 h-10.8 z" fill="#2F3641"/><path d="M378.2 367.8 l2.1 3.2 l2.1 -3.2 z" fill="#F5F7FA"/><circle cx="380.3" cy="362.1" r="3" fill="#EBC9AA"/><path d="M377.3 361.5 q.2 -3.6 3 -3.6 q2.8 0 3 3.6 q-3 -1.7 -6 0 z" fill="#2B2520"/>
-              </g>
-              <g>
-                <path d="M410.9 374 q0 -6.4 5.4 -6.4 q5.4 0 5.4 6.4 l0 4 h-10.8 z" fill="#3B424D"/><path d="M414.2 367.8 l2.1 3.2 l2.1 -3.2 z" fill="#F5F7FA"/><circle cx="416.3" cy="362.1" r="3" fill="#F1D0B5"/><path d="M413.3 361.3 q.4 -3.2 3 -3.2 q2.6 0 3 3.2 q-3 -1.7 -6 0 z" fill="#3A2A24"/>
-              </g>
-              <g>
-                <path d="M446.9 374 q0 -6.4 5.4 -6.4 q5.4 0 5.4 6.4 l0 4 h-10.8 z" fill="#1F242B"/><path d="M450.2 367.8 l2.1 3.2 l2.1 -3.2 z" fill="#F5F7FA"/><circle cx="452.3" cy="362.1" r="3" fill="#E8C4A4"/><path d="M449.3 361.5 q.2 -3.4 3 -3.4 q2.8 0 3 3.4 q-3 -1.6 -6 0 z" fill="#22262B"/>
-              </g>
-              <rect x="328" y="371.2" width="146" height="3.6" rx="1.8" fill="#DAC8AF"/>
-              <rect x="328" y="373.4" width="146" height="1.4" rx=".7" fill="#B29A7C" opacity=".75"/>
-              <rect x="352" y="376.2" width="8.4" height="6" rx="1.5" fill="#262B33" opacity=".9"/>
-              <rect x="412" y="376.2" width="8.4" height="6" rx="1.5" fill="#262B33" opacity=".9"/>
-              <circle cx="369" cy="379.4" r="3.1" fill="#2B3038"/>
-              <circle cx="431.6" cy="379.4" r="3.1" fill="#33261F"/>
-              <g fill="#8C6B4C" opacity=".92">
-                <rect x="311.5" y="347" width="3" height="37"/><rect x="365.6" y="347" width="2.4" height="37"/><rect x="398.6" y="347" width="2.4" height="37"/><rect x="427.2" y="347" width="2.4" height="37"/><rect x="457.4" y="347" width="2.4" height="37"/><rect x="483.4" y="347" width="2.6" height="37"/><rect x="312" y="381.5" width="174" height="2.6"/>
-              </g>
-            </g>
-          </g>
-          <g id="fxLounge">
-            <g class="lamp">
-              <circle class="lamp-glow" cx="704" cy="523" r="24" fill="url(#gLamp)"/>
-              <rect x="703.3" y="525" width="1.4" height="27" fill="#242A31"/>
-              <path d="M700.2 524.4 h7.6 l-1.3 -3.6 h-5 z" fill="#2C333B"/>
-              <ellipse cx="704" cy="552" rx="4" ry="1.3" fill="#1F242A" opacity=".45"/>
-            </g>
-            <g class="lamp">
-              <circle class="lamp-glow" cx="846" cy="464" r="20" fill="url(#gLamp)"/>
-              <rect x="845.3" y="466" width="1.4" height="17" fill="#242A31"/>
-              <path d="M842.2 465.4 h7.6 l-1.3 -3.6 h-5 z" fill="#2C333B"/>
-            </g>
-            <g id="fxTable">
-              <ellipse cx="779" cy="552" rx="15" ry="4.6" fill="rgba(10,14,18,.22)"/>
-              <path d="M764 546 v4.6 a15 5 0 0 0 30 0 v-4.6 z" fill="#CBC2B5"/>
-              <ellipse cx="779" cy="546" rx="15" ry="5" fill="#F3EFE9" stroke="#DAD2C7" stroke-width=".6"/>
-              <ellipse cx="775" cy="545.4" rx="3.4" ry="1.5" fill="#FFFFFF" opacity=".85"/>
-              <rect x="782" y="541.4" width="3.6" height="4.4" rx=".8" fill="#FFFFFF" stroke="#DAD2C7" stroke-width=".4"/>
-            </g>
-            <g class="lp lp1">
-              <ellipse cx="761" cy="541.4" rx="5.8" ry="1.8" fill="rgba(10,14,18,.25)"/>
-              <path d="M758.6 527.6 h4.8 l-.5 12.6 h-3.8 z" fill="#242A32"/>
-              <path d="M758.6 526.6 q2.4 -2 4.8 0 l.8 8.2 q-.8 2.4 -3.2 2.4 q-2.4 0 -3.2 -2.4 z" fill="#2C333D"/>
-              <path d="M760.4 526 l.6 3.6 l.6 -3.6 z" fill="#F5F7FA"/>
-              <circle cx="761" cy="521.8" r="3.3" fill="#F0CEB2"/>
-              <path d="M757.8 521 q.2 -3.9 3.2 -3.9 q3 0 3.2 3.9 q-3.2 -1.9 -6.4 0 z" fill="#252A30"/>
-            </g>
-            <g class="lp lp2">
-              <ellipse cx="786" cy="533.4" rx="5.8" ry="1.8" fill="rgba(10,14,18,.25)"/>
-              <path d="M783.6 519.6 h4.8 l-.5 12.6 h-3.8 z" fill="#1F252C"/>
-              <path d="M783.6 518.6 q2.4 -2 4.8 0 l.9 8.2 q-.9 2.4 -3.3 2.4 q-2.4 0 -3.3 -2.4 z" fill="#3A4556"/>
-              <path d="M785.6 518.5 l2.8 2.2 l-1.4 2.4 z" fill="#FF5A5F"/>
-              <circle cx="786" cy="513.8" r="3.3" fill="#F1D0B5"/>
-              <path d="M782.4 514.6 q-.3 -5.6 3.6 -5.6 q3.9 0 3.6 5.6 l-.2 5.2 q-1.6 1.2 -2.7 -.2 l.1 -4.6 q-1.1 1.5 -2.2 0 l.1 4.6 q-1.1 1.4 -2.7 .2 z" fill="#33261F"/>
-            </g>
-            <g class="lp lp3">
-              <ellipse cx="726" cy="560.6" rx="5.6" ry="1.7" fill="rgba(10,14,18,.25)"/>
-              <path d="M723.8 547.6 h4.5 l-.4 12 h-3.6 z" fill="#232830"/>
-              <path d="M723.8 546.6 q2.2 -1.9 4.5 0 l.7 7.8 q-.7 2.2 -3 2.2 q-2.2 0 -3 -2.2 z" fill="#E8E3DA"/>
-              <path d="M725.4 546.2 l.5 3.2 l.6 -3.2 z" fill="#2C333D"/>
-              <circle cx="726" cy="542" r="3.2" fill="#EBC9AA"/>
-              <path d="M722.9 541.2 q.2 -3.8 3.1 -3.8 q2.9 0 3.1 3.8 q-3.1 -1.8 -6.2 0 z" fill="#2A2E33"/>
-            </g>
-            <rect class="lp-card" x="769" y="524.2" width="6.4" height="4" rx=".7" fill="#FFFFFF" stroke="#FF5A5F" stroke-width=".55" transform="rotate(-14 772.2 526.2)"/>
-          </g>
-          <g id="fxDesk" transform="translate(699 612) scale(1.22) translate(-699 -612)">
-            <ellipse class="desk-glow" cx="699" cy="592" rx="32" ry="21" fill="url(#gLamp)"/>
-            <ellipse cx="699" cy="613" rx="11" ry="3.2" fill="rgba(10,14,18,.28)"/>
-            <ellipse cx="699" cy="612" rx="6.5" ry="2" fill="#22272E"/>
-            <rect x="698" y="591.5" width="2" height="20.6" fill="#2A3038"/>
-            <path d="M685 589.6 l28 -3 l0 4.4 l-28 3 z" fill="#FFFFFF" stroke="#D9E0E7" stroke-width=".5"/>
-            <g transform="rotate(-8 699 586)">
-              <rect x="689" y="579.4" width="20" height="12.4" rx="1.8" fill="#1F242D"/>
-              <rect x="691.4" y="582" width="7" height="1.2" rx=".6" fill="#FFFFFF" opacity=".92"/>
-              <rect x="691.4" y="584.4" width="10" height="1" rx=".5" fill="#8A97A8"/>
-              <rect x="691.4" y="586.6" width="8" height="1" rx=".5" fill="#8A97A8"/>
-              <circle cx="705.3" cy="585.6" r="2.7" fill="#FF5A5F"/>
-            </g>
-          </g>
         </svg>
         <div class="hot" id="townHot"></div>
         <div class="spots" id="townSpots"></div>
