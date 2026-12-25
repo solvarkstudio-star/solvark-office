@@ -144,9 +144,10 @@ function workingCount() { var n = 0; for (var i = 0; i < STAFF.length; i++) if (
 
 var BUILDINGS = [
   {
-    id: 'hq', no: '01', name: '본사 대표실', short: '본사 대표실', tag: 'HQ · CEO OFFICE', img: 'assets/interior-hq.webp',
-    staff: '00', welcome: '사장님, 오늘 결재할 것만 추려놨어요. 확인만 눌러 주세요.',
-    label: [45, 21.8], hot: [31.5, 24, 28.5, 21.5], door: [45.4, 47.6],
+    id: 'hq', no: '01', name: '본사 대표실', short: '본사 대표실', tag: 'HQ · CEO · MEETING', img: 'assets/interior-hq.webp',
+    axis: '경영 본사',
+    staff: '00', welcome: '사장님, 오늘 결재할 것만 추려놨어요. 확인만 눌러 주세요. 유리 회의실에는 핵심 직원 4인이 기다리고 있어요.',
+    label: [27.6, 38.6], hot: [16.4, 33.6, 23.6, 20.8], door: [30.5, 54.9],
     pins: [
       { t: '오늘 결재함', kind: 'report', x: 34, y: 44, staff: '00' },
       { t: '정예병 24인 출근판', kind: 'roster', x: 50, y: 31, staff: '00' },
@@ -157,7 +158,7 @@ var BUILDINGS = [
   {
     id: 'edu', no: '02', name: '에듀테크관', short: '에듀테크관', tag: 'EDTECH · LEARNING', img: 'assets/interior-edu.webp',
     staff: '06', welcome: '외운 척 말고, 안 보고 떠올리는 연습부터 해요. 틀린 건 내일 다시 만나요.',
-    label: [69.5, 27.8], hot: [60, 30, 20.5, 20], door: [67.2, 48.6],
+    label: [84.2, 29.2], hot: [75.8, 24.0, 17.2, 13.6], door: [84.1, 37.4],
     pins: [
       { t: '오늘 인출 카드', kind: 'edu_card', x: 36, y: 62, staff: '06' },
       { t: '확신도 체크', kind: 'edu_conf', x: 50, y: 38, staff: '06' },
@@ -166,9 +167,10 @@ var BUILDINGS = [
     ]
   },
   {
-    id: 'craft', no: '03', name: '크래노프리 전통공예관', short: '전통공예관', tag: 'CRANOFREE · CRAFT', img: 'assets/interior-craft.webp',
-    staff: '07', welcome: '공예는 손끝에서 시작되죠. 오늘 보여드릴 작품과 체험을 정리해 뒀어요.',
-    label: [18.5, 31.2], hot: [8.5, 33, 21, 23], door: [21.4, 52.8],
+    id: 'craft', no: '03', name: '크래노프리 공예관', short: '크래노프리 공예관', tag: 'GALLERY · CRAFT', img: 'assets/interior-craft.webp',
+    axis: '갤러리',
+    staff: '07', welcome: '천천히 둘러보세요. 오늘 전시된 작품과 체험 안내를 갤러리처럼 정리해 뒀어요.',
+    label: [27.8, 25.0], hot: [19.6, 21.4, 17.6, 14.6], door: [37.1, 35.7],
     pins: [
       { t: '작품·공예 카탈로그', kind: 'craft_catalog', x: 36, y: 58, staff: '07' },
       { t: '원데이 체험 기획', kind: 'craft_oneday', x: 54, y: 46, staff: '07' },
@@ -179,7 +181,7 @@ var BUILDINGS = [
   {
     id: 'saju', no: '04', name: '사주·타로관', short: '사주·타로관', tag: 'SAJU · TAROT', img: 'assets/interior-saju.webp',
     staff: '16', welcome: '오늘의 기운부터 가볍게 볼까요? 재미로 보는 한 장이면 충분해요.',
-    label: [37, 43.4], hot: [29.5, 46.4, 14.6, 19.8], door: [37.4, 61.6],
+    label: [48.5, 27.4], hot: [40.3, 22.4, 16.2, 14.6], door: [48.7, 38.2],
     pins: [
       { t: '신년운세·사주 풀이', kind: 'saju_fortune', x: 38, y: 42, staff: '16' },
       { t: '오늘의 타로 1장', kind: 'tarot', x: 52, y: 68, staff: '16' },
@@ -190,7 +192,7 @@ var BUILDINGS = [
   {
     id: 'studio', no: '05', name: '쇼츠·릴스 스튜디오관', short: '쇼츠·릴스 스튜디오', tag: 'STUDIO · SHORTS', img: 'assets/interior-studio.webp',
     staff: '01', welcome: '오늘은 실제 오피스 화면부터 크게 찍어요. 댓글 키워드까지 준비됐어요.',
-    label: [11.5, 52.5], hot: [0, 62, 24, 26], door: [14.2, 78.6],
+    label: [14.2, 50.2], hot: [2.6, 44.8, 24.6, 27.4], door: [15.2, 70.4],
     pins: [
       { t: '오늘 찍을 화면', kind: 'shots', x: 38, y: 52, staff: '08' },
       { t: '첫 1.5초 훅', kind: 'hook', x: 54, y: 38, staff: '01' },
@@ -200,8 +202,9 @@ var BUILDINGS = [
   },
   {
     id: 'tax', no: '06', name: '세무·금고관', short: '세무·금고관', tag: 'TAX · VAULT', img: 'assets/interior-tax.webp',
+    axis: '경영 본사',
     staff: '05', welcome: '남은 돈부터 크게 보여드릴게요. 추정 숫자는 확정처럼 말 안 해요.',
-    label: [64.5, 49.6], hot: [53, 52.5, 25, 29], door: [57.4, 81.2],
+    label: [78.8, 60.4], hot: [67.0, 54.6, 24.0, 32.4], door: [75.2, 87.6],
     pins: [
       { t: '남은 돈', kind: 'ledger', x: 36, y: 46, staff: '20' },
       { t: '주문 한눈표', kind: 'orders', x: 52, y: 68, staff: '20' },
@@ -212,7 +215,7 @@ var BUILDINGS = [
   {
     id: 'meditation', no: '07', name: '명상 정자', short: '명상 정자', tag: 'MEDITATION · REST', img: 'assets/interior-meditation.webp',
     staff: '15', welcome: '여기선 일 얘기 잠깐 내려놔요. 차 한 잔 하고 내일 한 가지만 정해요.',
-    label: [90, 48.6], hot: [81, 51, 18, 22], door: [88.4, 70.4],
+    label: [82.0, 44.2], hot: [72.0, 37.6, 20.4, 21.2], door: [81.2, 56.9],
     pins: [
       { t: '숨 고르기', kind: 'breath', x: 38, y: 55, staff: '15' },
       { t: '복채 넣기', kind: 'lantern', x: 60, y: 66, staff: '16' },
@@ -222,6 +225,13 @@ var BUILDINGS = [
   }
 ];
 function byId(id) { for (var i = 0; i < BUILDINGS.length; i++) if (BUILDINGS[i].id === id) return BUILDINGS[i]; return null; }
+
+/* 수변 스팟 — 유리 회의실(본사 통창 안) · 수변 라운지(데크) · 명함 교환 데스크 */
+var SPOTS = [
+  { id: 'meet', label: '유리 회의실', tag: 'MEETING ROOM', box: [23.0, 42.8, 14.4, 10.8], lb: [23.2, 57.0], aria: '유리 회의실 열기' },
+  { id: 'lounge', label: '수변 라운지', tag: 'LOUNGE', box: [51.3, 61.6, 13.2, 15.8], lb: [56.6, 80.6], aria: '수변 라운지 열기' },
+  { id: 'desk', label: '명함 교환 데스크', tag: 'CARD DESK', box: [49.9, 75.4, 4.8, 7.2], lb: [52.0, 86.6], aria: '명함 교환 데스크 열기' }
+];
 
 /* 표시 관 관리 — 본사 대표실은 고정, 나머지 6곳은 켜고 끄기 (localStorage 저장) */
 var BLD_VIS_KEY = 'town_bld_vis_v1';
@@ -280,54 +290,54 @@ function openVisSheet() {
 }
 
 /* ============================ 3. AVATAR SVG ============================ */
+/* 깔끔한 미니멀 사람 피규어 — 네이비·차콜·화이트 + 코랄 포인트, 성인 비즈니스 캐주얼 비율(약 7.5등신) */
 function avatarSVG(gender, back) {
   var f = gender === 'f';
-  var skin = '#F2CDB0', skinD = '#DFB596', hair = f ? '#3A2A22' : '#1F242A', hairL = f ? '#52392E' : '#2E353D';
-  var suit = '#262C33', suitL = '#323942', shoe = '#0F1215', tie = '#FF5A5F';
+  var skin = f ? '#F1D2B8' : '#EBC9AB', skinD = f ? '#DDB394' : '#D4AC8C';
+  var hair = f ? '#2E2320' : '#23272D', hairL = f ? '#45332C' : '#343B44';
+  var jacket = f ? '#252B34' : '#2B323C', lapel = f ? '#353E4A' : '#3B4450';
+  var shirt = '#F7F9FB', pants = f ? '#1E232B' : '#1D2229', shoe = '#12151A', coral = '#FF5A5F';
   var g = '';
-  g += '<svg viewBox="0 0 44 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">';
-  g += '<ellipse class="av-shadow" cx="22" cy="105.6" rx="11" ry="3.1" fill="rgba(0,0,0,.36)"/>';
+  g += '<svg viewBox="0 0 44 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">';
+  g += '<ellipse class="av-shadow" cx="22" cy="100.2" rx="9.6" ry="2.7" fill="rgba(6,9,13,.30)"/>';
   g += '<g class="bodyg">';
   /* legs */
-  g += '<g class="leg-l"><rect x="16.6" y="72" width="4.9" height="29" rx="2.3" fill="' + (f ? '#23282E' : '#20252B') + '"/><rect x="15.6" y="98.4" width="6.6" height="5.2" rx="2" fill="' + shoe + '"/></g>';
-  g += '<g class="leg-r"><rect x="22.5" y="72" width="4.9" height="29" rx="2.3" fill="' + (f ? '#23282E' : '#20252B') + '"/><rect x="21.8" y="98.4" width="6.6" height="5.2" rx="2" fill="' + shoe + '"/></g>';
-  /* hair back (female) */
-  if (f) g += '<path d="M12.6 22 q0 -13.4 9.4 -13.4 q9.4 0 9.4 13.4 l0 19.6 q-2.6 2.8 -5 1.2 l0 -13.6 q-1.8 4.6 -4.4 4.6 q-2.6 0 -4.4 -4.6 l0 13.6 q-2.4 1.6 -5 -1.2 z" fill="' + hair + '"/>';
-  /* torso / blazer */
-  var tw = f ? 16.4 : 19.6;
-  g += '<path d="M' + (22 - tw / 2).toFixed(1) + ' 37.4 q' + (tw / 2).toFixed(1) + ' -4.6 ' + tw.toFixed(1) + ' 0 l2.2 ' + (f ? 33.4 : 34.6) + ' q-' + (tw / 2 + 1.1).toFixed(1) + ' 3.4 -' + (tw + 2.2).toFixed(1) + ' 0 z" fill="' + suit + '"/>';
-  /* hem */
-  g += '<path d="M' + (22 - tw / 2 - 1).toFixed(1) + ' ' + (f ? 70.8 : 72) + ' q' + (tw / 2 + 1).toFixed(1) + ' 3.2 ' + (tw + 2).toFixed(1) + ' 0 l0 1.6 q-' + (tw / 2 + 1).toFixed(1) + ' 3.2 -' + (tw + 2).toFixed(1) + ' 0 z" fill="' + suitL + '" opacity=".5"/>';
-  /* arms */
-  var aw = f ? 3.6 : 4.2, ax = 22 - tw / 2 - 1.6, ax2 = 22 + tw / 2 - 1.4;
-  g += '<g class="arm-l"><path d="M' + ax.toFixed(1) + ' 38.2 q-' + aw.toFixed(1) + ' 3 -' + (aw + 0.6).toFixed(1) + ' 12 l-1.2 17.2 q1.8 2.6 4.3 1 l3.4 -16.4 z" fill="' + suitL + '"/><circle cx="' + (ax - 0.6).toFixed(1) + '" cy="68.4" r="2.2" fill="' + skin + '"/></g>';
-  g += '<g class="arm-r"><path d="M' + ax2.toFixed(1) + ' 38.2 q' + aw.toFixed(1) + ' 3 ' + (aw + 0.6).toFixed(1) + ' 12 l1.2 17.2 q-1.8 2.6 -4.3 1 l-3.4 -16.4 z" fill="' + suitL + '"/><circle cx="' + (ax2 + 0.6).toFixed(1) + '" cy="68.4" r="2.2" fill="' + skin + '"/></g>';
-  if (!back) {
-    /* shirt + coral accent */
-    g += '<path d="M19.1 37.6 h5.8 l-2.9 12.5 z" fill="#FFFFFF"/>';
-    if (f) g += '<path d="M19.5 37.6 h5 l-1.1 8.4 h-2.8 z" fill="' + tie + '"/>';
-    else g += '<path d="M21.2 39.2 h1.6 l1.3 12.2 l-2.1 3.2 l-2.1 -3.2 z" fill="' + tie + '"/>';
+  if (f) {
+    g += '<g class="leg-l"><path d="M18.1 77.4 h3.3 l-.5 15.8 h-2.7 z" fill="' + pants + '"/><path d="M16.2 93.2 h5.2 v3.1 q0 1.9 -1.9 1.9 h-1.4 q-1.9 0 -1.9 -1.9 z" fill="' + shoe + '"/></g>';
+    g += '<g class="leg-r"><path d="M22.6 77.4 h3.3 l.2 15.8 h-2.7 z" fill="' + pants + '"/><path d="M22.6 93.2 h5.2 v3.1 q0 1.9 -1.9 1.9 h-1.4 q-1.9 0 -1.9 -1.9 z" fill="' + shoe + '"/></g>';
+    g += '<path d="M16.3 57.6 h11.4 l2 20.4 q-7.7 1.9 -15.4 0 z" fill="' + pants + '"/>';
   } else {
-    g += '<path d="M22 39 l0 33" stroke="' + suitL + '" stroke-width=".9" opacity=".8"/><path d="M19.1 37.6 h5.8 l-1.4 4.8 h-3 z" fill="#FFFFFF" opacity=".85"/>';
+    g += '<g class="leg-l"><path d="M16.2 58.5 h4 l-.5 35 h-3.6 z" fill="' + pants + '"/><path d="M14.9 93.2 h5.2 v3.1 q0 1.9 -1.9 1.9 h-1.4 q-1.9 0 -1.9 -1.9 z" fill="' + shoe + '"/></g>';
+    g += '<g class="leg-r"><path d="M23.8 58.5 h4 l.1 35 h-3.6 z" fill="' + pants + '"/><path d="M23.9 93.2 h5.2 v3.1 q0 1.9 -1.9 1.9 h-1.4 q-1.9 0 -1.9 -1.9 z" fill="' + shoe + '"/></g>';
   }
+  /* female hair (back layer) */
+  if (f) g += '<path d="M14.7 17.4 q-.5 -11 7.3 -11 q7.8 0 7.3 11 l.4 13.2 q-2.6 1.7 -4.5 -.6 l.1 -10.6 q-1.5 2.9 -3.3 2.9 q-1.8 0 -3.3 -2.9 l.1 10.6 q-1.9 2.3 -4.5 .6 z" fill="' + hair + '"/>';
+  /* torso */
+  if (f) g += '<path d="M15.3 30.4 q6.7 -4.9 13.4 0 q.9 9.4 -.1 16.4 q1.3 9 .1 14.8 h-13.4 q-1.2 -5.8 .1 -14.8 q-1 -7 -.1 -16.4 z" fill="' + jacket + '"/>';
+  else g += '<path d="M14.7 30.5 q7.3 -5 14.6 0 l.9 19.5 q.3 8.7 -2 11.6 h-12.4 q-2.3 -2.9 -2 -11.6 z" fill="' + jacket + '"/>';
+  /* shirt + lapel + coral accent */
+  g += '<path d="M18.9 27.9 L22 39.8 L25.1 27.9 Q22 26.3 18.9 27.9 Z" fill="' + shirt + '"/>';
+  g += '<path d="M18.9 27.9 L22 39.8 L19.7 40.9 L17.1 30.5 Z" fill="' + lapel + '"/><path d="M25.1 27.9 L22 39.8 L24.3 40.9 L26.9 30.5 Z" fill="' + lapel + '"/>';
+  if (f) g += '<path d="M18.5 27.4 L22 31.2 L25.5 27.4 L23.7 33.5 L22 32.3 L20.3 33.5 Z" fill="' + coral + '"/>';
+  else g += '<path d="M21.2 30.4 h1.6 l1.2 8.6 L22 41.2 l-2 -2.2 z" fill="' + coral + '"/>';
+  /* arms */
+  g += '<g class="arm-l"><path d="M15.4 31.5 q-3 1.8 -3.4 8.4 l-.8 21.4 q0 2.6 2.4 2.8 q2.3 .2 2.5 -2.4 l.9 -21.2 z" fill="' + lapel + '"/><circle cx="13.4" cy="66.4" r="2" fill="' + skin + '"/></g>';
+  g += '<g class="arm-r"><path d="M28.6 31.5 q3 1.8 3.4 8.4 l.8 21.4 q0 2.6 -2.4 2.8 q-2.3 .2 -2.5 -2.4 l-.9 -21.2 z" fill="' + lapel + '"/><circle cx="30.6" cy="66.4" r="2" fill="' + skin + '"/></g>';
   /* neck */
-  g += '<rect x="19.9" y="29.4" width="4.2" height="8.4" rx="1.7" fill="' + skinD + '"/>';
-  /* head */
+  g += '<rect x="20.2" y="22.2" width="3.6" height="5.4" rx="1.4" fill="' + skinD + '"/>';
   if (back) {
-    g += '<ellipse cx="22" cy="22.4" rx="7.5" ry="9" fill="' + hair + '"/>';
-    if (f) g += '<path d="M14.6 22 q0 -9 7.4 -9 q7.4 0 7.4 9 l0 14 q-3.4 3.4 -7.4 3.4 q-4 0 -7.4 -3.4 z" fill="' + hair + '"/><path d="M17 14.5 q5 -2.4 10 0" stroke="' + hairL + '" stroke-width="1.1" fill="none" opacity=".7"/>';
-    else g += '<path d="M15.2 21 q.8 -8.6 6.8 -8.6 q6 0 6.8 8.6 q-3.4 -3.4 -6.8 -3.4 q-3.4 0 -6.8 3.4 z" fill="' + hairL + '"/>';
+    g += '<ellipse cx="22" cy="16.2" rx="6.1" ry="7.2" fill="' + hair + '"/>';
+    if (f) g += '<path d="M15 16.8 q-.4 -10.4 7 -10.4 q7.4 0 7 10.4 l0 12.4 q-3.2 3 -7 3 q-3.8 0 -7 -3 z" fill="' + hair + '"/><path d="M17.4 9.4 q4.8 -2.2 9.4 0" stroke="' + hairL + '" stroke-width="1" fill="none" opacity=".7"/>';
+    else g += '<path d="M15.7 16.2 q.4 -8 6.3 -8 q5.9 0 6.3 8 q-3.2 -3 -6.3 -3 q-3.1 0 -6.3 3 z" fill="' + hairL + '"/>';
+    g += '<path d="M18.6 27.6 q3.4 2 6.8 0 l-.9 2.2 h-5 z" fill="' + shirt + '" opacity=".9"/>';
   } else {
-    g += '<ellipse cx="22" cy="22.4" rx="7.3" ry="8.7" fill="' + skin + '"/>';
-    /* ears */
-    g += '<circle cx="14.6" cy="23" r="1.5" fill="' + skinD + '"/><circle cx="29.4" cy="23" r="1.5" fill="' + skinD + '"/>';
-    /* hair front */
-    if (f) g += '<path d="M14.4 20.2 q1.1 -9.6 7.6 -9.6 q6.5 0 7.6 9.6 q-3.5 -4.2 -7.6 -4.2 q-4.1 0 -7.6 4.2 z" fill="' + hair + '"/><path d="M15.4 19 q2.4 -6.4 6.6 -6.4" stroke="' + hairL + '" stroke-width="1" fill="none" opacity=".7"/>';
-    else g += '<path d="M14.6 20.6 q.8 -10.4 7.4 -10.4 q6.6 0 7.4 10.4 q-3.6 -4.4 -7.4 -4.4 q-3.8 0 -7.4 4.4 z" fill="' + hair + '"/>';
-    /* face */
-    g += '<circle cx="19.2" cy="23.3" r=".85" fill="#2A1E18"/><circle cx="24.8" cy="23.3" r=".85" fill="#2A1E18"/>';
-    g += '<path d="M20.5 26.6 q1.5 1.1 3 0" stroke="#B5795E" stroke-width=".75" fill="none" stroke-linecap="round"/>';
-    if (f) g += '<path d="M17.6 21.1 h2.6 M23.8 21.1 h2.6" stroke="' + hair + '" stroke-width=".55" opacity=".75"/>';
+    g += '<circle cx="15.9" cy="17.1" r="1.1" fill="' + skinD + '"/><circle cx="28.1" cy="17.1" r="1.1" fill="' + skinD + '"/>';
+    g += '<ellipse cx="22" cy="16.2" rx="6.1" ry="7.2" fill="' + skin + '"/>';
+    if (f) g += '<path d="M15.4 17 q-.6 -9.8 6.6 -9.8 q7.2 0 6.6 9.8 l-.3 2.6 q-1.4 -.7 -1.5 -2.6 q-2.3 -2 -4.8 -2 q-2.5 0 -4.8 2 q-.1 1.9 -1.5 2.6 z" fill="' + hair + '"/>';
+    else g += '<path d="M15.6 16.4 q.2 -9.2 6.4 -9.2 q6.2 0 6.4 9.2 q-2.6 -4.2 -6.4 -4.2 q-3.8 0 -6.4 4.2 z" fill="' + hair + '"/>';
+    g += '<circle cx="19.5" cy="16.9" r=".78" fill="#2A211D"/><circle cx="24.5" cy="16.9" r=".78" fill="#2A211D"/>';
+    g += '<path d="M20.4 19.9 q1.6 .9 3.2 0" stroke="#B98A72" stroke-width=".7" fill="none" stroke-linecap="round"/>';
+    if (f) g += '<path d="M17.7 15.1 h2.5 M23.8 15.1 h2.5" stroke="' + hair + '" stroke-width=".55" opacity=".7"/>';
   }
   g += '</g></svg>';
   return g;
@@ -495,9 +505,27 @@ function summarize(text) {
 
 /* ============================ 5. STATE + TOWN MAP ============================ */
 var AR = 1344 / 756;
-var NODES = [[46.5, 94], [45.5, 86], [37, 83.5], [28.5, 81], [21, 78.5], [15.5, 75], [24, 68], [28.5, 64], [31.5, 64.2], [35.5, 63.5], [37.3, 62], [23.5, 57.5], [21.3, 53.5], [33, 53], [44, 49.8], [47.5, 60], [48, 71], [52, 58], [60, 54], [67, 49.8], [70, 56], [77, 62], [83, 67], [88, 70.3], [52.5, 84], [57.3, 81.5]];
-var EDGES = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [4, 6], [6, 7], [7, 8], [8, 9], [9, 10], [7, 11], [11, 12], [11, 13], [13, 14], [14, 15], [15, 16], [16, 1], [15, 17], [17, 18], [18, 19], [18, 20], [20, 21], [21, 22], [22, 23], [1, 24], [24, 25]];
-var AV = { pos: [46.5, 94], walking: false, raf: 0, gender: lsGet('town_gender', 'f') === 'm' ? 'm' : 'f', pending: null };
+/* 수변 타운 보행 노드 — 석재 보행로 · 주교 · 징검다리 · 수변 라운지 데크를 잇는 선 */
+var NODES = [[15.2,72.5],[21.5,72.0],[27.0,71.0],[30.8,73.8],[35.0,75.8],[39.0,77.6],[43.0,79.8],[48.5,82.5],[55.0,84.0],[64.0,84.0],[75.0,92.0],[70.5,82.0],[67.0,67.0],[61.5,63.5],[58.2,69.2],[53.2,73.5],[61.5,58.2],[55.5,57.2],[49.5,56.2],[43.8,54.6],[68.5,59.5],[72.5,60.5],[78.0,58.5],[81.2,57.2],[72.5,53.0],[70.0,47.5],[72.5,42.5],[74.8,39.8],[66.0,38.0],[59.0,36.6],[53.0,35.6],[48.7,38.6],[43.5,37.3],[37.3,36.3],[47.0,44.2],[44.5,50.5],[38.0,58.5],[30.5,55.2],[24.5,58.8],[31.0,64.0],[41.5,59.5],[23.0,65.0],[17.5,67.0],[84.2,37.2],[78.5,39.5],[64.5,76.5],[59.5,78.0],[68.5,93.5],[52.0,93.5]];
+var EDGES = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[8,46],[46,45],[45,12],[12,16],[16,20],[16,17],[17,18],[18,19],[20,21],[21,22],[22,23],[21,24],[24,25],[25,26],[26,27],[27,28],[28,29],[29,30],[30,31],[31,32],[32,33],[31,34],[34,35],[35,19],[19,36],[36,37],[36,40],[37,38],[37,39],[38,39],[39,40],[39,41],[41,42],[42,1],[42,0],[27,44],[44,43],[12,11],[11,10],[9,47],[47,10],[15,7],[15,8],[15,14],[14,13],[48,7],[48,8],[48,9],[11,9],[11,45]];
+/* 수로(물) 영역 % 좌표 — 물을 누르면 가까운 보행로로 스냅 */
+var WATER_POLYS = [
+  [[44.3,16.1],[53.3,16.4],[58.8,18.5],[63.2,21.8],[67.3,27.1],[69.8,31.7],[69.9,39.7],[69.8,45.6],[68.8,52.2],[67.0,57.9],[66.1,59.3],[63.8,62.0],[61.2,62.0],[51.7,73.0],[47.6,76.7],[43.5,79.4],[40.6,82.0],[37.2,87.3],[34.2,93.9],[32.1,100],[0,100],[0,83.6],[11.2,79.4],[22.3,75.4],[29.8,73.4],[33.5,68.8],[38.7,62.2],[43.5,55.3],[44.6,52.6],[47.6,50.9],[51.3,50.0],[54.8,45.8],[56.5,42.3],[57.4,35.1],[58.0,31.7],[58.8,28.4],[58.5,25.1],[57.1,21.8],[54.7,19.2],[52.1,17.5],[44.9,16.7]],
+  [[55.2,76.6],[64.1,63.2],[67.3,65.1],[58.4,78.8]],
+  [[27.4,59.8],[35.4,57.5],[35.9,60.6],[27.7,62.7]]
+];
+function inWater(x, y) {
+  for (var k = 0; k < WATER_POLYS.length; k++) {
+    var p = WATER_POLYS[k], inside = false;
+    for (var i = 0, j = p.length - 1; i < p.length; j = i++) {
+      var xi = p[i][0], yi = p[i][1], xj = p[j][0], yj = p[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    if (inside) return true;
+  }
+  return false;
+}
+var AV = { pos: [66.0, 91.5], walking: false, raf: 0, gender: lsGet('town_gender', 'f') === 'm' ? 'm' : 'f', pending: null };
 var layouts = { town: { narrow: false, cw: 0, ch: 0, pan: 0, panGoal: 0, stageW: 0 }, int: { narrow: false, cw: 0, ch: 0, pan: 0, panGoal: 0, stageW: 0 } };
 var panRAF = {};
 var current = null;
@@ -596,20 +624,26 @@ function setGender(g) { AV.gender = g === 'm' ? 'm' : 'f'; refreshAvatars(); toa
 var DOOR_SVG = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 14V3.2c0-.7.5-1.2 1.2-1.2h5.6c.7 0 1.2.5 1.2 1.2V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2.6 14h10.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.2" cy="8.6" r=".9" fill="currentColor"/></svg>';
 
 function buildTownMap() {
-  var hot = '', labels = '';
+  var hot = '', labels = '', spots = '', slb = '';
   for (var i = 0; i < BUILDINGS.length; i++) {
     var b = BUILDINGS[i];
     hot += '<button type="button" class="hotbox" data-b="' + b.id + '" style="left:' + b.hot[0] + '%;top:' + b.hot[1] + '%;width:' + b.hot[2] + '%;height:' + b.hot[3] + '%" aria-label="' + esc(b.name) + ' 둘러보기"></button>';
     hot += '<button type="button" class="door" data-b="' + b.id + '" style="left:' + b.door[0] + '%;top:' + b.door[1] + '%" aria-label="' + esc(b.name) + ' 문 열고 입장" title="' + esc(b.name) + ' 입장">' + DOOR_SVG + '</button>';
     labels += '<button type="button" class="blabel" data-b="' + b.id + '" style="left:' + b.label[0] + '%;top:' + b.label[1] + '%"><span class="bn">' + b.no + '</span><span class="bt">' + esc(b.short) + '<em>' + esc(b.tag) + '</em></span><span class="bg-count" data-cnt="' + b.id + '" hidden>0</span></button>';
   }
+  for (var s = 0; s < SPOTS.length; s++) {
+    var sp = SPOTS[s];
+    spots += '<button type="button" class="spot spot-' + sp.id + '" data-spot="' + sp.id + '" style="left:' + sp.box[0] + '%;top:' + sp.box[1] + '%;width:' + sp.box[2] + '%;height:' + sp.box[3] + '%" aria-label="' + esc(sp.aria) + '"></button>';
+    slb += '<button type="button" class="spotlb spotlb-' + sp.id + '" data-spot="' + sp.id + '" style="left:' + sp.lb[0] + '%;top:' + sp.lb[1] + '%"><span class="sd" aria-hidden="true"></span>' + esc(sp.label) + '<em>' + esc(sp.tag) + '</em></button>';
+  }
   $('townHot').innerHTML = hot;
-  $('townLabels').innerHTML = labels;
+  $('townSpots').innerHTML = spots;
+  $('townLabels').innerHTML = labels + slb;
 
   var list = '';
   for (var j = 0; j < BUILDINGS.length; j++) {
     var c = BUILDINGS[j];
-    list += '<button type="button" class="brow" data-b="' + c.id + '"><span class="bn">' + c.no + '</span><span class="bt"><b>' + esc(c.name) + '</b><em>' + esc(c.tag) + '</em></span><span class="bg-count" data-cnt="' + c.id + '" hidden>0</span><span class="ar" aria-hidden="true">→</span></button>';
+    list += '<button type="button" class="brow" data-b="' + c.id + '"><span class="bn">' + c.no + '</span><span class="bt"><b>' + esc(c.name) + '</b><em>' + esc(c.tag) + '</em></span>' + (c.axis ? '<span class="axis' + (c.axis === '갤러리' ? ' gal' : '') + '">' + esc(c.axis) + '</span>' : '') + '<span class="bg-count" data-cnt="' + c.id + '" hidden>0</span><span class="ar" aria-hidden="true">→</span></button>';
   }
   $('townBList').innerHTML = list;
   applyBldVis();
@@ -676,7 +710,12 @@ function walkToBuilding(id) {
 }
 function goGround(x, y) {
   markTarget(null);
-  walkTo([clamp(x, 3, 97), clamp(y, 48.5, 96.5)], null);
+  var p = [clamp(x, 2, 98), clamp(y, 30.5, 96.5)];
+  if (inWater(p[0], p[1])) { var n = NODES[nearestNode(p)]; p = [n[0], n[1]]; }
+  walkTo(p, function () {
+    if (inWater(p[0], p[1])) return;
+    if (dist(AV.pos, [49.6, 82.8]) < 3.4) openLounge('members'); /* 명함 데스크 앞에 멈추면 자동으로 열림 */
+  });
 }
 
 /* ============================ 6. INTERIOR VIEW ============================ */
@@ -750,7 +789,7 @@ function showSheet(kick, title, bodyHtml, footHtml) {
 }
 function closeSheet(instant) {
   ['breath', 'tea'].forEach(function (k) { if (WIDGETS[k] && WIDGETS[k].stop) { try { WIDGETS[k].stop(); } catch (e) {} } });
-  sheetEl.classList.remove('on'); sheetBack.classList.remove('on');
+  sheetEl.classList.remove('on', 'lng-sheet'); sheetBack.classList.remove('on');
   sheetEl.setAttribute('aria-hidden', 'true');
   clearTimeout(sheetTimer);
   if (instant) { sheetEl.hidden = true; sheetBack.hidden = true; }
@@ -1158,7 +1197,7 @@ WIDGETS.edu_again = {
 };
 
 var EDU_WALL_DEF = [
-  { img: 'assets/town-hanok.webp', cap: '한옥 타운 — 오늘의 캠퍼스' },
+  { img: 'assets/town-day.webp', cap: '수변 한옥 타운 — 오늘의 캠퍼스' },
   { img: 'assets/interior-edu.webp', cap: '에듀테크관 — 인출이 남는 자리' },
   { img: 'assets/interior-craft.webp', cap: '전통공예관 — 손끝에서 완성' },
   { img: 'assets/interior-saju.webp', cap: '사주·타로관 — 오늘의 한 장' }
@@ -1956,6 +1995,282 @@ WIDGETS.tomorrow = {
   }
 };
 
+/* ============================ 9.5 WATERFRONT LOUNGE · MEETING ============================ */
+/* 수변 라운지 — 링크드인형 입주자·방문자 네트워킹 디렉토리.
+   정적 사이트라 내 기기(localStorage)에만 저장되며 외부로 전송하지 않는다. */
+var LK_ME = 'town_lounge_me_v1', LK_CARDS = 'town_lounge_cards_v1', LK_FILTER = 'town_lounge_filter_v1';
+var LOUNGE_TAGS = ['AI·개발', '에듀테크', '콘텐츠·마케팅', '창업·투자', '공예·디자인'];
+var LOUNGE_SAMPLE = [
+  { id: 'svk', official: true, name: '서경옥', role: 'SOLVARK · Founder & CEO', tags: ['AI·개발', '창업·투자'], line: '9년 현장 실무를 AI 시스템으로 연결합니다 — AI 오피스 · 에듀테크.', tel: '010-7582-8504', email: 'solvark.studio@gmail.com', url: 'https://solvarkstudio-star.github.io/solvark-office/intro/' },
+  { id: 's1', sample: true, name: '김도윤', role: 'LearnLoop(가상) · 에듀테크 PM', tags: ['에듀테크', 'AI·개발'], line: '학습 데이터로 아이마다 맞는 퀴즈 난이도를 설계합니다.' },
+  { id: 's2', sample: true, name: '박서연', role: 'Studio Hanok(가상) · 브랜드 디자이너', tags: ['콘텐츠·마케팅', '공예·디자인'], line: '전통 공예 브랜드의 전시와 패키지를 디자인합니다.' },
+  { id: 's3', sample: true, name: '이준호', role: 'Bluewater Ventures(가상) · 초기 투자 심사역', tags: ['창업·투자', 'AI·개발'], line: '초기 팀의 제품과 시장 검증을 함께 봅니다.' },
+  { id: 's4', sample: true, name: '최민지', role: '프리랜서(가상) · 콘텐츠 전략가', tags: ['콘텐츠·마케팅'], line: '릴스와 뉴스레터로 브랜드의 이야기를 만듭니다.' }
+];
+var lngState = { tab: 'members', filter: lsGet(LK_FILTER, '전체') || '전체', open: '', ok: '', keep: false };
+var curTag = '';
+
+function loungeMe() { var o = lsJson(LK_ME, null); return (o && o.name) ? o : null; }
+function loungeWallet() { var a = lsJson(LK_CARDS, []); return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string'; }) : []; }
+function loungeAll() {
+  var out = LOUNGE_SAMPLE.slice();
+  var me = loungeMe();
+  if (me) out.unshift({ id: 'me', me: true, name: me.name, role: me.role || '', tags: me.tag ? [me.tag] : [], line: me.line || '', contact: me.contact || '' });
+  return out;
+}
+function loungeGet(id) { var all = loungeAll(); for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; return null; }
+function loungeInWallet(id) { return loungeWallet().indexOf(id) >= 0; }
+function loungeExchanged() { return loungeWallet().map(loungeGet).filter(Boolean); }
+
+function loungeVcf(c) {
+  var L = ['BEGIN:VCARD', 'VERSION:3.0', 'PRODID:-//SOLVARK//Waterfront Lounge Card//KO', 'FN;CHARSET=UTF-8:' + c.name];
+  if (c.role) L.push('TITLE;CHARSET=UTF-8:' + c.role);
+  if (c.tel) L.push('TEL;TYPE=CELL:' + c.tel);
+  if (c.email) L.push('EMAIL;TYPE=WORK:' + c.email);
+  if (c.url) L.push('URL:' + c.url);
+  if (c.contact) L.push('NOTE;CHARSET=UTF-8:연락처 ' + c.contact);
+  if (c.line) L.push('NOTE;CHARSET=UTF-8:' + c.line);
+  if (c.official) L.push('ORG;CHARSET=UTF-8:SOLVARK (솔브아크)');
+  if (c.sample) L.push('NOTE;CHARSET=UTF-8:샘플 프로필 — 가상의 예시입니다');
+  L.push('END:VCARD');
+  return L.join('\r\n');
+}
+function loungeCardText(c) {
+  var rows = [c.name + (c.role ? ' · ' + c.role : '')];
+  if (c.line) rows.push(c.line);
+  if (c.tags && c.tags.length) rows.push('분야: ' + c.tags.join(', '));
+  if (c.contact) rows.push('연락처: ' + c.contact);
+  if (c.tel) rows.push('전화: ' + c.tel);
+  if (c.email) rows.push('이메일: ' + c.email);
+  if (c.url) rows.push('링크: ' + c.url);
+  if (c.sample) rows.push('※ 샘플(데모) 프로필 — 가상의 예시입니다');
+  return rows.join('\n');
+}
+function dlText(name, text, mime) {
+  try {
+    var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 400);
+    return true;
+  } catch (e) { return false; }
+}
+
+function lngMemberHtml(c) {
+  var inW = loungeInWallet(c.id);
+  var badge = c.me ? '<span class="mbadge me">내 프로필</span>' : (c.official ? '<span class="mbadge official">공개 프로필</span>' : '<span class="mbadge">샘플</span>');
+  var actions;
+  if (c.me) {
+    actions = '<button type="button" class="btn sm" data-ltab="me">수정하기</button>';
+  } else {
+    actions = '<button type="button" class="btn sm" data-mdet="' + c.id + '" data-lbl="' + (c.sample ? '미리보기' : '명함 보기') + '">' + (lngState.open === c.id ? '접기' : (c.sample ? '미리보기' : '명함 보기')) + '</button>'
+      + (inW ? '<button type="button" class="btn sm" data-ltab="wallet">교환 완료 ✓</button>' : '<button type="button" class="btn sm coral" data-mex="' + c.id + '">명함 교환</button>');
+  }
+  var h = '<article class="mcard' + (c.me ? ' me' : '') + (c.sample ? ' sample' : '') + '">'
+    + '<div class="mava" aria-hidden="true">' + esc((c.name || '?').slice(0, 1)) + '</div>'
+    + '<div class="mmain">'
+    + '<div class="mhead"><b>' + esc(c.name) + '</b>' + badge + '</div>'
+    + (c.role ? '<div class="mrole">' + esc(c.role) + '</div>' : '')
+    + ((c.tags && c.tags.length) ? '<div class="mtags">' + c.tags.map(function (t) { return '<span class="mtag">' + esc(t) + '</span>'; }).join('') + '</div>' : '')
+    + (c.line ? '<p class="mline">' + esc(c.line) + '</p>' : '')
+    + '<div class="mact">' + actions + '</div>';
+  if (!c.me) {
+    h += '<div class="mdetail" data-mdetail="' + c.id + '"' + (lngState.open === c.id ? '' : ' hidden') + '>'
+      + (c.official
+        ? '<div class="dl"><b>전화</b><span>' + esc(c.tel) + '</span></div><div class="dl"><b>이메일</b><span>' + esc(c.email) + '</span></div><div class="dl"><b>홈페이지</b><span>' + esc(c.url) + '</span></div>'
+        : '<div class="dl"><b>연락처</b><span>샘플 프로필이라 연락처가 없어요 (가상의 예시)</span></div>')
+      + (c.contact ? '<div class="dl"><b>연락처</b><span>' + esc(c.contact) + '</span></div>' : '')
+      + '<div class="mact">'
+      + (c.official && c.url ? '<button type="button" class="btn sm" data-mlink="' + c.id + '">링크 복사</button>' : '')
+      + '<button type="button" class="btn sm" data-mvcf="' + c.id + '">명함(.vcf) 저장</button>'
+      + '<button type="button" class="btn sm" data-mcopy="' + c.id + '">텍스트 복사</button>'
+      + '</div>'
+      + '<div class="mexnote">' + (c.sample ? '샘플 배지가 붙은 가상의 예시 프로필입니다 — 실존 인물·회사와 무관해요.' : '솔브아크 공개 페이지에 이미 공개된 정보만 담았습니다.') + '</div>'
+      + '</div>';
+  }
+  h += '</div></article>';
+  return h;
+}
+
+function lngMembersHtml() {
+  var f = lngState.filter || '전체';
+  var all = loungeAll();
+  var html = '<div class="lng-chips">' + ['전체'].concat(LOUNGE_TAGS).map(function (t) { return '<button type="button" class="lng-chip' + (t === f ? ' on' : '') + '" data-lf="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>';
+  if (lngState.ok) html += '<div class="lng-ok"><span>' + esc(lngState.ok) + '</span><button type="button" class="btn sm" data-ltab="wallet">명함첩 보기</button></div>';
+  var shown = all.filter(function (c) { return f === '전체' || (c.tags || []).indexOf(f) >= 0; });
+  var mine = shown.filter(function (c) { return c.me; });
+  var off = shown.filter(function (c) { return c.official; });
+  var smp = shown.filter(function (c) { return c.sample; });
+  if (mine.length) html += '<div class="lng-sec">내 프로필 · 방문자</div>' + mine.map(lngMemberHtml).join('');
+  if (off.length) html += '<div class="lng-sec">솔브아크 공개 프로필</div>' + off.map(lngMemberHtml).join('');
+  if (smp.length) html += '<div class="lng-sec">샘플 프로필 · 가상의 예시 (실존 인물 아님)</div>' + smp.map(lngMemberHtml).join('');
+  if (!shown.length) html += '<div class="lng-empty"><b>이 분야의 멤버가 아직 없어요</b><p>다른 분야를 골라 보거나, 내 프로필을 등록해 첫 멤버가 되어 보세요.</p><button type="button" class="btn coral" data-ltab="me">내 프로필 등록</button></div>';
+  html += '<p class="hintline">[명함 교환]을 누르면 서로의 명함이 내 명함첩에 담겨요. 지금은 이 기기에만 저장되는 미리보기 버전입니다.</p>';
+  return html;
+}
+
+function lngMeHtml() {
+  var me = loungeMe();
+  var d = me || { name: '', role: '', tag: '', line: '', contact: '' };
+  curTag = d.tag || '';
+  var h = '';
+  if (me) h += '<div class="meview"><div class="lng-sec" style="margin-top:0">라운지에 보이는 내 카드</div>' + lngMemberHtml(loungeGet('me')) + '</div>';
+  h += '<form class="lng-form" id="lngForm" autocomplete="off">'
+    + '<div class="field"><label for="lngName">이름 *</label><input class="in" id="lngName" maxlength="20" placeholder="예) 갱" value="' + esc(d.name) + '"></div>'
+    + '<div class="field"><label for="lngRole">직함 · 소속</label><input class="in" id="lngRole" maxlength="40" placeholder="예) 대표 · 솔브아크 / 프리랜서 디자이너" value="' + esc(d.role || '') + '"></div>'
+    + '<div class="field"><label>분야 태그</label><div class="tagpick" id="lngTags">' + LOUNGE_TAGS.map(function (t) { return '<button type="button" class="' + (t === curTag ? 'on' : '') + '" data-ltag="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div></div>'
+    + '<div class="field"><label for="lngLine">한 줄 소개</label><input class="in" id="lngLine" maxlength="80" placeholder="예) 공예 체험과 AI 콘텐츠를 연결하고 있어요" value="' + esc(d.line || '') + '"></div>'
+    + '<div class="field"><label for="lngContact">연락처 또는 링크 (선택)</label><input class="in" id="lngContact" maxlength="60" placeholder="이메일 · 전화 · 링크" value="' + esc(d.contact || '') + '"></div>'
+    + '<div class="inline"><button type="submit" class="btn coral grow">' + (me ? '내 카드 수정 저장' : '라운지에 등록') + '</button>' + (me ? '<button type="button" class="btn" id="lngMeDel">등록 삭제</button>' : '') + '</div>'
+    + '<p class="hintline">입력한 정보는 이 브라우저(localStorage)에만 저장되고 외부로 전송되지 않아요. 서버 연동 전까지 다른 사람에게는 보이지 않습니다.</p>'
+    + '</form>';
+  return h;
+}
+
+function lngWalletHtml() {
+  var list = loungeExchanged();
+  if (!list.length) {
+    return '<div class="lng-empty"><b>아직 교환한 명함이 없어요</b><p>라운지 멤버에서 [명함 교환]을 누르면<br>서로 주고받은 명함이 여기에 쌓입니다.</p><button type="button" class="btn coral" data-ltab="members">라운지 멤버 보러 가기</button></div>';
+  }
+  var h = '<div class="lng-sec">교환 완료 · ' + list.length + '장</div>';
+  for (var i = 0; i < list.length; i++) {
+    var c = list[i];
+    h += '<div class="wcard">'
+      + '<div class="whead"><span class="mava" style="width:30px;height:30px;font-size:11px" aria-hidden="true">' + esc((c.name || '?').slice(0, 1)) + '</span><b>' + esc(c.name) + '</b><span class="wbadge' + (c.sample ? ' demo' : '') + '">' + (c.sample ? '교환 완료 · 데모' : (c.official ? '교환 완료 · 공개' : '교환 완료 · 내 기기')) + '</span></div>'
+      + (c.role ? '<div class="mrole">' + esc(c.role) + '</div>' : '')
+      + (c.line ? '<p class="mline">' + esc(c.line) + '</p>' : '')
+      + '<div class="wact">'
+      + '<button type="button" class="btn sm" data-mvcf="' + c.id + '">.vcf 저장</button>'
+      + '<button type="button" class="btn sm" data-mcopy="' + c.id + '">텍스트 복사</button>'
+      + '<button type="button" class="btn sm ghost" data-mrm="' + c.id + '">빼기</button>'
+      + '</div></div>';
+  }
+  h += '<p class="hintline">현재는 미리보기(정적 버전)라 교환 기록이 내 기기에만 남아요. 서버(Supabase 등) 연동 후 실제 상대와 맞교환됩니다.</p>';
+  return h;
+}
+
+function loungePaneHtml() {
+  if (lngState.tab === 'me') return lngMeHtml();
+  if (lngState.tab === 'wallet') return lngWalletHtml();
+  return lngMembersHtml();
+}
+
+function openLounge(tab) {
+  lngState.tab = tab || 'members';
+  renderLounge();
+}
+function renderLounge() {
+  var sc = (lngState.keep && sheetIsOpen()) ? sheetBody.scrollTop : 0;
+  lngState.keep = false;
+  var tab = lngState.tab;
+  var me = loungeMe();
+  var html = '<div class="lng-notice">현재는 미리보기(정적 버전)로 내 기기에만 저장되며, 실제 다른 사람과 실시간 공유는 서버(Supabase 등) 연동 후 열립니다.</div>'
+    + '<div class="lng-tabs" role="tablist">'
+    + '<button type="button" class="lng-tab' + (tab === 'members' ? ' on' : '') + '" role="tab" data-lt="members">라운지 멤버 <span class="cnt">' + loungeAll().length + '</span></button>'
+    + '<button type="button" class="lng-tab' + (tab === 'me' ? ' on' : '') + '" role="tab" data-lt="me">' + (me ? '내 프로필' : '내 프로필 등록') + '</button>'
+    + '<button type="button" class="lng-tab' + (tab === 'wallet' ? ' on' : '') + '" role="tab" data-lt="wallet">교환한 명함첩 <span class="cnt">' + loungeWallet().length + '</span></button>'
+    + '</div><div id="lngPane">' + loungePaneHtml() + '</div>';
+  showSheet('SOLVARK LOUNGE · NETWORKING', '수변 라운지 · 명함 교환', html, '');
+  sheetEl.classList.add('lng-sheet');
+  bindLounge();
+  if (sc) sheetBody.scrollTop = sc;
+}
+
+function loungeExchange(id) {
+  var c = loungeGet(id); if (!c) return;
+  var w = loungeWallet();
+  if (w.indexOf(id) < 0) w.push(id);
+  lsSet(LK_CARDS, JSON.stringify(w));
+  lngState.ok = '명함을 주고받았어요 — ' + c.name + ' 님 명함이 내 명함첩에 저장됐어요.';
+  lngState.keep = true;
+  renderLounge();
+  toast('명함 교환 완료 — ' + c.name + (c.sample ? ' (데모)' : ''));
+}
+
+function bindLounge() {
+  var body = sheetBody;
+  body.querySelectorAll('.lng-tab').forEach(function (el) { el.addEventListener('click', function () { lngState.tab = el.getAttribute('data-lt'); lngState.ok = ''; lngState.open = ''; renderLounge(); }); });
+  body.querySelectorAll('[data-ltab]').forEach(function (el) { el.addEventListener('click', function () { lngState.tab = el.getAttribute('data-ltab'); lngState.ok = ''; lngState.open = ''; renderLounge(); }); });
+  body.querySelectorAll('[data-lf]').forEach(function (el) { el.addEventListener('click', function () { lngState.filter = el.getAttribute('data-lf'); lsSet(LK_FILTER, lngState.filter); lngState.keep = true; renderLounge(); }); });
+  body.querySelectorAll('[data-mex]').forEach(function (el) { el.addEventListener('click', function () { loungeExchange(el.getAttribute('data-mex')); }); });
+  body.querySelectorAll('[data-mdet]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var id = el.getAttribute('data-mdet');
+      lngState.open = lngState.open === id ? '' : id;
+      body.querySelectorAll('[data-mdetail]').forEach(function (d) { d.hidden = d.getAttribute('data-mdetail') !== lngState.open; });
+      body.querySelectorAll('[data-mdet]').forEach(function (b) { b.textContent = b.getAttribute('data-mdet') === lngState.open ? '접기' : (b.getAttribute('data-lbl') || '명함 보기'); });
+    });
+  });
+  body.querySelectorAll('[data-mvcf]').forEach(function (el) { el.addEventListener('click', function () { var c = loungeGet(el.getAttribute('data-mvcf')); if (!c) return; var ok = dlText('solvark-lounge-' + c.name + '.vcf', loungeVcf(c), 'text/vcard'); toast(ok ? c.name + ' 명함(.vcf)을 저장했어요' : '파일로 저장하지 못했어요'); }); });
+  body.querySelectorAll('[data-mcopy]').forEach(function (el) { el.addEventListener('click', function () { var c = loungeGet(el.getAttribute('data-mcopy')); if (c) copyText(loungeCardText(c), '명함을 복사했습니다'); }); });
+  body.querySelectorAll('[data-mlink]').forEach(function (el) { el.addEventListener('click', function () { var c = loungeGet(el.getAttribute('data-mlink')); if (c && c.url) copyText(c.url, '홈페이지 링크를 복사했습니다'); }); });
+  body.querySelectorAll('[data-mrm]').forEach(function (el) { el.addEventListener('click', function () { var id = el.getAttribute('data-mrm'); var w = loungeWallet().filter(function (x) { return x !== id; }); lsSet(LK_CARDS, JSON.stringify(w)); lngState.keep = true; renderLounge(); toast('명함첩에서 뺐어요'); }); });
+  body.querySelectorAll('[data-ltag]').forEach(function (el) { el.addEventListener('click', function () { var t = el.getAttribute('data-ltag'); curTag = (curTag === t) ? '' : t; el.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-ltag') === curTag); }); }); });
+  var form = body.querySelector('#lngForm');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nm = (body.querySelector('#lngName').value || '').trim();
+    if (!nm) { toast('이름을 먼저 적어 주세요'); body.querySelector('#lngName').focus(); return; }
+    var prof = { name: nm, role: (body.querySelector('#lngRole').value || '').trim(), tag: curTag, line: (body.querySelector('#lngLine').value || '').trim(), contact: (body.querySelector('#lngContact').value || '').trim() };
+    lsSet(LK_ME, JSON.stringify(prof));
+    lngState.tab = 'members'; lngState.filter = '전체'; lngState.ok = '라운지에 내 프로필을 등록했어요 — 아래 멤버 목록에 내 카드가 추가됐어요.';
+    renderLounge();
+    toast('내 프로필을 라운지에 등록했어요');
+  });
+  var del = body.querySelector('#lngMeDel');
+  if (del) del.addEventListener('click', function () { lsDel(LK_ME); lngState.tab = 'me'; renderLounge(); toast('내 프로필을 삭제했어요'); });
+}
+
+/* ---- 수변 스팟 이동 + 유리 회의실 ---- */
+function goSpot(kind) {
+  markTarget(null);
+  var sel = document.querySelectorAll('.spot, .spotlb');
+  for (var i = 0; i < sel.length; i++) sel[i].classList.toggle('act', sel[i].getAttribute('data-spot') === kind);
+  function clearAct() { var a = document.querySelectorAll('.spot.act, .spotlb.act'); for (var k = 0; k < a.length; k++) a[k].classList.remove('act'); }
+  if (kind === 'meet') walkTo([30.5, 55.2], function () { clearAct(); openMeeting(); });
+  else if (kind === 'lounge') walkTo([58.2, 69.2], function () { clearAct(); openLounge('members'); });
+  else walkTo([49.4, 82.4], function () { clearAct(); openLounge('members'); });
+}
+
+var MEET_STAFF = ['01', '02', '05', '08'];
+var MEET_AGENDA = { '01': '오늘 올릴 릴스 첫 1.5초 훅 점검', '02': '2027 지원사업 일정 · 결재', '05': '공고 마감 · 세무 정산 확인', '08': '오늘 브리핑 대본 다듬기' };
+function openMeeting() {
+  var rows = '';
+  for (var i = 0; i < MEET_STAFF.length; i++) {
+    var st = staff(MEET_STAFF[i]);
+    rows += '<div class="meet-row"><span class="no">' + st.no + '</span><div><b>' + esc(st.name) + '</b><span>' + esc(MEET_AGENDA[st.no]) + '</span></div></div>';
+  }
+  var html = ''
+    + '<div class="meet-axes"><span class="meet-axis hot">경영 본사 축</span><span class="meet-axis">01 본사 대표실</span><span class="meet-axis">유리 회의실</span><span class="meet-axis">06 세무·금고관</span></div>'
+    + '<p class="hintline" style="margin:0 0 10px">유리 통창 안, 긴 회의 테이블에 핵심 직원 4인이 차분히 앉아 있어요. 돌아다니지 않고 대표님을 기다립니다.</p>'
+    + '<div class="meet-list">' + rows + '</div>'
+    + '<div class="meet-status"><i aria-hidden="true"></i>4명 착석 · 대기 중 · 오늘 안건 공유 준비됨</div>'
+    + '<p class="hintline">회의실은 <b>본사 대표실(01)</b>과 같은 경영 본사 축이에요. <b>세무·금고관(06)</b>도 같은 축으로 묶여 결재·정산이 이어집니다.</p>';
+  var foot = '<button type="button" class="btn" id="meetTax">세무·금고관 열기</button>'
+    + '<button type="button" class="btn" id="meetCall">02 사업기획 호출</button>'
+    + '<button type="button" class="btn coral grow" id="meetGo">오늘 결재함 열기 →</button>';
+  showSheet('경영 본사 축 · 01 HQ · MEETING ROOM', '유리 회의실 · MEETING ROOM', html, foot);
+  $('meetGo').addEventListener('click', function () { closeSheet(true); enterBuilding('hq'); openPin(0); });
+  $('meetTax').addEventListener('click', function () { closeSheet(true); enterBuilding('tax'); });
+  $('meetCall').addEventListener('click', function () { openCall('02', ''); });
+}
+
+/* ---- 낮 / 밤 모드 ---- */
+var MODE_KEY = 'town_mode_v1';
+var townMode = lsGet(MODE_KEY, 'day') === 'night' ? 'night' : 'day';
+function ensureNightBg() { var img = $('townBgNight'); if (img && !img.getAttribute('src') && img.getAttribute('data-src')) img.src = img.getAttribute('data-src'); }
+function applyMode(mode, silent) {
+  townMode = mode === 'night' ? 'night' : 'day';
+  var st = $('townStage'), tv = $('townView');
+  if (st) st.classList.toggle('night', townMode === 'night');
+  if (tv) tv.classList.toggle('night', townMode === 'night');
+  document.querySelectorAll('.ms-btn').forEach(function (b) { var on = b.getAttribute('data-mode') === townMode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  if (townMode === 'night') ensureNightBg();
+  lsSet(MODE_KEY, townMode);
+  if (!silent) toast(townMode === 'night' ? '밤 모드 — 블루아워 수변 타운' : '낮 모드 — 맑은 수변 타운');
+}
+
 /* ============================ 10. BOOT & EVENTS ============================ */
 var booted = false;
 function boot() {
@@ -1968,16 +2283,20 @@ function boot() {
   buildTownMap();
   refreshAvatars(); setAvPos(AV.pos[0], AV.pos[1]);
   $('todayChip').textContent = todayKor();
+  applyMode(townMode, true);
 
   townCanvas.addEventListener('click', function (e) {
+    var sp = e.target.closest('[data-spot]');
+    if (sp) { goSpot(sp.getAttribute('data-spot')); return; }
     var btn = e.target.closest('[data-b]');
     if (btn) { walkToBuilding(btn.getAttribute('data-b')); return; }
     if (e.target.closest('button')) return;
     var r = townCanvas.getBoundingClientRect();
     var x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
-    if (y < 47) { toast('건물 문이나 돌담길을 눌러 주세요'); return; }
+    if (y < 14) { toast('건물 문이나 수변 데크를 눌러 주세요'); return; }
     goGround(x, y);
   });
+  document.querySelectorAll('.ms-btn').forEach(function (b) { b.addEventListener('click', function () { applyMode(b.getAttribute('data-mode')); }); });
   $('townBList').addEventListener('click', function (e) { var btn = e.target.closest('[data-b]'); if (btn) walkToBuilding(btn.getAttribute('data-b')); });
   document.querySelectorAll('.avbtn').forEach(function (btn) { btn.addEventListener('click', function () { setGender(btn.getAttribute('data-gender')); }); });
   $('intPins').addEventListener('click', function (e) { var btn = e.target.closest('.ipin'); if (btn) openPin(Number(btn.getAttribute('data-i'))); });
@@ -2003,7 +2322,7 @@ function boot() {
   if (layouts.town.narrow) panToPct('town', AV.pos[0], true);
   paintPack(); refreshBadges();
   document.body.dataset.ready = '1';
-  setTimeout(function () { BUILDINGS.forEach(function (b) { var im = new Image(); im.src = b.img; }); }, 400);
+  setTimeout(function () { BUILDINGS.forEach(function (b) { var im = new Image(); im.src = b.img; }); ensureNightBg(); }, 400);
 }
 
 (function initLock() {
